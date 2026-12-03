@@ -1,6 +1,8 @@
 import {
   BookOpenText,
+  Boxes,
   CalendarCheck,
+  Braces,
   ChartNoAxesColumnIncreasing,
   ListChecks,
   ChevronLeft,
@@ -8,14 +10,14 @@ import {
   Flame,
   LayoutDashboard,
   Map,
+  Target,
 } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 
 import { api } from "./api";
 import { Dashboard } from "./components/Dashboard";
 import { PomodoroWidget } from "./components/PomodoroWidget";
 import { ProgressView } from "./components/ProgressView";
-import { RoadmapView } from "./components/RoadmapView";
 import { useHero } from "./components/rpg/hero";
 import { Sprite } from "./components/rpg/Sprite";
 import { ThemeToggle } from "./components/ThemeToggle";
@@ -25,25 +27,59 @@ import { Button } from "./components/ui/8bit/button";
 import { sfx } from "./lib/sound";
 import type { DashboardData } from "./types";
 
-type Page = "dashboard" | "today" | "unit" | "trail" | "roadmap" | "progress";
+type Page = "dashboard" | "today" | "mission" | "unit" | "trail" | "roadmap" | "progress" | "algorithms" | "formation" | "projects";
+
+const WeeklyMissionView = lazy(async () => {
+  const { WeeklyMissionView } = await import("./components/WeeklyMissionView");
+  return { default: WeeklyMissionView };
+});
+
+const ProjectsView = lazy(async () => {
+  const { ProjectsView } = await import("./components/ProjectsView");
+  return { default: ProjectsView };
+});
+
+const FormationView = lazy(async () => {
+  const { FormationView } = await import("./components/FormationView");
+  return { default: FormationView };
+});
+
+const AlgorithmsView = lazy(async () => {
+  const { AlgorithmsView } = await import("./components/AlgorithmsView");
+  return { default: AlgorithmsView };
+});
+
+const RoadmapView = lazy(async () => {
+  const { RoadmapView } = await import("./components/RoadmapView");
+  return { default: RoadmapView };
+});
 
 const navigation = [
+  { id: "today" as const, label: "Hoje", icon: CalendarCheck },
+  { id: "mission" as const, label: "Plano da semana", icon: Target },
+  { id: "formation" as const, label: "Competências", icon: Map },
+  { id: "projects" as const, label: "Projetos", icon: Boxes },
   { id: "dashboard" as const, label: "Dashboard", icon: LayoutDashboard },
-  { id: "today" as const, label: "Dia atual", icon: CalendarCheck },
   { id: "unit" as const, label: "Unidade", icon: BookOpenText },
   { id: "trail" as const, label: "Trilha", icon: Map },
   { id: "roadmap" as const, label: "Roteiro", icon: ListChecks },
+  { id: "algorithms" as const, label: "Algoritmos", icon: Braces },
   { id: "progress" as const, label: "Progresso", icon: ChartNoAxesColumnIncreasing },
 ];
 
 export function App() {
-  const [page, setPage] = useState<Page>("dashboard");
+  const [page, setPage] = useState<Page>("today");
+  const [roadmapDay, setRoadmapDay] = useState<number | undefined>();
   const [data, setData] = useState<DashboardData | null>(null);
   const [error, setError] = useState("");
   const [collapsed, setCollapsed] = useState(
     () => localStorage.getItem("forge-sidebar-collapsed") === "1",
   );
   const [transitioning, setTransitioning] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [page, roadmapDay]);
 
   useEffect(() => {
     localStorage.setItem("forge-sidebar-collapsed", collapsed ? "1" : "0");
@@ -109,6 +145,11 @@ export function App() {
     setPage("unit");
   }
 
+  function openRoadmapDay(day: number) {
+    setRoadmapDay(day);
+    setPage("roadmap");
+  }
+
   if (error) {
     return (
       <main className="fatal-state">
@@ -147,6 +188,8 @@ export function App() {
             <button
               key={id}
               className={page === id ? "active" : ""}
+              aria-label={label}
+              aria-current={page === id ? "page" : undefined}
               onClick={() => setPage(id)}
             >
               <Icon size={19} />
@@ -171,16 +214,10 @@ export function App() {
         <header className="topbar">
           <div>
             <span>{pageLabel(page)}</span>
-            {page !== "dashboard" && <ChevronRight size={14} />}
-            {page !== "dashboard" && (
-              <strong>
-                {page === "unit"
-                  ? data.currentUnit.id.toUpperCase()
-                  : page === "trail"
-                    ? "Mapa da formação"
-                    : pageLabel(page)}
-              </strong>
-            )}
+            {page === "unit" && <>
+              <ChevronRight size={14} />
+              <strong>{data.currentUnit.id.toUpperCase()}</strong>
+            </>}
           </div>
           <div className="topbar-actions">
             <ThemeToggle />
@@ -202,17 +239,39 @@ export function App() {
           {page === "unit" && (
             <UnitView key="unit" unitId={data.currentUnit.id} onChanged={refresh} />
           )}
-          {page === "today" && (
-            <RoadmapView key="today" mode="today" units={data.units} onOpenUnit={selectUnit} />
+          {(page === "today" || page === "roadmap") && (
+            <Suspense fallback={<p role="status">Carregando roteiro…</p>}>
+              <RoadmapView key={`${page}-${roadmapDay ?? 0}`} mode={page} initialDay={roadmapDay} units={data.units}
+                onOpenUnit={selectUnit} onOpenMission={() => setPage("mission")} onOpenToday={() => setPage("today")} />
+            </Suspense>
+          )}
+          {page === "mission" && (
+            <Suspense fallback={<p role="status">Carregando plano da semana…</p>}>
+              <WeeklyMissionView units={data.units} onOpenDay={openRoadmapDay} onOpenUnit={selectUnit}
+                onOpenAlgorithms={() => setPage("algorithms")} />
+            </Suspense>
+          )}
+          {page === "projects" && (
+            <Suspense fallback={<p role="status">Carregando projetos…</p>}>
+              <ProjectsView catalog={data.projects} onOpenDay={openRoadmapDay} />
+            </Suspense>
           )}
           {page === "trail" && (
             <TrailView key="trail" onOpenUnit={selectUnit} onChanged={refresh} />
           )}
-          {page === "roadmap" && (
-            <RoadmapView key="roadmap" units={data.units} onOpenUnit={selectUnit} />
+          {page === "formation" && (
+            <Suspense fallback={<p role="status">Carregando matriz…</p>}>
+              <FormationView units={data.units} onOpenUnit={selectUnit} onOpenDay={openRoadmapDay}
+                onOpenAlgorithms={() => setPage("algorithms")} onOpenProjects={() => setPage("projects")} />
+            </Suspense>
           )}
           {page === "progress" && (
             <ProgressView key="progress" data={data} onSelect={selectUnit} />
+          )}
+          {page === "algorithms" && (
+            <Suspense fallback={<p role="status">Carregando algoritmos…</p>}>
+              <AlgorithmsView />
+            </Suspense>
           )}
         </main>
       </div>
@@ -222,6 +281,8 @@ export function App() {
           <button
             key={id}
             className={page === id ? "active" : ""}
+            aria-label={label}
+            aria-current={page === id ? "page" : undefined}
             onClick={() => setPage(id)}
           >
             <Icon size={19} />

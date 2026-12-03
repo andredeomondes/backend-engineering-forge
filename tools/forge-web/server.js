@@ -23,6 +23,9 @@ import {
   testUnit,
 } from "../forge-core/services.js";
 import { getDatabase } from "../forge-core/database.js";
+import { getAlgorithms, markAlgorithmDay, recordAlgorithmAttempt } from "../forge-core/algorithms.js";
+import { runAlgorithmPractice } from "../forge-core/algorithm-runner.js";
+import { getExerciseSource, saveExerciseSource } from "../forge-core/exercise-source.js";
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const clientRoot = path.join(currentDirectory, "src");
@@ -46,10 +49,41 @@ function api(handler) {
   };
 }
 
+const localHosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
+let runningTests = false;
+
+function requireLocalEditor(request, response, next) {
+  const host = request.get("Host");
+  const origin = request.get("Origin");
+  if (!localHosts.has(host) || (origin && origin !== `http://${host}`) ||
+      request.get("Sec-Fetch-Site") === "cross-site") {
+    response.status(403).json({ error: "Abra o Forge pelo endereço local do painel." });
+    return;
+  }
+  response.set("Cache-Control", "no-store");
+  next();
+}
+
+async function withTestSlot(action) {
+  if (runningTests) throw new Error("Há testes em execução. Aguarde e tente novamente.");
+  runningTests = true;
+  try {
+    return await action();
+  } finally {
+    runningTests = false;
+  }
+}
+
 app.get(
   "/api/dashboard",
   api(() => getDashboard()),
 );
+app.get("/api/algorithms", api(() => getAlgorithms()));
+app.post("/api/algorithms/attempts", api((request) => recordAlgorithmAttempt(request.body)));
+app.post("/api/algorithms/days", api((request) => markAlgorithmDay(request.body)));
+app.post("/api/algorithms/:practiceId/run", requireLocalEditor, api((request) =>
+  withTestSlot(() => runAlgorithmPractice(request.params.practiceId, request.body?.code)),
+));
 app.get(
   "/api/units/:unitId",
   api((request) => getUnitDetail(request.params.unitId)),
@@ -72,8 +106,24 @@ app.post(
 );
 app.post(
   "/api/units/:unitId/tests",
-  api((request) => testUnit(request.params.unitId, request.body?.exerciseId)),
+  requireLocalEditor,
+  api((request) => withTestSlot(() => testUnit(request.params.unitId, request.body?.exerciseId))),
 );
+app.get("/api/units/:unitId/code", requireLocalEditor, api((request) =>
+  getExerciseSource(request.params.unitId),
+));
+app.put("/api/units/:unitId/code", requireLocalEditor, api((request) =>
+  withTestSlot(() => saveExerciseSource(request.params.unitId, request.body)),
+));
+app.post("/api/units/:unitId/code/tests", requireLocalEditor, api((request) =>
+  withTestSlot(async () => {
+    const { unitId } = request.params;
+    const { exerciseId, edit } = request.body ?? {};
+    if (typeof exerciseId !== "string" || !exerciseId) throw new Error("Escolha uma missão da unidade.");
+    const source = saveExerciseSource(unitId, edit, exerciseId);
+    return { ...await testUnit(unitId, exerciseId), source };
+  }),
+));
 app.post(
   "/api/units/:unitId/missions/:exerciseId",
   api((request) => {

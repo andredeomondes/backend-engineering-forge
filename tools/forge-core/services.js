@@ -40,6 +40,7 @@ import { PROGRESS_PATH, WORKSPACE_ROOT } from "./paths.js";
 import { runUnitTests } from "./test-runner.js";
 import { buildNodeItems, computeTrail } from "./trail.js";
 import { loadTrailContent } from "./trail-content.js";
+import { listAlgorithmAttempts, listAlgorithmDays } from "./algorithms.js";
 
 function computeStreak(dates, today = localDateString()) {
   if (!dates.length) return 0;
@@ -319,7 +320,7 @@ export async function testUnit(unitId, exerciseId, runTests = runUnitTests) {
   return {
     result,
     unit: getUnitDetail(unitId),
-    noTests: Boolean(exerciseId) && result.total === 0,
+    noTests: Boolean(exerciseId) && result.total === 0 && !result.executionError,
   };
 }
 
@@ -349,6 +350,8 @@ export function exportData() {
     reviews: listReviews(),
     exerciseProgress: listExerciseProgress(),
     topicChecks: listTopicChecks(),
+    algorithmAttempts: listAlgorithmAttempts(),
+    algorithmDays: listAlgorithmDays(),
   };
 }
 

@@ -151,8 +151,13 @@ function readUnit(root, directoryName, track) {
     path.join(directory, track === "sql" ? "exercises.sql" : `exercises.${extension}`);
   const exerciseRaw = existsSync(exercisePath) ? readFileSync(exercisePath, "utf8") : "";
   const { missions, missionsPath } = readMissions(directory);
+  const catalogPath = path.join(directory, "exercise-catalog.json");
   const baseExercises =
-    track === "sql" ? extractSqlExercises(exerciseRaw) : extractExercises(parsed.content);
+    track === "sql"
+      ? existsSync(catalogPath)
+        ? JSON.parse(readFileSync(catalogPath, "utf8"))
+        : extractSqlExercises(exerciseRaw)
+      : extractExercises(parsed.content);
 
   return {
     id: parsed.data.id || `${prefix}-${String(number).padStart(2, "0")}`,

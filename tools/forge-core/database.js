@@ -92,6 +92,21 @@ function initializeSchema(db) {
       item_id TEXT PRIMARY KEY,
       checked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
+
+    CREATE TABLE IF NOT EXISTS algorithm_attempts (
+      request_id TEXT PRIMARY KEY,
+      practice_id TEXT NOT NULL,
+      minutes INTEGER NOT NULL CHECK (minutes BETWEEN 1 AND 120),
+      result TEXT NOT NULL CHECK (result IN ('attempted', 'helped', 'autonomous')),
+      difficulty TEXT NOT NULL,
+      notes TEXT NOT NULL,
+      review_on TEXT,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+    CREATE TABLE IF NOT EXISTS algorithm_calendar_progress (
+      day INTEGER PRIMARY KEY CHECK (day BETWEEN 1 AND 60),
+      completed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
   `);
 }
 
@@ -520,6 +535,25 @@ export function restoreData(data) {
     }
 
     setSetting("current_unit", data.currentUnit || "js-01");
+    if (Array.isArray(data.algorithmAttempts)) {
+      db.exec("DELETE FROM algorithm_attempts");
+      const insert = db.prepare(`INSERT INTO algorithm_attempts
+        (request_id, practice_id, minutes, result, difficulty, notes, review_on, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
+      // Export lists newest first. Insert oldest first to preserve ordering
+      // between attempts sharing the same timestamp.
+      for (const row of [...data.algorithmAttempts].reverse()) {
+        insert.run(row.requestId, row.practiceId, row.minutes, row.result,
+          row.difficulty, row.notes, row.reviewOn ?? null, row.createdAt);
+      }
+    }
+    if (Array.isArray(data.algorithmDays)) {
+      db.exec("DELETE FROM algorithm_calendar_progress");
+      const insertDay = db.prepare(
+        "INSERT INTO algorithm_calendar_progress (day, completed_at) VALUES (?, ?)",
+      );
+      for (const row of data.algorithmDays) insertDay.run(row.day, row.completedAt);
+    }
     db.exec("COMMIT");
   } catch (error) {
     db.exec("ROLLBACK");

@@ -9,7 +9,7 @@ com ela.
 
 | Tema | Decisão | Por quê |
 |---|---|---|
-| Linguagem | TypeScript no TicketAtlas, Java (Spring AI) no LedgerFlow. Python só em um laboratório no nível A8 | Mantém as duas stacks atuais. O trabalho de engenharia de IA (integração, RAG, agentes, evals, segurança) é igual em qualquer linguagem; Python pesa mais em treino e fine-tuning |
+| Linguagem | TypeScript no TicketAtlas, Java (Spring AI) no LedgerFlow. Python para automação e preparação de documentos no núcleo | Mantém as duas stacks atuais. O trabalho de engenharia de IA (integração, RAG, agentes, evals, segurança) é igual em qualquer linguagem; Python pesa mais em treino e fine-tuning |
 | Profundidade | IA **aplicada**: LLMs, RAG, agentes, MCP, evals, segurança, LLMOps. ML clássico e deep learning só em nível conceitual | Engenheiro de IA constrói sistemas em cima de modelos prontos. Treinar modelos é outra carreira (cientista/ML engineer) |
 | Ordem | API crua primeiro, framework depois | Quem só conhece LangChain não sabe depurar quando ele falha. Bibliotecas finas e o SDK do provedor vêm antes de LangGraph e Spring AI |
 | Medir sempre | **Evals** a partir do nível A1, não no fim | Sem teste de qualidade, "funcionou no meu exemplo" não prova nada |
@@ -18,28 +18,16 @@ com ela.
 Fora do núcleo: n8n e vibe coding são ferramentas de apoio, não conteúdo.
 Fine-tuning é raro na prática e fica no último nível.
 
-## Como encaixar no roteiro de 60 min/dia
+## Como encaixar no plano profissional
 
-Comece depois do **dia 60**, quando existirem o primeiro fluxo web do
-TicketAtlas e o primeiro fluxo Java. Use **2 das 7 sessões da semana**, sempre
-dentro do projeto da semana, sem criar projeto novo. Horas estimadas: ~150 h no
-total.
-
-| Quando (roteiro de 180 dias) | Nível | Projeto de encaixe |
-|---|---|---|
-| Dias 62–71 | A0 e A1 | TicketAtlas: resumo de chamado |
-| Dias 72–81 | A2 | TicketAtlas: RAG sobre guias (já previsto nos dias 79–81) |
-| Dias 92–110 | A3 | TicketAtlas e LedgerFlow: evals e observabilidade |
-| Dias 121–150 | A4 e A5 | TicketAtlas: MCP e agente de triagem |
-| Dias 151–180 | A6 e A7 | LedgerFlow: agente com aprovação e guardrails |
-| Depois dos 180 | A8 | Laboratório Python e arquitetura enterprise |
-
-Os dias exatos podem deslizar. Vale a evidência registrada, não a data.
+Dias 175–183 e 238–252: automação, RAG e comparação TS/Java. Dias 412–467:
+Python aplicado, API direta, RAG com acesso, evals, MCP, ferramentas, agentes
+e revisão de código assistida. A8 pertence ao ciclo avançado sem prazo.
 
 ## Níveis
 
 No painel, a Fase 8 (`f08`) lista um tópico por nível A0–A7. O A8 fica
-fora do painel porque vem depois dos 180 dias.
+no ciclo avançado.
 
 Cada nível tem: conteúdo, entrega no projeto, evidência e gate. Gate segue a regra
 do Forge: recomendado, nunca obrigatório.
@@ -137,7 +125,7 @@ do Forge: recomendado, nunca obrigatório.
 - **Gate:** queda do provedor degrada a funcionalidade, não o sistema; relatório
   de custo por 1.000 requisições.
 
-### A8 — Avançado e especialização (≈30 h, depois dos 180 dias)
+### A8 — Avançado e especialização (≈30 h, ciclo avançado)
 
 - **Conteúdo:** preparação de dados e dataset; fine-tuning via API e LoRA/PEFT
   (laboratório em **Python**); avaliar se fine-tuning compensa frente a RAG e

@@ -9,8 +9,8 @@ const services = await import("./services.js");
 test("XP pesa fases igualmente e ignora a Fase 12", () => {
   services.markTrailNode("f00");
   const t = services.getTrail();
-  assert.equal(t.sheet.phasesTotal, 27);
-  assert.equal(t.sheet.xpPercent, Math.round(100 / 27));
+  assert.equal(t.sheet.phasesTotal, 33);
+  assert.equal(t.sheet.xpPercent, Math.round(100 / 33));
   assert.equal(t.sheet.phasesDone, 1);
 });
 

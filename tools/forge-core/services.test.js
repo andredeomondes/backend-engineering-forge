@@ -7,6 +7,28 @@ useTempDatabase();
 const db = await import("./database.js");
 const services = await import("./services.js");
 
+test("SQL mantém marcações manuais após falha e só ganha verde com suíte aprovada", async () => {
+  services.getUnitDetail("sql-01"); // Inicializa migrações antes das marcações atuais.
+  const initial = services.markAllMissions("sql-01");
+  assert.equal(initial.missions.length, 4);
+  assert.ok(initial.missions.every((mission) => mission.status === "manual"));
+  assert.equal(initial.progress.attempts, 0);
+  assert.equal(initial.gate.tests, false);
+  const { unit: failed } = await services.testUnit("sql-01", undefined, async () => ({
+    success: false, passed: 0, failed: 1, total: 1, durationMs: 1, output: "Docker indisponível",
+  }));
+  assert.equal(failed.progress.attempts, 1);
+  assert.equal(failed.gate.completed, true);
+  assert.equal(failed.gate.tests, false);
+  assert.ok(failed.missions.every((mission) => mission.status === "manual"));
+  const { unit: passed } = await services.testUnit("sql-01", undefined, async () => ({
+    success: true, passed: 1, failed: 0, total: 1, durationMs: 1, output: "Verificações verdes",
+  }));
+  assert.equal(passed.progress.attempts, 2);
+  assert.equal(passed.gate.tests, true);
+  assert.ok(passed.missions.every((mission) => mission.status === "passed"));
+});
+
 test("qualquer unidade pode virar foco", () => {
   assert.equal(services.setCurrentUnit("ts-05").id, "ts-05");
   const dashboard = services.getDashboard();

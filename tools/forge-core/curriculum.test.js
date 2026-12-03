@@ -20,6 +20,8 @@ test("currículo descobre as unidades preparadas", () => {
   assert.equal(units.filter((unit) => unit.track === "dsa").length, 1);
   assert.equal(units.filter((unit) => unit.track === "sql").length, 8);
   assert.equal(units.filter((unit) => unit.track === "java").length, 3);
+  assert.equal(units.filter((unit) => unit.track === "typescript").length, 8);
+  assert.equal(units.filter((unit) => unit.track === "typescript").reduce((sum,unit) => sum+unit.exercises.length,0), 128);
 });
 
 test("fase de cada trilha segue a cronologia Java-first", () => {
@@ -76,12 +78,12 @@ test("currículo inclui projeto progressivo", () => {
   assert.equal(projects[0].unlockAfter, "js-06");
 });
 
-test("roadmap expõe as fases 0–27 do catálogo", () => {
+test("roadmap expõe as fases 0–33 do catálogo", () => {
   const phases = listPhases();
-  assert.equal(phases.length, 28);
+  assert.equal(phases.length, 34);
   assert.deepEqual(
     phases.map((phase) => phase.number),
-    Array.from({ length: 28 }, (_, index) => index),
+    Array.from({ length: 34 }, (_, index) => index),
   );
   assert.match(phases.find((phase) => phase.number === 2).title, /Java/);
   assert.equal(phases.find((phase) => phase.number === 1)?.status, "available");

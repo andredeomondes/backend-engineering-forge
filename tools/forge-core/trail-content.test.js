@@ -6,12 +6,12 @@ import { loadTrailContent, validateTrailContent } from "./trail-content.js";
 const clone = () => structuredClone(loadTrailContent());
 const node = (c, id) => c.nodes.find((n) => n.id === id);
 
-test("trilha cobre fases 0–27, Java na Fase 2 e DSA paralela na 12", () => {
+test("trilha cobre fases 0–33, Java na Fase 2 e DSA paralela na 12", () => {
   const c = loadTrailContent();
   const phases = c.nodes.map((n) => n.phase).sort((a, b) => a - b);
   assert.deepEqual(
     phases,
-    Array.from({ length: 28 }, (_, i) => i),
+    Array.from({ length: 34 }, (_, i) => i),
   );
   assert.equal(node(c, "f02").units, true);
   assert.match(node(c, "f02").title, /Java/);
@@ -27,7 +27,8 @@ test("cinco níveis cobrem cada fase principal uma única vez", () => {
   assert.deepEqual(levels.map((level) => level.id), ["lv1", "lv2", "lv3", "lv5", "lv4"]);
   const studyOrder = levels.flatMap((level) => level.phases);
   assert.deepEqual([...studyOrder].sort((a, b) => a - b), phases);
-  assert.deepEqual(studyOrder.slice(0, 9), [0, 1, 6, 3, 9, 26, 2, 4, 5]);
+  assert.deepEqual(studyOrder.slice(0, 10), [0, 1, 28, 6, 3, 9, 31, 26, 2, 32]);
+  assert.ok(studyOrder.indexOf(32) < studyOrder.indexOf(4));
   assert.ok(studyOrder.indexOf(27) > studyOrder.indexOf(4));
 });
 

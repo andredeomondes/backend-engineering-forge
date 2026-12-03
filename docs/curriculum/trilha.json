@@ -3,27 +3,65 @@
     {
       "id": "lv1",
       "name": "Fundamentos · JS, TS, Node e SQL",
-      "phases": [0, 1, 6, 3, 9]
+      "phases": [
+        0,
+        1,
+        28,
+        6,
+        3,
+        9,
+        31
+      ]
     },
     {
       "id": "lv2",
       "name": "TicketAtlas · TypeScript full-stack",
-      "phases": [26]
+      "phases": [
+        26
+      ]
     },
     {
       "id": "lv3",
       "name": "LedgerFlow · Java e Spring",
-      "phases": [2, 4, 5]
+      "phases": [
+        2,
+        32,
+        4,
+        5,
+        29
+      ]
     },
     {
       "id": "lv5",
       "name": "Automação, RAG, operação e qualidade web",
-      "phases": [7, 8, 10, 27, 11]
+      "phases": [
+        7,
+        8,
+        10,
+        27,
+        11,
+        30,
+        33
+      ]
     },
     {
       "id": "lv4",
-      "name": "Nível 4 · Engenharia sênior",
-      "phases": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+      "name": "Ciclo 2 · Engenharia avançada sem prazo",
+      "phases": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
     }
   ],
   "nodes": [
@@ -106,10 +144,10 @@
       "kind": "phase",
       "phase": 2,
       "units": true,
-      "title": "Java base: tipos, OO, coleções e streams",
+      "title": "Java Core: linguagem, OO, biblioteca, testes e concorrência",
       "shortTitle": "JAVA BASE",
       "who": "Você pensa em JavaScript e nunca compilou um programa Java com testes.",
-      "becomes": "Escreve Java idiomático com classes, records, coleções e streams, guiado por testes JUnit.",
+      "becomes": "Escreve Java e testa regras sem Spring; três unidades iniciais preparadas, aprofundamentos catalogados antes do framework.",
       "items": [
         {
           "id": "f02-maven-estrutura",
@@ -215,6 +253,14 @@
         {
           "id": "f05-compose-deploy",
           "label": "Docker Compose e primeiro deploy"
+        },
+        {
+          "id": "f05-keycloak-oidc",
+          "label": "Keycloak, OIDC, JWT/JWKS e autorização por recurso"
+        },
+        {
+          "id": "f05-tenant-policies",
+          "label": "Sessões, revogação e políticas de tenant"
         }
       ]
     },
@@ -294,6 +340,14 @@
         {
           "id": "f07-idempotencia-consumidor",
           "label": "Consumidor idempotente"
+        },
+        {
+          "id": "f07-service-identity",
+          "label": "Laboratório Spring e NestJS: identidade por serviço e REST/gRPC"
+        },
+        {
+          "id": "f07-inbox-failures",
+          "label": "Inbox, falha parcial e tracing distribuído"
         }
       ]
     },
@@ -341,6 +395,10 @@
         {
           "id": "f08-custo-fallback",
           "label": "Fila, fallback e teto de custo nas chamadas de IA"
+        },
+        {
+          "id": "f08-python-docs",
+          "label": "Python: automação inicial e preparação de documentos"
         }
       ]
     },
@@ -424,6 +482,10 @@
         {
           "id": "f10-jenkins-pipeline",
           "label": "Jenkinsfile com testes Maven, imagem Docker e ensaio de rollback"
+        },
+        {
+          "id": "f10-recovery-validation",
+          "label": "GitHub Actions, smoke, rollback e restore em GCP"
         }
       ]
     },
@@ -467,6 +529,10 @@
         {
           "id": "f11-system-design-junior",
           "label": "System design de nível júnior/pleno"
+        },
+        {
+          "id": "f11-ai-code-review",
+          "label": "Engenharia assistida por IA: especificação, teste independente e review"
         }
       ]
     },
@@ -1083,6 +1149,240 @@
         {
           "id": "f27-web-demo",
           "label": "Demonstrar o fluxo e registrar como reproduzir"
+        },
+        {
+          "id": "f27-better-auth-lab",
+          "label": "TicketAtlas: comparação da autenticação local com Better Auth"
+        }
+      ]
+    },
+    {
+      "id": "f28",
+      "kind": "phase",
+      "phase": 28,
+      "title": "Ponte de navegador: HTML, CSS, DOM e eventos",
+      "shortTitle": "HTML + CSS + DOM",
+      "who": "Você já usa JavaScript no terminal e está aprendendo a montar uma interface.",
+      "becomes": "Constrói um jogo com placar, um formulário e uma lista com fetch antes de usar React.",
+      "items": [
+        {
+          "id": "f28-html",
+          "label": "HTML semântico: botões, instruções e resultado"
+        },
+        {
+          "id": "f28-css",
+          "label": "CSS, box model e layout responsivo"
+        },
+        {
+          "id": "f28-dom-events",
+          "label": "JS no navegador, DOM e eventos de clique"
+        },
+        {
+          "id": "f28-game",
+          "label": "Pedra/papel/tesoura com rodada, placar e reinício"
+        },
+        {
+          "id": "f28-form",
+          "label": "Formulário, labels e validação"
+        },
+        {
+          "id": "f28-fetch",
+          "label": "Lista de chamados e API com loading e erro"
+        },
+        {
+          "id": "f28-transfer",
+          "label": "Variação autônoma antes dos componentes React"
+        }
+      ]
+    },
+    {
+      "id": "f29",
+      "kind": "phase",
+      "phase": 29,
+      "title": "C, memória e HTTP por TCP",
+      "shortTitle": "C + TCP",
+      "who": "Você precisa conectar os conceitos estudados ao funcionamento da aplicação por baixo das abstrações.",
+      "becomes": "Explica o mecanismo, executa uma prática verificável e resolve uma variação com autonomia.",
+      "items": [
+        {
+          "id": "f29-topico-1",
+          "label": "compilação e linkedição; tipos; funções e headers · catálogo planejado"
+        },
+        {
+          "id": "f29-topico-2",
+          "label": "arrays strings structs enums; ponteiros; stack e heap · catálogo planejado"
+        },
+        {
+          "id": "f29-topico-3",
+          "label": "malloc calloc realloc free; ownership; overflow e use-after-free · catálogo planejado"
+        },
+        {
+          "id": "f29-topico-4",
+          "label": "debugger e sanitizers; arquivos; socket bind listen accept · catálogo planejado"
+        },
+        {
+          "id": "f29-topico-5",
+          "label": "bytes; leituras e escritas parciais; fragmentação · catálogo planejado"
+        },
+        {
+          "id": "f29-topico-6",
+          "label": "request line; headers; Content-Length · catálogo planejado"
+        },
+        {
+          "id": "f29-topico-7",
+          "label": "corpo; respostas; limites · catálogo planejado"
+        },
+        {
+          "id": "f29-topico-8",
+          "label": "fechamento; CRUD HTTP didático · catálogo planejado"
+        }
+      ]
+    },
+    {
+      "id": "f30",
+      "kind": "phase",
+      "phase": 30,
+      "title": "Linux e operação de aplicações",
+      "shortTitle": "LINUX OPS",
+      "who": "Você precisa conectar os conceitos estudados ao funcionamento da aplicação por baixo das abstrações.",
+      "becomes": "Explica o mecanismo, executa uma prática verificável e resolve uma variação com autonomia.",
+      "items": [
+        {
+          "id": "f30-topico-1",
+          "label": "usuários e grupos; permissões · catálogo planejado"
+        },
+        {
+          "id": "f30-topico-2",
+          "label": "pacotes; processos e sinais · catálogo planejado"
+        },
+        {
+          "id": "f30-topico-3",
+          "label": "CPU memória disco; portas · catálogo planejado"
+        },
+        {
+          "id": "f30-topico-4",
+          "label": "Bash; SSH · catálogo planejado"
+        },
+        {
+          "id": "f30-topico-5",
+          "label": "systemd; journal · catálogo planejado"
+        },
+        {
+          "id": "f30-topico-6",
+          "label": "agendamento; DNS · catálogo planejado"
+        },
+        {
+          "id": "f30-topico-7",
+          "label": "proxy reverso e TLS · catálogo planejado"
+        }
+      ]
+    },
+    {
+      "id": "f31",
+      "kind": "phase",
+      "phase": 31,
+      "title": "TypeScript aplicado e contratos",
+      "shortTitle": "TS APLICADO",
+      "who": "Você precisa conectar os conceitos estudados ao funcionamento da aplicação por baixo das abstrações.",
+      "becomes": "Explica o mecanismo, executa uma prática verificável e resolve uma variação com autonomia.",
+      "items": [
+        {
+          "id": "f31-topico-1",
+          "label": "generics e constraints; keyof e typeof · catálogo planejado"
+        },
+        {
+          "id": "f31-topico-2",
+          "label": "indexed access; utility types · catálogo planejado"
+        },
+        {
+          "id": "f31-topico-3",
+          "label": "mapped e conditional types; overloads · catálogo planejado"
+        },
+        {
+          "id": "f31-topico-4",
+          "label": "declarações; módulos · catálogo planejado"
+        },
+        {
+          "id": "f31-topico-5",
+          "label": "tsconfig strict; contratos externos · catálogo planejado"
+        },
+        {
+          "id": "f31-topico-6",
+          "label": "estados de domínio · catálogo planejado"
+        }
+      ]
+    },
+    {
+      "id": "f32",
+      "kind": "phase",
+      "phase": 32,
+      "title": "Java sem Spring: arquivos, JDBC e HTTP",
+      "shortTitle": "JAVA PURO",
+      "who": "Você precisa conectar os conceitos estudados ao funcionamento da aplicação por baixo das abstrações.",
+      "becomes": "Explica o mecanismo, executa uma prática verificável e resolve uma variação com autonomia.",
+      "items": [
+        {
+          "id": "f32-topico-1",
+          "label": "CLI; domínio aplicação infraestrutura · catálogo planejado"
+        },
+        {
+          "id": "f32-topico-2",
+          "label": "persistência em arquivo; JDBC · catálogo planejado"
+        },
+        {
+          "id": "f32-topico-3",
+          "label": "PreparedStatement; transação explícita · catálogo planejado"
+        },
+        {
+          "id": "f32-topico-4",
+          "label": "HttpClient; HttpServer · catálogo planejado"
+        },
+        {
+          "id": "f32-topico-5",
+          "label": "JSON com biblioteca; injeção manual · catálogo planejado"
+        },
+        {
+          "id": "f32-topico-6",
+          "label": "integração · catálogo planejado"
+        }
+      ]
+    },
+    {
+      "id": "f33",
+      "kind": "phase",
+      "phase": 33,
+      "title": "Cloud e infraestrutura como código",
+      "shortTitle": "CLOUD + IAC",
+      "who": "Você precisa conectar os conceitos estudados ao funcionamento da aplicação por baixo das abstrações.",
+      "becomes": "Explica o mecanismo, executa uma prática verificável e resolve uma variação com autonomia.",
+      "items": [
+        {
+          "id": "f33-topico-1",
+          "label": "GCP; IAM · catálogo planejado"
+        },
+        {
+          "id": "f33-topico-2",
+          "label": "rede; Cloud Run · catálogo planejado"
+        },
+        {
+          "id": "f33-topico-3",
+          "label": "Cloud SQL; Artifact Registry · catálogo planejado"
+        },
+        {
+          "id": "f33-topico-4",
+          "label": "objetos; secrets · catálogo planejado"
+        },
+        {
+          "id": "f33-topico-5",
+          "label": "monitoramento; orçamento · catálogo planejado"
+        },
+        {
+          "id": "f33-topico-6",
+          "label": "deploy rollback restore; Terraform state plan apply · catálogo planejado"
+        },
+        {
+          "id": "f33-topico-7",
+          "label": "Kubernetes como extensão · catálogo planejado"
         }
       ]
     }

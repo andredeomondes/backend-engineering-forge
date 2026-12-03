@@ -1,5 +1,6 @@
 import { ArrowRight, BookOpen, Download, Gauge, Timer, Trash2 } from "lucide-react";
 import { FormEvent, ReactNode, useState } from "react";
+import formation from "../../../../docs/curriculum/formation-progress.json";
 
 import { api } from "../api";
 import type { DashboardData } from "../types";
@@ -59,6 +60,11 @@ export function Dashboard({ data, onContinue, onRefresh }: Props) {
 
   return (
     <div className="page-stack">
+      <section className="panel">
+        <h2>Formação completa</h2>
+        <p>{formation.modules} módulos · {formation.coreDays} dias de núcleo + {formation.totalDays-formation.coreDays} de aprofundamento.</p>
+        <p>Consulte Competências para explorar as frentes de estudo, Roteiro para todos os dias e Hoje para a próxima prática. Java puro antecede Spring. Linux, HTTP, C e DevOps avançam ao longo da formação.</p>
+      </section>
       <section className="current-band">
         <CurrentHero />
         <div className="current-copy">

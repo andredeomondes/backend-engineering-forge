@@ -1,5 +1,8 @@
 <div align="center">
 
+> Formação atual: [60 módulos](docs/curriculum/formation-map.md), [540 dias](docs/curriculum/study-sessions.md) e [auditoria dos exercícios](docs/curriculum/module-audit.md). Núcleo: 498 sessões / 1.067 h; aprofundamento: 42 / 90 h; inglês: 20 min/dia. Novos laboratórios são planejados; unidades existentes e progresso foram preservados.
+
+
 # Backend Engineering Forge
 
 Formação backend-first em Java/Spring e TypeScript, orientada a projetos e com
@@ -44,11 +47,18 @@ unidades, testes, dicas e revisões.
 
 | | | |
 | --- | --- | --- |
-| <img src="docs/assets/icons/book-open.svg" width="20" alt=""> | **Currículo** | 28 fases com TicketAtlas em TypeScript, LedgerFlow em Java/Spring, React web, [ementa de engenharia de IA](docs/curriculum/ai-engineering.md) e inglês falado. |
+| <img src="docs/assets/icons/book-open.svg" width="20" alt=""> | **Currículo** | 29 fases com TicketAtlas em TypeScript, LedgerFlow em Java/Spring, React web, [ementa de engenharia de IA](docs/curriculum/ai-engineering.md) e inglês falado. |
 | <img src="docs/assets/icons/flask-conical.svg" width="20" alt=""> | **Exercícios com testes** | Cada unidade tem aula em Markdown, código para implementar e testes que validam (`node --test` para JS/TS, JUnit 5 via Maven para Java). |
 | <img src="docs/assets/icons/terminal.svg" width="20" alt=""> | **Ferramentas locais** | CLI e painel web que registram sessões, rodam testes, liberam dicas, marcam progresso e agendam revisões. |
 
-A sequência de prática está no [roteiro de 180 dias](docs/curriculum/study-sessions.md).
+O [plano profissional](docs/curriculum/professional-year.md) tem 540 dias de estudo,
+1.157 horas técnicas e 20 minutos diários de inglês à parte. Java/Spring é o
+backend principal, TypeScript/NestJS a segunda stack e Python apoia automação.
+O ciclo avançado segue aberto e sem prazo fixo.
+
+Antes de React, os dias 43–56 ensinam [HTML, CSS, DOM e eventos](docs/curriculum/browser-foundations.md).
+Você constrói pedra/papel/tesoura, depois um formulário e uma lista com fetch.
+React começa no dia 62 e Java Core no dia 68.
 
 ## Painel
 
@@ -58,9 +68,9 @@ equipamento por tecnologia e registro de eventos.
 
 ### <img src="docs/assets/icons/map.svg" width="20" alt=""> Trilha
 
-Ficha do personagem com nível (Nível 0 Fundamentos até Nível 4 Engenharia sênior), XP
+Ficha do personagem com nível (dos fundamentos ao ciclo avançado), XP
 da formação, slots de equipamento que acendem conforme você avança em cada
-tecnologia e skills em porcentagem. Abaixo, a árvore das 28 fases, com o
+tecnologia e skills em porcentagem. Abaixo, a árvore das 29 fases, com o
 herói no nó atual. Cada fase abre um painel com o perfil daquele estágio, o
 que já foi feito, o que falta (com checkbox) e o perfil seguinte.
 
@@ -127,7 +137,7 @@ Se este bloco divergir, valem essas fontes.
 | Fase 2 — Java base | Disponível: 3 unidades prontas (Maven + JUnit 5) |
 | Fase 3 — SQL e PostgreSQL | Disponível: 8/8 unidades e ambiente Docker |
 | Fases 4–11 — LedgerFlow | Catálogo e marcos Java definidos |
-| Fase 8 — Engenharia de IA aplicada | Ementa A0–A8 pronta, com 9 tópicos no painel; unidades com teste serão criadas perto do dia 60 |
+| Fase 8 — Engenharia de IA aplicada | Ementa A0–A8 pronta, com 9 tópicos no painel; unidades com teste serão criadas perto do dia 162 |
 | Fases 26–27 — TicketAtlas | Planejado: primeiro projeto web, com Express, React e evolução em NestJS |
 | Fase 12 — DSA em paralelo | Em andamento: sessão 01 (Big O e arrays) entregue, aguardando tentativa |
 | Project 01 — Order Workbench CLI | Concluído: 12/12 testes, retrospectiva e explicação oral |
@@ -167,6 +177,16 @@ npm run forge:web
 
 Abra `http://127.0.0.1:4310`. O banco SQLite é criado em `.forge/forge.db`
 na primeira execução.
+
+Em **Unidade → Missões**, o laboratório de código abre o arquivo da unidade
+ao lado do enunciado. **Rodar teste da missão** grava o arquivo e executa os
+testes da missão escolhida. Em **Algoritmos**, as três práticas locais têm
+editor Java e mostram entrada, saída esperada e resultado de cada caso.
+No console Ink Web, clique no terminal e use R para rodar e C para limpar.
+
+Abra a versão React Ink com `npm run forge:terminal -- ts-01`. Use
+↑/↓ para escolher a unidade, ←/→ para trocar de missão, E para abrir o arquivo
+no editor local e R para rodar o teste.
 
 | Comando | Para quê |
 | --- | --- |
@@ -214,7 +234,7 @@ Unidades concluídas: 9/54
 
 ## Roadmap
 
-Abra **Roteiro** no painel para navegar pelos [180 dias de estudo](docs/curriculum/study-sessions.md).
+Abra **Roteiro** no painel para navegar pelos [540 dias de estudo](docs/curriculum/study-sessions.md).
 O TicketAtlas usa TypeScript, Express, NestJS e React. O LedgerFlow usa
 Java/Spring. Cada dia tem 20 minutos de inglês por voz e um prompt para copiar.
 MuleSoft/Salesforce é uma extensão opcional do TicketAtlas.
@@ -313,3 +333,15 @@ Comandos de mentoria (`INICIAR`, `PROXIMA_UNIDADE`, `SELECIONAR_TRILHA`,
 - Fontes: Jersey 10 e VT323 (SIL Open Font License).
 
 Detalhes em [`tools/forge-web/src/public/CREDITS.md`](tools/forge-web/src/public/CREDITS.md).
+
+## Algoritmos em paralelo
+
+Abra **Algoritmos** para praticar por 20–30 minutos em Java e registrar
+tentativas, dificuldades, ajuda e revisão. Você pode continuar a prática
+anterior. Consulte a [rotina paralela](docs/curriculum/algorithm-practice.md).
+Os fundamentos DSA continuam na formação principal.
+
+O painel Algoritmos tem um ciclo de 60 sessões, com problemas locais, Codeforces
+e LeetCode. A [sequência diária](docs/curriculum/algorithm-practice.md) alterna
+tentativas, continuação e revisão. A conclusão de uma sessão fica separada do
+resultado do problema e do progresso profissional.

@@ -17,9 +17,7 @@ indicada e leve uma pergunta ao exercício.
 | Cloud e sistemas distribuídos | [Cloud Run](https://docs.cloud.google.com/run/docs), [Cloud SQL](https://docs.cloud.google.com/sql/docs/postgres), [Pub/Sub](https://docs.cloud.google.com/pubsub/docs), [Kubernetes](https://kubernetes.io/docs/concepts/), [GKE](https://docs.cloud.google.com/kubernetes-engine/docs) | Comparar serviços, implantar uma revisão e praticar recuperação |
 | Confiabilidade e arquitetura | [The Site Reliability Workbook](https://sre.google/workbook/table-of-contents/), [currículo sênior](senior-backend.md) | Escrever SLO, simular incidente e defender ADR e plano de capacidade |
 
-- **Opcional, vídeo:** sugestão de pesquisa no canal Devtiro por um trecho de
-  Spring Boot sobre REST, JPA ou testes. Selecionar um trecho que corresponda
-  à tarefa e conferir a versão usada antes de assistir.
+- **Vídeos por dia, com links e limites:** [SuperSimpleDev, três DevTiro e JS Mastery](guided-videos.md).
 - **Opcional, código aberto:** [OpenTelemetry Demo](https://opentelemetry.io/docs/demo/).
   Escolha um cenário e siga apenas o trace entre dois serviços.
 - **Aprofundamento, livro:** *The Site Reliability Workbook*, capítulos de SLO,

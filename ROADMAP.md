@@ -1,5 +1,8 @@
 # Roadmap
 
+> Formação atual: [60 módulos](docs/curriculum/formation-map.md), [540 dias](docs/curriculum/study-sessions.md) e [auditoria dos exercícios](docs/curriculum/module-audit.md). Núcleo: 498 sessões / 1.067 h; aprofundamento: 42 / 90 h; inglês: 20 min/dia. Novos laboratórios são planejados; unidades existentes e progresso foram preservados.
+
+
 Índice completo: `BACKEND_ENGINEERING_FORGE.md`. Currículo modular em
 `docs/curriculum/`. Este arquivo resume fases e a ordem recomendada; o estado detalhado
 fica em `PROGRESS.md`.
@@ -9,15 +12,26 @@ prática adotada para TypeScript e Java está no roteiro abaixo.
 
 A sequência recomendada, os diagnósticos e os ritmos de 6, 10 e 15 horas estão nos
 [níveis de competência](docs/curriculum/competency-levels.md). Veja os
-[oito projetos](projects/README.md) para acompanhar as entregas.
+[catálogo de projetos](projects/README.md) para acompanhar as entregas.
+
+## Ponte de fundamentos web
+
+Dias 43–56: HTML semântico, CSS, layout, JS no navegador, DOM e eventos.
+Construa pedra/papel/tesoura, depois formulário e lista com fetch. React
+começa no dia 62. [Aulas e critérios](docs/curriculum/browser-foundations.md).
 
 ## Ordem de estudo recomendada
 
-Siga o [roteiro de 180 dias](docs/curriculum/study-sessions.md), começando em
-`js-09` e alternando JS, TS, Node e SQL. O roteiro distribui todas as unidades de JS, TS e SQL. O primeiro fluxo é TicketAtlas
+A [matriz gradual de fundamentos, Linux e operação](docs/curriculum/foundations-and-operations.md)
+detalha a progressão por dependências e evidências, incluindo HTTP sem framework,
+C e DevOps. Os laboratórios têm briefs e carga por sessão no roteiro; aulas e exercícios
+serão preparados conforme avanço. Os IDs existentes permanecem.
+
+Siga o [roteiro de 540 dias](docs/curriculum/study-sessions.md), começando pelo primeiro dia pendente e alternando JS, TS, Node e SQL. O roteiro distribui todas as unidades de JS, TS e SQL. O primeiro fluxo é TicketAtlas
 (TypeScript, Express, PostgreSQL e React). Em seguida, Java Core entra em
 paralelo à evolução em NestJS e leva ao LedgerFlow com Spring Boot.
-O ciclo tem 180 sessões de uma hora, incluindo inglês. A [matriz de cursos](docs/curriculum/course-matrix.md) associa as grades aos dias.
+O [plano profissional](docs/curriculum/professional-year.md) é organizado por dependências e marcos
+com 1.067 horas de núcleo e 90 horas de aprofundamento agendado. O ciclo avançado pode continuar sem prazo fixo. A [matriz de cursos](docs/curriculum/course-matrix.md) associa as grades aos dias.
 Pratique 20 minutos de inglês por voz em cada dia do roteiro. A integração
 MuleSoft/Salesforce é opcional após o primeiro fluxo web. React Native, Angular
 e SAP ficam para quando houver um projeto ou oportunidade que os peça.
@@ -81,6 +95,7 @@ a tabela de equivalência está no topo do documento).
 | ---- | ---- | ---- |
 | 26 | TicketAtlas: Express, React e evolução em NestJS | Planejado · primeiro fluxo web |
 | 27 | Qualidade web e integração opcional do TicketAtlas | Planejado · após o fluxo web |
+| 28 | Ponte de navegador: HTML, CSS, DOM e eventos | 3 aulas preparadas; restante catalogado |
 
 ## Trilhas opcionais
 
@@ -113,3 +128,13 @@ Gate = conquista (selo ★): suíte verde + reflexão (≥30 caracteres) + confi
 Critérios do gate em `docs/curriculum/overview.md`, seção 4.6.
 Concluir a trilha avançada desenvolve competências associadas a sênior — não
 garante o cargo (ver Definição de Pronto — Senior Backend Engineer).
+
+## Ampliação gradual do catálogo
+
+| Fase | Tema | Estado |
+|---|---|---|
+| 29 | C, memória e HTTP por TCP | Planejado · briefs no roteiro |
+| 30 | Linux operacional | Planejado · briefs no roteiro |
+| 31 | TypeScript aplicado e contratos | Planejado · aplica ts-01–ts-08 existentes |
+| 32 | Java sem Spring: arquivos, JDBC e HTTP | Planejado · após Java Core e antes de Spring |
+| 33 | Cloud e infraestrutura como código | Planejado · após deploy compreendido |

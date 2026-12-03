@@ -25,7 +25,7 @@ export function summarizeRun(code, output) {
   return { success: code === 0 && total > 0, passed, failed, total };
 }
 
-function runProcess(command, args, options = {}) {
+function runProcess(command, args, { timeoutMs = 30_000, ...options } = {}) {
   return new Promise((resolve, reject) => {
     // Dentro de `node --test` o filho herdaria NODE_TEST_CONTEXT e mudaria o formato da saída.
     const env = { ...process.env };
@@ -35,13 +35,37 @@ function runProcess(command, args, options = {}) {
       cwd: WORKSPACE_ROOT,
       shell: false,
       windowsHide: true,
+      detached: process.platform !== "win32",
       ...options,
     });
     let combined = "";
-    child.stdout.on("data", (chunk) => (combined += chunk));
-    child.stderr.on("data", (chunk) => (combined += chunk));
-    child.on("error", reject);
-    child.on("close", (code) => resolve({ code, combined }));
+    let timedOut = false;
+    function append(chunk) {
+      combined = (combined + chunk).slice(-48_000);
+    }
+    const timer = setTimeout(() => {
+      timedOut = true;
+      if (!child.pid) return;
+      if (process.platform === "win32") {
+        const stop = spawn("taskkill.exe", ["/PID", String(child.pid), "/T", "/F"], {
+          stdio: "ignore", windowsHide: true,
+        });
+        stop.on("error", () => child.kill());
+      } else {
+        try { process.kill(-child.pid, "SIGKILL"); } catch { child.kill(); }
+      }
+    }, timeoutMs);
+    child.stdout.on("data", append);
+    child.stderr.on("data", append);
+    child.on("error", (error) => {
+      clearTimeout(timer);
+      reject(error);
+    });
+    child.on("close", (code) => {
+      clearTimeout(timer);
+      if (timedOut) append("\nExecução interrompida por exceder o tempo limite. Confira laços e chamadas pendentes.\n");
+      resolve({ code: timedOut ? 124 : code, combined });
+    });
   });
 }
 
@@ -99,8 +123,8 @@ async function runJavaUnitTests(unit, exerciseId) {
           "/c",
           "mvn.cmd",
           ...args,
-        ])
-      : await runProcess("mvn", args);
+        ], { timeoutMs: 120_000 })
+      : await runProcess("mvn", args, { timeoutMs: 120_000 });
   } catch (error) {
     if (error.code === "ENOENT") output = { code: 127, combined: JAVA_TOOLING_MISSING };
     else throw error;
@@ -112,13 +136,16 @@ async function runJavaUnitTests(unit, exerciseId) {
   const summary = existsSync(reportPath)
     ? summarizeSurefire(readFileSync(reportPath, "utf8"))
     : null;
-  const result = summary ?? { success: false, passed: 0, failed: 1, total: 0 };
+  const result = output.code === 124
+    ? { success: false, passed: 0, failed: 1, total: 0 }
+    : summary ?? { success: false, passed: 0, failed: 1, total: 0 };
   return {
     success: result.success,
     passed: result.passed,
     failed: result.success ? 0 : Math.max(result.failed, 1),
     total: result.total,
     durationMs: Date.now() - startedAt,
+    executionError: result.total === 0 && output.code !== 0,
     output:
       `${output.combined}\n${result.passed}/${result.total} testes passaram (${testClass}).`.slice(
         -40_000,
@@ -130,6 +157,19 @@ export async function runUnitTests(unitId, exerciseId) {
   const unit = getUnit(unitId);
   if (!unit) throw new Error(`Unidade desconhecida: ${unitId}`);
   if (unit.track === "java") return runJavaUnitTests(unit, exerciseId);
+  if (unit.track === "sql") {
+    if (exerciseId) throw new Error("Esta unidade SQL valida o schema pela suíte completa.");
+    const startedAt = Date.now();
+    const output = await runProcess(process.execPath, [
+      path.join(WORKSPACE_ROOT, "tools", "forge-sql", "run-unit.js"),
+      unit.id,
+    ], { timeoutMs: 120_000 });
+    return {
+      ...summarizeSqlRun(output.code, output.combined),
+      durationMs: Date.now() - startedAt,
+      output: output.combined.slice(-40_000),
+    };
+  }
 
   const resolvedTestPath = path.resolve(unit.testPath);
   const validTestPath =
@@ -155,6 +195,13 @@ export async function runUnitTests(unitId, exerciseId) {
     failed: summary.success ? 0 : Math.max(summary.failed, 1),
     total: summary.total,
     durationMs: Date.now() - startedAt,
+    executionError: summary.total === 0 && output.code !== 0,
     output: output.combined.slice(-40_000),
   };
+}
+
+// Each SQL run is a single schema-validation batch, not a count of assertions.
+export function summarizeSqlRun(code, output) {
+  const success = code === 0 && /sql-\d{2} concluída com verificações verdes\./u.test(output);
+  return { success, passed: success ? 1 : 0, failed: success ? 0 : 1, total: 1 };
 }

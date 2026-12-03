@@ -10,12 +10,18 @@ continua como projeto central Java a partir da Fase 4.
 
 ## Próxima sessão
 
-Dia 1 do [roteiro de 180 dias](docs/curriculum/study-sessions.md). Retomar uma
-missão de `js-09` e desenhar os dados de um chamado. TicketAtlas é o primeiro
-projeto web. Java entra em paralelo depois desse primeiro fluxo e segue no
-LedgerFlow. A Fase 8 prevê automação e RAG no TicketAtlas e um laboratório em Java.
-Cada dia do roteiro inclui 20 minutos de inglês por voz. A integração
-MuleSoft/Salesforce é uma extensão opcional planejada.
+O SQLite registra js-01 a js-09 como concluídas e mantém foco em js-09. A
+suíte de js-09 passou 19/19 em 2026-11-16 (registro histórico). Próxima prática recomendada: revisar sql-01
+no Dia 16 do [roteiro completo](docs/curriculum/study-sessions.md). Use o Dia 15
+para revisão se ele aparecer pendente no navegador.
+
+## Ponte para o navegador
+
+HTML, CSS, DOM e eventos ainda não estudados. Comece pela aula de HTML
+do [Dia 43](docs/curriculum/browser-foundations.md), alternando com sql-01.
+Aulas dos dias 43–45 preparadas; dias 46–56 catalogados. Jogo, formulário
+e consumo de API são construídos antes de React (dia 62). Projetos guiados
+nos fins de semana são apoio opcional com uma variação feita sozinho.
 
 ## Fase 0 — Ambiente profissional e fundamentos da Web
 
@@ -35,7 +41,7 @@ pedir (Git e HTTP antes da Fase 4).
 
 ## Fase 1 — JavaScript essencial para backend
 
-Status: Unidade 9 ativa. Alternar a prática de JS com TS, Node e SQL para
+Status: Unidade 9 concluída, ainda selecionada como foco. Alternar a prática de JS com TS, Node e SQL para
 preparar o TicketAtlas. As opcionais continuam no repositório e podem ser feitas a qualquer
 momento; não contam para o percentual da fase.
 
@@ -47,7 +53,7 @@ momento; não contam para o percentual da fase.
 - [x] Unidade 6 — arrays e objetos (24/24 testes)
 - [x] Unidade 7 — referências, mutabilidade e cópias (gate concluído)
 - [x] Unidade 8 — funções de alta ordem (gate concluído)
-- [ ] Unidade 9 — map/filter/find/some/every/reduce (ativa)
+- [x] Unidade 9 — map/filter/find/some/every/reduce (19/19 testes)
 - [ ] Unidade 12 — tratamento de erros (essencial)
 - [ ] Unidade 13 — classes e protótipos (essencial)
 - [ ] Unidade 18 — callbacks (essencial)
@@ -99,7 +105,7 @@ Status: 7 unidades Node prontas em `exercises/03-node-core`, nenhuma iniciada.
 ## Fase 12 — DSA em paralelo
 
 Status: sessão 01 entregue, aguardando tentativa. Combinado: 2x/semana, em
-JavaScript até a Fase 2 e depois em Java.
+Java no ciclo paralelo de 60 sessões; a unidade DSA anterior permanece disponível.
 
 - [ ] Sessão 01 — Big O básico + arrays (`exercises/12-dsa-algorithms/session-01-big-o-arrays`)
 
@@ -120,3 +126,29 @@ JavaScript até a Fase 2 e depois em Java.
 
 Atualizar este arquivo a cada `PROXIMA_UNIDADE`, `AVALIAR_FASE` e
 `ENCERRAR_SESSAO`.
+
+## Algoritmos em paralelo
+
+Painel disponível com três práticas locais de entrada/saída, condicionais e
+laços. Nenhuma tentativa foi registrada automaticamente. Java é a linguagem
+inicial sugerida e a rotina é de 20–30 minutos, com progresso próprio.
+A Fase 12 e o roteiro profissional permanecem como fontes de DSA aplicado.
+
+O ciclo paralelo agora tem 60 sessões, incluindo 14 problemas online verificados
+e as três práticas locais anteriores. Temas futuros ficam em objetivos, com
+material aprofundado preparado conforme o avanço. Os dias da formação principal
+continuam com a sequência já registrada.
+
+## Atualização curricular — 22/11/2026
+
+Matriz de 60 módulos e roteiro de 540 sessões (498 de núcleo, 42 de aprofundamento).
+Inventário: JS 27, TS 8 (128 missões), Node 7, SQL 8 e Java 3 unidades iniciais.
+Java avançado de base, JDBC/HTTP, C e Linux operacional são planejados, não concluídos.
+A atualização preserva código do aluno, IDs e progresso; marcações reais continuam
+no SQLite e dias no navegador migram por identidade de atividade. Veja
+[matriz completa](docs/curriculum/formation-map.md) e [auditoria](docs/curriculum/module-audit.md).
+
+Consulta SQLite somente leitura em 22/11/2026: js-09 e sql-01 permanecem
+concluídas; o último resultado de suíte registrado para ambas está sem verde.
+Esta atualização curricular não executou nem aprovou essas suítes e não
+removeu marcações. O registro 19/19 de js-09 acima é histórico.

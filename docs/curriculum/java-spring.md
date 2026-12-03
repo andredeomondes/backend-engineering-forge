@@ -22,6 +22,18 @@ unidade atual e as duas seguintes.
 - **Entrega:** Gestão de estoque em Java.
 - **Gate:** três unidades com suíte verde e reflexão.
 
+## Progressão explícita antes de Spring
+
+Além de java-01–java-03 preparados, o roteiro inclui linguagem/JVM,
+classes e invariantes, equals/hashCode, generics e comparadores, exceções,
+Optional, java.time, BigDecimal, arquivos e try-with-resources, JUnit/Mockito,
+threads/executores e uma corrida controlada. O catálogo da Fase 32 acrescenta
+CLI, persistência em arquivo, JDBC/PreparedStatement, transação explícita,
+HttpClient/HttpServer e injeção manual antes do primeiro Spring.
+
+Esses aprofundamentos têm briefs e sessões; não são novas unidades executáveis
+já preparadas. Veja os módulos 21–27 da [matriz](formation-map.md).
+
 ## Fase 4 — Spring Boot: REST, JPA, validação e testes
 
 - **Objetivo:** construir a API do LedgerFlow entendendo o que o Spring faz por baixo.
@@ -48,7 +60,11 @@ unidade atual e as duas seguintes.
 
 ## Fase 6 — TypeScript e React
 
-- **Objetivo:** construir o front do LedgerFlow consumindo a API Spring.
+Preparação prática: [ponte de navegador, Fase 28](browser-foundations.md), dias
+43–56. Escreva HTML e CSS, use DOM/eventos e faça uma lista com fetch antes
+de implementar componentes React no dia 62.
+
+- **Objetivo:** construir o primeiro front no TicketAtlas e transferir a prática para o LedgerFlow.
 - **Conteúdo:** TypeScript (unidades `ts-01`–`ts-08` já prontas); componentes,
   props e estado; hooks; formulários com validação; consumo de API com estados de
   carregamento e erro; rotas protegidas; testes de componente. Vite como build.
