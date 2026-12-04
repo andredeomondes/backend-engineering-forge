@@ -22,6 +22,9 @@ export function validateTrailContent(raw) {
   if (!raw || !Array.isArray(raw.levels) || !Array.isArray(raw.nodes)) {
     fail("esperado { levels: [], nodes: [] }");
   }
+  const compactPhases = new Set(
+    raw.levels.filter((level) => level?.compact === true).flatMap((level) => level.phases ?? []),
+  );
 
   const nodeIds = new Set();
   const itemIds = new Set();
@@ -54,8 +57,9 @@ export function validateTrailContent(raw) {
         fail(`${node.id}.optionalUnits deve ser lista`);
     }
 
-    // Fases com unidades podem ter tópicos extras (0–10); as demais, 5–10 tópicos.
-    const min = node.units || node.phase === 0 ? 0 : MIN_ITEMS;
+    // Fases com unidades podem ter tópicos extras (0–10); fases de nível compacto
+    // (horizonte e opcionais) ficam enxutas, 2–10; as demais, 5–10 tópicos.
+    const min = node.units || node.phase === 0 ? 0 : compactPhases.has(node.phase) ? 2 : MIN_ITEMS;
     if (node.items.length < min || node.items.length > MAX_ITEMS) {
       fail(`${node.id}: precisa de ${min}–${MAX_ITEMS} itens (tem ${node.items.length})`);
     }

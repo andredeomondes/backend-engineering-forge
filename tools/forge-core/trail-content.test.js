@@ -61,11 +61,22 @@ test("ids de itens são slugs curtos de palavras inteiras", () => {
     }
 });
 
-test("fases sem unidades têm de 5 a 10 itens", () => {
-  for (const n of loadTrailContent().nodes.filter(
-    (n) => n.kind === "phase" && !n.units && n.phase !== 0,
-  ))
-    assert.ok(n.items.length >= 5 && n.items.length <= 10, `fase ${n.phase}`);
+test("fases sem unidades têm de 5 a 10 itens; em nível compacto, de 2 a 10", () => {
+  const c = loadTrailContent();
+  const compact = new Set(c.levels.filter((l) => l.compact).flatMap((l) => l.phases));
+  for (const n of c.nodes.filter((n) => n.kind === "phase" && !n.units && n.phase !== 0)) {
+    const min = compact.has(n.phase) ? 2 : 5;
+    assert.ok(n.items.length >= min && n.items.length <= 10, `fase ${n.phase}`);
+  }
+});
+
+test("fase de nível compacto aceita 2 itens e recusa 1", () => {
+  const two = clone();
+  node(two, "f05").items = node(two, "f05").items.slice(0, 2);
+  assert.doesNotThrow(() => validateTrailContent(two));
+  const one = clone();
+  node(one, "f05").items = node(one, "f05").items.slice(0, 1);
+  assert.throws(() => validateTrailContent(one), /f05: precisa de 2–10 itens \(tem 1\)/);
 });
 
 test("todo nó tem quem você é e o que vira", () => {
@@ -99,8 +110,8 @@ test("validação recusa fase ausente", () => {
 
 test("validação recusa quantidade de itens fora de 5–10", () => {
   const few = clone();
-  node(few, "f05").items = node(few, "f05").items.slice(0, 4);
-  assert.throws(() => validateTrailContent(few), /f05: precisa de 5–10 itens \(tem 4\)/);
+  node(few, "f27").items = node(few, "f27").items.slice(0, 4);
+  assert.throws(() => validateTrailContent(few), /f27: precisa de 5–10 itens \(tem 4\)/);
 
   const many = clone();
   const f11 = node(many, "f11");

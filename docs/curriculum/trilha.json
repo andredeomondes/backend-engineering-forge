@@ -202,35 +202,19 @@
       "items": [
         {
           "id": "f04-camadas-controller-service",
-          "label": "Camadas controller, service e repository"
-        },
-        {
-          "id": "f04-injecao-dependencia",
-          "label": "Injeção de dependência e beans"
-        },
-        {
-          "id": "f04-jpa-entidades",
-          "label": "Entidades JPA e relacionamentos"
+          "label": "Camadas, injeção de dependência e beans"
         },
         {
           "id": "f04-flyway-migrations",
-          "label": "Migrations com Flyway"
-        },
-        {
-          "id": "f04-bean-validation",
-          "label": "Validação com Bean Validation"
-        },
-        {
-          "id": "f04-erros-padronizados",
-          "label": "Erros padronizados (ProblemDetail)"
+          "label": "Entidades JPA e migrations com Flyway"
         },
         {
           "id": "f04-transacional",
-          "label": "@Transactional em transferências"
+          "label": "Validação, erros com ProblemDetail e @Transactional"
         },
         {
           "id": "f04-testes-integracao",
-          "label": "Testes com JUnit, Mockito e Testcontainers"
+          "label": "Testes com JUnit e Testcontainers"
         }
       ]
     },
@@ -244,40 +228,12 @@
       "becomes": "Protege a API com JWT e papéis, empacota em Docker e publica o LedgerFlow.",
       "items": [
         {
-          "id": "f05-authn-vs-authz",
-          "label": "Autenticação vs. autorização"
-        },
-        {
-          "id": "f05-senhas-hash",
-          "label": "Senhas com hash (BCrypt)"
-        },
-        {
           "id": "f05-jwt-filtro",
-          "label": "JWT com filtro do Spring Security"
-        },
-        {
-          "id": "f05-papeis-permissoes",
-          "label": "Papéis e permissões por endpoint"
-        },
-        {
-          "id": "f05-owasp-basico",
-          "label": "OWASP Top 10 aplicado à API"
+          "label": "Senha com BCrypt, JWT e papéis no Spring Security"
         },
         {
           "id": "f05-dockerfile",
-          "label": "Dockerfile multi-stage para Spring Boot"
-        },
-        {
-          "id": "f05-compose-deploy",
-          "label": "Docker Compose e primeiro deploy"
-        },
-        {
-          "id": "f05-keycloak-oidc",
-          "label": "Keycloak, OIDC, JWT/JWKS e autorização por recurso"
-        },
-        {
-          "id": "f05-tenant-policies",
-          "label": "Sessões, revogação e políticas de tenant"
+          "label": "Dockerfile multi-stage e deploy com Compose"
         }
       ]
     },
@@ -408,6 +364,14 @@
         {
           "id": "f08-cli-resumo",
           "label": "CLI que resume um chamado com JSON validado"
+        },
+        {
+          "id": "f08-dev-spec-driven",
+          "label": "Desenvolvimento com IA guiado por spec: spec → plano → teste → código"
+        },
+        {
+          "id": "f08-contexto-agente",
+          "label": "Contexto para agentes de código: AGENTS.md, skills, MCP e grafo do repositório"
         }
       ]
     },
@@ -1015,32 +979,16 @@
       "becomes": "Apresenta o sistema como se estivesse em produção, com capacidade, SLOs e planos apoiados em evidência.",
       "items": [
         {
-          "id": "f24-capacidade-atual",
-          "label": "Capacidade atual medida"
-        },
-        {
-          "id": "f24-primeiro-gargalo",
-          "label": "Primeiro gargalo identificado"
-        },
-        {
           "id": "f24-slos",
-          "label": "SLOs definidos"
+          "label": "SLOs e primeiro gargalo medido"
         },
         {
           "id": "f24-plano-incidente",
-          "label": "Plano de resposta a incidente"
-        },
-        {
-          "id": "f24-plano-dr",
-          "label": "Plano de recuperação de desastre"
+          "label": "Plano de incidente e de recuperação"
         },
         {
           "id": "f24-apresentacao-producao",
-          "label": "Apresentação do TicketAtlas como em produção"
-        },
-        {
-          "id": "f24-evidencia",
-          "label": "Evidência, não opinião, em cada afirmação"
+          "label": "Apresentação do LedgerFlow como em produção"
         }
       ]
     },
@@ -1222,36 +1170,16 @@
       "becomes": "Explica o mecanismo, executa uma prática verificável e resolve uma variação com autonomia.",
       "items": [
         {
-          "id": "f29-topico-1",
-          "label": "compilação e linkedição; tipos; funções e headers · catálogo planejado"
-        },
-        {
           "id": "f29-topico-2",
-          "label": "arrays strings structs enums; ponteiros; stack e heap · catálogo planejado"
-        },
-        {
-          "id": "f29-topico-3",
-          "label": "malloc calloc realloc free; ownership; overflow e use-after-free · catálogo planejado"
+          "label": "Ponteiros, stack, heap e malloc/free"
         },
         {
           "id": "f29-topico-4",
-          "label": "debugger e sanitizers; arquivos; socket bind listen accept · catálogo planejado"
-        },
-        {
-          "id": "f29-topico-5",
-          "label": "bytes; leituras e escritas parciais; fragmentação · catálogo planejado"
-        },
-        {
-          "id": "f29-topico-6",
-          "label": "request line; headers; Content-Length · catálogo planejado"
-        },
-        {
-          "id": "f29-topico-7",
-          "label": "corpo; respostas; limites · catálogo planejado"
+          "label": "Debugger e sanitizers"
         },
         {
           "id": "f29-topico-8",
-          "label": "fechamento; CRUD HTTP didático · catálogo planejado"
+          "label": "Servidor HTTP mínimo com socket"
         }
       ]
     },
@@ -1339,28 +1267,12 @@
       "becomes": "Explica o mecanismo, executa uma prática verificável e resolve uma variação com autonomia.",
       "items": [
         {
-          "id": "f32-topico-1",
-          "label": "CLI; domínio aplicação infraestrutura · catálogo planejado"
-        },
-        {
           "id": "f32-topico-2",
-          "label": "persistência em arquivo; JDBC · catálogo planejado"
-        },
-        {
-          "id": "f32-topico-3",
-          "label": "PreparedStatement; transação explícita · catálogo planejado"
+          "label": "JDBC, PreparedStatement e transação explícita"
         },
         {
           "id": "f32-topico-4",
-          "label": "HttpClient; HttpServer · catálogo planejado"
-        },
-        {
-          "id": "f32-topico-5",
-          "label": "JSON com biblioteca; injeção manual · catálogo planejado"
-        },
-        {
-          "id": "f32-topico-6",
-          "label": "integração · catálogo planejado"
+          "label": "HttpClient e HttpServer sem framework"
         }
       ]
     },
@@ -1462,6 +1374,10 @@
         {
           "id": "f35-rag-hibrido",
           "label": "RAG híbrido com citação de fonte"
+        },
+        {
+          "id": "f35-graphrag",
+          "label": "Grafo de conhecimento e GraphRAG: quando o grafo vence a busca vetorial"
         },
         {
           "id": "f35-react-langgraph",

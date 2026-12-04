@@ -10,6 +10,8 @@
 | React suficiente para o front: componentes, estado, efeitos, TanStack Query, formulário com Zod | 1 | Lista, detalhe e formulário do TicketAtlas; estados de erro e carregamento; 1 e2e |
 | Chat com streaming no front | 1 e 3 | Resposta em streaming com cancelar |
 | Next.js (App Router) no front do App de treino | 3 | Login, chat do agente e painel no ar |
+| Desenvolvimento com IA guiado por spec; contexto para agentes (AGENTS.md, skills, MCP, grafo do repo) | Fundamentos em diante | Feature com spec, plano e teste antes do código; repo com AGENTS.md útil |
+| GraphRAG: grafo de conhecimento junto da busca vetorial | 2 | Pergunta multi-salto que o vetor erra e o grafo acerta, medida no eval |
 | Python, pytest, Pydantic, FastAPI | Python | API pequena testada |
 | RAG: ingestão, pgvector, busca híbrida, citação | 2 | Pergunta coberta, não coberta e sem permissão |
 | Agentes: ReAct manual → LangGraph, tools, limite de passos | 2 | Trace de execução e teste do limite |
