@@ -96,7 +96,7 @@ export function dsaTopic(week: number) {
 export const weeklyCompletion: Readonly<Record<number, readonly string[]>> = {
   1: ["js-01"],
   2: ["js-02", "js-03", "js-04"],
-  3: ["dsa-01", "js-09", "js-12", "ts-01", "sql-01", "sql-02"],
+  3: ["sql-01", "sql-02", "ts-01", "js-12", "js-09", "dsa-01"],
   4: ["js-18", "js-19", "ts-02", "sql-03"],
   5: ["node-01", "node-02", "ts-03"],
   6: ["node-06"],

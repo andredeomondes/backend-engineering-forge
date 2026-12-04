@@ -10,6 +10,7 @@ export type UnitSummary = {
   attempts: number;
   testsPassed: number;
   testsFailed: number;
+  activeExerciseId?: string;
   completedAt: string | null;
 };
 
@@ -42,6 +43,7 @@ export type DashboardData = {
     title: string;
     unlockAfter: string | null;
     status: string;
+    completed?: boolean;
     markdown: string;
   }>;
   phases: Array<{

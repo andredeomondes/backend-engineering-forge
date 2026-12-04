@@ -58,7 +58,7 @@ const highlights: Partial<Record<number, Partial<GoalSet>>> = {
   15: {
     dsa: "Java · duas práticas de arrays e contagem. Teste uma entrada vazia.",
     "system-design": "Desenhe formulário → API → PostgreSQL. Defina onde cada regra é validada.",
-    backend: "2 JS · filtros e erros. 1 TS · inferência. 2 SQL · constraints e consultas.",
+    backend: "Feche uma unidade por vez e aplique a regra no TicketAtlas.",
     cloud: "PostgreSQL no Compose. Confirme a porta e leia os logs.",
     ai: "Gere chamados sintéticos com um LLM e verifique no banco qual é rejeitado.",
     projects: "Modele o chamado no TicketAtlas. Demonstre uma inclusão aceita e outra rejeitada.",

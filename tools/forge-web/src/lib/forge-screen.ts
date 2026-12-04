@@ -4,7 +4,9 @@ import { contentIdeas } from "./content-ideas";
 import { activeWeekKey, directoryAt, formation, listDirectory, milestoneStorageKey, projectSlug, readLocal, sessionChecksKey, studyDomains, studyWeeks, unitTracks, weekStorageKey } from "./forge-directories";
 import { screenBranches, screenMap } from "./forge-help";
 import { linuxChecksKey, linuxLabs } from "./linux-guide";
+import { projectProgression } from "./project-progression";
 import { nextStudyDay, readBrowserFormationDays } from "./roadmap-progress";
+import { chooseStudyWeek, orderWeekUnits } from "./weekly-progress";
 
 export type Details = { unit?: UnitDetail; algorithms?: AlgorithmsData; trail?: TrailData };
 export const marker = (done: boolean) => done ? "[x]" : "[ ]";
@@ -16,40 +18,63 @@ export function currentFormationDay() {
   return nextStudyDay(formation.days, new Set(readBrowserFormationDays()))?.number ?? formation.totalDays;
 }
 
-export function getWeek(item?: string) {
+export function getWeek(data: DashboardData, item?: string) {
   if (item) return studyWeeks[Number(item) - 1];
-  const activeId = readLocal<string | null>(activeWeekKey, null);
-  const current = currentFormationDay();
-  return studyWeeks.find((week) => week.id === activeId) ??
-    studyWeeks.find((week) => week.start <= current && week.end >= current)!;
+  return chooseStudyWeek(studyWeeks, data.units, currentFormationDay(), readLocal<string | null>(activeWeekKey, null));
 }
 
 function displayWeek(data: DashboardData, item?: string, front?: string): Screen {
-  const week = getWeek(item);
+  const week = getWeek(data, item);
   const record = readLocal<Record<string, { goals?: string[]; evidence?: string }>>(weekStorageKey, {})[week.id];
   const label = (goal: (typeof week.goals)[number]) => `${marker(record?.goals?.includes(goal.id) ?? false)} ${goal.title}`;
-  const unitStatuses = new Map(data.units.map(({ id, status }) => [id, status === "completed"]));
-  const targets = (goal: (typeof week.goals)[number]) => week.unitTargets.filter((unit) => unit.front === goal.id);
-  const unitCount = (units: ReturnType<typeof targets>) =>
-    `Unidades concluídas ${units.filter((unit) => unitStatuses.get(unit.id)).length}/${units.length}`;
-  const unitSummary = (units: ReturnType<typeof targets>) => `${unitCount(units)} · ${units.map((unit) => unit.id).join(", ")}`;
+  const progress = new Map(data.units.map((unit) => [unit.id, unit]));
+  const planned = orderWeekUnits(week.unitTargets.flatMap((target) => {
+    const unit = progress.get(target.id);
+    return unit ? [{ ...target, ...unit }] : [];
+  }));
+  const targets = (goal: (typeof week.goals)[number]) => planned.filter((unit) => unit.front === goal.id);
+  const unitCount = (units: typeof planned) =>
+    `Unidades concluídas ${units.filter((unit) => unit.status === "completed").length}/${units.length}`;
+  const outstanding = (unit: (typeof planned)[number]) => unit.status !== "completed" || unit.testsFailed > 0;
+  const unitSummary = (units: typeof planned) => {
+    const next = units.filter(outstanding);
+    return next.length ? `${unitCount(units)} · Foco: ${next.map((unit) => unit.id).join(" → ")}` : unitCount(units);
+  };
+  const projectStage = [...projectProgression].reverse().find((entry) => entry.from <= week.start)!;
+  const stageProject = data.projects.find((entry) => projectSlug(entry.id) === projectStage.id);
+  const referenceProject = data.projects.find((entry) => projectSlug(entry.id) === "order-workbench" && entry.completed);
+  const projectLines = stageProject ? [
+    ...(referenceProject && projectStage.id !== "order-workbench" && (week.number === 3 || front === "projects")
+      ? [`[x] ${referenceProject.title} · concluído · $ cd /projetos/order-workbench`] : []),
+    `${marker(Boolean(stageProject.completed))} ${stageProject.title} · ${projectStage.scope}`,
+    projectStage.result, `$ cd /projetos/${projectStage.id}`,
+  ] : [];
   const goal = week.goals.find((entry) => entry.id === front);
   if (goal) {
     const units = targets(goal);
     return [`Semana ${week.number} / ${goal.title}`, `${label(goal)} · ${goal.topic}`, goal.goal,
       ...(units.length ? ["", unitSummary(units), ...units.flatMap((unit) => [
-        `${marker(unitStatuses.get(unit.id) ?? false)} $ cd /unidade/${unit.id}`, ...(unit.task ? [`    ${unit.task}`] : []),
+        `${unit.testsFailed > 0 ? "[!]" : marker(unit.status === "completed")} $ cd /unidade/${unit.id}`,
+        ...(unit.testsFailed > 0 ? [`    ${unit.status === "completed" ? "Concluída. " : ""}Última suíte falhou. Rode test para revisar.`]
+          : unit.task && outstanding(unit) ? [`    ${unit.task}`] : []),
       ])] : []),
+      ...(goal.id === "projects" ? ["", ...projectLines] : []),
       ...(goal.module ? ["", `Módulo da matriz · $ cd /competencias/${goal.id}/${goal.module}`] : []),
       "", "$ check   $ uncheck   $ cd .."];
   }
-  const unitHeader = week.unitTargets.length ? [unitCount(week.unitTargets)] : [];
+  const nextBackend = planned.find((unit) => unit.front === "backend" && outstanding(unit));
+  const resume = data.units.find((unit) => unit.status !== "completed" && unit.activeExerciseId &&
+    !planned.some((plannedUnit) => plannedUnit.id === unit.id));
+  const unitHeader = planned.length ? [unitCount(planned)] : [];
   return [`Semana ${week.number}`, `${week.phaseTitle} · ${week.title}`, ...unitHeader, "",
     ...week.goals.flatMap((entry) => {
       const units = targets(entry);
       return [`${label(entry)} · ${entry.topic}`, `  ${entry.goal}`,
-        ...(units.length ? [`  ${unitSummary(units)}`, `  $ cd /semana/${week.number}/${entry.id}`] : []), ""];
+        ...(units.length ? [`  ${unitSummary(units)}`, `  $ cd /semana/${week.number}/${entry.id}`] : []),
+        ...(entry.id === "backend" && nextBackend ? [`  ${nextBackend.status === "completed" ? "Revisão" : "Próxima unidade"} · $ cd /unidade/${nextBackend.id}`] : []),
+        ...(entry.id === "projects" ? projectLines.map((line) => `  ${line}`) : []), ""];
     }),
+    ...(resume ? [`Tentativa em aberto · $ cd /unidade/${resume.id}/${resume.activeExerciseId}`, ""] : []),
     ...(record?.evidence ? [`Evidência · ${record.evidence}`, ""] : []),
     `$ check <frente>   $ ls /semana${item ? "   $ start" : ""}`,
   ];
@@ -148,10 +173,18 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
     if (milestone && project) return [milestone.title,
       `${marker(marks.includes(`${project.id}/${milestone.id}`))} ${project.name}`, "", milestone.evidence, "",
       `$ cd /roteiro/${milestone.day}`, "$ check   $ uncheck   $ cd .."];
-    if (catalog) return [catalog.title, ...(project ? [project.description, "", ...project.milestones.map((entry) =>
+    if (catalog) return [catalog.title, ...(catalog.completed ? ["[x] Entrega concluída no seu progresso.", ""] : []), ...(project ? [project.description, "", ...project.milestones.map((entry) =>
       `${marker(marks.includes(`${project.id}/${entry.id}`))} ${entry.id.padEnd(10)} ${entry.title}`),
       "", "cd + Tab abre um marco."] : []), "$ cat README.md"];
-    return ["Projetos", ...data.projects.map((entry) => `$ cd ${projectSlug(entry.id)}   ${entry.title}`)];
+    const stages = [...projectProgression].sort((left, right) => left.size - right.size).flatMap((stage) => {
+      const entry = data.projects.find((candidate) => projectSlug(candidate.id) === stage.id);
+      return entry ? [`${marker(Boolean(entry.completed))} ${entry.title} · ${stage.scope}`,
+        `    ${stage.result}`, `    $ cd ${stage.id}`, ""] : [];
+    });
+    const delivered = data.projects.filter((entry) => entry.completed).length;
+    return ["Projetos", `Entregas concluídas: ${delivered} · Do menor escopo à operação em produção`, "", ...stages, "Outros projetos e laboratórios",
+      ...data.projects.filter((entry) => !projectProgression.some((stage) => stage.id === projectSlug(entry.id)))
+        .map((entry) => `$ cd ${projectSlug(entry.id)}   ${entry.title}`)];
   }
   if (section === "algoritmos" && details.algorithms) {
     const algorithms = details.algorithms;
@@ -176,7 +209,7 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
       ...details.trail.nodes.map((entry) => `${entry.id}  ${entry.title} · ${entry.percent}%`)];
   }
   if (section === "dashboard") {
-    const week = getWeek();
+    const week = getWeek(data);
     return ["Dashboard", "Unidade em foco", data.currentUnit.title, `$ cd /unidade/${data.currentUnit.id}`,
       "", `Semana ${week.number} · ${week.title}`, "$ cd /semana", "$ cd /progresso"];
   }

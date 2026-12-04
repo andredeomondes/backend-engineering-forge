@@ -10,10 +10,11 @@ continua como projeto central Java a partir da Fase 4.
 
 ## Próxima sessão
 
-O SQLite registra js-01 a js-09 como concluídas e mantém foco em js-09. A
-suíte de js-09 passou 19/19 em 2026-11-16 (registro histórico). Próxima prática recomendada: revisar sql-01
-no Dia 16 do [roteiro completo](docs/curriculum/study-sessions.md). Use o Dia 15
-para revisão se ele aparecer pendente no navegador.
+O SQLite registra `js-01` a `js-09` e `sql-01` como concluídas. A suíte de
+`js-09` passou 19/19 em 2026-11-16. `sql-01` está concluída no painel e a
+última suíte registrada falhou. Confira essa falha antes de avançar para
+`sql-02`, `ts-01` e `js-12`, uma unidade por vez. No ForgeOS, a Semana 3
+reúne essas práticas em torno do primeiro modelo do TicketAtlas.
 
 ## Ponte para o navegador
 
@@ -41,7 +42,7 @@ pedir (Git e HTTP antes da Fase 4).
 
 ## Fase 1 — JavaScript essencial para backend
 
-Status: Unidade 9 concluída, ainda selecionada como foco. Alternar a prática de JS com TS, Node e SQL para
+Status: Unidade 9 concluída. Alternar a prática de JS com TS, Node e SQL para
 preparar o TicketAtlas. As opcionais continuam no repositório e podem ser feitas a qualquer
 momento; não contam para o percentual da fase.
 
@@ -80,7 +81,7 @@ JDK 25 e Maven 3.9 confirmados na máquina em 2026-11-13.
 
 Status: disponível. Oito unidades e ambiente Docker preparados.
 
-- [ ] `sql-01` — modelo relacional e constraints
+- [x] `sql-01` — modelo relacional e constraints (concluída no painel; suíte pendente de revisão)
 - [ ] `sql-02` — CRUD, filtros e ordenação
 - [ ] `sql-03` — joins, agregações, CTEs e views
 - [ ] `sql-04` — transações, ACID e isolamento

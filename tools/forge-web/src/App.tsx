@@ -272,7 +272,7 @@ export function App() {
     }
     if (command.kind === "start") {
       if (route.section === "semana" && route.item) {
-        const week = getWeek(route.item);
+        const week = getWeek(dashboard, route.item);
         localStorage.setItem(activeWeekKey, JSON.stringify(week.id));
         reread((count) => count + 1);
         return `Semana ${week.number} definida como início do ForgeOS.`;
@@ -365,7 +365,7 @@ export function App() {
     }
     if ((command.kind === "meta" || command.kind === "check" || command.kind === "uncheck" || command.kind === "evidence") &&
       (route.section === "semana" || route.section === "hoje")) {
-      const week = getWeek(route.item);
+      const week = getWeek(dashboard, route.item);
       const records = readLocal<Record<string, { goals?: string[]; evidence?: string; nextStep?: string }>>(weekStorageKey, {});
       const record = { ...records[week.id] };
       if (command.kind === "evidence") {
