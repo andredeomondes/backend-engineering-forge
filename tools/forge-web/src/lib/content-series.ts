@@ -36,12 +36,12 @@ export const contentSeries = [
     { id: "n-mais-um", day: 145, unit: "sql-08", title: "Uma listagem, N+1 consultas", demo: "Liste chamados com seus responsáveis e conte no log quantos comandos chegam ao banco.", comparison: "Compare um carregamento por item com a consulta em lote e mostre o que muda na paginação." },
     { id: "parametros", day: 145, unit: "sql-08", title: "Por que o nome de um cliente deve entrar como parâmetro?", demo: "Use um nome com apóstrofo para ilustrar uma consulta parametrizada em um banco local.", comparison: "Mostre como o código SQL e o valor ficam separados e o que a aplicação recebe de volta." },
   ] },
-  { id: "java", title: "Java", episodes: [
+  { id: "java", title: "Java", optional: true, episodes: [
     { id: "jdk-jvm", day: 68, unit: "java-01", title: "O que acontece entre escrever Java e executar o programa?", demo: "Compile uma classe curta e rode o bytecode gerado.", comparison: "Separe o erro de compilação de uma exceção durante a execução." },
     { id: "classes-e-invariantes", day: 73, unit: "java-02", title: "Como uma classe Java protege uma regra do negócio?", demo: "Mostre uma regra simples de estado ou valor usando um objeto do LedgerFlow.", comparison: "Compare uma atribuição livre com uma mudança que valida o estado." },
     { id: "colecoes", day: 78, unit: "java-03", title: "List ou Map? Comece pela pergunta que o código precisa responder", demo: "Compare percorrer lançamentos com localizar uma conta pelo identificador.", comparison: "Mostre a diferença entre preservar a sequência e consultar por chave." },
   ] },
-  { id: "spring", title: "Spring", episodes: [
+  { id: "spring", title: "Spring", optional: true, episodes: [
     { id: "injecao-de-dependencias", day: 106, title: "O que a injeção de dependências muda no teste?", demo: "Rastreie uma operação do LedgerFlow do controller ao serviço e injete uma dependência de teste.", comparison: "Compare construir a dependência dentro da classe com recebê-la por construtor." },
     { id: "transacao", day: 108, title: "O que precisa acontecer junto numa transferência?", demo: "Demonstre a transferência do LedgerFlow e provoque uma falha entre as operações.", comparison: "Compare a execução bem-sucedida com o rollback e mostre o estado final de ambos os lados." },
   ] },
@@ -58,7 +58,7 @@ export const contentSeries = [
     { id: "tool-calling-mcp", day: 443, title: "Quem decide chamar uma ferramenta e quem autoriza a ação?", demo: "Use uma consulta local do TicketAtlas como exemplo de ferramenta somente de leitura.", comparison: "Mostre argumentos sugeridos pelo modelo, validação no servidor e permissão de execução." },
     { id: "langgraph", day: 447, title: "Como retomar um agente sem começar a triagem do zero?", demo: "Faça um grafo de triagem com estado, etapa de validação e parada para aprovação. Demonstre salvar e retomar o estado.", comparison: "Compare retomar de um checkpoint com reiniciar o fluxo e repetir ações." },
   ] },
-] as const satisfies readonly { id: string; title: string; episodes: readonly Episode[] }[];
+] as const satisfies readonly { id: string; title: string; optional?: boolean; episodes: readonly Episode[] }[];
 
 export const contentNotesKey = "forge-content-drafts-v1";
 

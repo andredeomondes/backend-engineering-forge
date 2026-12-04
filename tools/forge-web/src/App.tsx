@@ -1,7 +1,15 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { api } from "./api";
+import { AlgorithmWorkbench } from "./components/AlgorithmWorkbench";
 import { CommandBar } from "./components/CommandBar";
+import { BootScreen, shouldBoot } from "./components/ide/BootScreen";
+import { BottomPanel, type PanelTab } from "./components/ide/BottomPanel";
+import { CommandPalette } from "./components/ide/CommandPalette";
+import { EditorTabs } from "./components/ide/EditorTabs";
+import { Explorer } from "./components/ide/Explorer";
+import { OsBar } from "./components/ide/OsBar";
+import "./components/ide/ide.css";
 import { projects } from "./components/ProjectsView";
 import { dsaSelection, practiceDraftKey, practiceFiles, practiceLanguages, type PracticeLanguage } from "./lib/dsa-practice";
 import { contentDrafts, contentKey } from "./lib/content-screen";
@@ -11,9 +19,11 @@ import { pathCompletion, resolveForgePath, type ForgeCommand } from "./lib/forge
 import { commandHelp, contextActions, screenMap } from "./lib/forge-help";
 import { currentFormationDay, formatListing, getWeek, renderForgeScreen, type Details } from "./lib/forge-screen";
 import { formationStorageKey, readBrowserFormationDays, setStudyStart } from "./lib/roadmap-progress";
+import { buildExplorer } from "./lib/ide-explorer";
+import { systemBar } from "./lib/ide-status";
 import { linuxChecksKey, linuxManual } from "./lib/linux-guide";
 import { closeWorkspaceTab, initialTabs, openWorkspaceTab, selectWorkspaceTab } from "./lib/workspace-tabs";
-import type { DashboardData, ExerciseSource, TestResult } from "./types";
+import type { AlgorithmsData, DashboardData, ExerciseSource, TestResult, TrailData } from "./types";
 
 const CodePad = lazy(async () => ({ default: (await import("./components/unit/CodePad")).CodePad }));
 
@@ -35,6 +45,18 @@ async function loadDetails(path: string): Promise<Details> {
   }
   if (section === "trilha") return { trail: await api.trail() };
   return {};
+}
+
+const dsaSolvedKey = "forge-dsa-solved-v1";
+const todayKey = () => new Date().toISOString().slice(0, 10);
+function readDsaToday() {
+  const record = readLocal<{ day?: string; ids?: string[] }>(dsaSolvedKey, {});
+  return record.day === todayKey() ? record.ids ?? [] : [];
+}
+function markDsaSolved(id: string) {
+  const ids = new Set(readDsaToday());
+  ids.add(id);
+  localStorage.setItem(dsaSolvedKey, JSON.stringify({ day: todayKey(), ids: [...ids] }));
 }
 
 function commandManual(command: string) {
@@ -59,6 +81,17 @@ export function App() {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ path: string; text: string }>();
   const [, reread] = useState(0);
+  const [trail, setTrail] = useState<TrailData>();
+  const [algorithms, setAlgorithms] = useState<AlgorithmsData>();
+  const [panel, setPanel] = useState<PanelTab>("terminal");
+  const [testLog, setTestLog] = useState("");
+  const [palette, setPalette] = useState(false);
+  const [drawer, setDrawer] = useState(false);
+  const [booting, setBooting] = useState(shouldBoot);
+  const [dsaToday, setDsaToday] = useState(() => readDsaToday().length);
+  const [focus, setFocus] = useState({ running: true, seconds: 0 });
+  const [now, setNow] = useState(() => new Date());
+  const endBoot = useCallback(() => setBooting(false), []);
   const activeEditor = editor?.path === path ? editor : undefined;
   const details = loaded?.path === path ? loaded.details : undefined;
 
@@ -81,6 +114,29 @@ export function App() {
   useEffect(() => {
     output.current?.scrollTo(0, 0);
   }, [path]);
+
+  useEffect(() => {
+    if (!data) return;
+    let active = true;
+    api.trail().then((result) => { if (active) setTrail(result); }).catch(() => {});
+    api.algorithms().then((result) => { if (active) setAlgorithms(result); }).catch(() => {});
+    return () => { active = false; };
+  }, [data]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setNow(new Date());
+      setFocus((state) => state.running ? { ...state, seconds: state.seconds + 1 } : state);
+    }, 1000);
+    function shortcut(event: KeyboardEvent) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setPalette((open) => !open);
+      }
+    }
+    window.addEventListener("keydown", shortcut, true);
+    return () => { window.clearInterval(timer); window.removeEventListener("keydown", shortcut, true); };
+  }, []);
 
   async function openEditor() {
     if (activeEditor) return "O editor desta aba já está aberto.";
@@ -133,6 +189,12 @@ export function App() {
         const output = result.compileError || result.cases.map((entry, index) =>
           `[${entry.passed ? "OK" : "FALHA"}] Caso ${index + 1}\nEntrada: ${entry.input}\nEsperada: ${entry.expected}\nObtida: ${entry.actual || "(vazia)"}${entry.error ? "\n" + entry.error : ""}`).join("\n\n");
         setMessage({ path, text: output });
+        setTestLog(output);
+        setPanel("testes");
+        if (result.cases.length && result.cases.every((entry) => entry.passed)) {
+          markDsaSolved(activeEditor.practice);
+          setDsaToday(readDsaToday().length);
+        }
         return `${result.cases.filter((entry) => entry.passed).length}/${result.cases.length} casos passaram.`;
       }
       if (route.section === "algoritmos") return "Abra a prática local com ide antes de executar test.";
@@ -153,7 +215,10 @@ export function App() {
       }
       setLoaded({ path, details: { unit: response.unit } });
       setData(await api.dashboard());
-      setMessage({ path, text: response.noTests ? "Esta missão não tem teste individual." : showResult(response.result) });
+      const report = response.noTests ? "Esta missão não tem teste individual." : showResult(response.result);
+      setMessage({ path, text: report });
+      setTestLog(report);
+      setPanel("testes");
       return response.noTests ? "Missão sem teste individual." : `${response.result.passed}/${response.result.total} testes passaram.`;
     } catch (error) {
       if (error instanceof Error) setMessage({ path, text: error.message });
@@ -459,44 +524,72 @@ export function App() {
     ? renderForgeScreen(path, data, details ?? {})
     : [screenMap[route.section][1], screenProblem ?? ""];
 
+  const roots = useMemo(() => trail ? buildExplorer(trail) : undefined, [trail]);
+  const currentLevel = roots?.find((root) => root.state === "current") ?? roots?.[0];
+  const bar = systemBar({
+    levelName: currentLevel?.label ?? "ForgeOS", percent: trail?.sheet.xpPercent ?? 0,
+    dsaToday, focusSeconds: focus.seconds, now,
+  });
+  const dsaPractice = algorithms?.practices.find((practice) => practice.id === algorithms.currentId && !practice.url);
+  const go = (target: string) => { void navigate({ kind: "cd", path: target }).catch((error: Error) => setMessage({ path, text: error.message })); };
+
   return (
-    <main className="forge-os">
-      <section className="os-window" aria-label={`Tela ${path}`}>
-        <header className="os-window-caption"><span aria-hidden="true">[&gt;_]</span> forgeOS</header>
-        <div className="os-output" ref={output}>
-          {path === "/" ? (
-            <pre className="os-wordmark" aria-hidden="true">{[
-              "FFFF  OOO  RRR   GGG  EEEE",
-              "F    O   O R  R G     E",
-              "FFF  O   O RRR  G GG  EEE",
-              "F    O   O R R  G  G  E",
-              "F     OOO  R  R  GGG  EEEE",
-            ].join("\n")}</pre>
-          ) : null}
-          <h1 className="os-output-title">{title}</h1>
-          <pre className="os-screen">{body.map((line, index) => {
-            const text = line.trimStart();
-            const style = text.startsWith("$ ") ? "os-command-line" : text.startsWith(">>") ? "os-section-line" :
-              text.startsWith("[x]") ? "os-done-line" : undefined;
-            return <span className={style} key={index}>{line}{index < body.length - 1 ? "\n" : ""}</span>;
-          })}</pre>
-          {activeEditor ? (
-            <section className="os-editor" aria-label="Editor de código">
-              <header><strong>{activeEditor.filename}</strong><span>^S salvar · ^Enter rodar · ^K terminal</span></header>
-              <Suspense fallback={<p role="status">Carregando editor…</p>}>
-                <CodePad key={activeEditor.path} autoFocus filename={activeEditor.filename} initial={activeEditor.content}
-                  busy={busy} onChange={editCode} onRun={() => editorAction(true)} onSave={() => editorAction(false)} />
-              </Suspense>
-            </section>
-          ) : null}
-          {message?.path === path ? <pre className="os-result" role="region" aria-label="Resultado da execução">{message.text}</pre> : null}
-        </div>
-        <CommandBar location={path} onNavigate={navigate} onComplete={complete}
-          onPage={(direction) => {
-            const viewport = output.current;
-            if (viewport) viewport.scrollBy(0, direction * viewport.clientHeight * 0.85);
+    <main className="ide">
+      {booting ? <BootScreen onDone={endBoot} lines={[
+        `trilha ${currentLevel?.label ?? "carregando"}`,
+        `DSA hoje ${dsaToday}/2`,
+        "Ctrl+K abre os comandos",
+      ]} /> : null}
+      <OsBar left={bar.left} right={bar.right} onOpen={go} onPalette={() => setPalette(true)}
+        onExplorer={() => setDrawer(true)} onFocusToggle={() => setFocus((state) => ({ ...state, running: !state.running }))} />
+      <div className="ide-body">
+        <Explorer roots={roots} open={drawer} onOpen={go} onClose={() => setDrawer(false)} />
+        <section className="ide-main" aria-label={`Tela ${path}`}>
+          <EditorTabs tabs={workspace.tabs} active={workspace.active}
+            onSelect={(id) => setWorkspace((state) => selectWorkspaceTab(state, id))}
+            onClose={(id) => setWorkspace((state) => closeWorkspaceTab(state, id))} />
+          <div className="ide-editor os-output" ref={output}>
+            {path === "/" ? (
+              <pre className="os-wordmark" aria-hidden="true">{[
+                "FFFF  OOO  RRR   GGG  EEEE",
+                "F    O   O R  R G     E",
+                "FFF  O   O RRR  G GG  EEE",
+                "F    O   O R R  G  G  E",
+                "F     OOO  R  R  GGG  EEEE",
+              ].join("\n")}</pre>
+            ) : null}
+            <h1 className="os-output-title">{title}</h1>
+            <pre className="os-screen">{body.map((line, index) => {
+              const text = line.trimStart();
+              const style = text.startsWith("$ ") ? "os-command-line" : text.startsWith(">>") ? "os-section-line" :
+                text.startsWith("[x]") ? "os-done-line" : undefined;
+              return <span className={style} key={index}>{line}{index < body.length - 1 ? "\n" : ""}</span>;
+            })}</pre>
+            {activeEditor ? (
+              <section className="os-editor" aria-label="Editor de código">
+                <header><strong>{activeEditor.filename}</strong><span>^S salvar · ^Enter rodar · ^` terminal</span></header>
+                <Suspense fallback={<p role="status">Carregando editor…</p>}>
+                  <CodePad key={activeEditor.path} autoFocus filename={activeEditor.filename} initial={activeEditor.content}
+                    busy={busy} onChange={editCode} onRun={() => editorAction(true)} onSave={() => editorAction(false)} />
+                </Suspense>
+              </section>
+            ) : null}
+            {message?.path === path ? <pre className="os-result" role="region" aria-label="Resultado da execução">{message.text}</pre> : null}
+          </div>
+          <BottomPanel tab={panel} onTab={setPanel} panes={{
+            testes: <pre>{testLog || "Rode test numa missão ou nos casos de DSA. O resultado aparece aqui."}</pre>,
+            dsa: dsaPractice
+              ? <AlgorithmWorkbench practiceId={dsaPractice.id} onSolved={(id) => { markDsaSolved(id); setDsaToday(readDsaToday().length); }} />
+              : <p className="ide-muted">{algorithms ? "A prática de hoje usa a plataforma indicada no enunciado. Abra /algoritmos." : "Carregando DSA…"}</p>,
+            terminal: <CommandBar location={path} onNavigate={navigate} onComplete={complete}
+              onPage={(direction) => {
+                const viewport = output.current;
+                if (viewport) viewport.scrollBy(0, direction * viewport.clientHeight * 0.85);
+              }} />,
           }} />
-      </section>
+        </section>
+      </div>
+      <CommandPalette open={palette} onClose={() => setPalette(false)} onOpen={go} />
     </main>
   );
 }

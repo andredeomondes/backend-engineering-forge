@@ -1,8 +1,9 @@
 import { projects } from "../components/ProjectsView";
 import type { AlgorithmsData, DashboardData, TrailData, UnitDetail } from "../types";
 import { contentIdeas } from "./content-ideas";
-import { contentSeriesRows, renderContent } from "./content-screen";
+import { renderContent } from "./content-screen";
 import { contentSeries } from "./content-series";
+import { homeMenu } from "./home-menu";
 import { dsaSelection } from "./dsa-practice";
 import { activeWeekKey, directoryAt, formation, listDirectory, milestoneStorageKey, projectSlug, readLocal, sessionChecksKey, studyDomains, studyWeeks, unitTracks, weekStorageKey } from "./forge-directories";
 import { screenBranches, screenMap } from "./forge-help";
@@ -93,17 +94,7 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
       return [`${directory === "/" ? "$ cd ~" : "$ cd " + directory}   ${title}`, `  ${summary}`,
         ...(branch ? [`  cd + Tab   ${branch}`] : []), ""];
     })];
-  if (section === "hoje") return ["Trilha de estudos",
-    ">> FORMAÇÃO COMPLETA",
-    "$ cd /trilha             Fases, conhecimentos e progresso da sua trilha",
-    "$ cd /competencias       Módulos, tópicos e evidências por frente",
-    "$ cd /roteiro            Roteiro das 540 sessões",
-    "$ cd /semana             Metas semanais por frente", "",
-    ">> SÉRIES DE AULAS E CARROSSÉIS",
-    "Comece por JavaScript. Cada série acompanha a formação e reaproveita o que você estuda.", "",
-    ...contentSeriesRows(), "",
-    "$ cd /unidade             Exercícios por linguagem",
-    "$ cd /conteudo/trilhas    Pautas por frente de estudo"];
+  if (section === "hoje") return ["Trilha de estudos", ...homeMenu(contentSeries)];
   if (section === "semana") return displayWeek(data, item, exercise);
   if (section === "roteiro") {
     const dayNumber = item ? Number(item) : currentFormationDay();

@@ -9,7 +9,7 @@ import { TerminalHeader } from "./unit/ExerciseWorkbench";
 const InkConsole = lazy(async () => ({ default: (await import("./unit/InkConsole")).InkConsole }));
 
 
-export function AlgorithmWorkbench({ practiceId }: { practiceId: string }) {
+export function AlgorithmWorkbench({ practiceId, onSolved }: { practiceId: string; onSolved?: (id: string) => void }) {
   const [language, setLanguage] = useState<PracticeLanguage>("python");
   const key = practiceDraftKey(practiceId, language);
   const { filename, command, template } = practiceFiles[language];
@@ -40,7 +40,9 @@ export function AlgorithmWorkbench({ practiceId }: { practiceId: string }) {
     setError("");
     setResult(undefined);
     try {
-      setResult(await api.runAlgorithm(practiceId, code, language));
+      const run = await api.runAlgorithm(practiceId, code, language);
+      setResult(run);
+      if (run.cases.length && run.cases.every((item) => item.passed)) onSolved?.(practiceId);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Não foi possível executar.");
     } finally {

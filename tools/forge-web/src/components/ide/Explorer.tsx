@@ -1,0 +1,39 @@
+import { useState } from "react";
+
+import type { ExplorerNode } from "../../lib/ide-explorer";
+
+const glyph = { done: "✓", current: "●", pending: "○" } as const;
+
+export function explorerPath(node: ExplorerNode) {
+  if (node.unitId) return `/unidade/${node.unitId}`;
+  if (node.kind === "level") return node.id === "dsa" ? "/algoritmos" : "/trilha";
+  return `/trilha/${node.id}`;
+}
+
+function Branch({ node, depth, onOpen }: { node: ExplorerNode; depth: number; onOpen: (path: string) => void }) {
+  const [open, setOpen] = useState(node.state === "current");
+  const folder = Boolean(node.children?.length);
+  return (
+    <li className={`ide-tree-${node.kind} is-${node.state}${node.dashed ? " is-dashed" : ""}`}>
+      <button type="button" style={{ paddingLeft: 8 + depth * 14 }} aria-expanded={folder ? open : undefined}
+        onClick={() => folder && node.kind === "level" ? setOpen(!open) : (folder && setOpen(!open), onOpen(explorerPath(node)))}>
+        <span className="ide-tree-caret" aria-hidden="true">{folder ? (open ? "▾" : "▸") : " "}</span>
+        <span className="ide-tree-glyph" aria-label={node.state === "done" ? "concluído" : node.state === "current" ? "atual" : "pendente"}>{glyph[node.state]}</span>
+        <span className="ide-tree-label">{node.label}</span>
+      </button>
+      {folder && open ? <ul>{node.children!.map((child) =>
+        <Branch key={child.id} node={child} depth={depth + 1} onOpen={onOpen} />)}</ul> : null}
+    </li>
+  );
+}
+
+export function Explorer({ roots, open, onOpen, onClose }: { roots?: ExplorerNode[]; open: boolean; onOpen: (path: string) => void; onClose: () => void }) {
+  return (
+    <aside className={`ide-explorer${open ? " is-open" : ""}`} aria-label="Explorador da trilha">
+      <header><span>EXPLORADOR</span><button type="button" className="ide-explorer-close" aria-label="Fechar explorador" onClick={onClose}>×</button></header>
+      {roots ? <ul className="ide-tree">{roots.map((root) =>
+        <Branch key={root.id} node={root} depth={0} onOpen={(path) => { onOpen(path); onClose(); }} />)}</ul>
+        : <p className="ide-muted" role="status">Lendo a trilha…</p>}
+    </aside>
+  );
+}

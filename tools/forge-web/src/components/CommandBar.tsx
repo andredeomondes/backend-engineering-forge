@@ -237,7 +237,7 @@ export function CommandBar({ location, onNavigate, onComplete, onPage }: Props) 
       return true;
     });
     function focusShortcut(event: globalThis.KeyboardEvent) {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      if (event.ctrlKey && event.key === "`") {
         event.preventDefault();
         term.focus();
       }
