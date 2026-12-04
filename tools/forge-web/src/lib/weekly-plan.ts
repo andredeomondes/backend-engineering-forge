@@ -5,9 +5,9 @@ import { dsaTopic, foundationalTopics, weeklyCompletion, weeklyReference } from 
 type GoalSet = Record<StudyDomainId, string>;
 
 const foundationGoals = {
-  dsa: "Faça duas tentativas curtas em Java. Em uma delas, refaça um caso limite e explique o custo do algoritmo.",
+  dsa: "Faça duas tentativas curtas em Python, no terminal de algoritmos. Em uma delas, refaça um caso limite e explique o custo do algoritmo.",
   "system-design": "Desenhe entrada, processamento e saída. Marque onde uma falha é detectada e quem recebe a resposta.",
-  backend: "Execute uma sessão do roteiro e registre o resultado previsto e o observado em um caso válido e um inválido.",
+  backend: "Avance o checkpoint da trilha e registre o resultado previsto e o observado em um caso válido e um inválido.",
   cloud: "Documente como reproduzir a prática localmente. Confira processo, porta ou código de saída e registre o comando de diagnóstico.",
   ai: "Use dados sintéticos e peça a um LLM casos de teste para a prática. Verifique um resultado manualmente e salve a correção necessária.",
   projects: "Guarde a menor entrega executável com o comando de reprodução e um resultado observado.",
@@ -15,7 +15,7 @@ const foundationGoals = {
 } satisfies GoalSet;
 
 const deliveryGoals = {
-  dsa: "Faça duas práticas em Java e relacione uma estrutura de dados com a entrega. Compare o tempo e o espaço de duas abordagens.",
+  dsa: "Faça duas práticas em Python, no terminal de algoritmos, e relacione uma estrutura de dados com a entrega. Compare o tempo e o espaço de duas abordagens.",
   "system-design": "Desenhe a mudança em um diagrama de sequência. Identifique a fronteira, uma falha e o trade-off de uma alternativa.",
   backend: "Demonstre a mudança da semana com um teste do caminho feliz e um caso de erro ou consistência.",
   cloud: "Reproduza o serviço em ambiente limpo. Registre uma configuração necessária e um sinal que indique se o serviço está saudável.",
@@ -25,7 +25,7 @@ const deliveryGoals = {
 } satisfies GoalSet;
 
 const productionGoals = {
-  dsa: "Resolva dois problemas em Java, um deles cronometrado. Refaça a parte que falhou e explique complexidade e fronteiras.",
+  dsa: "Resolva dois problemas em Python, no terminal de algoritmos, um deles cronometrado. Refaça a parte que falhou e explique complexidade e fronteiras.",
   "system-design": "Compare duas decisões aplicáveis à entrega. Registre requisito, capacidade ou falha relevante e o trade-off escolhido.",
   backend: "Prove um comportamento da entrega com um teste reproduzível e registre como ela falha ou se recupera.",
   cloud: "Escolha um sinal operacional da entrega. Anote como monitorá-lo e qual ação de rollback ou recuperação faria sentido.",
@@ -56,7 +56,7 @@ const highlights: Partial<Record<number, Partial<GoalSet>>> = {
     projects: "Prepare um PR curto com problema, mudança, teste e uma variação feita por você.",
   },
   15: {
-    dsa: "Java · duas práticas de arrays e contagem. Teste uma entrada vazia.",
+    dsa: "Python · duas práticas de arrays e contagem. Teste uma entrada vazia.",
     "system-design": "Desenhe formulário → API → PostgreSQL. Defina onde cada regra é validada.",
     backend: "Feche uma unidade por vez e aplique a regra no TicketAtlas.",
     cloud: "PostgreSQL no Compose. Confirme a porta e leia os logs.",

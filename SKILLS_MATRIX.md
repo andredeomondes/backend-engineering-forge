@@ -1,5 +1,26 @@
 # Skills Matrix
 
+> Desde a [ADR 0007](docs/adr/0007-ai-engineer-ts-python.md) as linhas de Java/Spring e LedgerFlow abaixo são **opcionais**. A matriz da trilha AI Engineer vem primeiro.
+
+## Trilha AI Engineer (ADR 0007)
+
+| Competência | Estação | Evidência |
+|---|---|---|
+| TS no produto: API, auth, PostgreSQL, Redis | 1 | Teste de acesso negado, `EXPLAIN` antes/depois, rate limit |
+| React suficiente para chat com streaming | 1 | Estados de erro e carregamento; 1 e2e |
+| Python, pytest, Pydantic, FastAPI | Python | API pequena testada |
+| RAG: ingestão, pgvector, busca híbrida, citação | 2 | Pergunta coberta, não coberta e sem permissão |
+| Agentes: ReAct manual → LangGraph, tools, limite de passos | 2 | Trace de execução e teste do limite |
+| Guardrails e OWASP LLM Top 10 | 2 | Casos adversariais nos evals |
+| Evals no CI e observabilidade de IA (Langfuse, OTel) | 2 | PR que piora qualidade falha no CI |
+| MCP server, memória (Redis + Mem0), roteador de skills | 3 | Cliente MCP de teste; memória entre sessões |
+| AI Gateway: fallback, cache, roteamento, orçamento | 3 | Teste de fallback; painel de custo |
+| AWS e Terraform | 2–3 | Deploy reproduzível e alarme de gasto |
+| System design de sistemas com LLM | contínuo | Doc com ADRs do App de treino |
+| **FDE:** discovery, escopo, demo, integração com sistemas do cliente | contínuo (freelas) | Doc de problema/métrica/custo por estação; demo gravada |
+| DSA em Python | paralelo | ~15 problemas por padrão sem consulta |
+
+
 > Formação atual: [60 módulos](docs/curriculum/formation-map.md), [540 dias](docs/curriculum/study-sessions.md) e [auditoria dos exercícios](docs/curriculum/module-audit.md). Núcleo: 498 sessões / 1.067 h; aprofundamento: 42 / 90 h; inglês: 20 min/dia. Novos laboratórios são planejados; unidades existentes e progresso foram preservados.
 
 

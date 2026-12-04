@@ -1,14 +1,13 @@
 # Backend Engineering Forge
 
-> Formação atual: [60 módulos](docs/curriculum/formation-map.md), [540 dias](docs/curriculum/study-sessions.md) e [auditoria dos exercícios](docs/curriculum/module-audit.md). Núcleo: 498 sessões / 1.067 h; aprofundamento: 42 / 90 h; inglês: 20 min/dia. Novos laboratórios são planejados; unidades existentes e progresso foram preservados.
+> **Trilha AI Engineer** ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)): TS no produto, Python na IA, trilhas paralelas que se encaixam em checkpoints e estações. Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e [`PROGRESS.md`](PROGRESS.md). O roteiro de 540 dias e as partes abaixo que citam Java como principal são históricos.
 
-
-Formação orientada a projetos com dois backends. A sequência de estudo começa
-com TypeScript, Node, Express e React no TicketAtlas, evolui com NestJS e inclui
-Java/Spring no LedgerFlow. O roteiro inclui inglês falado e uma extensão
-opcional de integração com MuleSoft e Salesforce.
+Formação orientada a projetos para AI Engineer e FDE. A sequência começa
+com JS, SQL, TS e IA A0–A1, segue para o TicketAtlas (produto em TS e cérebro
+de IA em Python) e fecha no App de treino (TS + Python). Java/Spring no
+LedgerFlow e a extensão MuleSoft/Salesforce são opcionais.
 O [plano profissional](docs/curriculum/professional-year.md) tem 1.157 h técnicas.
-O ciclo avançado segue sem prazo. Siga o [Roteiro de 540 dias](docs/curriculum/study-sessions.md) no painel.
+O Horizonte 2 (rumo a Senior) segue sem prazo. O [roteiro de 540 dias](docs/curriculum/study-sessions.md) é legado.
 
 Este arquivo é o índice canônico da formação. O conteúdo foi dividido por
 responsabilidade para que pessoas, ferramentas e agentes de IA carreguem apenas
