@@ -5,7 +5,7 @@ import { Button } from "./ui/8bit/button";
 
 const milestoneKey = "forge-project-milestones-v1";
 
-const projects = [
+export const projects = [
   {
     id: "project-11-ticketatlas",
     name: "TicketAtlas",

@@ -247,3 +247,15 @@ monoespaçada de 14 px, quebra de linha, linha ativa e cursor contrastante.
 Em telas estreitas, enunciado e editor ficam empilhados. O console Ink Web
 aceita R para rodar e C para limpar. O resumo e o detalhe dos testes também
 estão disponíveis em conteúdo HTML.
+
+### Sessão ForgeOS
+
+Arquivos: `App.tsx`, `components/CommandBar.tsx` e
+`styles/terminal-shell.css` em `tools/forge-web/src`.
+Atualizado em 2026-12-04.
+
+Use preto, branco e cinza, fonte monoespaçada e bordas finas. As abas
+identificam caminhos abertos. O terminal de comandos é um dock fixo,
+centralizado no rodapé, com ajuda e histórico no próprio xterm.js. A saída
+da aplicação usa blocos de texto e cabeçalhos ASCII. O editor usa o nome
+da missão como arquivo virtual e exibe uma única declaração por vez.

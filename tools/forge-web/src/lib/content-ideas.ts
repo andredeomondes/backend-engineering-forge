@@ -1,0 +1,9 @@
+export const contentIdeas = [
+  { id: "constraint-sql", day: 16, unit: "sql-01", title: "Qual regra o banco protege sozinho?", reel: "Mostre uma inserção válida e outra rejeitada pela constraint.", youtube: "Modele um chamado, compare validação na API com constraint e explique onde cada regra vive." },
+  { id: "status-http", day: 25, title: "O que o status HTTP diz sobre a requisição?", reel: "Compare a resposta do GET com a de um POST que criou um recurso.", youtube: "Mostre método, cabeçalhos e corpo numa API local, incluindo uma requisição inválida." },
+  { id: "sha256", day: 31, unit: "node-06", title: "SHA-256 e o efeito de trocar um caractere", reel: "Troque uma letra numa entrada e mostre como o hash muda.", youtube: "Demonstre o exercício sha256Hex, a verificação de integridade e a diferença entre hash, HMAC e criptografia." },
+  { id: "n-mais-um", day: 145, unit: "sql-08", title: "Uma listagem, N+1 consultas", reel: "Mostre o log de uma listagem de três itens e conte as consultas.", youtube: "Reproduza N+1 no LedgerFlow, meça as consultas e compare opções de carregamento, incluindo efeitos na paginação." },
+  { id: "rag-citacoes", day: 259, title: "Como testar se uma resposta de RAG citou a fonte certa?", reel: "Mostre uma resposta citada e outra que deveria admitir falta de evidência.", youtube: "Monte três casos de avaliação: citação correta, citação inválida e fonte ausente." },
+  { id: "evento-duplicado", day: 382, title: "O que acontece quando a mesma mensagem chega duas vezes?", reel: "Mostre duas entregas da mesma mensagem e um único efeito observável.", youtube: "Demonstre a falha, explique idempotência e rode um teste de regressão no consumidor." },
+  { id: "rollback-container", day: 395, title: "Rollback com imagem por commit", reel: "Mostre uma versão com falha e o retorno à imagem anterior.", youtube: "Identifique a imagem exata de cada release, faça rollback e valide a recuperação pelo health check." },
+] as const;

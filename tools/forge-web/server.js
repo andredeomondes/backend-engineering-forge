@@ -109,18 +109,16 @@ app.post(
   requireLocalEditor,
   api((request) => withTestSlot(() => testUnit(request.params.unitId, request.body?.exerciseId))),
 );
-app.get("/api/units/:unitId/code", requireLocalEditor, api((request) =>
-  getExerciseSource(request.params.unitId),
+app.get("/api/units/:unitId/missions/:exerciseId/code", requireLocalEditor, api((request) =>
+  getExerciseSource(request.params.unitId, request.params.exerciseId),
 ));
-app.put("/api/units/:unitId/code", requireLocalEditor, api((request) =>
-  withTestSlot(() => saveExerciseSource(request.params.unitId, request.body)),
+app.put("/api/units/:unitId/missions/:exerciseId/code", requireLocalEditor, api((request) =>
+  withTestSlot(() => saveExerciseSource(request.params.unitId, request.params.exerciseId, request.body)),
 ));
-app.post("/api/units/:unitId/code/tests", requireLocalEditor, api((request) =>
+app.post("/api/units/:unitId/missions/:exerciseId/code/tests", requireLocalEditor, api((request) =>
   withTestSlot(async () => {
-    const { unitId } = request.params;
-    const { exerciseId, edit } = request.body ?? {};
-    if (typeof exerciseId !== "string" || !exerciseId) throw new Error("Escolha uma missão da unidade.");
-    const source = saveExerciseSource(unitId, edit, exerciseId);
+    const { unitId, exerciseId } = request.params;
+    const source = saveExerciseSource(unitId, exerciseId, request.body);
     return { ...await testUnit(unitId, exerciseId), source };
   }),
 ));

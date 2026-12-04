@@ -16,7 +16,7 @@ type Props = {
   onTest: (response: TestResponse, exerciseId: string) => void;
 };
 
-function loadDraft(key: string, source: ExerciseSource): ExerciseEdit {
+function loadDraft(key: string): ExerciseEdit | undefined {
   try {
     const saved = localStorage.getItem(key);
     if (saved) {
@@ -26,7 +26,6 @@ function loadDraft(key: string, source: ExerciseSource): ExerciseEdit {
   } catch {
     // The editor can still use the file when browser storage is unavailable.
   }
-  return source;
 }
 
 function discardDraft(key: string) {
@@ -37,21 +36,34 @@ export function ExerciseWorkbench({ unitId, exerciseId, onTest }: Props) {
   const [source, setSource] = useState<ExerciseSource>();
   const [error, setError] = useState("");
   const [version, setVersion] = useState(0);
-  const draftKey = `forge-code-draft-v1:${unitId}`;
+  const draftKey = `forge-code-draft-v2:${unitId}:${exerciseId}`;
+  const [legacyDraft] = useState(() => loadDraft(`forge-code-draft-v1:${unitId}`));
+  const [legacyStatus, setLegacyStatus] = useState("");
 
   useEffect(() => {
     let active = true;
-    api.exerciseSource(unitId).then((file) => {
+    api.exerciseSource(unitId, exerciseId).then((file) => {
       if (active) setSource(file);
     }).catch((caught: Error) => {
       if (active) setError(caught.message);
     });
     return () => { active = false; };
-  }, [unitId, version]);
+  }, [unitId, exerciseId, version]);
 
   return (
     <section className="forge-terminal" aria-labelledby="exercise-terminal-title">
       <TerminalHeader label="Laboratório de código" id="exercise-terminal-title" filename={source?.filename} />
+      {legacyDraft ? <div className="forge-terminal-controls">
+        <button className="unit-btn" type="button" onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(legacyDraft.content);
+            setLegacyStatus("Rascunho anterior copiado.");
+          } catch {
+            setLegacyStatus("Não foi possível copiar. Ative o acesso à área de transferência.");
+          }
+        }}>Copiar rascunho anterior da unidade</button>
+        {legacyStatus ? <span role="status">{legacyStatus}</span> : null}
+      </div> : null}
       {error ? <p className="terminal-message" role="alert">{error}</p> : null}
       {!source && !error ? <p className="terminal-message" role="status">Carregando arquivo…</p> : null}
       {source ? <SourceEditor
@@ -90,7 +102,7 @@ function SourceEditor({ source, draftKey, unitId, exerciseId, onReload, onTest }
   draftKey: string;
   onReload: () => void;
 }) {
-  const [draft, setDraft] = useState(() => loadDraft(draftKey, source));
+  const [draft, setDraft] = useState(() => loadDraft(draftKey) ?? source);
   const [saved, setSaved] = useState(source);
   const [action, setAction] = useState<"save" | "test" | null>(null);
   const [run, setRun] = useState<{ exerciseId: string; response: TestResponse }>();
@@ -128,8 +140,8 @@ function SourceEditor({ source, draftKey, unitId, exerciseId, onReload, onTest }
         setRun({ exerciseId, response });
         onTest(response, exerciseId);
       } else {
-        file = await api.saveExerciseSource(unitId, draft);
-        setStatus("Arquivo salvo.");
+        file = await api.saveExerciseSource(unitId, exerciseId, draft);
+        setStatus("Exercício salvo.");
       }
       setSaved(file);
       setDraft(file);
@@ -143,17 +155,17 @@ function SourceEditor({ source, draftKey, unitId, exerciseId, onReload, onTest }
 
   return (
     <>
-      <CodePad filename={source.filename} initial={draft.content} focusName={exerciseId} busy={Boolean(action)}
+      <CodePad filename={source.filename} initial={draft.content} busy={Boolean(action)}
         onChange={change} onRun={() => void execute("test")} />
       <div className="forge-terminal-controls">
         <button className="unit-btn is-primary" type="button" disabled={Boolean(action) || stale}
           onClick={() => void execute("test")}>{action === "test" ? "Rodando testes…" : "Rodar teste da missão"}</button>
         <button className="unit-btn" type="button" disabled={Boolean(action) || !isDirty || stale}
-          onClick={() => void execute("save")}>{action === "save" ? "Salvando…" : "Salvar arquivo"}</button>
+          onClick={() => void execute("save")}>{action === "save" ? "Salvando…" : "Salvar exercício"}</button>
         {(stale || error) && <button className="unit-btn" type="button" disabled={Boolean(action)} onClick={onReload}>
           {isDirty ? "Descartar rascunho e recarregar" : "Recarregar arquivo"}
         </button>}
-        <p className="terminal-keys"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> roda o teste e salva no arquivo da unidade.</p>
+        <p className="terminal-keys"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> salva e testa este exercício.</p>
       </div>
       {stale ? <p className="terminal-message" role="alert">O arquivo mudou no disco. Copie o rascunho antes de recarregar.</p> : null}
       {status ? <p className="terminal-message" role="status">{status}</p> : null}

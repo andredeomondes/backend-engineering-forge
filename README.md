@@ -178,11 +178,21 @@ npm run forge:web
 Abra `http://127.0.0.1:4310`. O banco SQLite é criado em `.forge/forge.db`
 na primeira execução.
 
-Em **Unidade → Missões**, o laboratório de código abre o arquivo da unidade
-ao lado do enunciado. **Rodar teste da missão** grava o arquivo e executa os
-testes da missão escolhida. Em **Algoritmos**, as três práticas locais têm
-editor Java e mostram entrada, saída esperada e resultado de cada caso.
-No console Ink Web, clique no terminal e use R para rodar e C para limpar.
+O ForgeOS usa o prompt xterm.js na parte inferior da tela. Use **Ctrl+K** para
+focar e `help` para ver os comandos. `ls` lista diretórios, `pwd` mostra o
+caminho e `cd ..` sobe um nível. **Tab** completa comandos e caminhos.
+Use `man cd` para consultar a ajuda, `cd /linux` para abrir as práticas e
+`tabs`, `tab 2` e `exit` para gerenciar as abas.
+Para retomar o roteiro a partir de um dia, abra `cd /roteiro/<dia>` e use
+`start`.
+
+Experimente `cd /unidade/js-01`, `ls` e `cd classifyValue`. Dentro do
+exercício, `edit` abre somente seu arquivo virtual, `write` grava a tentativa
+e `test` executa os testes. Use `check` ou `uncheck` para marcar ou desmarcar
+o exercício. Em sessões, semanas e projetos, as linhas indicam os IDs das
+etapas e metas. O editor também aceita **Ctrl+S** e **Ctrl+Enter**.
+`cd /algoritmos/1` abre a primeira prática local em Java. `ls /conteudo`
+lista as pautas de vídeo vinculadas ao roteiro.
 
 Abra a versão React Ink com `npm run forge:terminal -- ts-01`. Use
 ↑/↓ para escolher a unidade, ←/→ para trocar de missão, E para abrir o arquivo

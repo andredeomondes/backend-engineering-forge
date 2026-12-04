@@ -294,7 +294,7 @@ function UnitScreen({ unitId, onChanged }: Props) {
                 />
                 {hasEditor ? (
                   <Suspense fallback={<p role="status">Carregando laboratório…</p>}>
-                    <ExerciseWorkbench unitId={current.id} exerciseId={mission.id} onTest={receiveEditorResult} />
+                    <ExerciseWorkbench key={mission.id} unitId={current.id} exerciseId={mission.id} onTest={receiveEditorResult} />
                   </Suspense>
                 ) : null}
               </div>

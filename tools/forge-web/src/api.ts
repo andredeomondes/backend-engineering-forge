@@ -8,6 +8,10 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   return data;
 }
 
+function missionCode(unitId: string, exerciseId: string) {
+  return `/api/units/${unitId}/missions/${encodeURIComponent(exerciseId)}/code`;
+}
+
 export const api = {
   algorithms: () => request<import("./types").AlgorithmsData>("/api/algorithms"),
   algorithmAttempt: (input: Record<string, unknown>) =>
@@ -45,15 +49,15 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ exerciseId }),
     }),
-  exerciseSource: (unitId: string) =>
-    request<import("./types").ExerciseSource>(`/api/units/${unitId}/code`),
-  saveExerciseSource: (unitId: string, edit: import("./types").ExerciseEdit) =>
-    request<import("./types").ExerciseSource>(`/api/units/${unitId}/code`, {
+  exerciseSource: (unitId: string, exerciseId: string) =>
+    request<import("./types").ExerciseSource>(missionCode(unitId, exerciseId)),
+  saveExerciseSource: (unitId: string, exerciseId: string, edit: import("./types").ExerciseEdit) =>
+    request<import("./types").ExerciseSource>(missionCode(unitId, exerciseId), {
       method: "PUT", body: JSON.stringify(edit),
     }),
   testExerciseSource: (unitId: string, exerciseId: string, edit: import("./types").ExerciseEdit) =>
-    request<import("./types").CodeTestResponse>(`/api/units/${unitId}/code/tests`, {
-      method: "POST", body: JSON.stringify({ exerciseId, edit }),
+    request<import("./types").CodeTestResponse>(`${missionCode(unitId, exerciseId)}/tests`, {
+      method: "POST", body: JSON.stringify(edit),
     }),
   markMission: (unitId: string, exerciseId: string, done: boolean) =>
     request<import("./types").UnitDetail>(

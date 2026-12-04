@@ -3,11 +3,18 @@ import { readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "n
 import path from "node:path";
 
 import { getUnit } from "./curriculum.js";
+import { exerciseSnippet, getExerciseRanges, replaceExerciseSnippet } from "./exercise-range.js";
 import { WORKSPACE_ROOT } from "./paths.js";
 
-function readSource(unitId) {
+function revisionOf(content) {
+  return createHash("sha256").update(content).digest("hex");
+}
+
+function readSource(unitId, exerciseId) {
   const unit = getUnit(unitId);
   if (!unit?.missionTestable) throw new Error("Esta unidade não tem editor de código.");
+  const catalog = unit.exercises.map((exercise) => exercise.id);
+  if (!catalog.includes(exerciseId)) throw new Error("Exercício desconhecido.");
 
   const root = realpathSync(path.join(WORKSPACE_ROOT, "exercises"));
   const file = realpathSync(unit.exercisePath);
@@ -17,39 +24,39 @@ function readSource(unitId) {
     throw new Error("Arquivo de prática inválido.");
   }
 
-  const bytes = readFileSync(file);
-  const original = bytes.toString("utf8");
+  const original = readFileSync(file, "utf8");
+  const range = getExerciseRanges(original, unit.track).get(exerciseId);
+  if (!range) throw new Error("Este exercício não tem um trecho editável identificado no arquivo.");
+  const { content } = exerciseSnippet(original, range);
   return {
     unit,
+    catalog,
     file,
     original,
     view: {
-      filename: path.basename(file),
-      content: original.replace(/\r\n/g, "\n"),
-      revision: createHash("sha256").update(bytes).digest("hex"),
+      filename: `${exerciseId}${path.extname(file)}`,
+      content,
+      revision: revisionOf(content),
     },
   };
 }
 
-export function getExerciseSource(unitId) {
-  return readSource(unitId).view;
+export function getExerciseSource(unitId, exerciseId) {
+  return readSource(unitId, exerciseId).view;
 }
 
-export function saveExerciseSource(unitId, edit, exerciseId) {
+export function saveExerciseSource(unitId, exerciseId, edit) {
   if (typeof edit?.content !== "string" || Buffer.byteLength(edit.content) > 128 * 1024) {
     throw new Error("Use um arquivo de exercício de até 128 KB.");
   }
-  const source = readSource(unitId);
-  if (exerciseId !== undefined && !source.unit.exercises.some((exercise) => exercise.id === exerciseId)) {
-    throw new Error("Exercício desconhecido.");
-  }
+  const source = readSource(unitId, exerciseId);
   if (source.view.revision !== edit.revision) {
     throw new Error("O arquivo mudou no disco. Copie seu rascunho e use Recarregar arquivo antes de salvar novamente.");
   }
   const normalized = edit.content.replace(/\r\n/g, "\n");
   if (normalized === source.view.content) return source.view;
 
-  const content = source.original.includes("\r\n") ? normalized.replace(/\n/g, "\r\n") : normalized;
+  const content = replaceExerciseSnippet(source.original, source.unit.track, exerciseId, source.catalog, normalized);
   const temporary = path.join(path.dirname(source.file), `.forge-${randomUUID()}.tmp`);
   try {
     writeFileSync(temporary, content, { flag: "wx" });
@@ -57,9 +64,5 @@ export function saveExerciseSource(unitId, edit, exerciseId) {
   } finally {
     rmSync(temporary, { force: true });
   }
-  return {
-    ...source.view,
-    content: normalized,
-    revision: createHash("sha256").update(content).digest("hex"),
-  };
+  return readSource(unitId, exerciseId).view;
 }

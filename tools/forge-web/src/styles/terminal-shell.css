@@ -1,0 +1,84 @@
+:root {
+  color-scheme: dark;
+  --font-read: "JetBrains Mono", Consolas, "Cascadia Mono", monospace;
+  font-family: var(--font-read);
+  font-variant-ligatures: none;
+  color: #eeeeee;
+  background: #101010;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button { font: inherit; cursor: pointer; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.forge-os { min-height: 100vh; background-image: repeating-linear-gradient(0deg, #121212 0 1px, #101010 1px 4px); }
+.os-top {
+  position: sticky; top: 0; z-index: 5; padding: 0 clamp(12px, 4vw, 52px);
+  background: #151515; border-bottom: 1px solid #3d3d3d;
+}
+.os-status {
+  min-height: 35px; display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; color: #b9b9b9; font-size: 11px; letter-spacing: .025em;
+}
+.os-status strong { color: #ffffff; font-size: 13px; }
+.os-tabs {
+  display: flex; gap: 3px; overflow-x: auto; scrollbar-width: none; padding-top: 3px;
+}
+.os-tabs span {
+  flex: none; display: block; padding: 7px 10px; min-height: 33px;
+  font-size: 12px; white-space: nowrap; color: #b0b0b0;
+  background: #1c1c1c; border: 1px solid #363636; border-bottom: none;
+}
+.os-tabs span[aria-current="page"] {
+  background: #e9e9e9; color: #121212; border-color: #e9e9e9; font-weight: 700;
+}
+
+.os-desktop { width: min(1050px, calc(100% - clamp(20px, 7vw, 92px))); margin: 0 auto; padding: clamp(16px, 5vh, 56px) 0 310px; min-width: 0; }
+.os-window { border: 1px solid #555; min-width: 0; background: #131313; }
+.os-window-title, .os-editor header {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: 4px 12px; padding: 8px 14px; border-bottom: 1px solid #434343;
+  background: #202020; color: #bfbfbf; font-size: 12px; overflow-wrap: anywhere;
+}
+.os-window-title code, .os-editor header strong { color: #f4f4f4; font: inherit; font-weight: 700; }
+.os-screen, .os-result {
+  margin: 0; padding: clamp(12px, 3vw, 28px); overflow-wrap: anywhere; white-space: pre-wrap;
+  color: #ededed; font: 13px/1.65 var(--font-read); tab-size: 4;
+}
+.os-screen::selection, .os-result::selection { color: #141414; background: #f1f1f1; }
+.os-result { border-top: 1px dashed #555; background: #0d0d0d; }
+.os-editor { border-top: 1px solid #555; }
+.os-editor .forge-code-pad, .os-editor .cm-editor { min-width: 0; }
+.os-editor .cm-editor { height: clamp(200px, 40vh, 440px); font-size: 14px; }
+.os-editor .cm-scroller { font-family: var(--font-read); scrollbar-width: thin; scrollbar-color: #797979 #171717; }
+
+.os-dock {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom));
+  width: min(760px, calc(100% - 24px)); z-index: 8;
+  border: 1px solid #626262; background: #101010; box-shadow: 0 14px 50px #0009;
+}
+.forge-command-title, .forge-command-title > :is(span, div) { display: flex; align-items: center; gap: 8px; }
+.forge-command-title {
+  justify-content: space-between; min-height: 29px; padding: 1px 8px;
+  background: #242424; color: #e2e2e2; border-bottom: 1px solid #494949;
+  font-size: 11px;
+}
+.forge-command-title kbd { color: #bcbcbc; white-space: nowrap; }
+.forge-command-title button { display: grid; place-items: center; padding: 3px 5px; border: 0; background: transparent; color: #ededed; }
+.forge-command-title button:hover { background: #424242; }
+.forge-command-title button:focus-visible { outline: 1px solid #eee; }
+.forge-command-emulator { height: 59px; padding: 3px 8px; cursor: text; overflow: hidden; }
+.forge-command.is-expanded .forge-command-emulator { height: clamp(156px, 32vh, 240px); }
+.os-dock:focus-within { outline: 1px solid #e2e2e2; outline-offset: 1px; }
+.forge-command .xterm-viewport { scrollbar-width: thin; scrollbar-color: #666 #101010; }
+.forge-command .xterm-scrollable-element > .scrollbar.horizontal { display: none; }
+.forge-command .xterm { height: 100%; }
+
+@media (max-width: 540px) {
+  .os-status { min-height: 30px; }
+  .os-tabs span { font-size: 11px; min-height: 30px; }
+  .os-desktop { padding-bottom: 255px; }
+  .os-screen, .os-result { font-size: 12px; }
+  .os-dock { bottom: max(8px, env(safe-area-inset-bottom)); }
+  .forge-command.is-expanded .forge-command-emulator { height: 170px; }
+}

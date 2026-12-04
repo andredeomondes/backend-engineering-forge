@@ -1,7 +1,7 @@
 import { java } from "@codemirror/lang-java";
 import { javascript } from "@codemirror/lang-javascript";
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
-import { Compartment, EditorSelection, EditorState } from "@codemirror/state";
+import { Compartment, EditorState } from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 import { basicSetup } from "codemirror";
@@ -27,20 +27,21 @@ const terminalTheme = EditorView.theme({
 type Props = {
   filename: string;
   initial: string;
-  focusName?: string;
   busy: boolean;
+  autoFocus?: boolean;
   onChange: (value: string) => void;
   onRun: () => void;
+  onSave?: () => void;
 };
 
-export function CodePad({ filename, initial, focusName, busy, onChange, onRun }: Props) {
+export function CodePad({ filename, initial, busy, autoFocus = false, onChange, onRun, onSave }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const instance = useRef<EditorView>(null);
   const initialCode = useRef(initial);
-  const actions = useRef({ onChange, onRun });
+  const actions = useRef({ onChange, onRun, onSave });
   useEffect(() => {
-    actions.current = { onChange, onRun };
-  }, [onChange, onRun]);
+    actions.current = { onChange, onRun, onSave };
+  }, [onChange, onRun, onSave]);
 
   useEffect(() => {
     const view = new EditorView({
@@ -58,32 +59,21 @@ export function CodePad({ filename, initial, focusName, busy, onChange, onRun }:
           EditorView.updateListener.of((update) => {
             if (update.docChanged) actions.current.onChange(update.state.doc.toString());
           }),
-          keymap.of([{ key: "Mod-Enter", run: () => { actions.current.onRun(); return true; } }]),
+          keymap.of([
+            { key: "Mod-Enter", run: () => { actions.current.onRun(); return true; } },
+            { key: "Mod-s", run: () => { actions.current.onSave?.(); return Boolean(actions.current.onSave); } },
+          ]),
         ],
       }),
     });
     instance.current = view;
+    if (autoFocus) view.focus();
     return () => { instance.current = null; view.destroy(); };
-  }, [filename]);
+  }, [filename, autoFocus]);
 
   useEffect(() => {
     instance.current?.dispatch({ effects: readonly.reconfigure(EditorState.readOnly.of(busy)) });
   }, [busy]);
-
-  useEffect(() => {
-    const view = instance.current;
-    if (!view || !focusName) return;
-    const name = focusName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const source = view.state.doc.toString();
-    const target = new RegExp(`^.*\\b${name}\\s*[<(=:]`, "m").exec(source);
-    if (!target) return;
-    const from = view.state.doc.lineAt(target.index).from;
-    view.dispatch({ selection: EditorSelection.cursor(from) });
-    const frame = requestAnimationFrame(() => {
-      view.scrollDOM.scrollTop = Math.max(0, view.lineBlockAt(from).top - 36);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [focusName]);
 
   return <div className="forge-code-pad" ref={host} />;
 }
