@@ -1,6 +1,6 @@
 # ADR 0002 — Java + Spring como backend principal
 
-- Status: aceita, complementada pelo [ADR 0003](0003-competency-levels-and-gcp.md)
+- Status: substituída pela [ADR 0007](0007-ai-engineer-ts-python.md)
 - Data: 2026-11-13
 - Substitui: [ADR 0001](0001-polyglot-track-selection-state.md)
 

@@ -1,6 +1,6 @@
 <div align="center">
 
-> Formação atual: [60 módulos](docs/curriculum/formation-map.md), [540 dias](docs/curriculum/study-sessions.md) e [auditoria dos exercícios](docs/curriculum/module-audit.md). Núcleo: 498 sessões / 1.067 h; aprofundamento: 42 / 90 h; inglês: 20 min/dia. Novos laboratórios são planejados; unidades existentes e progresso foram preservados.
+> **Trilha AI Engineer** ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)): TS no produto, Python na IA, trilhas paralelas que se encaixam em checkpoints e estações, 10 h/semana + DSA diário + inglês. Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e o próximo passo em [`PROGRESS.md`](PROGRESS.md). O [roteiro de 540 dias](docs/curriculum/study-sessions.md) é legado.
 
 
 # Backend Engineering Forge
@@ -51,7 +51,7 @@ unidades, testes, dicas e revisões.
 | <img src="docs/assets/icons/flask-conical.svg" width="20" alt=""> | **Exercícios com testes** | Cada unidade tem aula em Markdown, código para implementar e testes que validam (`node --test` para JS/TS, JUnit 5 via Maven para Java). |
 | <img src="docs/assets/icons/terminal.svg" width="20" alt=""> | **Ferramentas locais** | CLI e painel web que registram sessões, rodam testes, liberam dicas, marcam progresso e agendam revisões. |
 
-O [plano profissional](docs/curriculum/professional-year.md) tem 540 dias de estudo,
+O [plano profissional](docs/curriculum/professional-year.md) (legado, pré-ADR 0007) tinha 540 dias de estudo,
 1.157 horas técnicas e 20 minutos diários de inglês à parte. Java/Spring é o
 backend principal, TypeScript/NestJS a segunda stack e Python apoia automação.
 O ciclo avançado segue aberto e sem prazo fixo.
@@ -254,7 +254,7 @@ Unidades concluídas: 9/54
 
 ## Roadmap
 
-Abra **Roteiro** no painel para navegar pelos [540 dias de estudo](docs/curriculum/study-sessions.md).
+Abra **Roteiro** no painel para navegar pelos [540 dias de estudo (legado)](docs/curriculum/study-sessions.md). O eixo atual é a trilha.
 O TicketAtlas usa TypeScript, Express, NestJS e React. O LedgerFlow usa
 Java/Spring. Cada dia tem 20 minutos de inglês por voz e um prompt para copiar.
 MuleSoft/Salesforce é uma extensão opcional do TicketAtlas.
@@ -266,7 +266,7 @@ TicketAtlas (TypeScript) ou no LedgerFlow (Java/Spring AI), sem projeto novo.
 
 Os [cinco níveis de competência](docs/curriculum/competency-levels.md) agrupam
 as fases por evidência. O [catálogo de projetos](projects/README.md) organiza
-as entregas de Java, NestJS, React e GCP. Tabela fase a fase em
+as entregas: TicketAtlas (Estações 1 e 2) e App de treino (Estação 3); Java e LedgerFlow são opcionais. Tabela fase a fase em
 [`ROADMAP.md`](ROADMAP.md); índice completo em
 [`BACKEND_ENGINEERING_FORGE.md`](BACKEND_ENGINEERING_FORGE.md).
 
@@ -331,7 +331,7 @@ Mapa detalhado em [`docs/REPOSITORY_MAP.md`](docs/REPOSITORY_MAP.md).
 - [`PROGRESS.md`](PROGRESS.md) — estado narrativo e de mentoria.
 - [`ROADMAP.md`](ROADMAP.md) — fases completas da formação.
 - [`docs/curriculum/ai-engineering.md`](docs/curriculum/ai-engineering.md) — ementa de engenharia de IA.
-- [`docs/adr/`](docs/adr/README.md) — decisões de arquitetura (Java-first, níveis e GCP).
+- [`docs/adr/`](docs/adr/README.md) — decisões de arquitetura (trilha AI Engineer na ADR 0007; Java-first e GCP são históricos).
 - [`STUDY_LOG.md`](STUDY_LOG.md) — diário de sessões de estudo.
 - [`SKILLS_MATRIX.md`](SKILLS_MATRIX.md) — estado de cada competência.
 - [`LEARNING_CONTRACT.md`](LEARNING_CONTRACT.md) — regras do método e da mentoria.

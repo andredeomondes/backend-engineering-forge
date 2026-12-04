@@ -1,28 +1,23 @@
 # Progress
 
-Cronologia Java-first desde 2026-11-13 (ADR 0002). Nada foi apagado: IDs de
-unidades e progresso no painel continuam os mesmos; mudou a ordem e a fase
-de cada trilha. Tabela de equivalência em `ROADMAP.md`.
-
-Ritmos de referência de 6, 10 e 15 h/semana e critérios por evidência em
-[níveis de competência](docs/curriculum/competency-levels.md). O LedgerFlow
-continua como projeto central Java a partir da Fase 4.
+Trilha AI Engineer desde 2026-12-04 ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)).
+Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e esta seção
+"Próxima sessão". IDs e progresso no painel foram preservados. O histórico
+por fase continua abaixo.
 
 ## Próxima sessão
 
-O SQLite registra `js-01` a `js-09` e `sql-01` como concluídas. A suíte de
-`js-09` passou 19/19 em 2026-11-16. `sql-01` está concluída no painel e a
-última suíte registrada falhou. Confira essa falha antes de avançar para
-`sql-02`, `ts-01` e `js-12`, uma unidade por vez. No ForgeOS, a Semana 3
-reúne essas práticas em torno do primeiro modelo do TicketAtlas.
+**Semana 1 (a partir de 07/12/2026) — nível `lv1`, Fundamentos com propósito.**
 
-## Ponte para o navegador
+1. Consertar a suíte do `sql-01` (concluída no painel, mas a última execução
+   registrada falhou).
+2. Git no fluxo profissional: branch, commit pequeno e PR.
+3. Começar o checkpoint Interface: HTML, CSS, DOM e eventos
+   ([dias 43–56](docs/curriculum/browser-foundations.md)) → página de chat
+   estática chamando uma API pública.
 
-HTML, CSS, DOM e eventos ainda não estudados. Comece pela aula de HTML
-do [Dia 43](docs/curriculum/browser-foundations.md), alternando com sql-01.
-Aulas dos dias 43–45 preparadas; dias 46–56 catalogados. Jogo, formulário
-e consumo de API são construídos antes de React (dia 62). Projetos guiados
-nos fins de semana são apoio opcional com uma variação feita sozinho.
+Paralelo: DSA 2 exercícios/dia no terminal de algoritmos e inglês 20 min/dia.
+Plano detalhado das semanas 1–4: [próximas semanas](docs/curriculum/proximas-semanas.md).
 
 ## Fase 0 — Ambiente profissional e fundamentos da Web
 

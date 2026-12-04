@@ -1,6 +1,20 @@
 # Roadmap
 
-> Formação atual: [60 módulos](docs/curriculum/formation-map.md), [540 dias](docs/curriculum/study-sessions.md) e [auditoria dos exercícios](docs/curriculum/module-audit.md). Núcleo: 498 sessões / 1.067 h; aprofundamento: 42 / 90 h; inglês: 20 min/dia. Novos laboratórios são planejados; unidades existentes e progresso foram preservados.
+> **Trilha AI Engineer** ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)): TS no produto, Python na IA, trilhas paralelas que se encaixam em checkpoints e estações, 10 h/semana + DSA diário + inglês. Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e o próximo passo em [`PROGRESS.md`](PROGRESS.md). O [roteiro de 540 dias](docs/curriculum/study-sessions.md) é legado.
+
+## Sequência da trilha AI Engineer
+
+| Nível | Conteúdo | Ritmo de referência (10 h/semana) |
+|---|---|---|
+| `lv1` Fundamentos com propósito | Ambiente, interface (HTML/DOM), JS que falta, SQL, TS, IA A0–A1 (CLI com Claude API), Node/HTTP (CRUD) | semanas 1–9 |
+| `lv2` Estação 1 · TicketAtlas (TS) | Auth, Redis, índices e transações, React, Docker, LLM integrado | semanas 10–14 |
+| `lv3` Python para IA | Python, pytest, Pydantic, FastAPI, SQLAlchemy | semanas 15–17 |
+| `lv4` Estação 2 · Cérebro de IA (Python) | Ingestão, RAG/pgvector, LangGraph, guardrails, Langfuse, evals no CI, AWS | semanas 18–25 |
+| `lv5` Estação 3 · App de treino | MCP, Mem0 + Redis, agentes longos, AI Gateway, Terraform, multi-tenant, LGPD | semanas 26–38 |
+| `lv6` Horizonte 2 | Rumo a Senior, sem prazo | — |
+| `lv7` Opcionais | Java, Spring, C, Salesforce, Go, .NET | — |
+
+Paralelo, fora das 10 h: DSA (2 exercícios/dia, Python, no terminal de algoritmos) e inglês (20 min/dia).
 
 
 Índice completo: `BACKEND_ENGINEERING_FORGE.md`. Currículo modular em
@@ -27,7 +41,7 @@ detalha a progressão por dependências e evidências, incluindo HTTP sem framew
 C e DevOps. Os laboratórios têm briefs e carga por sessão no roteiro; aulas e exercícios
 serão preparados conforme avanço. Os IDs existentes permanecem.
 
-Siga o [roteiro de 540 dias](docs/curriculum/study-sessions.md), começando pelo primeiro dia pendente e alternando JS, TS, Node e SQL. O roteiro distribui todas as unidades de JS, TS e SQL. O primeiro fluxo é TicketAtlas
+Histórico (pré-ADR 0007): siga o [roteiro de 540 dias](docs/curriculum/study-sessions.md), começando pelo primeiro dia pendente e alternando JS, TS, Node e SQL. O roteiro distribui todas as unidades de JS, TS e SQL. O primeiro fluxo é TicketAtlas
 (TypeScript, Express, PostgreSQL e React). Em seguida, Java Core entra em
 paralelo à evolução em NestJS e leva ao LedgerFlow com Spring Boot.
 O [plano profissional](docs/curriculum/professional-year.md) é organizado por dependências e marcos
@@ -64,7 +78,7 @@ TicketAtlas (26) antes de Java e qualidade do fluxo web (27) depois.
 | 7    | Redis, RabbitMQ e Kafka                     | ⚪ disponível · LedgerFlow M3         |
 | 8    | Engenharia de IA aplicada (TypeScript e Java) | Planejado · TicketAtlas e laboratório Spring AI · ementa completa em `docs/curriculum/ai-engineering.md` |
 | 9    | Node.js e fundamentos HTTP | ⚪ disponível · 7 unidades Node prontas |
-| 10   | GCP, CI/CD e observabilidade                | ⚪ disponível · LedgerFlow M6         |
+| 10   | AWS, CI/CD e observabilidade                | ⚪ disponível · LedgerFlow M6         |
 | 11   | Arquitetura, portfólio e entrevistas        | ⚪ disponível · LedgerFlow M7         |
 | 12   | Estruturas de dados e algoritmos (paralelo) | 🟡 sessão 01 entregue, aguardando tentativa |
 

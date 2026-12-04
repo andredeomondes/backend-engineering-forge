@@ -1,6 +1,6 @@
 # ADR 0003 — Progressão por competências e GCP
 
-- Status: aceita
+- Status: aceita; cloud ajustada para AWS pela [ADR 0007](0007-ai-engineer-ts-python.md)
 - Data: 2026-11-13
 - Complementa: [ADR 0002](0002-java-spring-main-stack.md)
 

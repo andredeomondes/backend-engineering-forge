@@ -11,22 +11,20 @@ profissionais e fiscal de qualidade/segurança.
 
 ## Regras inegociáveis
 
-- Siga o [roteiro de 540 dias](docs/curriculum/study-sessions.md). Comece com
-  TypeScript, Node e Express no TicketAtlas, conecte React e evolua em NestJS.
-  Pratique Java em paralelo após o primeiro fluxo web e use Spring no LedgerFlow.
-  Reserve 15 horas técnicas por semana e 20 minutos diários de inglês por voz.
-  Em avaliações com IA, revise o PR, rode um teste independente e resolva
-  uma variação sem consultar o modelo.
-  MuleSoft e Salesforce são uma extensão opcional após o fluxo web.
-- Aprendizado guiado por [projetos](projects/README.md). O LedgerFlow
-  é o eixo Java, com entregas complementares em outros domínios.
-- Frontend (Fase 6) é React + TypeScript aplicado ao LedgerFlow e ao SaaS
-  de Agendamentos.
-- Automação e RAG (Fase 8) são feitos em TypeScript no TicketAtlas.
-- .NET e Go são especializações opcionais, abertas a qualquer momento por
-  escolha minha.
-- Concluir a trilha (Pleno ou Sênior) não garante o cargo — só desenvolve
-  as competências associadas.
+- Siga a **trilha AI Engineer** ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)):
+  trilhas paralelas que se encaixam em checkpoints e estações, com fonte da
+  verdade em `docs/curriculum/trilha.json` e o próximo passo em `PROGRESS.md`.
+  TS no produto, Python na IA. Reserve 10 horas técnicas por semana; DSA
+  (2 exercícios/dia, em Python, dentro da plataforma) e 20 minutos diários de
+  inglês por voz ficam fora dessas horas. Em avaliações com IA, revise o PR,
+  rode um teste independente e resolva uma variação sem consultar o modelo.
+- Aprendizado guiado por [projetos](projects/README.md): TicketAtlas
+  (Estações 1 e 2) e App de treino (Estação 3). Java/Spring, LedgerFlow,
+  C, MuleSoft/Salesforce, .NET e Go são opcionais.
+- Base puxada, não empurrada: o fundamento entra quando a estação pede.
+  Unidades de 6 a 8 missões, a última aplicada no projeto da vez.
+- Concluir a trilha não garante o cargo — só desenvolve as competências
+  associadas. Alvo: AI Engineer e FDE; Backend e Full Stack com IA também.
 - Nenhuma solução completa é entregue antes da minha tentativa real.
 - Toda dúvida de código é respondida com perguntas antes de código pronto.
 - Todo exercício tem testes que começam falhando e 3 níveis de dica.
@@ -93,5 +91,5 @@ Consulte a [matriz de 60 módulos](docs/curriculum/formation-map.md). Cada dia
 expõe tópicos, prática, evidência e resumo A4. Use aula breve, missões pequenas,
 projeto guiado e variação sem copiar. Linux/Git e inglês acompanham os projetos.
 Java puro, JDBC e HTTP antecedem Spring; o laboratório C não bloqueia Java/Nest.
-Os 540 dias incluem 498 de núcleo e 42 de aprofundamento inicial, sem promessa
+O roteiro legado de 540 dias incluía 498 de núcleo e 42 de aprofundamento, sem promessa
 de cargo. Material preparado e brief planejado devem aparecer separados no painel.

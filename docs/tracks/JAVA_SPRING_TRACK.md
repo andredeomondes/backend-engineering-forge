@@ -3,7 +3,7 @@
 > Referência de conteúdo/histórico. A ordem vigente e o escopo consolidado estão na [matriz completa](../curriculum/formation-map.md) e no roteiro de 540 sessões. Números antigos, prazos e gates obrigatórios neste texto não substituem as regras atuais de progressão aberta.
 
 
-Estado: **trilha principal** (ADR 0002). Não é mais opcional nem depende da Fase 9.
+Estado: **opcional** desde a [ADR 0007](../adr/0007-ai-engineer-ts-python.md) (nível `lv7`). Foi trilha principal pela ADR 0002.
 
 Mapa dos módulos na cronologia atual:
 
