@@ -1,6 +1,5 @@
 import { FitAddon } from "@xterm/addon-fit";
 import { Terminal as Xterm } from "@xterm/xterm";
-import { ChevronDown, ChevronUp, Terminal } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import "@xterm/xterm/css/xterm.css";
 
@@ -15,39 +14,38 @@ type Props = {
   location: string;
   onNavigate: (command: ForgeCommand) => string | void | Promise<string | void>;
   onComplete: (input: string) => Promise<string[]>;
+  onPage: (direction: -1 | 1) => void;
 };
 
 const suggestions = ["help", "man", "map", "ls", "pwd", "clear", "history", "tabs", "tab", "exit", "cd", "cat", "dia", "ide", "edit", "write", "test", "check", "uncheck", "reflect", "start", "focus", ...routes];
 
-export function CommandBar({ location, onNavigate, onComplete }: Props) {
+export function CommandBar({ location, onNavigate, onComplete, onPage }: Props) {
   const host = useRef<HTMLDivElement>(null);
-  const terminal = useRef<Xterm | null>(null);
   const renderPrompt = useRef<() => void>(() => {});
-  const actions = useRef({ location, onNavigate, onComplete });
+  const actions = useRef({ location, onNavigate, onComplete, onPage });
   const [expanded, setExpanded] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const [directoryMenu, setDirectoryMenu] = useState<DirectoryMenu>();
 
   useEffect(() => {
     const moved = actions.current.location !== location;
-    actions.current = { location, onNavigate, onComplete };
+    actions.current = { location, onNavigate, onComplete, onPage };
     if (moved) renderPrompt.current();
-  }, [location, onNavigate, onComplete]);
+  }, [location, onNavigate, onComplete, onPage]);
 
   useEffect(() => {
     if (!host.current) return;
     const root = host.current;
     const term = new Xterm({
-      cursorBlink: false, cursorStyle: "block", scrollback: 1200,
+      cursorBlink: false, cursorStyle: "block", cursorInactiveStyle: "outline", scrollback: 1200,
       screenReaderMode: true, fontFamily: "Consolas, monospace",
       fontSize: 13, lineHeight: 1.18, rows: 3,
-      theme: { background: "#101010", foreground: "#f2f2f2", cursor: "#fff", cursorAccent: "#101010", selectionBackground: "#555" },
+      theme: { background: "#090909", foreground: "#e7e7e7", cursor: "#e7e7e7", cursorAccent: "#090909", selectionBackground: "#484848" },
     });
     const addon = new FitAddon();
     term.loadAddon(addon);
     term.open(root);
     term.textarea?.setAttribute("aria-label", "Comando do Forge");
-    terminal.current = term;
     addon.fit();
 
     let line = "";
@@ -145,14 +143,14 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
       try {
         if (command.kind === "pwd") print(actions.current.location);
         else if (command.kind === "history") { setExpanded(true); print(history.slice(-10).map((item, index) => `${Math.max(1, history.length - 9) + index}  ${item}`).join("\n")); }
-        else if (command.kind === "clear") { term.clear(); term.write("\u001b[2J\u001b[H"); setAnnouncement(""); }
+        else if (command.kind === "clear") { term.clear(); term.write("\u001b[2J\u001b[H"); setAnnouncement(""); setExpanded(false); }
         else if (command.kind === "error") print(command.message);
         else {
           const result = await actions.current.onNavigate(command);
           if (result) {
             if (result.includes("\n") || command.kind === "list" || command.kind === "tabs") setExpanded(true);
             print(result);
-          } else if (command.kind === "cd" || command.kind === "tab" || command.kind === "edit") {
+          } else if (command.kind === "cd" || command.kind === "tab" || command.kind === "close" || command.kind === "edit") {
             setExpanded(false);
           }
         }
@@ -189,7 +187,7 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
         if (cursor > 0) { line = line.slice(0, cursor - 1) + line.slice(cursor); cursor -= 1; }
       } else if (data === "\u0003") { term.write("^C\r\n"); line = ""; cursor = 0; submitWhenReady = false; }
       else if (data === "\u0015") { line = line.slice(cursor); cursor = 0; }
-      else if (data === "\u000c") { term.clear(); term.write("\u001b[2J\u001b[H"); }
+      else if (data === "\u000c") { term.clear(); term.write("\u001b[2J\u001b[H"); setExpanded(false); }
       else if (!data.startsWith("\u001b")) {
         const insert = data.replace(/[\r\n]+/g, " ").replace(/[^\p{L}\p{N} ._,:;!?~/'"@&$()+=-]/gu, "").slice(0, 240 - line.length);
         line = line.slice(0, cursor) + insert + line.slice(cursor);
@@ -200,6 +198,11 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
 
     term.attachCustomKeyEventHandler((event) => {
       if (event.type !== "keydown") return true;
+      if (!event.shiftKey && (event.key === "PageUp" || event.key === "PageDown")) {
+        event.preventDefault();
+        actions.current.onPage(event.key === "PageUp" ? -1 : 1);
+        return false;
+      }
       if (menu) {
         const { choices, selected } = menu;
         if (event.key === "Escape" || (!choices.length && event.key === "Enter")) {
@@ -249,7 +252,7 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
         redraw();
       }
     }).catch(() => {});
-    term.writeln("Digite cd e pressione Tab.");
+    term.writeln("help · map · cd + Tab");
     redraw();
     term.focus();
 
@@ -259,15 +262,9 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
       window.removeEventListener("keydown", focusShortcut);
       input.dispose();
       term.dispose();
-      terminal.current = null;
       renderPrompt.current = () => {};
     };
   }, []);
-
-  function toggle() {
-    setExpanded((value) => !value);
-    terminal.current?.focus();
-  }
 
   const selected = directoryMenu?.selected ?? 0;
   const count = directoryMenu?.choices.length ?? 0;
@@ -297,15 +294,6 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
           ) : <p className="forge-directory-empty">Nenhuma pasta correspondente.</p>}
         </div>
       ) : null}
-      <div className="forge-command-title">
-        <span><Terminal size={14} aria-hidden="true" /> forge@local</span>
-        <div>
-          <kbd>Ctrl K</kbd>
-          <button type="button" onClick={toggle} aria-expanded={expanded} aria-controls="forge-shell" aria-label={expanded ? "Recolher terminal" : "Expandir terminal"}>
-            {expanded ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-          </button>
-        </div>
-      </div>
       <div id="forge-shell" className="forge-command-emulator" ref={host} />
       <p className="sr-only" aria-live="polite">{announcement}</p>
     </div>

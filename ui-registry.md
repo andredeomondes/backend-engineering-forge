@@ -254,10 +254,9 @@ Arquivos: `App.tsx`, `components/CommandBar.tsx` e
 `styles/terminal-shell.css` em `tools/forge-web/src`.
 Atualizado em 2026-12-04.
 
-Use preto, branco e cinza, fonte monoespaçada e bordas finas. As abas
-identificam caminhos abertos. O terminal de comandos é um dock fixo,
-centralizado no rodapé, com ajuda e histórico no próprio xterm.js. A saída
-da aplicação usa blocos de texto e cabeçalhos ASCII. O editor usa o nome
-da missão como arquivo virtual e exibe uma única declaração por vez.
-O prompt usa JetBrains Mono e destaca o caminho em azul e a seta em verde.
-O menu de pastas fica acima do dock e usa Ink Web com seleção em verde.
+Use uma janela central de fundo preto com moldura fina. A saída, o editor e
+o prompt xterm.js compartilham a mesma janela. A abertura tem um logotipo
+ASCII. As demais telas começam com um título curto na própria saída.
+Use JetBrains Mono, ciano para caminhos e verde para o prompt e confirmações.
+O menu de pastas em Ink Web abre junto ao prompt. As abas são acessíveis
+pelos comandos `tabs` e `tab`. O editor mostra somente a declaração da missão.

@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 
 import { api } from "./api";
-import { AsciiTitle } from "./components/AsciiTitle";
 import { CommandBar } from "./components/CommandBar";
 import { projects } from "./components/ProjectsView";
 import { activeWeekKey, directoryAt, formation, listDirectory, milestoneStorageKey, projectSlug, readLocal, sessionChecksKey, sessionSteps, studyDomains, validateDirectory, weekStorageKey } from "./lib/forge-directories";
@@ -53,7 +52,7 @@ function commandManual(command: string) {
 
 export function App() {
   const [workspace, setWorkspace] = useState(initialTabs);
-  const tabStrip = useRef<HTMLDivElement>(null);
+  const output = useRef<HTMLDivElement>(null);
   const path = workspace.tabs.find((tab) => tab.id === workspace.active)!.path;
   const route = directoryAt(path);
   const [data, setData] = useState<DashboardData>();
@@ -84,15 +83,7 @@ export function App() {
   }, [path]);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-    const strip = tabStrip.current;
-    const tab = strip?.querySelector<HTMLElement>('[aria-current="page"]');
-    if (strip && tab) {
-      const bounds = strip.getBoundingClientRect();
-      const active = tab.getBoundingClientRect();
-      if (active.left < bounds.left) strip.scrollLeft += active.left - bounds.left;
-      if (active.right > bounds.right) strip.scrollLeft += active.right - bounds.right;
-    }
+    output.current?.scrollTo(0, 0);
   }, [path]);
 
   async function openEditor() {
@@ -203,6 +194,7 @@ export function App() {
       `ForgeOS   ${Object.keys(commandHelp).join("  ")}`, "",
       "cd + Tab abre as pastas. Setas escolhem. Enter abre.",
       "Ctrl+K foca o prompt. Ctrl+L limpa o terminal.",
+      "Page Up / Page Down percorrem a saída da tela.",
       "help <comando> mostra exemplos. map mostra as telas.",
     ].join("\n");
     const manual = commandManual(requested.toLowerCase());
@@ -443,21 +435,26 @@ export function App() {
     : [screenMap[route.section][1], screenProblem ?? ""];
 
   return (
-    <div className="forge-os">
-      <header className="os-top">
-        <div className="os-status"><strong>forgeOS</strong><span>tty1 · workspace local</span></div>
-        <div className="os-tabs" ref={tabStrip} aria-label="Abas abertas">
-          {workspace.tabs.map((tab, index) => (
-            <span key={tab.id} aria-current={tab.id === workspace.active ? "page" : undefined}>
-              [{index + 1}] {tab.path}
-            </span>
-          ))}
-        </div>
-      </header>
-      <main className="os-desktop">
-        <section className="os-window" aria-label={`Tela ${path}`}>
-          <AsciiTitle title={title} path={path} />
-          <pre className="os-screen">{body.join("\n")}</pre>
+    <main className="forge-os">
+      <section className="os-window" aria-label={`Tela ${path}`}>
+        <header className="os-window-caption"><span aria-hidden="true">[&gt;_]</span> forgeOS</header>
+        <div className="os-output" ref={output}>
+          {path === "/" ? (
+            <pre className="os-wordmark" aria-hidden="true">{[
+              "FFFF  OOO  RRR   GGG  EEEE",
+              "F    O   O R  R G     E",
+              "FFF  O   O RRR  G GG  EEE",
+              "F    O   O R R  G  G  E",
+              "F     OOO  R  R  GGG  EEEE",
+            ].join("\n")}</pre>
+          ) : null}
+          <h1 className="os-output-title">{title}</h1>
+          <pre className="os-screen">{body.map((line, index) => {
+            const text = line.trimStart();
+            const style = text.startsWith("$ ") ? "os-command-line" : text.startsWith(">>") ? "os-section-line" :
+              text.startsWith("[x]") ? "os-done-line" : undefined;
+            return <span className={style} key={index}>{line}{index < body.length - 1 ? "\n" : ""}</span>;
+          })}</pre>
           {activeEditor ? (
             <section className="os-editor" aria-label="Editor de código">
               <header><strong>{activeEditor.filename}</strong><span>^S salvar · ^Enter rodar · ^K terminal</span></header>
@@ -468,10 +465,13 @@ export function App() {
             </section>
           ) : null}
           {message?.path === path ? <pre className="os-result" role="region" aria-label="Resultado da execução">{message.text}</pre> : null}
-          <footer className="os-screen-commands"><code>help</code> ajuda desta tela <code>map</code> mapa de telas</footer>
-        </section>
-      </main>
-      <div className="os-dock"><CommandBar location={path} onNavigate={navigate} onComplete={complete} /></div>
-    </div>
+        </div>
+        <CommandBar location={path} onNavigate={navigate} onComplete={complete}
+          onPage={(direction) => {
+            const viewport = output.current;
+            if (viewport) viewport.scrollBy(0, direction * viewport.clientHeight * 0.85);
+          }} />
+      </section>
+    </main>
   );
 }

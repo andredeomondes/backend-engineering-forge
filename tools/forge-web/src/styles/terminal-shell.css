@@ -1,115 +1,148 @@
 :root {
   color-scheme: dark;
   --font-read: "JetBrains Mono Variable", Consolas, "Cascadia Mono", monospace;
+  --terminal: #090909;
+  --foreground: #dedede;
+  --muted: #999;
+  --green: #a7dfa0;
+  --cyan: #91d2df;
   font-family: var(--font-read);
   font-variant-ligatures: none;
-  color: #eeeeee;
-  background: #101010;
+  color: var(--foreground);
+  background: #030303;
 }
+
 * { box-sizing: border-box; }
 body { margin: 0; }
-button { font: inherit; cursor: pointer; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
-.forge-os { min-height: 100vh; background-image: repeating-linear-gradient(0deg, #121212 0 1px, #101010 1px 4px); }
-.os-top {
-  position: sticky; top: 0; z-index: 5; padding: 0 clamp(12px, 4vw, 52px);
-  background: #151515; border-bottom: 1px solid #3d3d3d;
-}
-.os-status {
-  min-height: 35px; display: flex; justify-content: space-between; align-items: center;
-  gap: 10px; color: #b9b9b9; font-size: 11px; letter-spacing: .025em;
-}
-.os-status strong { color: #ffffff; font-size: 13px; }
-.os-tabs {
-  display: flex; gap: 3px; overflow-x: auto; scrollbar-width: none; padding-top: 3px;
-}
-.os-tabs span {
-  flex: none; display: block; padding: 7px 10px; min-height: 33px;
-  font-size: 12px; white-space: nowrap; color: #b0b0b0;
-  background: #1c1c1c; border: 1px solid #363636; border-bottom: none;
-}
-.os-tabs span[aria-current="page"] {
-  background: #e9e9e9; color: #121212; border-color: #e9e9e9; font-weight: 700;
+.forge-os {
+  --window-gap: clamp(12px, 5vh, 52px);
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--window-gap) clamp(12px, 5vw, 60px);
 }
 
-.os-desktop { width: min(1050px, calc(100% - clamp(20px, 7vw, 92px))); margin: 0 auto; padding: clamp(16px, 5vh, 56px) 0 310px; min-width: 0; }
-.os-window { border: 1px solid #555; min-width: 0; background: #131313; }
-.os-editor header {
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-  gap: 4px 12px; padding: 8px 14px; border-bottom: 1px solid #434343;
-  background: #202020; color: #bfbfbf; font-size: 12px; overflow-wrap: anywhere;
+.os-window {
+  --text-inset: clamp(12px, 2.5vw, 24px);
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 1000px);
+  height: min(820px, calc(100dvh - 2 * var(--window-gap)));
+  min-height: 0;
+  min-width: 0;
+  border: 1px solid #282828;
+  border-radius: 10px;
+  background: var(--terminal);
+  overflow: hidden;
 }
-.os-editor header strong { color: #f4f4f4; font: inherit; font-weight: 700; }
-.os-ascii-title {
-  display: flex; align-items: center; gap: clamp(10px, 3vw, 20px);
-  padding: clamp(12px, 3vw, 24px); background: #191919; border-bottom: 1px solid #464646;
-}
-.os-ascii-title > div { min-width: 0; }
-.os-ascii-title pre { flex: none; margin: 0; font: 12px/1 var(--font-read); color: #a7dfa0; }
-.os-ascii-title p { margin: 0 0 4px; color: #9dcadd; font: 12px/1.4 var(--font-read); overflow-wrap: anywhere; }
-.os-ascii-title h1 { margin: 0; color: #f4f4f4; font-size: clamp(15px, 3vw, 22px); line-height: 1.35; overflow-wrap: anywhere; }
-.os-ascii-title h1 span { color: #a7dfa0; }
-.os-screen-commands {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
-  border-top: 1px solid #343434; padding: 7px 12px; font-size: 11px; color: #b9b9b9;
-}
-.os-screen-commands code { color: #b8e7b4; font-family: inherit; }
-.os-screen-commands code:not(:first-child) { margin-left: 8px; }
-.os-screen, .os-result {
-  margin: 0; padding: clamp(12px, 3vw, 28px); overflow-wrap: anywhere; white-space: pre-wrap;
-  color: #ededed; font: 13px/1.65 var(--font-read); tab-size: 4;
-}
-.os-screen::selection, .os-result::selection { color: #141414; background: #f1f1f1; }
-.os-result { border-top: 1px dashed #555; background: #0d0d0d; }
-.os-editor { border-top: 1px solid #555; }
-.os-editor .forge-code-pad, .os-editor .cm-editor { min-width: 0; }
-.os-editor .cm-editor { height: clamp(200px, 40vh, 440px); font-size: 14px; }
-.os-editor .cm-scroller { font-family: var(--font-read); scrollbar-width: thin; scrollbar-color: #797979 #171717; }
 
-.os-dock {
-  position: fixed; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom));
-  width: min(760px, calc(100% - 24px)); z-index: 8;
-  border: 1px solid #626262; background: #101010; box-shadow: 0 14px 50px #0009;
-}
-.forge-command-title, .forge-command-title > :is(span, div) { display: flex; align-items: center; gap: 8px; }
-.forge-command-title {
-  justify-content: space-between; min-height: 29px; padding: 1px 8px;
-  background: #242424; color: #e2e2e2; border-bottom: 1px solid #494949;
+.os-window-caption {
+  flex: none;
+  padding: 10px var(--text-inset);
+  background: #101010;
+  border-bottom: 1px solid #1d1d1d;
+  color: #aaa;
   font-size: 11px;
+  font-weight: 650;
+  text-align: center;
 }
-.forge-command-title kbd { color: #bcbcbc; white-space: nowrap; }
-.forge-command-title button { display: grid; place-items: center; padding: 3px 5px; border: 0; background: transparent; color: #ededed; }
-.forge-command-title button:hover { background: #424242; }
-.forge-command-title button:focus-visible { outline: 1px solid #eee; }
-.forge-command-emulator { height: 59px; padding: 3px 8px; cursor: text; overflow: hidden; }
-.forge-command.is-expanded .forge-command-emulator { height: clamp(156px, 32vh, 240px); }
-.os-dock:focus-within { outline: 1px solid #e2e2e2; outline-offset: 1px; }
-.forge-command .xterm-viewport { scrollbar-width: thin; scrollbar-color: #666 #101010; }
-.forge-command .xterm-scrollable-element > .scrollbar.horizontal { display: none; }
+.os-window-caption span { color: var(--green); }
+
+.os-output {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #414141 var(--terminal);
+  scrollbar-width: thin;
+  padding: 14px var(--text-inset) 12px;
+}
+
+.os-wordmark {
+  margin: 0 0 16px;
+  color: var(--cyan);
+  font: 700 12px/1.05 var(--font-read);
+}
+.os-output-title {
+  margin: 0 0 9px;
+  color: #eee;
+  font: 700 14px/1.35 var(--font-read);
+  overflow-wrap: anywhere;
+}
+.os-output-title::before { content: "# "; color: var(--green); }
+.os-screen, .os-result {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font: 13px/1.42 var(--font-read);
+  tab-size: 4;
+}
+.os-screen .os-command-line { color: var(--cyan); }
+.os-screen .os-section-line { color: #eee; font-weight: 650; }
+.os-screen .os-done-line { color: var(--green); }
+.os-screen::selection, .os-result::selection { color: #141414; background: #f1f1f1; }
+.os-result { margin-top: 14px; border-top: 1px dashed #3b3b3b; padding-top: 10px; }
+
+.os-editor { margin-top: 14px; border: 1px solid #323232; }
+.os-editor header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 5px 8px;
+  background: #181818;
+  color: var(--muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.os-editor header strong { color: var(--cyan); font-weight: 650; }
+.os-editor .forge-code-pad, .os-editor .cm-editor { min-width: 0; }
+.os-editor .cm-editor { height: clamp(160px, 38vh, 410px); }
+.os-editor .cm-scroller { font-family: var(--font-read); scrollbar-width: thin; scrollbar-color: #555 #171717; }
+
+.forge-command { position: relative; flex: none; }
+.forge-command-emulator {
+  height: 52px;
+  padding: 1px var(--text-inset) 8px;
+  background: var(--terminal);
+  cursor: text;
+  overflow: hidden;
+}
+.forge-command.is-expanded .forge-command-emulator { height: clamp(102px, 29dvh, 244px); }
+.forge-command .xterm-viewport { scrollbar-width: none; }
+.forge-command .xterm-scrollable-element > .scrollbar { display: none; }
 .forge-command .xterm { height: 100%; }
 
 .forge-directory-menu {
-  position: absolute; inset-inline: 0; bottom: calc(100% + 5px);
-  border: 1px solid #5d7060; background: #151515; box-shadow: 0 8px 24px #0009;
-  color: #e8e8e8; font-size: 12px;
+  position: absolute;
+  z-index: 1;
+  inset-inline: var(--text-inset);
+  bottom: calc(100% + 2px);
+  border: 1px solid #465447;
+  background: #151515;
+  color: #e8e8e8;
+  font-size: 12px;
 }
 .forge-directory-heading, .forge-directory-keys {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 6px 8px;
-  background: #202520; color: #c6d1c6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 5px 7px;
+  color: #bfc9bf;
 }
 .forge-directory-heading { justify-content: space-between; overflow-wrap: anywhere; }
-.forge-directory-heading strong { color: #b8e7b4; }
-.forge-directory-visual { padding: 3px 3px 0; }
-.forge-directory-visual .forge-directory-ink { background: #151515; }
+.forge-directory-heading strong { color: var(--green); }
+.forge-directory-keys { border-top: 1px solid #303b31; }
+.forge-directory-visual { padding-inline: 3px; }
 .forge-directory-visual pre { margin: 0; font: 13px/1.2 var(--font-read); }
 .forge-directory-empty { margin: 0; padding: 8px; }
 
 @media (max-width: 540px) {
-  .os-status { min-height: 30px; }
-  .os-tabs span { font-size: 11px; min-height: 30px; }
-  .os-desktop { padding-bottom: 255px; }
+  .forge-os { --window-gap: 8px; padding-inline: 8px; }
+  .os-window { border-radius: 6px; }
   .os-screen, .os-result { font-size: 12px; }
-  .os-dock { bottom: max(8px, env(safe-area-inset-bottom)); }
-  .forge-command.is-expanded .forge-command-emulator { height: 170px; }
+  .forge-directory-heading, .forge-directory-keys { font-size: 11px; }
 }
