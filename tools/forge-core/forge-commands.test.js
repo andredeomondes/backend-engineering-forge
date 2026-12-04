@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { parseForgeCommand, pathCompletion, resolveForgePath } from "../forge-web/src/lib/forge-commands.ts";
+import { directoryCompletionInput, parseForgeCommand, pathCompletion, resolveForgePath } from "../forge-web/src/lib/forge-commands.ts";
 import { closeWorkspaceTab, initialTabs, openWorkspaceTab } from "../forge-web/src/lib/workspace-tabs.ts";
 
 test("Linux navigation preserves relative paths and option order", () => {
@@ -22,6 +22,14 @@ test("exercise and progress commands preserve the target", () => {
   assert.deepEqual(parseForgeCommand("check pratica"), { kind: "check", argument: "pratica" });
   assert.deepEqual(parseForgeCommand("uncheck cloud"), { kind: "uncheck", argument: "cloud" });
   assert.deepEqual(parseForgeCommand("man cd"), { kind: "man", argument: "cd" });
+});
+
+test("cd opens folder completion with or without a trailing space", () => {
+  assert.equal(directoryCompletionInput("cd"), "cd ");
+  assert.equal(directoryCompletionInput("CD "), "CD ");
+  assert.equal(directoryCompletionInput("cd ../a"), "cd ../a");
+  assert.equal(directoryCompletionInput("cdc"), undefined);
+  assert.equal(directoryCompletionInput("cat"), undefined);
 });
 
 test("returning to an open path selects its existing tab", () => {

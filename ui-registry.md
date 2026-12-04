@@ -259,3 +259,5 @@ identificam caminhos abertos. O terminal de comandos é um dock fixo,
 centralizado no rodapé, com ajuda e histórico no próprio xterm.js. A saída
 da aplicação usa blocos de texto e cabeçalhos ASCII. O editor usa o nome
 da missão como arquivo virtual e exibe uma única declaração por vez.
+O prompt usa JetBrains Mono e destaca o caminho em azul e a seta em verde.
+O menu de pastas fica acima do dock e usa Ink Web com seleção em verde.

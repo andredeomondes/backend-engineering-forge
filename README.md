@@ -180,7 +180,9 @@ na primeira execução.
 
 O ForgeOS usa o prompt xterm.js na parte inferior da tela. Use **Ctrl+K** para
 focar e `help` para ver os comandos. `ls` lista diretórios, `pwd` mostra o
-caminho e `cd ..` sobe um nível. **Tab** completa comandos e caminhos.
+caminho e `cd ..` sobe um nível. Digite `cd` e pressione **Tab** para abrir
+o menu de pastas. Use **↑/↓** ou **Tab** para escolher, **Enter** para abrir,
+**→** para explorar subpastas e **Esc** para cancelar.
 Use `man cd` para consultar a ajuda, `cd /linux` para abrir as práticas e
 `tabs`, `tab 2` e `exit` para gerenciar as abas.
 Para retomar o roteiro a partir de um dia, abra `cd /roteiro/<dia>` e use

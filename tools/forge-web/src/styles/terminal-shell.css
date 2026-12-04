@@ -1,13 +1,13 @@
 :root {
   color-scheme: dark;
-  --font-read: "JetBrains Mono", Consolas, "Cascadia Mono", monospace;
+  --font-read: "JetBrains Mono Variable", Consolas, "Cascadia Mono", monospace;
   font-family: var(--font-read);
   font-variant-ligatures: none;
   color: #eeeeee;
   background: #101010;
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; }
+body { margin: 0; }
 button { font: inherit; cursor: pointer; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
@@ -73,6 +73,22 @@ button { font: inherit; cursor: pointer; }
 .forge-command .xterm-viewport { scrollbar-width: thin; scrollbar-color: #666 #101010; }
 .forge-command .xterm-scrollable-element > .scrollbar.horizontal { display: none; }
 .forge-command .xterm { height: 100%; }
+
+.forge-directory-menu {
+  position: absolute; inset-inline: 0; bottom: calc(100% + 5px);
+  border: 1px solid #5d7060; background: #151515; box-shadow: 0 8px 24px #0009;
+  color: #e8e8e8; font-size: 12px;
+}
+.forge-directory-heading, .forge-directory-keys {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 6px 8px;
+  background: #202520; color: #c6d1c6;
+}
+.forge-directory-heading { justify-content: space-between; overflow-wrap: anywhere; }
+.forge-directory-heading strong { color: #b8e7b4; }
+.forge-directory-visual { padding: 3px 3px 0; }
+.forge-directory-visual .forge-directory-ink { background: #151515; }
+.forge-directory-visual pre { margin: 0; font: 13px/1.2 var(--font-read); }
+.forge-directory-empty { margin: 0; padding: 8px; }
 
 @media (max-width: 540px) {
   .os-status { min-height: 30px; }

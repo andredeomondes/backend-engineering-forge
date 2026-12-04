@@ -38,6 +38,7 @@ export function App() {
   const path = workspace.tabs.find((tab) => tab.id === workspace.active)!.path;
   const route = directoryAt(path);
   const [data, setData] = useState<DashboardData>();
+  const pendingDashboard = useRef<Promise<DashboardData> | undefined>(undefined);
   const [loaded, setLoaded] = useState<{ path: string; details: Details; error?: string }>();
   const [fatal, setFatal] = useState("");
   const [editor, setEditor] = useState<Editor>();
@@ -49,7 +50,9 @@ export function App() {
 
   useEffect(() => {
     let active = true;
-    api.dashboard().then((result) => { if (active) setData(result); })
+    const request = pendingDashboard.current ?? api.dashboard();
+    pendingDashboard.current = request;
+    request.then((result) => { if (active) setData(result); })
       .catch((error: Error) => { if (active) setFatal(error.message); });
     return () => { active = false; };
   }, []);
@@ -155,15 +158,19 @@ export function App() {
 
   async function complete(input: string) {
     const match = pathCompletion(input, path);
-    if (!data || !match) return [];
+    if (!match) return [];
     const { command, prefix, parent, search } = match;
     const verb = command.trimStart().split(/\s+/)[0].toLowerCase();
     try {
-      const directory = validateDirectory(parent, data.units);
+      const dashboard = data ?? await pendingDashboard.current;
+      if (!dashboard) return [];
+      const directory = validateDirectory(parent, dashboard.units);
       const unit = directory.section === "unidade" && directory.item && !directory.exercise
         ? details?.unit?.id === directory.item ? details.unit : await api.unit(directory.item)
         : undefined;
-      return listDirectory(parent, data, unit)
+      const entries = listDirectory(parent, dashboard, unit);
+      if (verb === "cd" && parent !== "/") entries.push("../");
+      return entries
         .filter((entry) => (verb !== "cd" || entry.endsWith("/")) && entry.toLowerCase().startsWith(search.toLowerCase()))
         .map((entry) => command + prefix + entry);
     } catch {

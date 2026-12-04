@@ -67,3 +67,8 @@ export function pathCompletion(input: string, location: string) {
   const prefix = partial.slice(0, separator);
   return { command, prefix, parent: resolveForgePath(location, prefix || "."), search: partial.slice(separator) };
 }
+
+export function directoryCompletionInput(line: string) {
+  if (/^\s*cd\s/i.test(line)) return line;
+  if (/^\s*cd$/i.test(line)) return line + " ";
+}

@@ -1,10 +1,15 @@
 import { FitAddon } from "@xterm/addon-fit";
 import { Terminal as Xterm } from "@xterm/xterm";
 import { ChevronDown, ChevronUp, Terminal } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import "@xterm/xterm/css/xterm.css";
 
-import { parseForgeCommand, routes, type ForgeCommand } from "../lib/forge-commands";
+import { directoryCompletionInput, parseForgeCommand, pathCompletion, routes, type ForgeCommand } from "../lib/forge-commands";
+
+const DirectoryMenuInk = lazy(async () => ({ default: (await import("./DirectoryMenuInk")).DirectoryMenuInk }));
+const directoryMenuId = "forge-directory-options";
+const visibleDirectories = 5;
+type DirectoryMenu = { parent: string; choices: string[]; selected: number };
 
 type Props = {
   location: string;
@@ -24,7 +29,8 @@ const help = [
   "pwd | clear | history   utilitários da sessão",
   "check | uncheck [item]  registra ou desfaz uma marca",
   "man cd | cd /linux      manual e práticas de terminal",
-  "Tab completa comandos e caminhos. ↑/↓ percorre histórico.",
+  "cd + Tab abre o menu de pastas. ↑/↓ escolhe e Enter abre.",
+  "Tab completa comandos. ↑/↓ percorre histórico fora do menu.",
   "Ctrl+A/E move o cursor. Ctrl+L limpa. Esc libera foco.",
 ];
 
@@ -35,6 +41,7 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
   const actions = useRef({ location, onNavigate, onComplete });
   const [expanded, setExpanded] = useState(false);
   const [announcement, setAnnouncement] = useState("");
+  const [directoryMenu, setDirectoryMenu] = useState<DirectoryMenu>();
 
   useEffect(() => {
     const moved = actions.current.location !== location;
@@ -47,7 +54,7 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
     const root = host.current;
     const term = new Xterm({
       cursorBlink: false, cursorStyle: "block", scrollback: 1200,
-      screenReaderMode: true, fontFamily: '"JetBrains Mono", Consolas, monospace',
+      screenReaderMode: true, fontFamily: "Consolas, monospace",
       fontSize: 13, lineHeight: 1.18, rows: 3,
       theme: { background: "#101010", foreground: "#f2f2f2", cursor: "#fff", cursorAccent: "#101010", selectionBackground: "#555" },
     });
@@ -64,19 +71,22 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
     let busy = false;
     let submitWhenReady = false;
     let disposed = false;
+    let completionRequest = 0;
+    let menu: DirectoryMenu | undefined;
     const history: string[] = [];
-    const prompt = () => `forge@local ${actions.current.location === "/" ? "~" : "~" + actions.current.location} ❯ `;
 
     function redraw() {
       if (busy || disposed) return;
       const available = Math.max(8, term.cols - 1);
-      const path = prompt();
-      const prefix = path.length + 10 > available ? "forge ❯ " : path;
+      const location = actions.current.location;
+      const path = location === "/" ? "~" : "~" + location;
+      const segment = path.length + 13 > available ? "…" + path.slice(-Math.max(4, available - 15)) : path;
+      const prefix = `❯ ${segment} `;
       const capacity = Math.max(1, available - prefix.length);
       const offset = Math.max(0, cursor - capacity + 1);
       const visible = line.slice(offset, offset + capacity);
       const column = prefix.length + cursor - offset + 1;
-      term.write(`\r\u001b[2K\u001b[1m${prefix}\u001b[0m${visible}\u001b[${column}G`);
+      term.write(`\r\u001b[2K\u001b[1;38;2;167;223;160m❯ \u001b[38;2;157;202;221m${segment}\u001b[0m ${visible}\u001b[${column}G`);
     }
     renderPrompt.current = redraw;
 
@@ -87,15 +97,36 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
       }
     }
 
+    function showMenu(next?: DirectoryMenu) {
+      menu = next;
+      setDirectoryMenu(next);
+      if (next?.choices.length) {
+        term.textarea?.setAttribute("aria-controls", directoryMenuId);
+        term.textarea?.setAttribute("aria-activedescendant", `${directoryMenuId}-${next.selected}`);
+      } else {
+        term.textarea?.removeAttribute("aria-controls");
+        term.textarea?.removeAttribute("aria-activedescendant");
+      }
+    }
+
     async function completeLine() {
       if (cursor !== line.length || busy) return;
+      const request = ++completionRequest;
       const original = line;
       const location = actions.current.location;
-      const entries = original.trim().includes(" ") || original.endsWith(" ")
-        ? await actions.current.onComplete(original)
+      const directoryInput = directoryCompletionInput(original);
+      const entries = directoryInput || original.trim().includes(" ") || original.endsWith(" ")
+        ? await actions.current.onComplete(directoryInput ?? original)
         : suggestions.filter((candidate) => candidate.startsWith(original.toLowerCase()));
-      if (disposed || busy || line !== original || cursor !== line.length || actions.current.location !== location) return;
+      if (disposed || busy || request !== completionRequest || line !== original ||
+        cursor !== line.length || actions.current.location !== location) return;
       const matches = [...new Set(entries)];
+      if (directoryInput) {
+        const parent = pathCompletion(directoryInput, location)?.parent ?? location;
+        showMenu({ parent, choices: matches, selected: 0 });
+        setAnnouncement(matches.length ? `${matches.length} pastas. Use as setas para escolher.` : "Nenhuma pasta correspondente.");
+        return;
+      }
       if (!matches.length) return;
       if (matches.length === 1) {
         line = matches[0] + (matches[0].endsWith("/") ? "" : " ");
@@ -115,6 +146,7 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
     }
 
     async function submit() {
+      completionRequest += 1;
       const request = line.trim();
       term.write("\r\n");
       line = "";
@@ -152,6 +184,8 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
     }
 
     const input = term.onData((data) => {
+      completionRequest += 1;
+      if (menu) showMenu();
       if (data === "\r") {
         if (busy) submitWhenReady = true;
         else void submit();
@@ -181,7 +215,32 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
     });
 
     term.attachCustomKeyEventHandler((event) => {
-      if (event.type === "keydown" && event.key === "Tab") {
+      if (event.type !== "keydown") return true;
+      if (menu) {
+        const { choices, selected } = menu;
+        if (event.key === "Escape" || (!choices.length && event.key === "Enter")) {
+          event.preventDefault();
+          showMenu();
+          return false;
+        }
+        if (choices.length && (event.key === "Tab" || event.key === "ArrowUp" || event.key === "ArrowDown")) {
+          event.preventDefault();
+          const step = event.key === "ArrowUp" || (event.key === "Tab" && event.shiftKey) ? -1 : 1;
+          showMenu({ ...menu, selected: (selected + step + choices.length) % choices.length });
+          return false;
+        }
+        if (choices.length && (event.key === "ArrowRight" || event.key === "Enter")) {
+          event.preventDefault();
+          line = choices[selected];
+          cursor = line.length;
+          showMenu();
+          redraw();
+          if (event.key === "Enter") void submit();
+          else void completeLine();
+          return false;
+        }
+      }
+      if (event.key === "Tab") {
         if (!event.shiftKey) {
           event.preventDefault();
           void completeLine();
@@ -199,7 +258,14 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
     window.addEventListener("keydown", focusShortcut);
     const observer = new ResizeObserver(() => { addon.fit(); redraw(); });
     observer.observe(root);
-    term.writeln("Digite help ou ls para abrir uma aba.");
+    void document.fonts.load('13px "JetBrains Mono Variable"').then(() => {
+      if (!disposed) {
+        term.options.fontFamily = '"JetBrains Mono Variable", Consolas, monospace';
+        addon.fit();
+        redraw();
+      }
+    }).catch(() => {});
+    term.writeln("Digite cd e pressione Tab.");
     redraw();
     term.focus();
 
@@ -219,8 +285,34 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
     terminal.current?.focus();
   }
 
+  const selected = directoryMenu?.selected ?? 0;
+  const count = directoryMenu?.choices.length ?? 0;
+  const offset = Math.max(0, Math.min(selected - Math.floor(visibleDirectories / 2), count - visibleDirectories));
+  const entries = directoryMenu?.choices.slice(offset, offset + visibleDirectories).map((choice, index) => ({
+    label: choice.match(/(?:^|\/|\s)([^/\s]+\/)$/)?.[1] ?? choice.trim(),
+    selected: offset + index === selected,
+  })) ?? [];
+
   return (
     <div className={`forge-command ${expanded ? "is-expanded" : ""}`}>
+      {directoryMenu ? (
+        <div className="forge-directory-menu">
+          <div className="forge-directory-heading"><strong>Pastas em {directoryMenu.parent}</strong>{count ? <span>{selected + 1}/{count}</span> : null}</div>
+          {count ? (
+            <>
+              <div className="sr-only" id={directoryMenuId} role="listbox" aria-label="Pastas disponíveis">
+                {entries.map(({ label, selected: active }, index) => <div key={label} id={`${directoryMenuId}-${offset + index}`} role="option" aria-selected={active} aria-posinset={offset + index + 1} aria-setsize={count}>{label}</div>)}
+              </div>
+              <div className="forge-directory-visual" inert aria-hidden="true">
+                <Suspense fallback={<pre>{entries.map(({ label, selected: active }) => `${active ? " › " : "   "}${label}`).join("\n")}</pre>}>
+                  <DirectoryMenuInk entries={entries} />
+                </Suspense>
+              </div>
+              <div className="forge-directory-keys">↑↓ ou Tab escolher <span>↵ abrir</span> <span>→ explorar</span> <span>Esc cancelar</span></div>
+            </>
+          ) : <p className="forge-directory-empty">Nenhuma pasta correspondente.</p>}
+        </div>
+      ) : null}
       <div className="forge-command-title">
         <span><Terminal size={14} aria-hidden="true" /> forge@local</span>
         <div>
