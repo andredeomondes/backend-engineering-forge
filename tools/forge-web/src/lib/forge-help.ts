@@ -60,7 +60,7 @@ export function contextActions(
       ? ["check estudo | check pratica", "check marca a sessão", "start define o ponto de retomada"]
       : ["cd + Tab escolhe um dia", "cd 16 abre o Dia 16", "ls lista os dias"];
     case "semana": return exercise
-      ? ["check | uncheck atualiza a meta da frente aberta", "cd .. volta para a semana"]
+      ? ["Abra as unidades da frente pelos caminhos na tela", "check | uncheck atualiza a meta da frente aberta", "cd .. volta para a semana"]
       : ["check <frente> | uncheck <frente> atualiza a meta", "evidence <texto> registra evidência",
         ...(item ? ["cd + Tab escolhe uma frente", "start deixa esta semana no início"] : ["ls lista as semanas", "cd 3 abre a Semana 3"])];
     case "competencias": return exercise ? ["Leia tópicos e evidência neste módulo", "Use o caminho /unidade indicado na tela"] :

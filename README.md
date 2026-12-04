@@ -190,6 +190,9 @@ Use `man cd` para consultar a ajuda, `cd /linux` para abrir as práticas e
 **Page Up** e **Page Down** para percorrer a saída.
 A tela inicial mostra as sete frentes da semana. Abra `cd /semana/3` para
 ver outro plano e use `start` para deixá-lo na tela inicial.
+Os temas progridem dos fundamentos à operação em produção, adaptados do
+roteiro da Jacque Tech. Abra uma frente, como `cd /semana/3/backend`, para ver
+as unidades da matriz previstas e quais já estão concluídas.
 
 Experimente `cd /unidade` e use `cd` + **Tab** para escolher uma linguagem.
 O caminho `cd /unidade/javascript/js-01` abre a primeira unidade de JavaScript.

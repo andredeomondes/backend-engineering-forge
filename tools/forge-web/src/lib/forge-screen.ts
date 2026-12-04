@@ -24,19 +24,32 @@ export function getWeek(item?: string) {
     studyWeeks.find((week) => week.start <= current && week.end >= current)!;
 }
 
-function displayWeek(item?: string, front?: string): Screen {
+function displayWeek(data: DashboardData, item?: string, front?: string): Screen {
   const week = getWeek(item);
   const record = readLocal<Record<string, { goals?: string[]; evidence?: string }>>(weekStorageKey, {})[week.id];
   const label = (goal: (typeof week.goals)[number]) => `${marker(record?.goals?.includes(goal.id) ?? false)} ${goal.title}`;
-  const units = week.unitTargets.map((unit) => `$ cd /unidade/${unit.id}${unit.task ? `  ${unit.task}` : ""}`);
+  const unitStatuses = new Map(data.units.map(({ id, status }) => [id, status === "completed"]));
+  const targets = (goal: (typeof week.goals)[number]) => week.unitTargets.filter((unit) => unit.front === goal.id);
+  const unitCount = (units: ReturnType<typeof targets>) =>
+    `Unidades concluídas ${units.filter((unit) => unitStatuses.get(unit.id)).length}/${units.length}`;
+  const unitSummary = (units: ReturnType<typeof targets>) => `${unitCount(units)} · ${units.map((unit) => unit.id).join(", ")}`;
   const goal = week.goals.find((entry) => entry.id === front);
-  if (goal) return [`Semana ${week.number} / ${goal.title}`, label(goal), "", goal.goal,
-    ...(goal.id === "backend" && units.length ? ["", "Unidades da semana", ...units] : []),
-    "", "$ check   $ uncheck   $ cd .."];
-  return [`Semana ${week.number}`, week.title, "",
-    ...week.goals.flatMap((entry) => [label(entry), `  ${entry.goal}`,
-      ...(entry.id === "backend" && units.length ? [`  Unidades · ${week.unitTargets.map((unit) => unit.id).join(", ")}`,
-        `  $ cd /semana/${week.number}/backend`] : []), ""]),
+  if (goal) {
+    const units = targets(goal);
+    return [`Semana ${week.number} / ${goal.title}`, `${label(goal)} · ${goal.topic}`, goal.goal,
+      ...(units.length ? ["", unitSummary(units), ...units.flatMap((unit) => [
+        `${marker(unitStatuses.get(unit.id) ?? false)} $ cd /unidade/${unit.id}`, ...(unit.task ? [`    ${unit.task}`] : []),
+      ])] : []),
+      ...(goal.module ? ["", `Módulo da matriz · $ cd /competencias/${goal.id}/${goal.module}`] : []),
+      "", "$ check   $ uncheck   $ cd .."];
+  }
+  const unitHeader = week.unitTargets.length ? [unitCount(week.unitTargets)] : [];
+  return [`Semana ${week.number}`, `${week.phaseTitle} · ${week.title}`, ...unitHeader, "",
+    ...week.goals.flatMap((entry) => {
+      const units = targets(entry);
+      return [`${label(entry)} · ${entry.topic}`, `  ${entry.goal}`,
+        ...(units.length ? [`  ${unitSummary(units)}`, `  $ cd /semana/${week.number}/${entry.id}`] : []), ""];
+    }),
     ...(record?.evidence ? [`Evidência · ${record.evidence}`, ""] : []),
     `$ check <frente>   $ ls /semana${item ? "   $ start" : ""}`,
   ];
@@ -54,7 +67,7 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
       return [`${directory === "/" ? "$ cd ~" : "$ cd " + directory}   ${title}`, `  ${summary}`,
         ...(branch ? [`  cd + Tab   ${branch}`] : []), ""];
     })];
-  if (section === "hoje" || section === "semana") return displayWeek(item, exercise);
+  if (section === "hoje" || section === "semana") return displayWeek(data, item, exercise);
   if (section === "roteiro") {
     const dayNumber = item ? Number(item) : currentFormationDay();
     const day = formation.days[dayNumber - 1];

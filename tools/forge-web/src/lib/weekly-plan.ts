@@ -1,5 +1,6 @@
 import plan from "../../../../docs/curriculum/formation-plan.json";
 import { studyDomains, type StudyDomainId } from "./study-domains";
+import { dsaTopic, foundationalTopics, weeklyCompletion, weeklyReference } from "./weekly-reference";
 
 type GoalSet = Record<StudyDomainId, string>;
 
@@ -88,13 +89,14 @@ const minutes: Record<StudyDomainId, number> = {
   dsa: 50, "system-design": 80, backend: 420, cloud: 80, ai: 50, projects: 180, interviews: 40,
 };
 
-const projectPrepUnits = [
-  { id: "js-09", task: "Revise filtro e transformação de chamados." },
-  { id: "js-12", task: "Leia o erro e pratique uma entrada inválida." },
-  { id: "ts-01", task: "Use inferência e anotações nos dados do chamado." },
-  { id: "sql-01", task: "Teste uma regra com uma entrada aceita e outra rejeitada." },
-  { id: "sql-02", task: "Filtre e ordene chamados." },
-];
+const projectPrepTasks: Record<string, string> = {
+  "dsa-01": "Pratique Big O, arrays e contagem por frequência.",
+  "js-09": "Revise filtro e transformação de chamados.",
+  "js-12": "Conclua o tratamento de erros com uma entrada inválida.",
+  "ts-01": "Use inferência e anotações nos dados do chamado.",
+  "sql-01": "Teste uma constraint com uma entrada aceita e outra rejeitada.",
+  "sql-02": "Filtre e ordene chamados.",
+};
 
 const schedules = [...firstWeeks];
 for (let start = 37; start <= plan.days.length; start += 7) {
@@ -103,12 +105,27 @@ for (let start = 37; start <= plan.days.length; start += 7) {
 }
 
 export const studyWeeks = schedules.map((schedule, index) => {
+  const number = index + 1;
   const sessions = plan.days.slice(schedule.start - 1, schedule.end);
   const stage = schedule.start < 37 ? foundationGoals : schedule.start < 184 ? deliveryGoals : productionGoals;
   const curated = highlights[schedule.start];
+  const reference = [...weeklyReference].reverse().find((entry) => entry.from <= schedule.start)!;
+  const completion = weeklyCompletion[number] ?? [];
+  const unitTargets = completion.map((id) => ({
+    id,
+    front: id.startsWith("dsa-") ? "dsa" : "backend",
+    task: number === 3 ? projectPrepTasks[id] : "",
+  } as const));
   const goals = studyDomains.map((domain) => {
-    const modules = new Set<string>(domain.modules);
-    const related = sessions.find((day) => day.moduleIds.some((id) => modules.has(id)));
+    const modules = new Set<string>(domain.modules.filter((id) => id !== "m57"));
+    const related = sessions.filter((day) => day.moduleIds.some((id) => modules.has(id)));
+    const module = related.flatMap((day) => day.moduleIds).find((id) => modules.has(id));
+    const themes = [...new Set(related.flatMap((day) => day.topics))].slice(0, 3);
+    const assigned = unitTargets.some((unit) => unit.front === domain.id);
+    const topic = foundationalTopics[number]?.[domain.id] ?? (
+      domain.id === "dsa" ? (number < 40 ? dsaTopic(number) : reference.fronts.dsa)
+        : themes.join(", ") || reference.fronts[domain.id]
+    );
     // DSA and interview practice recur even when the roadmap has a related topic.
     const useRoadmapPractice = schedule.start >= 37 && domain.id !== "dsa" && domain.id !== "interviews";
     return {
@@ -116,21 +133,22 @@ export const studyWeeks = schedules.map((schedule, index) => {
       title: domain.title,
       icon: domain.icon,
       minutes: minutes[domain.id],
-      goal: curated?.[domain.id] ?? (useRoadmapPractice ? related?.practice : undefined) ?? stage[domain.id],
-      day: related?.number,
+      topic,
+      module,
+      goal: curated?.[domain.id] ??
+        (assigned && domain.id === "backend" ? "Conclua as unidades listadas e passe os testes." : undefined) ??
+        (useRoadmapPractice ? related[0]?.practice : undefined) ?? stage[domain.id],
+      day: related[0]?.number,
     };
   });
-  const unitIds = new Set(sessions.flatMap((day) => [
-    ...day.unitIds,
-    ...(`${day.focus} ${day.practice}`.match(/\b(?:js|ts|node|sql|java|dsa)-\d{2}\b/g) ?? []),
-  ]));
   return {
     ...schedule,
-    number: index + 1,
+    number,
     id: sessions[0].id,
+    phaseTitle: reference.title,
     sessions,
     goals,
-    unitTargets: schedule.start === 15 ? projectPrepUnits : [...unitIds].map((id) => ({ id, task: "" })),
+    unitTargets,
   };
 });
 
