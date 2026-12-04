@@ -99,3 +99,34 @@ test("home menu drops the 540 sessions and lists Java and Spring only under OPCI
   assert.ok(menu.slice(optionalAt).some((line) => line.includes("/conteudo/java")));
   assert.ok(menu.slice(optionalAt).some((line) => line.includes("/conteudo/spring")));
 });
+
+test("running tests from the terminal keeps the terminal open", async () => {
+  const { panelAfterRun } = await import("../forge-web/src/lib/ide-status.ts");
+  assert.equal(panelAfterRun("terminal"), "terminal");
+  assert.equal(panelAfterRun("dsa"), "testes");
+  assert.equal(panelAfterRun("testes"), "testes");
+});
+
+test("DSA day key uses the local calendar date, not UTC", async () => {
+  const { localDay } = await import("../forge-web/src/lib/ide-status.ts");
+  assert.equal(localDay(new Date(2026, 11, 7, 23, 30)), "2026-12-07");
+  assert.equal(localDay(new Date(2026, 0, 1, 0, 5)), "2026-01-01");
+  const app = readFileSync(new URL("../forge-web/src/App.tsx", import.meta.url), "utf8");
+  const boot = readFileSync(new URL("../forge-web/src/components/ide/BootScreen.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(app + boot, /toISOString\(\)\.slice\(0, 10\)/);
+});
+
+test("DSA workbench in the bottom panel remounts when the practice changes", () => {
+  const app = readFileSync(new URL("../forge-web/src/App.tsx", import.meta.url), "utf8");
+  assert.match(app, /<AlgorithmWorkbench\s+key=\{dsaPractice\.id\}/);
+});
+
+test("system bar shows the next step and OS menus include Terminal", async () => {
+  const { osMenus } = await import("../forge-web/src/lib/ide-status.ts");
+  const bar = systemBar({
+    levelName: "Fundamentos", percent: 10, dsaToday: 0, focusSeconds: 0,
+    now: new Date(2026, 11, 7, 9, 0), next: "Terminal e processos",
+  });
+  assert.match(bar.left, /→ Terminal e processos/);
+  assert.deepEqual(osMenus().map(({ label }) => label), ["Trilha", "Exercícios", "DSA", "Terminal"]);
+});

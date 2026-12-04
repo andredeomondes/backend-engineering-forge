@@ -53,7 +53,7 @@ import {
   setStudyStart,
 } from "./lib/roadmap-progress";
 import { buildExplorer } from "./lib/ide-explorer";
-import { systemBar } from "./lib/ide-status";
+import { localDay, panelAfterRun, systemBar } from "./lib/ide-status";
 import { linuxChecksKey, linuxManual } from "./lib/linux-guide";
 import {
   closeWorkspaceTab,
@@ -103,7 +103,7 @@ async function loadDetails(path: string): Promise<Details> {
 }
 
 const dsaSolvedKey = "forge-dsa-solved-v1";
-const todayKey = () => new Date().toISOString().slice(0, 10);
+const todayKey = () => localDay(new Date());
 function readDsaToday() {
   const record = readLocal<{ day?: string; ids?: string[] }>(dsaSolvedKey, {});
   return record.day === todayKey() ? (record.ids ?? []) : [];
@@ -224,6 +224,7 @@ export function App() {
         event.preventDefault();
         setPalette((open) => !open);
       }
+      if (event.ctrlKey && event.key === "`") setPanel("terminal");
     }
     window.addEventListener("keydown", shortcut, true);
     return () => {
@@ -309,7 +310,7 @@ export function App() {
             .join("\n\n");
         setMessage({ path, text: output });
         setTestLog(output);
-        setPanel("testes");
+        setPanel(panelAfterRun);
         if (result.cases.length && result.cases.every((entry) => entry.passed)) {
           markDsaSolved(activeEditor.practice);
           setDsaToday(readDsaToday().length);
@@ -349,7 +350,7 @@ export function App() {
         : showResult(response.result);
       setMessage({ path, text: report });
       setTestLog(report);
-      setPanel("testes");
+      setPanel(panelAfterRun);
       return response.noTests
         ? "Missão sem teste individual."
         : `${response.result.passed}/${response.result.total} testes passaram.`;
@@ -843,12 +844,22 @@ export function App() {
 
   const roots = useMemo(() => (trail ? buildExplorer(trail) : undefined), [trail]);
   const currentLevel = roots?.find((root) => root.state === "current") ?? roots?.[0];
+  type Node = NonNullable<typeof roots>[number];
+  const findCurrent = (nodes: Node[]): Node | undefined => {
+    for (const node of nodes) {
+      if (node.kind === "item" && node.state === "current") return node;
+      const found = findCurrent(node.children ?? []);
+      if (found) return found;
+    }
+  };
+  const nextStep = roots ? findCurrent(roots)?.label : undefined;
   const bar = systemBar({
     levelName: currentLevel?.label ?? "ForgeOS",
     percent: trail?.sheet.xpPercent ?? 0,
     dsaToday,
     focusSeconds: focus.seconds,
     now,
+    next: nextStep,
   });
   const dsaPractice = algorithms?.practices.find(
     (practice) => practice.id === algorithms.currentId && !practice.url,
@@ -878,6 +889,7 @@ export function App() {
         onPalette={() => setPalette(true)}
         onExplorer={() => setDrawer(true)}
         onFocusToggle={() => setFocus((state) => ({ ...state, running: !state.running }))}
+        onTerminal={() => setPanel("terminal")}
       />
       <div className="ide-body">
         <Explorer
@@ -962,6 +974,7 @@ export function App() {
               ),
               dsa: dsaPractice ? (
                 <AlgorithmWorkbench
+                  key={dsaPractice.id}
                   practiceId={dsaPractice.id}
                   onSolved={(id) => {
                     markDsaSolved(id);

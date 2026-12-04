@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 
+import { localDay } from "../../lib/ide-status";
+
 const bootKey = "forge-boot-day-v1";
-const today = () => new Date().toISOString().slice(0, 10);
+const today = () => localDay(new Date());
 
 export function shouldBoot() {
   try { return localStorage.getItem(bootKey) !== today(); } catch { return false; }

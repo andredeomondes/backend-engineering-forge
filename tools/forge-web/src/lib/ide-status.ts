@@ -7,10 +7,29 @@ export function formatFocus(seconds: number) {
   return hours ? `${hours}:${rest}` : rest;
 }
 
-export function systemBar(input: { levelName: string; percent: number; dsaToday: number; focusSeconds: number; now: Date }) {
+/** Dia do calendário local (AAAA-MM-DD); UTC viraria o dia às 21h em UTC-03. */
+export function localDay(date: Date) {
+  return `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
+}
+
+/** Rodar pelo terminal mantém o terminal à vista; o resumo já sai nele. */
+export function panelAfterRun(current: "testes" | "dsa" | "terminal") {
+  return current === "terminal" ? "terminal" : "testes";
+}
+
+export function osMenus(): Array<{ label: string; path?: string; panel?: "terminal" }> {
+  return [
+    { label: "Trilha", path: "/trilha" },
+    { label: "Exercícios", path: "/unidade" },
+    { label: "DSA", path: "/algoritmos" },
+    { label: "Terminal", panel: "terminal" },
+  ];
+}
+
+export function systemBar(input: { levelName: string; percent: number; dsaToday: number; focusSeconds: number; now: Date; next?: string }) {
   const clock = `${two(input.now.getHours())}:${two(input.now.getMinutes())}`;
   return {
-    left: `▣ ForgeOS · ${input.levelName} ${Math.round(input.percent)}%`,
+    left: `▣ ForgeOS · ${input.levelName} ${Math.round(input.percent)}%${input.next ? ` → ${input.next}` : ""}`,
     right: `⏱ ${formatFocus(input.focusSeconds)} · DSA ${Math.min(input.dsaToday, 2)}/2 · ${clock}`,
   };
 }
