@@ -1,10 +1,19 @@
 # Projetos do Forge
 
-Na sequência de estudo atual, comece pelo [TicketAtlas](11-ticketatlas/README.md)
-e depois pratique Java/Spring no [LedgerFlow](02-ledgerflow/README.md).
-O [roteiro por dias](../docs/curriculum/study-sessions.md) guia essa ordem.
-O núcleo anual concentra as entregas em TicketAtlas e LedgerFlow.
-Os demais projetos ficam no catálogo para ciclos posteriores.
+Sequência da trilha AI Engineer ([ADR 0007](../docs/adr/0007-ai-engineer-ts-python.md)):
+
+| Ordem | Projeto | Estações | Stack |
+|---|---|---|---|
+| 1 | [TicketAtlas](11-ticketatlas/README.md) | 1 (produto) e 2 (cérebro de IA) | TS + Python |
+| 2 | [App de treino](12-app-treino/README.md) | 3 (ponta a ponta) | TS + Python |
+
+Cada estação vira um repositório público próprio, criado no início dela. O
+Forge guarda o brief e aponta para o repositório.
+
+## Catálogo opcional
+
+Os projetos abaixo continuam disponíveis, fora do caminho principal.
+LedgerFlow e os demais projetos Java são opcionais desde a ADR 0007.
 
 | Ordem sugerida | Projeto | Nível | Evidência principal |
 |---|---|---|---|
