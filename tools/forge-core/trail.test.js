@@ -9,8 +9,8 @@ const services = await import("./services.js");
 test("XP pesa fases igualmente e ignora a Fase 12", () => {
   services.markTrailNode("f00");
   const t = services.getTrail();
-  assert.equal(t.sheet.phasesTotal, 33);
-  assert.equal(t.sheet.xpPercent, Math.round(100 / 33));
+  assert.equal(t.sheet.phasesTotal, 36);
+  assert.equal(t.sheet.xpPercent, Math.round(100 / 36));
   assert.equal(t.sheet.phasesDone, 1);
 });
 
@@ -32,6 +32,7 @@ test("fase 1 lista unidades e nível LV1", () => {
   assert.equal(t.nodes.find((n) => n.id === "f01").items[0].kind, "unit");
   assert.equal(t.sheet.level.id, "lv1");
   assert.equal(t.sheet.nextLevel.firstPhase, 26);
+  assert.equal(t.sheet.nextLevel.id, "lv2");
   assert.equal(t.nodes.find((n) => n.id === "f01").state, "current");
 });
 

@@ -2,52 +2,54 @@
   "levels": [
     {
       "id": "lv1",
-      "name": "Fundamentos · JS, TS, Node e SQL",
+      "name": "Fundamentos com propósito · JS, SQL, TS, IA e HTTP",
       "phases": [
         0,
-        1,
         28,
-        6,
+        1,
         3,
-        9,
-        31
+        31,
+        8,
+        9
       ]
     },
     {
       "id": "lv2",
-      "name": "TicketAtlas · TypeScript full-stack",
+      "name": "Estação 1 · TicketAtlas, o produto (TS)",
       "phases": [
-        26
+        26,
+        6,
+        7,
+        27
       ]
     },
     {
       "id": "lv3",
-      "name": "LedgerFlow · Java e Spring",
+      "name": "Python para IA",
       "phases": [
-        2,
-        32,
-        4,
-        5,
-        29
-      ]
-    },
-    {
-      "id": "lv5",
-      "name": "Automação, RAG, operação e qualidade web",
-      "phases": [
-        7,
-        8,
-        10,
-        27,
-        11,
-        30,
-        33
+        34
       ]
     },
     {
       "id": "lv4",
-      "name": "Ciclo 2 · Engenharia avançada sem prazo",
-      "compact": true,
+      "name": "Estação 2 · Cérebro de IA do TicketAtlas (Python)",
+      "phases": [
+        35,
+        10,
+        33
+      ]
+    },
+    {
+      "id": "lv5",
+      "name": "Estação 3 · App de treino (TS + Python)",
+      "phases": [
+        36,
+        11
+      ]
+    },
+    {
+      "id": "lv6",
+      "name": "Horizonte 2 · Rumo a Senior (sem prazo)",
       "phases": [
         13,
         14,
@@ -60,9 +62,23 @@
         21,
         22,
         23,
-        24,
-        25
-      ]
+        25,
+        30
+      ],
+      "compact": true
+    },
+    {
+      "id": "lv7",
+      "name": "Opcionais · Java, C e extensões",
+      "phases": [
+        2,
+        4,
+        5,
+        32,
+        29,
+        24
+      ],
+      "compact": true
     }
   ],
   "nodes": [
@@ -356,50 +372,42 @@
       "id": "f08",
       "kind": "phase",
       "phase": 8,
-      "title": "Engenharia de IA aplicada",
-      "shortTitle": "ENGENHARIA DE IA",
-      "who": "Você já tem APIs e projetos funcionando, mas usa IA só como chat, sem medir qualidade, custo ou risco.",
-      "becomes": "Integra LLMs a sistemas reais com RAG, tools, agentes e evals, protegidos contra abuso e com custo sob controle.",
+      "title": "IA: fundamentos e integração (A0–A1)",
+      "shortTitle": "IA FUNDAMENTOS",
+      "who": "Você usa IA só como chat e ainda não sabe o que acontece entre o prompt e a resposta.",
+      "becomes": "Explica como um LLM funciona por dentro e integra a Claude API num CLI em TypeScript com saída validada.",
       "items": [
+        {
+          "id": "f08-llm-por-dentro",
+          "label": "LLM por dentro: transformers, atenção, tokenização e KV cache"
+        },
         {
           "id": "f08-llm-custo-latencia",
           "label": "Medir custo, tokens e latência de um LLM"
         },
         {
+          "id": "f08-claude-api",
+          "label": "Claude API em TypeScript: mensagens e papéis"
+        },
+        {
           "id": "f08-saida-estruturada",
-          "label": "Saída estruturada validada com schema"
+          "label": "Saída estruturada validada com schema (Zod)"
+        },
+        {
+          "id": "f08-streaming",
+          "label": "Streaming de respostas"
         },
         {
           "id": "f08-falha-provedor",
           "label": "Timeout, retry e falha do provedor de IA"
         },
         {
-          "id": "f08-rag-fontes",
-          "label": "RAG com busca híbrida e fontes citadas"
+          "id": "f08-prompt-versionado",
+          "label": "Prompt como código versionado"
         },
         {
-          "id": "f08-evals-ci",
-          "label": "Suíte de evals rodando no CI"
-        },
-        {
-          "id": "f08-mcp-tools",
-          "label": "Tools e servidor MCP com argumentos validados"
-        },
-        {
-          "id": "f08-agente-limites",
-          "label": "Agente com limite de passos e aprovação humana"
-        },
-        {
-          "id": "f08-seguranca-injecao",
-          "label": "Defesa contra prompt injection e vazamento"
-        },
-        {
-          "id": "f08-custo-fallback",
-          "label": "Fila, fallback e teto de custo nas chamadas de IA"
-        },
-        {
-          "id": "f08-python-docs",
-          "label": "Python: automação inicial e preparação de documentos"
+          "id": "f08-cli-resumo",
+          "label": "CLI que resume um chamado com JSON validado"
         }
       ]
     },
@@ -443,10 +451,10 @@
       "id": "f10",
       "kind": "phase",
       "phase": 10,
-      "title": "GCP, CI/CD e observabilidade",
+      "title": "AWS, CI/CD e observabilidade",
       "shortTitle": "CLOUD+CI/CD",
-      "who": "O LedgerFlow roda em contêiner, mas o deploy é manual e você não sabe o que acontece em produção.",
-      "becomes": "Publica com pipeline automático no GCP e enxerga o sistema por logs, métricas e traces.",
+      "who": "O TicketAtlas roda em contêiner, mas o deploy é manual e você não sabe o que acontece em produção.",
+      "becomes": "Publica com pipeline automático na AWS, roda evals no CI e enxerga o sistema por logs, métricas e traces.",
       "items": [
         {
           "id": "f10-github-actions",
@@ -454,15 +462,15 @@
         },
         {
           "id": "f10-aws-iam-vpc",
-          "label": "IAM e rede básica no GCP"
+          "label": "IAM e rede básica na AWS"
         },
         {
           "id": "f10-aws-compute",
-          "label": "Deploy em Cloud Run"
+          "label": "Deploy em ECS/Fargate"
         },
         {
           "id": "f10-aws-rds-s3",
-          "label": "Cloud SQL e Artifact Registry"
+          "label": "RDS, S3 e ECR"
         },
         {
           "id": "f10-segredos",
@@ -474,19 +482,15 @@
         },
         {
           "id": "f10-metricas-traces",
-          "label": "Métricas e traces (Actuator, OpenTelemetry)"
+          "label": "Métricas e traces com OpenTelemetry (TS → Python)"
         },
         {
           "id": "f10-alertas",
           "label": "Alertas e health checks"
         },
         {
-          "id": "f10-jenkins-pipeline",
-          "label": "Jenkinsfile com testes Maven, imagem Docker e ensaio de rollback"
-        },
-        {
           "id": "f10-recovery-validation",
-          "label": "GitHub Actions, smoke, rollback e restore em GCP"
+          "label": "GitHub Actions com evals, smoke, rollback e alarme de gasto na AWS"
         }
       ]
     },
@@ -496,8 +500,8 @@
       "phase": 11,
       "title": "Arquitetura, portfólio e entrevistas",
       "shortTitle": "ARQUITETURA",
-      "who": "Você tem um sistema completo, mas ainda não sabe defender as decisões dele numa entrevista.",
-      "becomes": "Explica a arquitetura do LedgerFlow, registra decisões em ADR e passa em entrevista técnica.",
+      "who": "Você tem sistemas completos, mas ainda não sabe defender as decisões deles numa entrevista.",
+      "becomes": "Explica a arquitetura do App de treino, registra decisões em ADR e passa em entrevista de AI Engineer, FDE ou backend.",
       "items": [
         {
           "id": "f11-solid-coesao",
@@ -517,7 +521,7 @@
         },
         {
           "id": "f11-diagramas-c4",
-          "label": "Diagramas C4 do LedgerFlow"
+          "label": "Diagramas C4 do TicketAtlas e do App de treino"
         },
         {
           "id": "f11-readme-portfolio",
@@ -525,7 +529,7 @@
         },
         {
           "id": "f11-entrevista-tecnica",
-          "label": "Simulação de entrevista técnica Java"
+          "label": "Simulação de entrevista: código, comportamental (STAR) e system design de LLM"
         },
         {
           "id": "f11-system-design-junior",
@@ -543,8 +547,8 @@
       "phase": 12,
       "title": "Estruturas de dados e algoritmos (paralelo)",
       "shortTitle": "DSA",
-      "who": "Você resolve problemas por tentativa e erro, sem medir o custo da solução.",
-      "becomes": "Escolhe a estrutura de dados certa, analisa complexidade e resolve problemas clássicos com método.",
+      "who": "Você resolve problemas por tentativa e erro, sem medir o custo da solução. Trilha própria, fora das 10 h: 2 exercícios por dia, em Python, no terminal de algoritmos.",
+      "becomes": "Reconhece o padrão certo (hash map, janela, BFS/DFS, heap, busca binária) e liga cada um a um uso em IA: top-k no RAG, grafo no LangGraph, LRU no cache.",
       "items": [],
       "units": true
     },
@@ -1083,7 +1087,7 @@
         },
         {
           "id": "f25-conta-aws",
-          "label": "Conta do GCP que triplica"
+          "label": "Conta da AWS que triplica"
         },
         {
           "id": "f25-incidente-0200",
@@ -1359,7 +1363,7 @@
       "items": [
         {
           "id": "f33-topico-1",
-          "label": "GCP; IAM · catálogo planejado"
+          "label": "AWS; IAM · catálogo planejado"
         },
         {
           "id": "f33-topico-2",
@@ -1384,6 +1388,131 @@
         {
           "id": "f33-topico-7",
           "label": "Kubernetes como extensão · catálogo planejado"
+        }
+      ]
+    },
+    {
+      "id": "f34",
+      "kind": "phase",
+      "phase": 34,
+      "title": "Python para IA",
+      "shortTitle": "PYTHON",
+      "who": "Você programa em TypeScript, mas o ecossistema de IA (agentes, evals, RAG) nasce em Python e você ainda não lê nem escreve Python.",
+      "becomes": "Escreve Python idiomático e testado e sobe uma API FastAPI pequena com Pydantic e SQLAlchemy.",
+      "items": [
+        {
+          "id": "f34-sintaxe-tipos",
+          "label": "Sintaxe, tipos e type hints"
+        },
+        {
+          "id": "f34-uv-ambientes",
+          "label": "uv, ambientes e dependências"
+        },
+        {
+          "id": "f34-pytest",
+          "label": "Testes com pytest"
+        },
+        {
+          "id": "f34-pydantic",
+          "label": "Validação com Pydantic"
+        },
+        {
+          "id": "f34-async",
+          "label": "async/await em Python"
+        },
+        {
+          "id": "f34-fastapi",
+          "label": "API com FastAPI"
+        },
+        {
+          "id": "f34-sqlalchemy",
+          "label": "Persistência com SQLAlchemy"
+        }
+      ]
+    },
+    {
+      "id": "f35",
+      "kind": "phase",
+      "phase": 35,
+      "title": "Estação 2 · Cérebro de IA do TicketAtlas",
+      "shortTitle": "CÉREBRO DE IA",
+      "who": "O TicketAtlas funciona, mas a IA dele é uma chamada solta, sem fontes, sem medição e sem defesa.",
+      "becomes": "Opera um serviço Python que o backend TS chama: responde com fontes, usa tools, é medido por evals e está no ar na AWS.",
+      "items": [
+        {
+          "id": "f35-ingestao-docs",
+          "label": "Ingestão de documentos: parsing, OCR e pipeline idempotente"
+        },
+        {
+          "id": "f35-embeddings-pgvector",
+          "label": "Embeddings e pgvector"
+        },
+        {
+          "id": "f35-rag-hibrido",
+          "label": "RAG híbrido com citação de fonte"
+        },
+        {
+          "id": "f35-react-langgraph",
+          "label": "Agente ReAct feito à mão, depois LangGraph"
+        },
+        {
+          "id": "f35-guardrails",
+          "label": "Guardrails de entrada e saída (OWASP LLM Top 10)"
+        },
+        {
+          "id": "f35-langfuse-otel",
+          "label": "Langfuse e OpenTelemetry"
+        },
+        {
+          "id": "f35-evals-ci",
+          "label": "Evals com pytest e DeepEval no CI"
+        },
+        {
+          "id": "f35-contrato-ts-python",
+          "label": "Contrato entre o backend TS e o serviço Python"
+        }
+      ]
+    },
+    {
+      "id": "f36",
+      "kind": "phase",
+      "phase": 36,
+      "title": "Estação 3 · App de treino (TS + Python)",
+      "shortTitle": "APP DE TREINO",
+      "who": "Você já tem um agente no ar, mas ainda não desenhou um sistema de IA ponta a ponta com memória, MCP e controle de custo.",
+      "becomes": "Constrói o app de treino ponta a ponta e defende o system design: memória, MCP, AI Gateway, agentes longos e multi-tenant.",
+      "items": [
+        {
+          "id": "f36-api-nestjs",
+          "label": "API de regras em NestJS"
+        },
+        {
+          "id": "f36-mcp-server",
+          "label": "Servidor MCP em TypeScript"
+        },
+        {
+          "id": "f36-mem0-redis",
+          "label": "Memória curta (Redis) e longa (Mem0)"
+        },
+        {
+          "id": "f36-roteador-skills",
+          "label": "Roteador de skills"
+        },
+        {
+          "id": "f36-agentes-longos",
+          "label": "Agentes de longa duração com aprovação humana"
+        },
+        {
+          "id": "f36-ai-gateway",
+          "label": "AI Gateway: fallback, cache semântico, roteamento e orçamento"
+        },
+        {
+          "id": "f36-terraform-aws",
+          "label": "Terraform na AWS"
+        },
+        {
+          "id": "f36-multitenant-lgpd",
+          "label": "Multi-tenant e LGPD"
         }
       ]
     }

@@ -6,12 +6,12 @@ import { loadTrailContent, validateTrailContent } from "./trail-content.js";
 const clone = () => structuredClone(loadTrailContent());
 const node = (c, id) => c.nodes.find((n) => n.id === id);
 
-test("trilha cobre fases 0–33, Java na Fase 2 e DSA paralela na 12", () => {
+test("trilha cobre fases 0–36, Java na Fase 2 e DSA paralela na 12", () => {
   const c = loadTrailContent();
   const phases = c.nodes.map((n) => n.phase).sort((a, b) => a - b);
   assert.deepEqual(
     phases,
-    Array.from({ length: 34 }, (_, i) => i),
+    Array.from({ length: 37 }, (_, i) => i),
   );
   assert.equal(node(c, "f02").units, true);
   assert.match(node(c, "f02").title, /Java/);
@@ -21,15 +21,16 @@ test("trilha cobre fases 0–33, Java na Fase 2 e DSA paralela na 12", () => {
   );
 });
 
-test("cinco níveis cobrem cada fase principal uma única vez", () => {
+test("sete níveis seguem a ordem da trilha AI Engineer e cobrem cada fase uma vez", () => {
   const { levels, nodes } = loadTrailContent();
   const phases = nodes.filter((node) => node.kind === "phase").map((node) => node.phase);
-  assert.deepEqual(levels.map((level) => level.id), ["lv1", "lv2", "lv3", "lv5", "lv4"]);
+  assert.deepEqual(levels.map((level) => level.id), ["lv1", "lv2", "lv3", "lv4", "lv5", "lv6", "lv7"]);
   const studyOrder = levels.flatMap((level) => level.phases);
   assert.deepEqual([...studyOrder].sort((a, b) => a - b), phases);
-  assert.deepEqual(studyOrder.slice(0, 10), [0, 1, 28, 6, 3, 9, 31, 26, 2, 32]);
-  assert.ok(studyOrder.indexOf(32) < studyOrder.indexOf(4));
-  assert.ok(studyOrder.indexOf(27) > studyOrder.indexOf(4));
+  assert.deepEqual(studyOrder.slice(0, 11), [0, 28, 1, 3, 31, 8, 9, 26, 6, 7, 27]);
+  assert.ok(studyOrder.indexOf(34) < studyOrder.indexOf(35));
+  assert.ok(studyOrder.indexOf(35) < studyOrder.indexOf(36));
+  assert.deepEqual(levels.filter((level) => level.compact).map((level) => level.id), ["lv6", "lv7"]);
 });
 
 test("fases com unidades são declaradas no conteúdo", () => {
