@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { TRAIL_PATH } from "./paths.js";
 
-const LEVEL_IDS = ["lv1", "lv2", "lv3", "lv4", "lv5"];
+const LEVEL_ID = /^lv\d+$/;
 const NODE_KINDS = ["phase", "dsa"];
 const MIN_ITEMS = 5;
 const MAX_ITEMS = 10;
@@ -75,10 +75,12 @@ export function validateTrailContent(raw) {
 
   const seenLevels = new Set();
   for (const level of raw.levels) {
-    if (!LEVEL_IDS.includes(level?.id)) fail(`nível desconhecido: ${level?.id}`);
+    if (!LEVEL_ID.test(level?.id ?? "")) fail(`nível desconhecido: ${level?.id}`);
     if (seenLevels.has(level.id)) fail(`nível duplicado: ${level.id}`);
     seenLevels.add(level.id);
     requireString(level.name, `${level.id}.name`);
+    if (level.compact !== undefined && typeof level.compact !== "boolean")
+      fail(`${level.id}.compact deve ser booleano`);
     if (!Array.isArray(level.phases)) fail(`${level.id}.phases deve ser lista`);
     for (const phase of level.phases) {
       if (!phases.has(phase)) fail(`${level.id} referencia fase desconhecida: ${phase}`);

@@ -47,6 +47,7 @@
     {
       "id": "lv4",
       "name": "Ciclo 2 · Engenharia avançada sem prazo",
+      "compact": true,
       "phases": [
         13,
         14,

@@ -127,7 +127,7 @@ export type AlgorithmRun = {
   cases: Array<{ input: string; expected: string; actual: string; passed: boolean; error: string }>;
 };
 
-export type TrailLevelId = "lv1" | "lv2" | "lv3" | "lv4" | "lv5";
+export type TrailLevelId = `lv${number}`;
 
 export type TrailItem = {
   id: string;
@@ -169,7 +169,7 @@ export type TrailData = {
     java: { percent: number };
     dsa: { percent: number };
   };
-  levels: Array<{ id: TrailLevelId; name: string; phases: number[] }>;
+  levels: Array<{ id: TrailLevelId; name: string; phases: number[]; compact?: boolean }>;
   nodes: TrailNode[];
 };
 

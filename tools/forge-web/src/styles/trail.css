@@ -66,29 +66,19 @@
 .trail-tree {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(150px, 200px);
-  grid-template-areas:
-    "lv1 dsa"
-    "lv2 dsa"
-    "lv3 ."
-    "lv5 ."
-    "lv4 .";
+  grid-auto-flow: row dense;
   column-gap: 14px;
   padding: 12px;
 }
-.trail-area { min-width: 0; }
-.trail-area-lv1 { grid-area: lv1; }
-.trail-area-lv2 { grid-area: lv2; }
-.trail-area-lv3 { grid-area: lv3; }
-.trail-area-lv4 { grid-area: lv4; }
-.trail-area-dsa { grid-area: dsa; align-self: center; }
-.trail-area-lv5 { grid-area: lv5; }
+.trail-area { min-width: 0; grid-column: 1; }
+.trail-area-dsa { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 
 @container (max-width: 520px) {
   .trail-tree {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "lv1" "lv2" "dsa" "lv3" "lv5" "lv4";
     row-gap: 10px;
   }
+  .trail-area-dsa { grid-column: 1; grid-row: 3; }
 }
 
 .trail-group { border: 1px solid var(--border); padding: 10px; }

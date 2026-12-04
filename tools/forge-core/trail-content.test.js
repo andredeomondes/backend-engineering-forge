@@ -124,3 +124,17 @@ test("validação recusa nível que referencia fase desconhecida", () => {
   c.levels[0].phases.push(99);
   assert.throws(() => validateTrailContent(c), /lv1 referencia fase desconhecida: 99/);
 });
+
+test("validação aceita qualquer id lvN e recusa outros formatos", () => {
+  const c = clone();
+  c.levels.push({ id: "lv9", name: "Extra", phases: [] });
+  assert.doesNotThrow(() => validateTrailContent(c));
+  c.levels.push({ id: "nivel-x", name: "X", phases: [] });
+  assert.throws(() => validateTrailContent(c), /nível desconhecido: nivel-x/);
+});
+
+test("compact só aceita booleano", () => {
+  const c = clone();
+  c.levels[0].compact = "sim";
+  assert.throws(() => validateTrailContent(c), /compact deve ser booleano/);
+});
