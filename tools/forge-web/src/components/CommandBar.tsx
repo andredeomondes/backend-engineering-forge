@@ -17,7 +17,7 @@ type Props = {
   onComplete: (input: string) => Promise<string[]>;
 };
 
-const suggestions = ["help", "man", "map", "ls", "pwd", "clear", "history", "tabs", "tab", "exit", "cd", "cat", "dia", "edit", "write", "test", "check", "uncheck", "reflect", "start", "focus", ...routes];
+const suggestions = ["help", "man", "map", "ls", "pwd", "clear", "history", "tabs", "tab", "exit", "cd", "cat", "dia", "ide", "edit", "write", "test", "check", "uncheck", "reflect", "start", "focus", ...routes];
 
 export function CommandBar({ location, onNavigate, onComplete }: Props) {
   const host = useRef<HTMLDivElement>(null);

@@ -187,11 +187,13 @@ o menu de pastas. Use **↑/↓** ou **Tab** para escolher, **Enter** para abrir
 **→** para explorar subpastas e **Esc** para cancelar.
 Use `man cd` para consultar a ajuda, `cd /linux` para abrir as práticas e
 `tabs`, `tab 2` e `exit` para gerenciar as abas.
-Para retomar o roteiro a partir de um dia, abra `cd /roteiro/<dia>` e use
-`start`.
+A tela inicial mostra as sete frentes da semana. Abra `cd /semana/3` para
+ver outro plano e use `start` para deixá-lo na tela inicial.
 
-Experimente `cd /unidade/js-01`, `ls` e `cd classifyValue`. Dentro do
-exercício, `edit` abre somente seu arquivo virtual, `write` grava a tentativa
+Experimente `cd /unidade` e use `cd` + **Tab** para escolher uma linguagem.
+O caminho `cd /unidade/javascript/js-01` abre a primeira unidade de JavaScript.
+Use `ls` e `cd classifyValue`. Dentro do
+exercício, `ide` ou `edit` abre somente seu arquivo virtual, `write` grava a tentativa
 e `test` executa os testes. Use `check` ou `uncheck` para marcar ou desmarcar
 o exercício. Em sessões, semanas e projetos, as linhas indicam os IDs das
 etapas e metas. O editor também aceita **Ctrl+S** e **Ctrl+Enter**.

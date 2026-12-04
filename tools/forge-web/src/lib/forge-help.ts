@@ -1,11 +1,11 @@
 import type { Directory } from "./forge-directories";
 
 export const screenMap = {
-  hoje: ["/", "Hoje", "Próxima sessão, estudo, prática e inglês."],
+  hoje: ["/", "Início da semana", "O que estudar nas sete frentes."],
   semana: ["/semana", "Plano da semana", "Sete frentes, metas, evidência e rotação de unidades."],
   competencias: ["/competencias", "Competências", "Frentes de estudo e módulos da formação."],
   projetos: ["/projetos", "Projetos", "Catálogo, marcos e critérios de entrega."],
-  unidade: ["/unidade", "Unidades", "Material, exercícios, editor, testes e selo."],
+  unidade: ["/unidade", "Unidades", "Linguagens, unidades, exercícios e editor."],
   roteiro: ["/roteiro", "Roteiro", "Sessões por dia e ponto de retomada."],
   algoritmos: ["/algoritmos", "Algoritmos", "Calendário, enunciados e práticas locais em Java."],
   trilha: ["/trilha", "Trilha", "Fases, tópicos, unidades e XP."],
@@ -16,17 +16,29 @@ export const screenMap = {
   mapa: ["/mapa", "Mapa", "Todas as telas e seus caminhos."],
 } as const satisfies Record<Directory["section"], readonly [string, string, string]>;
 
+export const screenBranches: Partial<Record<Directory["section"], string>> = {
+  semana: "semana > frente",
+  competencias: "frente > módulo",
+  projetos: "projeto > marco, quando disponível",
+  unidade: "linguagem > unidade > exercício",
+  roteiro: "sessão do roteiro",
+  algoritmos: "sessão de algoritmos",
+  trilha: "fase > unidade ou tópico",
+  linux: "laboratório",
+  conteudo: "pauta",
+};
+
 export const commandHelp = {
   help: ["help [comando ou caminho]", "Mostra as ações do diretório atual ou explica um comando.", "help /unidade/js-01"],
   map: ["map", "Abre o mapa de telas do ForgeOS.", "map"],
-  edit: ["edit", "Abre o editor de uma missão de código ou prática Java local.", "cd /unidade/js-01/classifyValue"],
+  edit: ["ide | edit", "Abre a IDE do exercício de código ou da prática Java local.", "cd /unidade/javascript/js-01/classifyValue"],
   test: ["test", "Roda os testes da missão aberta. Em SQL, roda a suíte da unidade.", "cd /unidade/js-01/classifyValue"],
   write: ["write", "Salva o exercício editado. Práticas Java locais mantêm o rascunho no navegador.", "edit"],
   check: ["check [id]", "Marca um exercício, uma etapa, uma meta, um tópico da trilha ou um marco. Consulte help no destino.", "check pratica"],
   uncheck: ["uncheck [id]", "Remove a marcação manual correspondente a check.", "uncheck pratica"],
   meta: ["meta <id>", "Alterna a marca de uma meta da semana ou de um marco de projeto.", "meta cloud"],
   dia: ["dia <número>", "Abre a sessão do roteiro no dia indicado.", "dia 16"],
-  start: ["start", "Faz Hoje retomar a formação a partir do dia do roteiro aberto.", "cd /roteiro/16"],
+  start: ["start", "Define a semana aberta como sua tela inicial.", "cd /semana/3"],
   focus: ["focus", "Define a unidade aberta como foco no Dashboard.", "cd /unidade/js-01"],
   log: ["log <minutos> <resumo>", "Registra uma sessão na unidade aberta ou na unidade em foco.", "log 25 Testei as constraints"],
   reflect: ["reflect <1-5> <texto>", "Salva a reflexão e o nível de confiança da unidade.", "reflect 3 Expliquei o erro e confirmei a correção nos testes"],
@@ -39,15 +51,18 @@ export const commandHelp = {
 } as const;
 
 export function contextActions(
-  { section, item, exercise }: Directory,
+  { section, item, exercise, track }: Directory,
   { sql, localAlgorithm, trailTopic, projectMilestones }: { sql?: boolean; localAlgorithm?: boolean; trailTopic?: boolean; projectMilestones?: boolean } = {},
 ): readonly string[] {
   switch (section) {
-    case "hoje": return ["check estudo | check pratica | check ingles", "check marca o dia inteiro", "cd /semana abre as metas"];
+    case "hoje": return ["check <frente> marca uma meta", "Frentes: dsa, system-design, backend, cloud, ai, projects, interviews", "cd /semana + Tab escolhe outra semana"];
     case "roteiro": return item
-      ? ["check estudo | check pratica | check ingles", "check marca a sessão", "start define o ponto de retomada"]
+      ? ["check estudo | check pratica", "check marca a sessão", "start define o ponto de retomada"]
       : ["cd + Tab escolhe um dia", "cd 16 abre o Dia 16", "ls lista os dias"];
-    case "semana": return ["check <id> | uncheck <id> marca a meta", "evidence <texto> registra evidência", "cd /semana/2 troca de semana"];
+    case "semana": return exercise
+      ? ["check | uncheck atualiza a meta da frente aberta", "cd .. volta para a semana"]
+      : ["check <frente> | uncheck <frente> atualiza a meta", "evidence <texto> registra evidência",
+        ...(item ? ["cd + Tab escolhe uma frente", "start deixa esta semana no início"] : ["ls lista as semanas", "cd 3 abre a Semana 3"])];
     case "competencias": return exercise ? ["Leia tópicos e evidência neste módulo", "Use o caminho /unidade indicado na tela"] :
       [item ? "cd + Tab escolhe um módulo" : "cd + Tab escolhe uma frente", "cd .. volta um nível"];
     case "projetos": return exercise
@@ -57,11 +72,12 @@ export function contextActions(
         : ["cd + Tab escolhe um projeto", "cd ticketatlas abre o TicketAtlas"];
     case "unidade": return exercise ? (sql
       ? ["cat enunciado lê a missão", "test roda a suíte SQL da unidade", "check | uncheck atualiza a missão"]
-      : ["edit abre o exercício atual", "test executa os testes da missão", "write salva a tentativa", "check | uncheck atualiza a missão", "hint 1 abre a primeira dica"])
+      : ["ide ou edit abre o exercício atual", "test executa os testes da missão", "write salva a tentativa", "check | uncheck atualiza a missão", "hint 1 abre a primeira dica"])
       : item ? ["cd + Tab escolhe uma missão", "cat README.md abre o material", "test roda a suíte da unidade", "focus define a unidade em foco", "reflect <1-5> <texto> salva a reflexão"]
-        : ["cd + Tab escolhe uma unidade", "cd js-01 abre a primeira unidade JS"];
+        : track ? ["cd + Tab escolhe uma unidade desta linguagem", "cd .. volta para as linguagens"]
+          : ["cd + Tab escolhe uma linguagem", "cd javascript abre as unidades de JavaScript", "cd typescript abre as unidades de TypeScript"];
     case "algoritmos": return [
-      ...(localAlgorithm ? ["edit abre a prática Java", "test executa os casos"] : ["Veja o enunciado e a referência na tela"]),
+      ...(localAlgorithm ? ["ide ou edit abre a prática Java", "test executa os casos"] : ["Veja o enunciado e a referência na tela"]),
       "check | uncheck atualiza a sessão", "cd /algoritmos/1 abre a primeira prática",
     ];
     case "trilha": return exercise ? [trailTopic ? "check | uncheck atualiza o tópico" : "Abra o caminho /unidade indicado na tela"]
@@ -72,6 +88,6 @@ export function contextActions(
       : ["cd + Tab escolhe uma prática", "man cd consulta o comando"];
     case "conteudo": return item ? ["Leia as ideias de Reel e YouTube", "Abra o dia ou a unidade indicados na tela"]
       : ["cd + Tab escolhe uma pauta", "cd sha256 abre a pauta sobre SHA-256"];
-    case "mapa": return ["Use cd seguido de um caminho do mapa", "help /semana consulta a ajuda de outra tela"];
+    case "mapa": return ["Use cd seguido de um caminho do mapa", "As linhas com cd + Tab mostram os níveis de cada pasta", "help /semana consulta a ajuda de outra tela"];
   }
 }

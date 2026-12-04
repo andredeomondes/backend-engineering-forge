@@ -55,13 +55,13 @@ const highlights: Partial<Record<number, Partial<GoalSet>>> = {
     projects: "Prepare um PR curto com problema, mudança, teste e uma variação feita por você.",
   },
   15: {
-    dsa: "Faça duas práticas em Java com contagem ou arrays. Teste uma entrada vazia e explique sua escolha.",
-    "system-design": "Desenhe formulário, API e PostgreSQL. Decida onde validar o título e onde garantir a referência ao responsável.",
-    backend: "Revise duas unidades de JS, pratique inferência em uma de TS e use duas de SQL para modelar, filtrar e ordenar chamados.",
-    cloud: "Suba o PostgreSQL local com Compose. Confira porta e logs e registre como repetir a execução.",
-    ai: "Peça a um LLM três chamados sintéticos, incluindo um inválido. Confirme com a constraint se o banco rejeita o caso previsto.",
-    projects: "Mostre o modelo do TicketAtlas e guarde uma inclusão aceita e outra rejeitada pelo PostgreSQL.",
-    interviews: "Explique em dois minutos por que a regra existe no banco. Mostre a falha e compare com a validação na API.",
+    dsa: "Java · duas práticas de arrays e contagem. Teste uma entrada vazia.",
+    "system-design": "Desenhe formulário → API → PostgreSQL. Defina onde cada regra é validada.",
+    backend: "2 JS · filtros e erros. 1 TS · inferência. 2 SQL · constraints e consultas.",
+    cloud: "PostgreSQL no Compose. Confirme a porta e leia os logs.",
+    ai: "Gere chamados sintéticos com um LLM e verifique no banco qual é rejeitado.",
+    projects: "Modele o chamado no TicketAtlas. Demonstre uma inclusão aceita e outra rejeitada.",
+    interviews: "Explique por que uma mesma regra pode aparecer na API e no banco.",
   },
   20: {
     backend: "Pratique erros e async/await. Junte chamado e responsável em SQL e modele um resultado de erro em TS.",
@@ -109,7 +109,7 @@ export const studyWeeks = schedules.map((schedule, index) => {
   const goals = studyDomains.map((domain) => {
     const modules = new Set<string>(domain.modules);
     const related = sessions.find((day) => day.moduleIds.some((id) => modules.has(id)));
-    // Keep DSA and English practice recurring even when the roadmap has a related topic.
+    // DSA and interview practice recur even when the roadmap has a related topic.
     const useRoadmapPractice = schedule.start >= 37 && domain.id !== "dsa" && domain.id !== "interviews";
     return {
       id: domain.id,

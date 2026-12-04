@@ -20,6 +20,7 @@ test("Linux navigation preserves relative paths and option order", () => {
 
 test("exercise and progress commands preserve the target", () => {
   assert.deepEqual(parseForgeCommand("test"), { kind: "run" });
+  assert.deepEqual(parseForgeCommand("ide"), { kind: "edit" });
   assert.deepEqual(parseForgeCommand("check pratica"), { kind: "check", argument: "pratica" });
   assert.deepEqual(parseForgeCommand("uncheck cloud"), { kind: "uncheck", argument: "cloud" });
   assert.deepEqual(parseForgeCommand("man cd"), { kind: "man", argument: "cd" });

@@ -42,6 +42,7 @@ export function parseForgeCommand(value: string): ForgeCommand {
     kind: "cd", path: `/${command}${argument ? "/" + normalize(argument) : ""}`,
   };
   if (!argument && command === "cloud") return { kind: "cd", path: "/competencias/cloud" };
+  if (!argument && command === "ide") return { kind: "edit" };
   if (!argument && command === "test") return { kind: "run" };
   if (!argument && command === "done") return { kind: "check", argument: "" };
   if (!argument && actions.has(command)) return { kind: command as "edit" | "write" | "run" | "tabs" | "start" | "focus" };

@@ -4,7 +4,7 @@ import { api } from "./api";
 import { AsciiTitle } from "./components/AsciiTitle";
 import { CommandBar } from "./components/CommandBar";
 import { projects } from "./components/ProjectsView";
-import { directoryAt, formation, listDirectory, milestoneStorageKey, projectSlug, readLocal, sessionChecksKey, sessionSteps, studyDomains, validateDirectory, weekStorageKey } from "./lib/forge-directories";
+import { activeWeekKey, directoryAt, formation, listDirectory, milestoneStorageKey, projectSlug, readLocal, sessionChecksKey, sessionSteps, studyDomains, validateDirectory, weekStorageKey } from "./lib/forge-directories";
 import { pathCompletion, resolveForgePath, type ForgeCommand } from "./lib/forge-commands";
 import { commandHelp, contextActions, screenMap } from "./lib/forge-help";
 import { currentFormationDay, formatListing, getWeek, renderForgeScreen, type Details } from "./lib/forge-screen";
@@ -45,7 +45,7 @@ async function loadDetails(path: string): Promise<Details> {
 function commandManual(command: string) {
   const manual = Object.hasOwn(linuxManual, command) ? linuxManual[command] : undefined;
   if (manual) return [manual.usage, manual.description, `Exemplo: ${manual.example}`].join("\n");
-  const name = ({ run: "test", done: "check", close: "exit" } as Record<string, string>)[command] ?? command;
+  const name = ({ ide: "edit", run: "test", done: "check", close: "exit" } as Record<string, string>)[command] ?? command;
   if (!Object.hasOwn(commandHelp, name)) return;
   const [usage, description, example] = commandHelp[name as keyof typeof commandHelp];
   return [usage, description, `Exemplo: ${example}`].join("\n");
@@ -97,7 +97,11 @@ export function App() {
 
   async function openEditor() {
     if (activeEditor) return "O editor desta aba já está aberto.";
+    if (route.section === "unidade" && route.item && !route.exercise) {
+      return "Digite cd e pressione Tab para escolher um exercício. Depois use ide.";
+    }
     if (route.section === "unidade" && route.item && route.exercise) {
+      if (details?.unit?.track === "sql") return "Esta missão usa os arquivos SQL da unidade. Rode a suíte com test.";
       const source = await api.exerciseSource(route.item, route.exercise);
       const key = editorKey(route.item, route.exercise);
       const draft = readLocal<{ content: string; revision: string } | null>(key, null);
@@ -115,7 +119,7 @@ export function App() {
         return;
       }
     }
-    return "edit: abra uma missão de código ou uma prática local de algoritmos.";
+    return "ide: abra um exercício de código ou uma prática Java local. Use help.";
   }
 
   function editCode(content: string) {
@@ -251,7 +255,7 @@ export function App() {
         if (selected.exercise) {
           const exercise = unit.exercises.find((item) => item.id.toLowerCase() === selected.exercise!.toLowerCase());
           if (!exercise) throw new Error(`cd: exercício inexistente: ${selected.exercise}`);
-          target = `/unidade/${selected.item}/${exercise.id}`;
+          target = "/unidade/" + [selected.track, selected.item, exercise.id].filter(Boolean).join("/");
         }
       }
       if (command.kind === "list") return formatListing(target, dashboard, { unit, trail }, command.long, command.showHidden);
@@ -275,11 +279,17 @@ export function App() {
       return `Unidade em foco: ${unit.id}.`;
     }
     if (command.kind === "start") {
-      if (route.section !== "roteiro" || !route.item) return "Escolha um dia com cd /roteiro/<dia> e execute start.";
+      if (route.section === "semana" && route.item) {
+        const week = getWeek(route.item);
+        localStorage.setItem(activeWeekKey, JSON.stringify(week.id));
+        reread((count) => count + 1);
+        return `Semana ${week.number} definida como início do ForgeOS.`;
+      }
+      if (route.section !== "roteiro" || !route.item) return "Abra uma semana com cd /semana/<número> e execute start.";
       const day = formation.days[Number(route.item) - 1];
       setStudyStart(day.id);
       reread((count) => count + 1);
-      return `Ponto de retomada definido no Dia ${day.number}. Use cd ~ para abrir Hoje.`;
+      return `Ponto de retomada do roteiro definido na sessão ${day.number}.`;
     }
     if (command.kind === "cat") {
       const target = resolveForgePath(path, command.argument);
@@ -334,11 +344,11 @@ export function App() {
         setLoaded({ path, details: { algorithms } });
         return `Sessão de algoritmos ${day}: ${checked ? "[x]" : "[ ]"}.`;
       }
-      if (route.section === "hoje" || route.section === "roteiro") {
+      if (route.section === "roteiro") {
         const day = Number(route.item ?? currentFormationDay());
         if (command.argument) {
           const step = sessionSteps.find((item) => item === command.argument);
-          if (!step) return "Etapas disponíveis: estudo, pratica, ingles.";
+          if (!step) return "Etapas disponíveis: estudo, pratica.";
           const records = readLocal<Record<number, string[]>>(sessionChecksKey, {});
           const marks = new Set(records[day]);
           updateMark(marks, step, checked);
@@ -362,16 +372,20 @@ export function App() {
       }
     }
     if ((command.kind === "meta" || command.kind === "check" || command.kind === "uncheck" || command.kind === "evidence") &&
-      route.section === "semana") {
-      if (!command.argument) return "Informe o ID da meta ou um texto de evidência.";
+      (route.section === "semana" || route.section === "hoje")) {
       const week = getWeek(route.item);
       const records = readLocal<Record<string, { goals?: string[]; evidence?: string; nextStep?: string }>>(weekStorageKey, {});
       const record = { ...records[week.id] };
-      if (command.kind === "evidence") record.evidence = command.argument;
-      else {
-        if (!studyDomains.some((domain) => domain.id === command.argument)) return "Meta desconhecida.";
+      if (command.kind === "evidence") {
+        if (!command.argument) return "Use evidence <texto> para registrar uma evidência.";
+        record.evidence = command.argument;
+      } else {
+        if (route.exercise && command.argument) return "Use check ou uncheck para a frente aberta.";
+        const front = route.exercise ?? command.argument;
+        const domain = studyDomains.find((entry) => entry.id === front);
+        if (!domain) return "Use check <frente>. Digite help para ver os IDs.";
         const goals = new Set(record.goals ?? []);
-        updateMark(goals, command.argument, command.kind === "meta" ? !goals.has(command.argument) : command.kind === "check");
+        updateMark(goals, front, command.kind === "meta" ? !goals.has(front) : command.kind === "check");
         record.goals = [...goals];
       }
       localStorage.setItem(weekStorageKey, JSON.stringify({ ...records, [week.id]: record }));
