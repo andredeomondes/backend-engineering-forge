@@ -18,6 +18,7 @@ por fase continua abaixo.
 
 Paralelo: DSA 2 exercícios/dia no terminal de algoritmos e inglês 20 min/dia.
 Plano detalhado das semanas 1–4: [próximas semanas](docs/curriculum/proximas-semanas.md).
+Ambiente, custos e repositórios: [checklist](docs/curriculum/ambiente-e-custos.md).
 
 ## Fase 0 — Ambiente profissional e fundamentos da Web
 
