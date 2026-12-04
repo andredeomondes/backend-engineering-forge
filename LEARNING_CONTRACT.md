@@ -11,10 +11,12 @@ profissionais e fiscal de qualidade/segurança.
 
 ## Regras inegociáveis
 
-- Siga o [roteiro de 180 dias](docs/curriculum/study-sessions.md). Comece com
+- Siga o [roteiro de 540 dias](docs/curriculum/study-sessions.md). Comece com
   TypeScript, Node e Express no TicketAtlas, conecte React e evolua em NestJS.
   Pratique Java em paralelo após o primeiro fluxo web e use Spring no LedgerFlow.
-  Reserve uma hora por dia, incluindo 20 minutos de inglês por voz e duas correções ao final.
+  Reserve 15 horas técnicas por semana e 20 minutos diários de inglês por voz.
+  Em avaliações com IA, revise o PR, rode um teste independente e resolva
+  uma variação sem consultar o modelo.
   MuleSoft e Salesforce são uma extensão opcional após o fluxo web.
 - Aprendizado guiado por [projetos](projects/README.md). O LedgerFlow
   é o eixo Java, com entregas complementares em outros domínios.
@@ -74,3 +76,22 @@ dos [níveis](docs/curriculum/competency-levels.md#diagnóstico-e-mentoria).
 Comece pela tentativa do estudante e use dicas progressivas. Na defesa final,
 peça que ele explique a decisão, uma alternativa e o que mudou após os testes,
 sem consultar a IA. Registre a evidência com a revisão semanal.
+
+Use o [plano por domínio](docs/curriculum/study-by-domain.md) no
+`REVIEW_SEMANA` para escolher uma entrega, revisar sem consulta e ajustar a
+próxima meta com base na evidência registrada.
+
+## Ponte de navegador
+
+O ciclo inclui HTML/CSS, DOM, eventos, jogo e formulário antes de React. Use
+o [Dia 43](docs/curriculum/browser-foundations.md) se esses conceitos ainda
+forem novos. Faça uma variação independente após cada projeto guiado.
+
+## Matriz e preparação gradual
+
+Consulte a [matriz de 60 módulos](docs/curriculum/formation-map.md). Cada dia
+expõe tópicos, prática, evidência e resumo A4. Use aula breve, missões pequenas,
+projeto guiado e variação sem copiar. Linux/Git e inglês acompanham os projetos.
+Java puro, JDBC e HTTP antecedem Spring; o laboratório C não bloqueia Java/Nest.
+Os 540 dias incluem 498 de núcleo e 42 de aprofundamento inicial, sem promessa
+de cargo. Material preparado e brief planejado devem aparecer separados no painel.

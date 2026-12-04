@@ -1,6 +1,9 @@
 import { projects } from "../components/ProjectsView";
 import type { AlgorithmsData, DashboardData, TrailData, UnitDetail } from "../types";
 import { contentIdeas } from "./content-ideas";
+import { contentSeriesRows, renderContent } from "./content-screen";
+import { contentSeries } from "./content-series";
+import { dsaSelection } from "./dsa-practice";
 import { activeWeekKey, directoryAt, formation, listDirectory, milestoneStorageKey, projectSlug, readLocal, sessionChecksKey, studyDomains, studyWeeks, unitTracks, weekStorageKey } from "./forge-directories";
 import { screenBranches, screenMap } from "./forge-help";
 import { linuxChecksKey, linuxLabs } from "./linux-guide";
@@ -58,13 +61,12 @@ function displayWeek(data: DashboardData, item?: string, front?: string): Screen
         ...(unit.testsFailed > 0 ? [`    ${unit.status === "completed" ? "Concluída. " : ""}Última suíte falhou. Rode test para revisar.`]
           : unit.task && outstanding(unit) ? [`    ${unit.task}`] : []),
       ])] : []),
+      ...(goal.id === "dsa" ? ["", "$ cd /algoritmos   Exercícios em Java ou JavaScript"] : []),
       ...(goal.id === "projects" ? ["", ...projectLines] : []),
       ...(goal.module ? ["", `Módulo da matriz · $ cd /competencias/${goal.id}/${goal.module}`] : []),
       "", "$ check   $ uncheck   $ cd .."];
   }
   const nextBackend = planned.find((unit) => unit.front === "backend" && outstanding(unit));
-  const resume = data.units.find((unit) => unit.status !== "completed" && unit.activeExerciseId &&
-    !planned.some((plannedUnit) => plannedUnit.id === unit.id));
   const unitHeader = planned.length ? [unitCount(planned)] : [];
   return [`Semana ${week.number}`, `${week.phaseTitle} · ${week.title}`, ...unitHeader, "",
     ...week.goals.flatMap((entry) => {
@@ -74,7 +76,6 @@ function displayWeek(data: DashboardData, item?: string, front?: string): Screen
         ...(entry.id === "backend" && nextBackend ? [`  ${nextBackend.status === "completed" ? "Revisão" : "Próxima unidade"} · $ cd /unidade/${nextBackend.id}`] : []),
         ...(entry.id === "projects" ? projectLines.map((line) => `  ${line}`) : []), ""];
     }),
-    ...(resume ? [`Tentativa em aberto · $ cd /unidade/${resume.id}/${resume.activeExerciseId}`, ""] : []),
     ...(record?.evidence ? [`Evidência · ${record.evidence}`, ""] : []),
     `$ check <frente>   $ ls /semana${item ? "   $ start" : ""}`,
   ];
@@ -85,14 +86,25 @@ const text = (value: string) => value
 
 export function renderForgeScreen(path: string, data: DashboardData, details: Details): Screen {
   const route = directoryAt(path);
-  const { section, item, exercise, track } = route;
+  const { section, item, exercise, track, lesson } = route;
   if (section === "mapa") return ["Mapa do ForgeOS", "Use cd + Tab para explorar pastas ou help <caminho> para consultar uma tela.", "",
     ...Object.entries(screenMap).flatMap(([name, [directory, title, summary]]) => {
       const branch = screenBranches[name as keyof typeof screenBranches];
       return [`${directory === "/" ? "$ cd ~" : "$ cd " + directory}   ${title}`, `  ${summary}`,
         ...(branch ? [`  cd + Tab   ${branch}`] : []), ""];
     })];
-  if (section === "hoje" || section === "semana") return displayWeek(data, item, exercise);
+  if (section === "hoje") return ["Trilha de estudos",
+    ">> FORMAÇÃO COMPLETA",
+    "$ cd /trilha             Fases, conhecimentos e progresso da sua trilha",
+    "$ cd /competencias       Módulos, tópicos e evidências por frente",
+    "$ cd /roteiro            Roteiro das 540 sessões",
+    "$ cd /semana             Metas semanais por frente", "",
+    ">> SÉRIES DE AULAS E CARROSSÉIS",
+    "Comece por JavaScript. Cada série acompanha a formação e reaproveita o que você estuda.", "",
+    ...contentSeriesRows(), "",
+    "$ cd /unidade             Exercícios por linguagem",
+    "$ cd /conteudo/trilhas    Pautas por frente de estudo"];
+  if (section === "semana") return displayWeek(data, item, exercise);
   if (section === "roteiro") {
     const dayNumber = item ? Number(item) : currentFormationDay();
     const day = formation.days[dayNumber - 1];
@@ -106,6 +118,9 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
       "", `$ cd /roteiro/${day.number}     $ cd /semana     $ check`,
       ...(item ? ["$ start   Define o ponto de retomada"] : []),
       ...(day.unitIds.length ? ["", ...day.unitIds.map((id) => `$ cd /unidade/${id}`)] : []),
+      "", `$ cd /conteudo/estudo/${day.number}   Pauta de carrossel`,
+      ...contentSeries.flatMap((series) => series.episodes.filter((episode) => episode.day === dayNumber)
+        .map((episode) => `$ cd /conteudo/${series.id}/${episode.id}   ${episode.title}`)),
       ...contentIdeas.filter((idea) => idea.day === dayNumber).flatMap(videoTag),
     ];
   }
@@ -117,14 +132,7 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
       : ["Treine os comandos enquanto navega pelo currículo.", "", ...linuxLabs.map((entry) =>
         `${marker(checked.includes(entry.id))} ${entry.title}   $ cd ${entry.id}`), "", "$ man cd   $ man ls   $ help"])];
   }
-  if (section === "conteudo") {
-    const idea = contentIdeas.find((entry) => entry.id === item);
-    return [idea?.title ?? "Série / Instagram + YouTube", ...(idea
-      ? [">> REEL / SHORT", idea.reel, "", ">> YOUTUBE / DEMONSTRAÇÃO", idea.youtube, "",
-        `$ cd /roteiro/${idea.day}`, ...("unit" in idea ? [`$ cd /unidade/${idea.unit}`] : []), "$ cd .."]
-      : ["Pautas em ordem de estudo, do primeiro exemplo à operação.", "", ...contentIdeas.map((entry) =>
-        `[${String(entry.day).padStart(3, "0")}] ${entry.id.padEnd(19)} ${entry.title}`), "", "$ cd sha256   $ cd n-mais-um"])];
-  }
+  if (section === "conteudo") return renderContent(data, item, exercise, lesson, details.algorithms);
   if (section === "unidade") {
     const unit = details.unit;
     if (!item || !unit) return track
@@ -140,6 +148,9 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
     ...unit.missions.map((mission) => `${marker(mission.status === "passed" || mission.status === "manual")} ${mission.id.padEnd(23)} ${mission.status}`),
     "", "$ cat README.md   $ cd <missão>   $ test",
     "$ check <missão>  $ reflect <1-5> <reflexão>",
+    `$ cd /conteudo/unidades/${unit.id}   Pauta de carrossel`,
+    ...contentSeries.flatMap((series) => series.episodes.filter((episode) => "unit" in episode && episode.unit === unit.id)
+      .map((episode) => `$ cd /conteudo/${series.id}/${episode.id}   ${episode.title}`)),
     ...contentIdeas.filter((idea) => "unit" in idea && idea.unit === unit.id).flatMap(videoTag)];
     const mission = unit.missions.find((entry) => entry.id === selected.id);
     const hint = unit.hints.filter((item) => item.revealed).at(-1);
@@ -162,7 +173,9 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
     if (domain) return [domain.title, domain.description, "", ...domain.modules.map((id) => {
       const entry = formation.modules.find((module) => module.id === id)!;
       return `${id}  ${entry.title}  [${entry.mode}]`;
-    }), "", "$ cd <módulo>"];
+    }), "", "$ cd <módulo>",
+      ...(domain.id === "dsa" ? ["$ cd /algoritmos   Dois exercícios por sessão"] : []),
+      `$ cd /conteudo/trilhas/${domain.id}   Conteúdos aula por aula`];
     return ["Competências", ...studyDomains.map((domain) => `${domain.id.padEnd(16)}  ${domain.title}`), "", "$ ls   $ cd cloud"];
   }
   if (section === "projetos") {
@@ -189,12 +202,29 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
   if (section === "algoritmos" && details.algorithms) {
     const algorithms = details.algorithms;
     const day = Number(item ?? algorithms.currentDay ?? 60);
-    const session = algorithms.calendar[day - 1];
-    const practice = algorithms.practices.find((entry) => entry.id === session.practiceId)!;
-    return [`Algoritmos / Sessão ${day}`, `${marker(algorithms.completedDays.includes(day))} ${session.concept}`,
-      ...(!practice.url && practice.sampleInput !== undefined ? ["$ ide  Abrir IDE    $ test  Rodar casos"] : []),
-      practice.title, "", practice.statement, ...(practice.sampleInput ? ["", ">> EXEMPLO", practice.sampleInput, `=> ${practice.sampleOutput}`] : []),
-      ...(practice.url ? ["", practice.url] : ["", "$ check"]), "$ ls /algoritmos"];
+    if (!item) return ["DSA / Exercícios", "Dois exercícios por sessão. As práticas locais têm IDE e testes em Java ou JavaScript.", "",
+      `$ cd ${day}   Abrir a sessão atual`, "$ cd /unidade/dsa/dsa-01   Big O e arrays", "",
+      ...algorithms.calendar.map(({ day, concept }) =>
+        `${marker(algorithms.completedDays.includes(day))} Sessão ${day} · ${concept}   $ cd ${day}`)];
+    const { session, practice } = dsaSelection(algorithms, day, exercise);
+    if (!exercise) {
+      const companion = dsaSelection(algorithms, day, "2").practice;
+      return [`DSA / Sessão ${day}`, `${marker(algorithms.completedDays.includes(day))} ${session.concept}`, session.objective, "",
+        `$ cd 1   ${practice?.title}`,
+        `$ cd 2   ${companion?.title ?? "Variação · prática guiada"}`, "",
+        "$ check   Registrar a sessão", `$ cd /conteudo/algoritmos/${day}   Pauta da aula`];
+    }
+    if (!practice) return [`DSA / Sessão ${day} / Variação`, session.objective,
+      "Crie uma entrada diferente, calcule o resultado esperado e confira seu raciocínio.",
+      "O enunciado com testes próprios será preparado ao se aproximar desta sessão.", "", "$ cd .."];
+    const exercisePath = `/algoritmos/${day}/${exercise}`;
+    return [practice.title, `Sessão ${day} · Exercício ${exercise}`, "", practice.statement,
+      ...(practice.sampleInput !== undefined ? ["", ">> EXEMPLO", practice.sampleInput, `=> ${practice.sampleOutput}`] : []),
+      ...(practice.url ? ["", practice.url] : lesson
+        ? ["", lesson === "javascript" ? "JavaScript" : "Java", "$ ide   Abrir editor", "$ test  Rodar casos",
+          `$ cd ${exercisePath}   Voltar à escolha de linguagem`]
+        : ["", "$ cd java         Abrir em Java", "$ cd javascript   Abrir em JavaScript", "$ ide             Abrir em Java agora"]),
+      `$ cd /algoritmos/${day}   Voltar para a sessão`];
   }
   if (section === "trilha" && details.trail) {
     const node = details.trail.nodes.find((entry) => entry.id === item);
@@ -202,6 +232,7 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
     if (selected) return [selected.label, `${marker(selected.done)} ${selected.optional ? "Opcional" : node?.title}`, "",
       ...(selected.unitId ? [`$ cd /unidade/${selected.unitId}`] : ["$ check   $ uncheck"]), "$ cd .."];
     if (node) return [node.title, `Progresso ${node.percent}%`, "", node.who, node.becomes, "",
+      ...(node.kind === "dsa" ? ["$ cd /algoritmos   Exercícios de DSA no site", ""] : []),
       ...node.items.map((entry) => `${marker(entry.done)} ${entry.id}  ${entry.label}${entry.optional ? " (opcional)" : ""}`),
       "", "cd + Tab abre um item.   $ cd .."];
     return ["Trilha", `XP ${details.trail.sheet.xpPercent}%`, "",

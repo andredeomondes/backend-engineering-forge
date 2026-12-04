@@ -82,7 +82,7 @@ app.get("/api/algorithms", api(() => getAlgorithms()));
 app.post("/api/algorithms/attempts", api((request) => recordAlgorithmAttempt(request.body)));
 app.post("/api/algorithms/days", api((request) => markAlgorithmDay(request.body)));
 app.post("/api/algorithms/:practiceId/run", requireLocalEditor, api((request) =>
-  withTestSlot(() => runAlgorithmPractice(request.params.practiceId, request.body?.code)),
+  withTestSlot(() => runAlgorithmPractice(request.params.practiceId, request.body?.code, request.body?.language)),
 ));
 app.get(
   "/api/units/:unitId",

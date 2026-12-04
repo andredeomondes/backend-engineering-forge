@@ -1,0 +1,23 @@
+[
+  {
+    "index": 1,
+    "id": "sql-ex-1",
+    "name": "em uma transação, transfira 200 centavos da conta 1 para a conta 2.",
+    "group": "Exercícios",
+    "summary": "em uma transação, transfira 200 centavos da conta 1 para a conta 2."
+  },
+  {
+    "index": 2,
+    "id": "sql-ex-2",
+    "name": "em outra transação, crie ORD-TX-01 com total 2000, adicione duas",
+    "group": "Exercícios",
+    "summary": "em outra transação, crie ORD-TX-01 com total 2000, adicione duas"
+  },
+  {
+    "index": 3,
+    "id": "sql-ex-3",
+    "name": "(manual): repita a criação com quantidade maior que o estoque, force",
+    "group": "Exercícios",
+    "summary": "(manual): repita a criação com quantidade maior que o estoque, force"
+  }
+]

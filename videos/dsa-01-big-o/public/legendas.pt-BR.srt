@@ -1,0 +1,691 @@
+1
+00:00:00,386 --> 00:00:02,083
+Imagina uma padaria que anota cada
+
+2
+00:00:02,083 --> 00:00:03,207
+encomenda num papel.
+
+3
+00:00:03,852 --> 00:00:05,314
+Num dia tem quatro pedidos no
+
+4
+00:00:05,314 --> 00:00:05,858
+balcão.
+
+5
+00:00:06,508 --> 00:00:07,733
+No outro, oito.
+
+6
+00:00:08,383 --> 00:00:09,410
+Se eu te pedir o primeiro
+
+7
+00:00:09,410 --> 00:00:11,003
+papel, muda alguma coisa?
+
+8
+00:00:11,653 --> 00:00:12,814
+E se eu pedir pra comparar
+
+9
+00:00:12,814 --> 00:00:14,575
+cada pedido com todos os outros?
+
+10
+00:00:15,225 --> 00:00:16,385
+Hoje a gente vai aprender a
+
+11
+00:00:16,385 --> 00:00:17,970
+prever esse trabalho antes de rodar
+
+12
+00:00:17,970 --> 00:00:18,559
+o código.
+
+13
+00:00:20,761 --> 00:00:22,009
+DSA no quadro.
+
+14
+00:00:24,178 --> 00:00:25,328
+O que muda quando a lista
+
+15
+00:00:25,328 --> 00:00:25,860
+cresce?
+
+16
+00:00:27,553 --> 00:00:28,979
+Volta comigo pro balcão.
+
+17
+00:00:29,623 --> 00:00:30,896
+Cada papel é um item do
+
+18
+00:00:30,896 --> 00:00:31,552
+nosso array.
+
+19
+00:00:32,202 --> 00:00:33,351
+O n que eu escrevi ali
+
+20
+00:00:33,351 --> 00:00:35,034
+é só a quantidade de papéis.
+
+21
+00:00:35,684 --> 00:00:37,358
+Big O descreve um limite superior
+
+22
+00:00:37,358 --> 00:00:38,653
+de como o trabalho cresce quando
+
+23
+00:00:38,653 --> 00:00:39,677
+esse número aumenta.
+
+24
+00:00:40,327 --> 00:00:42,322
+Hoje a gente vai contar operações.
+
+25
+00:00:42,972 --> 00:00:44,657
+Começa pelo pedido mais fácil de
+
+26
+00:00:44,657 --> 00:00:45,089
+achar.
+
+27
+00:00:46,845 --> 00:00:48,697
+Primeiro, imagine que a lista já
+
+28
+00:00:48,697 --> 00:00:49,858
+está em memória e você só
+
+29
+00:00:49,858 --> 00:00:51,384
+precisa ler o primeiro pedido.
+
+30
+00:00:52,029 --> 00:00:53,756
+Com quatro pedidos ou quatro mil,
+
+31
+00:00:53,893 --> 00:00:55,556
+o acesso ao índice zero continua
+
+32
+00:00:55,556 --> 00:00:56,569
+sendo um acesso.
+
+33
+00:00:57,219 --> 00:00:58,391
+Esse é o nosso exemplo de
+
+34
+00:00:58,391 --> 00:00:59,995
+custo constante, O de um.
+
+35
+00:01:00,645 --> 00:01:02,129
+A criação da lista está fora
+
+36
+00:01:02,129 --> 00:01:02,863
+dessa conta.
+
+37
+00:01:04,636 --> 00:01:06,411
+Agora você precisa somar o valor
+
+38
+00:01:06,411 --> 00:01:07,647
+de todos os pedidos.
+
+39
+00:01:08,292 --> 00:01:09,561
+Olhe o cursor andando.
+
+40
+00:01:10,211 --> 00:01:11,908
+A cada pedido, lemos o valor
+
+41
+00:01:11,908 --> 00:01:13,188
+e atualizamos o total.
+
+42
+00:01:13,839 --> 00:01:15,711
+Se colocarmos o dobro de pedidos,
+
+43
+00:01:15,825 --> 00:01:17,485
+fazemos o dobro de visitas.
+
+44
+00:01:18,135 --> 00:01:19,810
+Esse é o crescimento linear, O
+
+45
+00:01:19,810 --> 00:01:20,155
+de N.
+
+46
+00:01:20,155 --> 00:01:21,506
+A variável que acumula a soma
+
+47
+00:01:21,506 --> 00:01:23,121
+ocupa espaço extra constante.
+
+48
+00:01:24,886 --> 00:01:25,888
+Mude a pergunta.
+
+49
+00:01:26,533 --> 00:01:28,263
+Você quer inspecionar cada dupla de
+
+50
+00:01:28,263 --> 00:01:29,755
+pedidos uma única vez.
+
+51
+00:01:30,405 --> 00:01:32,657
+Com quatro pedidos, há seis duplas.
+
+52
+00:01:33,307 --> 00:01:35,149
+Na tela, cada célula acesa é
+
+53
+00:01:35,149 --> 00:01:35,905
+uma delas.
+
+54
+00:01:36,555 --> 00:01:38,263
+A diagonal seria comparar um pedido
+
+55
+00:01:38,263 --> 00:01:39,086
+com ele mesmo.
+
+56
+00:01:39,736 --> 00:01:41,720
+O outro lado repetiria as duplas.
+
+57
+00:01:42,370 --> 00:01:44,211
+Mesmo pulando esses dois pedaços, o
+
+58
+00:01:44,211 --> 00:01:46,050
+trabalho cresce de forma quadrática.
+
+59
+00:01:47,803 --> 00:01:49,589
+Dez pedidos formam quarenta e cinco
+
+60
+00:01:49,589 --> 00:01:50,166
+duplas.
+
+61
+00:01:50,811 --> 00:01:52,653
+Cem formam quatro mil novecentas e
+
+62
+00:01:52,653 --> 00:01:53,286
+cinquenta.
+
+63
+00:01:53,936 --> 00:01:55,498
+Essa diferença não é um número
+
+64
+00:01:55,498 --> 00:01:56,444
+de milissegundos.
+
+65
+00:01:57,094 --> 00:01:58,565
+É uma contagem de trabalho.
+
+66
+00:01:59,215 --> 00:02:00,197
+É por isso que Big O
+
+67
+00:02:00,197 --> 00:02:01,961
+ajuda a prever quais trechos merecem
+
+68
+00:02:01,961 --> 00:02:03,936
+investigação, embora uma medição no
+
+69
+00:02:03,936 --> 00:02:05,808
+seu ambiente ainda faça diferença.
+
+70
+00:02:08,011 --> 00:02:10,308
+Agora, bora colocar isso pra rodar.
+
+71
+00:02:11,595 --> 00:02:13,191
+Agora eu vou transformar os papéis
+
+72
+00:02:13,191 --> 00:02:15,364
+da padaria numa função em JavaScript.
+
+73
+00:02:16,009 --> 00:02:17,892
+Primeiro, guardo um total zerado.
+
+74
+00:02:18,542 --> 00:02:20,674
+Depois, escrevo um laço pra visitar
+
+75
+00:02:20,674 --> 00:02:21,453
+cada pedido.
+
+76
+00:02:22,103 --> 00:02:23,819
+Dentro dele, somo o valor.
+
+77
+00:02:24,469 --> 00:02:26,475
+Última linha, devolvo o total.
+
+78
+00:02:27,125 --> 00:02:28,922
+Antes de executar, olha pra essa
+
+79
+00:02:28,922 --> 00:02:31,542
+lista: dois, quatro, um e três.
+
+80
+00:02:32,192 --> 00:02:32,859
+Quanto dá?
+
+81
+00:02:33,509 --> 00:02:35,437
+E quantas visitas a gente faz?
+
+82
+00:02:37,220 --> 00:02:38,936
+O acumulador começa em zero.
+
+83
+00:02:39,580 --> 00:02:42,013
+Depois vira dois, seis, sete e
+
+84
+00:02:42,013 --> 00:02:42,535
+dez.
+
+85
+00:02:43,185 --> 00:02:44,321
+A saída é dez.
+
+86
+00:02:44,971 --> 00:02:46,567
+O corpo do laço rodou quatro
+
+87
+00:02:46,567 --> 00:02:47,145
+vezes.
+
+88
+00:02:47,795 --> 00:02:49,089
+Se eu dobrar cada valor da
+
+89
+00:02:49,089 --> 00:02:50,987
+lista, a resposta dobra, mas
+
+90
+00:02:50,987 --> 00:02:52,859
+continuam sendo quatro visitas.
+
+91
+00:02:53,509 --> 00:02:54,636
+O tamanho da entrada é a
+
+92
+00:02:54,636 --> 00:02:56,500
+quantidade de itens, não o valor
+
+93
+00:02:56,500 --> 00:02:57,903
+que está dentro de cada item.
+
+94
+00:02:59,678 --> 00:03:01,215
+Veja a medição no terminal.
+
+95
+00:03:01,860 --> 00:03:03,847
+Para quatro itens, o acesso direto
+
+96
+00:03:03,847 --> 00:03:05,521
+faz um acesso, a soma faz
+
+97
+00:03:05,521 --> 00:03:07,318
+quatro visitas e as duplas exigem
+
+98
+00:03:07,318 --> 00:03:08,520
+seis comparações.
+
+99
+00:03:09,170 --> 00:03:10,577
+Se eu passar para oito, o
+
+100
+00:03:10,577 --> 00:03:12,318
+acesso direto continua em um, a
+
+101
+00:03:12,318 --> 00:03:13,657
+soma sobe para oito e as
+
+102
+00:03:13,657 --> 00:03:15,083
+duplas vão para vinte e oito.
+
+103
+00:03:16,845 --> 00:03:18,642
+No backend, pense em um relatório
+
+104
+00:03:18,642 --> 00:03:19,409
+de pedidos.
+
+105
+00:03:20,054 --> 00:03:21,725
+Se o trabalho é agregar valores,
+
+106
+00:03:21,839 --> 00:03:23,712
+percorrer cada pedido faz sentido.
+
+107
+00:03:24,362 --> 00:03:25,746
+Se o trabalho é auditar cada
+
+108
+00:03:25,746 --> 00:03:27,542
+combinação, há um motivo para olhar
+
+109
+00:03:27,542 --> 00:03:28,187
+os pares.
+
+110
+00:03:28,837 --> 00:03:29,953
+E se a pergunta mudou para
+
+111
+00:03:29,953 --> 00:03:31,758
+detectar um identificador repetido,
+
+112
+00:03:31,929 --> 00:03:33,547
+vale investigar se comparar cada par
+
+113
+00:03:33,547 --> 00:03:34,660
+ainda faz sentido.
+
+114
+00:03:36,428 --> 00:03:37,957
+A sua implementação também pode
+
+115
+00:03:37,957 --> 00:03:38,869
+gastar memória.
+
+116
+00:03:39,514 --> 00:03:40,965
+O acumulador da soma mantém um
+
+117
+00:03:40,965 --> 00:03:42,751
+único total, mesmo quando a lista
+
+118
+00:03:42,751 --> 00:03:43,261
+cresce.
+
+119
+00:03:43,911 --> 00:03:45,094
+Já uma rotina que cria e
+
+120
+00:03:45,094 --> 00:03:46,780
+devolve uma cópia da lista precisa
+
+121
+00:03:46,780 --> 00:03:48,831
+reservar espaço para os novos itens.
+
+122
+00:03:49,481 --> 00:03:51,197
+Declare o que você está contando.
+
+123
+00:03:51,847 --> 00:03:54,034
+Aqui, espaço extra significa o espaço
+
+124
+00:03:54,034 --> 00:03:55,371
+além da entrada original.
+
+125
+00:03:57,136 --> 00:03:59,156
+Máquina, versão do runtime e tamanho
+
+126
+00:03:59,156 --> 00:04:00,984
+dos dados afetam o tempo medido.
+
+127
+00:04:01,629 --> 00:04:03,113
+Uma opção com crescimento melhor
+
+128
+00:04:03,113 --> 00:04:04,374
+ainda pode perder numa entrada
+
+129
+00:04:04,374 --> 00:04:04,918
+pequena.
+
+130
+00:04:05,568 --> 00:04:07,533
+Se for comparar em milissegundos, use
+
+131
+00:04:07,533 --> 00:04:09,397
+os mesmos dados, repita o teste
+
+132
+00:04:09,397 --> 00:04:10,555
+e informe o ambiente.
+
+133
+00:04:11,205 --> 00:04:12,499
+A análise de crescimento e a
+
+134
+00:04:12,499 --> 00:04:14,397
+medição são duas peças do mesmo
+
+135
+00:04:14,397 --> 00:04:15,186
+diagnóstico.
+
+136
+00:04:17,386 --> 00:04:18,232
+Sua vez.
+
+137
+00:04:18,876 --> 00:04:20,358
+Qual valor você guardaria?
+
+138
+00:04:21,636 --> 00:04:23,210
+Agora pega o exercício de maior
+
+139
+00:04:23,210 --> 00:04:24,814
+valor que deixei no GitHub.
+
+140
+00:04:25,459 --> 00:04:26,985
+A lógica muda um pouquinho.
+
+141
+00:04:27,635 --> 00:04:29,243
+Na soma, o que você guarda
+
+142
+00:04:29,243 --> 00:04:29,954
+é um total.
+
+143
+00:04:30,604 --> 00:04:32,591
+Aqui, precisa guardar o maior valor
+
+144
+00:04:32,591 --> 00:04:33,659
+que viu até agora.
+
+145
+00:04:34,310 --> 00:04:36,397
+Desenha a lista no papel, acompanha
+
+146
+00:04:36,397 --> 00:04:37,524
+esse valor a cada visita e
+
+147
+00:04:37,524 --> 00:04:39,243
+só depois traduz o raciocínio pro
+
+148
+00:04:39,243 --> 00:04:39,742
+editor.
+
+149
+00:04:40,392 --> 00:04:41,438
+Pode pausar aqui.
+
+150
+00:04:43,220 --> 00:04:43,875
+Voltou?
+
+151
+00:04:44,520 --> 00:04:45,826
+Roda um teste com um único
+
+152
+00:04:45,826 --> 00:04:47,321
+número e outro só com números
+
+153
+00:04:47,321 --> 00:04:48,100
+negativos.
+
+154
+00:04:48,750 --> 00:04:50,458
+Se você começou com zero, esse
+
+155
+00:04:50,458 --> 00:04:52,274
+segundo teste pode revelar um erro.
+
+156
+00:04:52,924 --> 00:04:54,565
+Por último, abre o enunciado e
+
+157
+00:04:54,565 --> 00:04:55,926
+confere o que a função promete
+
+158
+00:04:55,926 --> 00:04:57,095
+pra uma lista vazia.
+
+159
+00:04:57,746 --> 00:04:59,855
+Quando estiver verde, me diz: se
+
+160
+00:04:59,855 --> 00:05:01,585
+a lista dobrar, o que acontece
+
+161
+00:05:01,585 --> 00:05:02,307
+com o trabalho?
+
+162
+00:05:04,095 --> 00:05:05,724
+No balcão da padaria, pegar um
+
+163
+00:05:05,724 --> 00:05:07,789
+pedido, somar todos e comparar cada
+
+164
+00:05:07,789 --> 00:05:09,538
+dupla eram tarefas diferentes.
+
+165
+00:05:10,183 --> 00:05:11,296
+No código também.
+
+166
+00:05:11,946 --> 00:05:13,372
+Quando olhar pra um algoritmo,
+
+167
+00:05:13,498 --> 00:05:14,692
+pergunta qual é o tamanho da
+
+168
+00:05:14,692 --> 00:05:16,299
+entrada, que trabalho aumenta e o
+
+169
+00:05:16,299 --> 00:05:17,323
+que fica na memória.
+
+170
+00:05:17,973 --> 00:05:19,725
+No próximo episódio, a gente pega
+
+171
+00:05:19,725 --> 00:05:21,422
+esses mesmos pedidos pra entender por
+
+172
+00:05:21,422 --> 00:05:22,739
+que a estrutura escolhida muda o
+
+173
+00:05:22,739 --> 00:05:23,975
+que dá pra fazer rápido.

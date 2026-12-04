@@ -1,0 +1,30 @@
+[
+  {
+    "index": 1,
+    "id": "sql-ex-1",
+    "name": "customer_revenue(customer_id, customer_name, paid_orders,",
+    "group": "Exercícios",
+    "summary": "customer_revenue(customer_id, customer_name, paid_orders,"
+  },
+  {
+    "index": 2,
+    "id": "sql-ex-2",
+    "name": "products_without_sales(product_id, sku, name), considerando somente",
+    "group": "Exercícios",
+    "summary": "products_without_sales(product_id, sku, name), considerando somente"
+  },
+  {
+    "index": 3,
+    "id": "sql-ex-3",
+    "name": "product_ranking(sku, quantity_sold, sales_rank), usando DENSE_RANK e",
+    "group": "Exercícios",
+    "summary": "product_ranking(sku, quantity_sold, sales_rank), usando DENSE_RANK e"
+  },
+  {
+    "index": 4,
+    "id": "sql-ex-4",
+    "name": "daily_running_revenue(day, revenue_cents, running_revenue_cents),",
+    "group": "Exercícios",
+    "summary": "daily_running_revenue(day, revenue_cents, running_revenue_cents),"
+  }
+]

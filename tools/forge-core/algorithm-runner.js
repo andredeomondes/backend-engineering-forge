@@ -4,11 +4,13 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 import { algorithmPractices } from "./algorithms.js";
+import companions from "./algorithm-companions.json" with { type: "json" };
 
 const extraCases = {
   "algo-01": [["0 0", "0"], ["1000000\n1000000", "2000000"]],
   "algo-02": [["0 0", "CABE"], ["4 5", "CABE"], ["5 4", "ESPERA"]],
   "algo-03": [["1\n-1", "0"], ["1\n1", "1"], ["3\n-4 0 -1", "0"], ["3\n1 2 3", "3"]],
+  ...Object.fromEntries(companions.map(({ id, cases }) => [id, cases])),
 };
 
 function execute(command, args, cwd, timeout, input = "") {
@@ -17,7 +19,7 @@ function execute(command, args, cwd, timeout, input = "") {
       command, args, { cwd, timeout, maxBuffer: 32 * 1024, windowsHide: true },
       (error, stdout, stderr) => {
         const message = error?.code === "ENOENT"
-          ? "Java não foi encontrado no PATH. Confira java -version e javac -version."
+          ? `Executável não encontrado: ${command}.`
           : error?.code === "ERR_CHILD_PROCESS_STDIO_MAXBUFFER"
             ? "A saída excedeu 32 KB."
             : error?.killed
@@ -31,10 +33,11 @@ function execute(command, args, cwd, timeout, input = "") {
   });
 }
 
-export async function runAlgorithmPractice(id, code) {
+export async function runAlgorithmPractice(id, code, language = "java") {
   if (!Object.hasOwn(extraCases, id)) throw new Error("Esta prática usa a plataforma indicada no enunciado.");
+  if (!["java", "javascript"].includes(language)) throw new Error("Escolha Java ou JavaScript.");
   if (typeof code !== "string" || !code.trim() || Buffer.byteLength(code) > 32 * 1024) {
-    throw new Error("Escreva o Main.java com até 32 KB.");
+    throw new Error("Escreva a tentativa com até 32 KB.");
   }
   const practice = algorithmPractices.find((item) => item.id === id);
   const fixtures = [[practice.sampleInput, practice.sampleOutput], ...extraCases[id]];
@@ -44,15 +47,21 @@ export async function runAlgorithmPractice(id, code) {
     throw new Error("Pasta temporária fora da área de execução.");
   }
   try {
-    await writeFile(path.join(directory, "Main.java"), code, "utf8");
-    const compile = await execute("javac", ["-encoding", "UTF-8", "Main.java"], directory, 12_000);
-    if (!compile.ok) return { compileError: compile.message, cases: [] };
+    const isJava = language === "java";
+    const source = path.join(directory, isJava ? "Main.java" : "solution.mjs");
+    await writeFile(source, code, "utf8");
+    if (isJava) {
+      const compile = await execute("javac", ["-encoding", "UTF-8", "Main.java"], directory, 12_000);
+      if (!compile.ok) return { compileError: compile.message, cases: [] };
+    }
+    const command = isJava ? "java" : process.execPath;
+    const args = isJava ? ["-Xmx64m", "-Dfile.encoding=UTF-8", "-cp", directory, "Main"]
+      : ["--permission", `--allow-fs-read=${source}`, "--max-old-space-size=64", source];
 
     const cases = [];
     for (const [input, expected] of fixtures) {
       const result = await execute(
-        "java", ["-Xmx64m", "-Dfile.encoding=UTF-8", "-cp", directory, "Main"],
-        directory, 2_500, `${input}\n`,
+        command, args, directory, 2_500, `${input}\n`,
       );
       const actual = result.stdout.replace(/\r\n/g, "\n").trimEnd();
       cases.push({ input, expected, actual, passed: result.ok && actual === expected, error: result.ok ? "" : result.message });

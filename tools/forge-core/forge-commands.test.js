@@ -47,7 +47,8 @@ test("every terminal screen is listed on the map and has contextual help", () =>
 
 test("help describes available actions for SQL, Java practice and project milestones", () => {
   assert.ok(!contextActions({ section: "unidade", item: "sql-01", exercise: "schema" }, { sql: true }).join(" ").includes("edit"));
-  assert.ok(contextActions({ section: "algoritmos", item: "1" }, { localAlgorithm: true }).includes("test executa os casos"));
+  assert.ok(contextActions({ section: "algoritmos", item: "1" }).includes("cd 2 abre o segundo exercício"));
+  assert.ok(contextActions({ section: "algoritmos", item: "1", exercise: "2", lesson: "javascript" }, { localAlgorithm: true }).includes("test executa os casos"));
   assert.ok(!contextActions({ section: "projetos", item: "order-workbench" }).join(" ").includes("check"));
   assert.ok(contextActions({ section: "projetos", item: "ticketatlas", exercise: "express" }).join(" ").includes("check"));
 });

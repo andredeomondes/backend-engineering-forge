@@ -105,11 +105,18 @@ explique por que a idempotência do endpoint difere da do consumidor. Como
 melhoria opcional, compare compensação por Saga para um efeito externo com
 a transação local do ledger e documente quando a complexidade compensa.
 
-## Entregas no semestre
+## Primeiras entregas
 
-Comece Java no dia 23. Pratique rollback e concorrência antes de publicar.
-Nos dias 111–120, use Jenkins para validar testes Maven, gerar uma imagem por
-commit e ensaiar rollback local. Nos dias 134–140, compare Spring AI com o
+Comece Java no dia 68. Pratique rollback e concorrência antes de publicar.
+Nos dias 237–246, use Jenkins para validar testes Maven, gerar uma imagem por
+commit e ensaiar rollback local. Nos dias 260–266, compare Spring AI com o
 RAG do TicketAtlas em um laboratório com guias sintéticos e experimente um
 job de reconciliação. Calcule os valores no Java e use IA para redigir o resumo.
 Consulte a [matriz de cursos](../../docs/curriculum/course-matrix.md).
+
+## Laboratórios do núcleo anual
+
+Spring Security local e OIDC com Keycloak nos dias 335–355. Avalie a extração
+de um consumidor NestJS e teste autorização por serviço, contratos e falhas
+nos dias 356–390. Integre GitHub Actions e operação GCP nos dias 391–404.
+[Critérios e dependências](../../docs/curriculum/professional-year.md#laboratórios-planejados).

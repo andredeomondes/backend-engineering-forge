@@ -1,10 +1,14 @@
 # Backend Engineering Forge
 
+> Formação atual: [60 módulos](docs/curriculum/formation-map.md), [540 dias](docs/curriculum/study-sessions.md) e [auditoria dos exercícios](docs/curriculum/module-audit.md). Núcleo: 498 sessões / 1.067 h; aprofundamento: 42 / 90 h; inglês: 20 min/dia. Novos laboratórios são planejados; unidades existentes e progresso foram preservados.
+
+
 Formação orientada a projetos com dois backends. A sequência de estudo começa
 com TypeScript, Node, Express e React no TicketAtlas, evolui com NestJS e inclui
 Java/Spring no LedgerFlow. O roteiro inclui inglês falado e uma extensão
 opcional de integração com MuleSoft e Salesforce.
-Siga o [Roteiro de 180 dias](docs/curriculum/study-sessions.md) no painel.
+O [plano profissional](docs/curriculum/professional-year.md) tem 1.157 h técnicas.
+O ciclo avançado segue sem prazo. Siga o [Roteiro de 540 dias](docs/curriculum/study-sessions.md) no painel.
 
 Este arquivo é o índice canônico da formação. O conteúdo foi dividido por
 responsabilidade para que pessoas, ferramentas e agentes de IA carreguem apenas
@@ -29,6 +33,12 @@ Ordem e numeração atuais: [`ROADMAP.md`](ROADMAP.md) (ADR
 | Referência | conteúdo detalhado na numeração anterior | [`professional-backend.md`](docs/curriculum/professional-backend.md), [`production-backend.md`](docs/curriculum/production-backend.md) |
 | Método | sessões, gates, anotações e mentoria | [`docs/curriculum/learning-method.md`](docs/curriculum/learning-method.md) |
 | Entrevistas | DSA, System Design e behavioral | [`docs/curriculum/interview-preparation.md`](docs/curriculum/interview-preparation.md) |
+
+## Ponte para interface web
+
+A [Fase 28](docs/curriculum/browser-foundations.md) aparece antes de React.
+As 14 sessões da ponte foram preservadas na ampliação para 540 dias. Os primeiros três
+enunciados estão preparados e as demais sessões estão catalogadas.
 
 ## Sequência principal
 

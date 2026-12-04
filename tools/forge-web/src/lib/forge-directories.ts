@@ -1,11 +1,13 @@
 import formation from "../../../../docs/curriculum/formation-plan.json";
 import { projects } from "../components/ProjectsView";
 import { contentIdeas } from "./content-ideas";
+import { contentLesson, contentSeries, frontLessons, plansAt, seriesLessons } from "./content-series";
+import { dsaSelection, practiceLanguages } from "./dsa-practice";
 import { routes } from "./forge-commands";
 import { studyDomains } from "./study-domains";
 import { linuxLabs } from "./linux-guide";
 import { studyWeeks } from "./weekly-plan";
-import type { DashboardData, TrailData, UnitDetail } from "../types";
+import type { AlgorithmsData, DashboardData, TrailData, UnitDetail } from "../types";
 
 export { formation, studyDomains, studyWeeks };
 export const weekStorageKey = "forge-weekly-mission-evidence-v1";
@@ -27,6 +29,7 @@ export type Directory = {
   section: (typeof routes)[number];
   item?: string;
   exercise?: string;
+  lesson?: string;
   track?: keyof typeof unitTracks;
 };
 
@@ -36,6 +39,7 @@ export function directoryAt(path: string): Directory {
   if (section === "unidade" && item && Object.hasOwn(unitTracks, item)) {
     return { section, track: item as keyof typeof unitTracks, item: exercise, exercise: mission };
   }
+  if (section === "algoritmos" || (section === "conteudo" && item === "trilhas")) return { section, item, exercise, lesson: mission };
   return { section: section as Directory["section"], item, exercise };
 }
 
@@ -46,21 +50,34 @@ export const projectSlug = (id: string) => id.replace(/^project-\d+-/, "");
 
 export function validateDirectory(path: string, data: DashboardData, trail?: TrailData) {
   const directory = directoryAt(path);
-  const { section, item, exercise, track } = directory;
-  const depth = path.split("/").filter(Boolean).length - Number(Boolean(track));
+  const { section, item, exercise, track, lesson } = directory;
+  const segments = path.split("/").filter(Boolean).length;
+  if (section === "algoritmos") {
+    const valid = segments <= 4 && (!item || matchesNumber(item, 60)) &&
+      (!exercise || ["1", "2"].includes(exercise)) &&
+      (!lesson || practiceLanguages.some((language) => language === lesson));
+    if (!valid) throw new Error(`cd: diretório inexistente: ${path}`);
+    return directory;
+  }
+  const depth = segments - Number(Boolean(track || lesson));
   if (!item) return directory;
-  const valid = depth <= (["unidade", "competencias", "trilha", "projetos", "semana"].includes(section) ? 3 : 2) && (
+  const content = section === "conteudo" ? plansAt(item, exercise) : undefined;
+  const valid = depth <= (["unidade", "competencias", "trilha", "projetos", "semana", "conteudo"].includes(section) ? 3 : 2) && (
     (section === "unidade" && data.units.some((unit) => unit.id === item && (!track || unit.track === track))) ||
     (section === "roteiro" && matchesNumber(item, formation.totalDays)) ||
     (section === "semana" && matchesNumber(item, studyWeeks.length) &&
       (!exercise || studyDomains.some((domain) => domain.id === exercise))) ||
-    (section === "algoritmos" && matchesNumber(item, 60)) ||
     (section === "competencias" && studyDomains.some((domain) =>
       domain.id === item && (!exercise || (domain.modules as readonly string[]).includes(exercise)))) ||
     (section === "projetos" && data.projects.some((project) =>
       projectSlug(project.id) === item && (!exercise ||
         projects.find((entry) => entry.id === project.id)?.milestones.some((milestone) => milestone.id === exercise)))) ||
-    (section === "conteudo" && contentIdeas.some((idea) => idea.id === item)) ||
+    (content && (item === "trilhas" ? !exercise || studyDomains.some((front) => front.id === exercise) &&
+      (!lesson || Boolean(contentLesson(item, exercise, lesson)))
+      : exercise ? Boolean(content.episode || contentLesson(item, exercise) ||
+      (item === "algoritmos" && matchesNumber(exercise, 60)) ||
+      (item === "unidades" && data.units.some((unit) => unit.id === exercise)))
+      : Boolean(content.series || content.legacy || ["estudo", "unidades", "fila", "algoritmos"].includes(item)))) ||
     (section === "trilha" && trail?.nodes.some((node) =>
       node.id === item && (!exercise || node.items.some((entry) => entry.id === exercise)))) ||
     (section === "linux" && linuxLabs.some((lab) => lab.id === item))
@@ -69,8 +86,9 @@ export function validateDirectory(path: string, data: DashboardData, trail?: Tra
   return directory;
 }
 
-export function listDirectory(path: string, data: DashboardData, { unit, trail }: { unit?: UnitDetail; trail?: TrailData } = {}): string[] {
-  const { section, item, exercise, track } = directoryAt(path);
+export function listDirectory(path: string, data: DashboardData, { unit, trail, algorithms }:
+  { unit?: UnitDetail; trail?: TrailData; algorithms?: AlgorithmsData } = {}): string[] {
+  const { section, item, exercise, track, lesson } = directoryAt(path);
   if (path === "/") return routes.filter((route) => route !== "hoje").map((route) => route + "/");
   if (section === "unidade") {
     if (!item) return track
@@ -87,7 +105,12 @@ export function listDirectory(path: string, data: DashboardData, { unit, trail }
     ? studyDomains.map((domain) => domain.id + "/")
     : studyWeeks.map((week) => week.number + "/");
   if (section === "roteiro" && !item) return formation.days.map((day) => day.number + "/");
-  if (section === "algoritmos" && !item) return Array.from({ length: 60 }, (_, index) => index + 1 + "/");
+  if (section === "algoritmos") {
+    if (!item) return Array.from({ length: 60 }, (_, index) => index + 1 + "/");
+    if (!exercise) return ["1/", "2/"];
+    const practice = algorithms && dsaSelection(algorithms, Number(item), exercise).practice;
+    return !lesson && practice && !practice.url ? practiceLanguages.map((language) => language + "/") : [];
+  }
   if (section === "projetos" && !exercise) {
     if (!item) return data.projects.map((project) => projectSlug(project.id) + "/");
     return [...(projects.find((project) => projectSlug(project.id) === item)?.milestones.map((milestone) => milestone.id + "/") ?? []), "README.md"];
@@ -96,7 +119,18 @@ export function listDirectory(path: string, data: DashboardData, { unit, trail }
     const entries = item ? trail?.nodes.find((node) => node.id === item)?.items : trail?.nodes;
     return entries?.map((entry) => entry.id + "/") ?? [];
   }
-  if (section === "conteudo" && !item) return contentIdeas.map((idea) => idea.id + "/");
+  if (section === "conteudo" && item === "trilhas") {
+    if (!exercise) return studyDomains.map(({ id }) => id + "/");
+    return lesson ? [] : frontLessons(exercise).map(({ number }) => number + "/");
+  }
+  if (section === "conteudo" && !exercise) {
+    if (!item) return ["trilhas/", ...contentSeries.map((series) => series.id + "/"), "fila/", "unidades/", "estudo/", "algoritmos/", ...contentIdeas.map((idea) => idea.id + "/")];
+    if (item === "estudo") return formation.days.map((day) => day.number + "/");
+    if (item === "unidades") return data.units.map((unit) => unit.id + "/");
+    if (item === "algoritmos") return Array.from({ length: 60 }, (_, index) => index + 1 + "/");
+    return [...(plansAt(item).series?.episodes.map((episode) => episode.id + "/") ?? []),
+      ...seriesLessons(item).map(({ number }) => number + "/")];
+  }
   if (section === "linux" && !item) return linuxLabs.map((lab) => lab.id + "/");
   return [];
 }

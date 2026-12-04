@@ -1,6 +1,7 @@
 import { getDatabase } from "./database.js";
 import { addDays, localDateString } from "./dates.js";
 import { algorithmCalendar, onlineAlgorithmPractices } from "./algorithm-calendar.js";
+import companions from "./algorithm-companions.json" with { type: "json" };
 
 export const algorithmPractices = [
   {
@@ -12,7 +13,7 @@ export const algorithmPractices = [
     sampleInput: "12 8",
     sampleOutput: "20",
     guidance:
-      "Em Java, identifique como ler os dois valores da entrada padrão e como escrever na saída. Antes de codificar, faça a conta com papel e lápis. Teste também dois zeros e o maior valor permitido.",
+      "Leia os valores da entrada padrão e escreva na saída. Antes de codificar, faça a conta com papel e lápis. Confira dois zeros e o maior valor permitido.",
   },
   {
     id: "algo-02",
@@ -23,7 +24,7 @@ export const algorithmPractices = [
     sampleInput: "4 4",
     sampleOutput: "CABE",
     guidance:
-      "Descreva a condição em português antes de escrever Java. Verifique fila menor, igual e maior que a capacidade. Compare resultado esperado e observado.",
+      "Descreva a condição em português antes de codificar. Verifique fila menor, igual e maior que a capacidade. Compare resultado esperado e observado.",
   },
   {
     id: "algo-03",
@@ -37,6 +38,8 @@ export const algorithmPractices = [
       "Acompanhe no papel quantos valores foram lidos e quantos foram aceitos. Teste um valor, nenhum positivo e todos positivos.",
   },
   ...onlineAlgorithmPractices,
+  ...companions.map(({ id, title, topic, statement, sampleInput, sampleOutput }) =>
+    ({ id, title, topic, statement, sampleInput, sampleOutput })),
 ];
 
 export function listAlgorithmDays() {

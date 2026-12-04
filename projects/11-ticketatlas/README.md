@@ -15,6 +15,7 @@ listar e acompanhar chamados e saber por que uma mudança de status foi recusada
 |---|---|---|
 | 1 · TypeScript e Express | Abertura, listagem e mudança de status em memória | Teste de entrada inválida e transição recusada |
 | 2 · PostgreSQL | Schema versionado, persistência e filtros | Ambiente limpo reproduz migration e teste |
+| 2b · Navegador sem framework | HTML/CSS, DOM, eventos, formulário e fetch | Pequeno jogo independente e lista de chamados com falhas visíveis |
 | 3 · React | Lista e formulário conectados à API | Erros e carregamento visíveis na interface |
 | 4 · NestJS | Evolução de um módulo e autorização por recurso | Teste de contrato e comparação com Express |
 | 5 · Automação em TypeScript | Job de chamados atrasados com PostgreSQL | Reexecução sem duplicar notificações |
@@ -43,8 +44,17 @@ Pode fazer esta extensão em paralelo com Java.
 
 Angular, React Native e SAP ficam para oportunidades ou projetos específicos.
 
-## Entregas no semestre
+## Primeiras entregas
 
-Fluxo web nos dias 11–22, qualidade e segurança nos dias 62–90, automação e
-RAG nos dias 126–133. Use 141–155 para a integração opcional ou um CRM simulado.
+Fluxo web nos dias 37–67, qualidade e segurança nos dias 164–210, automação e
+RAG nos dias 252–259. Use 267–281 para a integração opcional ou um CRM simulado.
 As referências de React, NestJS, Apex e MuleSoft estão na [matriz](../../docs/curriculum/course-matrix.md).
+
+## Laboratórios do núcleo anual
+
+Autenticação local antes de Better Auth. Compare sessões e autorização por
+recurso nos dias 314–334. Evolua RAG com escopos, evals, MCP e aprovação humana
+nos dias 419–467. [Critérios e dependências](../../docs/curriculum/professional-year.md#laboratórios-planejados).
+
+A [ponte de navegador](../../docs/curriculum/browser-foundations.md) antecede
+o marco React. O jogo é laboratório curto e os demais projetos continuam no catálogo.

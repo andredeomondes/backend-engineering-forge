@@ -22,9 +22,9 @@ export const api = {
     request<import("./types").AlgorithmsData>("/api/algorithms/days", {
       method: "POST", body: JSON.stringify({ day, done }),
     }),
-  runAlgorithm: (practiceId: string, code: string) =>
+  runAlgorithm: (practiceId: string, code: string, language: import("./lib/dsa-practice").PracticeLanguage = "java") =>
     request<import("./types").AlgorithmRun>(`/api/algorithms/${practiceId}/run`, {
-      method: "POST", body: JSON.stringify({ code }),
+      method: "POST", body: JSON.stringify({ code, language }),
     }),
   dashboard: () => request<import("./types").DashboardData>("/api/dashboard"),
   unit: (unitId: string) => request<import("./types").UnitDetail>(`/api/units/${unitId}`),

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { useTempDatabase } from "./test-helpers.js";
+import companions from "./algorithm-companions.json" with { type: "json" };
 
 useTempDatabase();
 const { getAlgorithms, recordAlgorithmAttempt, markAlgorithmDay } =
@@ -82,6 +83,23 @@ test("calendar contains 60 consecutive sessions with known exercises and retains
     );
     assert.equal(practice.verifiedOn, "2026-11-19");
   }
+});
+
+test("the first three DSA sessions have two local exercises with separate cases", async () => {
+  const { runAlgorithmPractice } = await import("./algorithm-runner.js");
+  const { calendar, practices } = getAlgorithms();
+  assert.deepEqual(companions.map(({ day }) => day), [1, 2, 3]);
+  for (const { day, id } of companions) {
+    assert.notEqual(calendar[day - 1].practiceId, id);
+    assert.equal(typeof practices.find((practice) => practice.id === id)?.sampleInput, "string");
+  }
+  const code = 'for await (const chunk of process.stdin) process.stdout.write(chunk.toString().trim());';
+  const result = await runAlgorithmPractice("algo-02-variation", code, "javascript");
+  assert.equal(result.compileError, "");
+  assert.equal(result.cases[0].actual, "8");
+  assert.equal(result.cases[0].passed, false);
+  assert.ok(result.cases.every((fixture) => fixture.error === ""));
+  await assert.rejects(runAlgorithmPractice("algo-02-variation", code, "unsupported"), /Escolha Java ou JavaScript/);
 });
 
 test("session completion is independent from resolving problems and can be reopened", () => {

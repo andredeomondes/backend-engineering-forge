@@ -3,11 +3,17 @@
 ## Contexto mínimo
 
 O Forge ensina TypeScript e Java por projetos. A sequência de prática está no
-[roteiro de 180 dias](docs/curriculum/study-sessions.md): TicketAtlas com
-TypeScript/Express/React e evolução em NestJS; Java em paralelo após o primeiro
+[roteiro de 540 dias](docs/curriculum/study-sessions.md): TicketAtlas com
+TypeScript/Express, ponte HTML/CSS/DOM antes de React e evolução em NestJS; Java em paralelo após o primeiro
 fluxo web, com LedgerFlow em Spring. Inclua 20 minutos de inglês por voz
 por dia e trate MuleSoft/Salesforce como extensão opcional do TicketAtlas. Automação e RAG entram no
-TicketAtlas com TypeScript e em um laboratório Spring AI. Python fica para uma necessidade futura.
+TicketAtlas com TypeScript e em um laboratório Spring AI. Python entra cedo como ferramenta de automação e IA aplicada. Java/Spring
+é o backend principal e TypeScript/NestJS é a segunda stack profissional.
+A fonte canônica de assuntos e sessões é `docs/curriculum/formation-plan.json`;
+rode `node tools/forge-core/render-formation.js` após alterá-la. O roteiro tem
+498 sessões de núcleo e 42 de aprofundamento; C/Linux e Java sem Spring
+entraram gradualmente. Consulte `docs/curriculum/module-audit.md` para distinguir
+material preparado de planejado.
 Prepare exercícios apenas quando a sessão se aproximar e preserve os IDs das
 unidades. .NET e Go seguem opcionais por escolha do estudante.
 

@@ -1,0 +1,26 @@
+Big O na prática | DSA no quadro #01
+
+Se os pedidos de uma padaria dobram, o trabalho do seu algoritmo dobra também? Neste episódio, vamos desenhar o problema, contar operações em JavaScript e comparar O(1), O(n) e O(n²). No final, você pode testar sua própria solução no Forge.
+
+Exercício e repositório
+https://github.com/andredeomondes/backend-engineering-forge/blob/master/exercises/12-dsa-algorithms/session-01-big-o-arrays/README.md
+
+Aula escrita
+https://andredeomondes.dev/posts/27-javascript-big-o
+
+00:00 Os pedidos da padaria
+00:23 Capítulo 1 · O tamanho do problema
+02:07 Capítulo 2 · Do quadro ao código
+03:16 Onde aplicar no backend
+03:36 Tempo, memória e medição
+04:16 Capítulo 3 · Agora é com você
+05:03 Conclusão
+
+Trilha sonora
+Song: Extra Terra & N3b - Silence [NCS Release] (Instrumental)
+Music provided by NoCopyrightSounds
+Free Download/Stream: https://ncs.io/en_silence
+
+Song: Max Brhon - Cyberpunk [NCS Release]
+Music provided by NoCopyrightSounds
+Free Download/Stream: https://ncs.io/cyberpunk

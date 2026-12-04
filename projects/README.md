@@ -3,7 +3,7 @@
 Na sequência de estudo atual, comece pelo [TicketAtlas](11-ticketatlas/README.md)
 e depois pratique Java/Spring no [LedgerFlow](02-ledgerflow/README.md).
 O [roteiro por dias](../docs/curriculum/study-sessions.md) guia essa ordem.
-O primeiro semestre concentra as entregas em TicketAtlas e LedgerFlow.
+O núcleo anual concentra as entregas em TicketAtlas e LedgerFlow.
 Os demais projetos ficam no catálogo para ciclos posteriores.
 
 | Ordem sugerida | Projeto | Nível | Evidência principal |
@@ -62,3 +62,5 @@ e estimativa por marco. Entregue primeiro um fluxo em homologação e combine
 quem controla contas, domínio, deploy, backups e suporte. Encerre com aceite,
 manual curto e estimativa de manutenção. Use o SaaS de Agendamentos como
 demonstração e pratique uma solicitação de mudança com impacto em prazo e custo.
+
+Veja os [laboratórios planejados](../docs/curriculum/professional-year.md#laboratórios-planejados) para TicketAtlas e LedgerFlow.

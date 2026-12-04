@@ -3,6 +3,9 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import { CommandBar } from "./components/CommandBar";
 import { projects } from "./components/ProjectsView";
+import { dsaSelection, type PracticeLanguage } from "./lib/dsa-practice";
+import { contentDrafts, contentKey } from "./lib/content-screen";
+import { contentNotesKey, plansAt } from "./lib/content-series";
 import { activeWeekKey, directoryAt, formation, listDirectory, milestoneStorageKey, projectSlug, readLocal, sessionChecksKey, sessionSteps, studyDomains, validateDirectory, weekStorageKey } from "./lib/forge-directories";
 import { pathCompletion, resolveForgePath, type ForgeCommand } from "./lib/forge-commands";
 import { commandHelp, contextActions, screenMap } from "./lib/forge-help";
@@ -22,8 +25,14 @@ public class Main {
     }
 }
 `;
+const javascriptTemplate = `let input = "";
+process.stdin.setEncoding("utf8");
+for await (const chunk of process.stdin) input += chunk;
 
-type Editor = ExerciseSource & { path: string; key: string; practice?: string };
+// Escreva a sua tentativa e imprima a resposta com console.log.
+`;
+
+type Editor = ExerciseSource & { path: string; key: string; practice?: string; language?: PracticeLanguage };
 const editorKey = (unit: string, exercise: string) => `forge-code-draft-v2:${unit}:${exercise}`;
 const showResult = (result: TestResult) =>
   `[${result.success ? "OK" : "FALHA"}] ${result.passed}/${result.total} testes passaram.\n\n${result.output}`;
@@ -34,9 +43,11 @@ function updateMark<T>(marks: Set<T>, item: T, complete: boolean) {
 }
 
 async function loadDetails(path: string): Promise<Details> {
-  const { section, item } = directoryAt(path);
+  const { section, item, exercise } = directoryAt(path);
   if (section === "unidade" && item) return { unit: await api.unit(item) };
-  if (section === "algoritmos") return { algorithms: await api.algorithms() };
+  if (section === "algoritmos" || (section === "conteudo" && item === "algoritmos" && exercise)) {
+    return { algorithms: await api.algorithms() };
+  }
   if (section === "trilha") return { trail: await api.trail() };
   return {};
 }
@@ -102,15 +113,17 @@ export function App() {
     if (route.section === "algoritmos" && details?.algorithms) {
       const algorithms = details.algorithms;
       const day = Number(route.item ?? algorithms.currentDay ?? 60);
-      const session = algorithms.calendar[day - 1];
-      const practice = algorithms.practices.find((item) => item.id === session.practiceId);
+      const { practice } = dsaSelection(algorithms, day, route.exercise);
       if (practice && !practice.url && practice.sampleInput !== undefined) {
-        const key = `forge-algorithm-draft-v1:${practice.id}`;
-        setEditor({ path, key, practice: practice.id, filename: "Main.java", content: localStorage.getItem(key) ?? javaTemplate, revision: "" });
+        const language = route.lesson === "javascript" ? "javascript" : "java";
+        const key = `forge-algorithm-draft-v1:${practice.id}${language === "javascript" ? ":javascript" : ""}`;
+        const template = language === "java" ? javaTemplate : javascriptTemplate;
+        const filename = language === "java" ? "Main.java" : "solution.mjs";
+        setEditor({ path, key, practice: practice.id, language, filename, content: localStorage.getItem(key) ?? template, revision: "" });
         return;
       }
     }
-    return "ide: abra um exercício de código ou uma prática Java local. Use help.";
+    return "ide: abra um exercício de código ou uma prática local de DSA. Use help.";
   }
 
   function editCode(content: string) {
@@ -127,15 +140,18 @@ export function App() {
     setBusy(true);
     setMessage(undefined);
     try {
-      if (activeEditor?.practice) {
-        if (!run) return "Rascunho Java salvo neste navegador.";
-        const result = await api.runAlgorithm(activeEditor.practice, activeEditor.content);
+      if (activeEditor?.practice && activeEditor.language) {
+        if (!run) {
+          localStorage.setItem(activeEditor.key, activeEditor.content);
+          return "Rascunho salvo neste navegador.";
+        }
+        const result = await api.runAlgorithm(activeEditor.practice, activeEditor.content, activeEditor.language);
         const output = result.compileError || result.cases.map((entry, index) =>
           `[${entry.passed ? "OK" : "FALHA"}] Caso ${index + 1}\nEntrada: ${entry.input}\nEsperada: ${entry.expected}\nObtida: ${entry.actual || "(vazia)"}${entry.error ? "\n" + entry.error : ""}`).join("\n\n");
         setMessage({ path, text: output });
         return `${result.cases.filter((entry) => entry.passed).length}/${result.cases.length} casos passaram.`;
       }
-      if (route.section === "algoritmos") return "Use edit para abrir a prática Java local antes de executar test.";
+      if (route.section === "algoritmos") return "Abra a prática local com ide antes de executar test.";
       if (route.section !== "unidade" || !route.item) return "Use cd /unidade/<id> para escolher o exercício.";
       if (!run) {
         if (!activeEditor || !route.exercise) return "Use edit dentro do exercício.";
@@ -176,7 +192,9 @@ export function App() {
       const unit = directory.section === "unidade" && directory.item && !directory.exercise
         ? details?.unit?.id === directory.item ? details.unit : await api.unit(directory.item)
         : undefined;
-      const entries = listDirectory(parent, dashboard, { unit, trail });
+      const algorithms = directory.section === "algoritmos" && directory.exercise
+        ? details?.algorithms ?? await api.algorithms() : undefined;
+      const entries = listDirectory(parent, dashboard, { unit, trail, algorithms });
       if (verb === "cd" && parent !== "/") entries.push("../");
       return entries
         .filter((entry) => (verb !== "cd" || entry.endsWith("/")) && entry.toLowerCase().startsWith(search.toLowerCase()))
@@ -214,8 +232,8 @@ export function App() {
       return "Exercício desconhecido. Use ls na unidade para descobrir o ID.";
     }
     const algorithms = nearby.algorithms;
-    const day = algorithms?.calendar[Number(targetRoute.item ?? algorithms.currentDay ?? 60) - 1];
-    const practice = algorithms?.practices.find((entry) => entry.id === day?.practiceId);
+    const practice = algorithms && targetRoute.section === "algoritmos" &&
+      dsaSelection(algorithms, Number(targetRoute.item ?? algorithms.currentDay ?? 60), targetRoute.exercise).practice;
     const trailItem = nearby.trail?.nodes.find((node) => node.id === targetRoute.item)?.items.find((item) => item.id === targetRoute.exercise);
     const [, title, description] = screenMap[targetRoute.section];
     return [
@@ -250,7 +268,11 @@ export function App() {
           target = "/unidade/" + [selected.track, selected.item, exercise.id].filter(Boolean).join("/");
         }
       }
-      if (command.kind === "list") return formatListing(target, dashboard, { unit, trail }, command.long, command.showHidden);
+      if (command.kind === "list") {
+        const algorithms = selected.section === "algoritmos" && selected.exercise
+          ? details?.algorithms ?? await api.algorithms() : undefined;
+        return formatListing(target, dashboard, { unit, trail, algorithms }, command.long, command.showHidden);
+      }
       setWorkspace((state) => openWorkspaceTab(state, target));
       return;
     }
@@ -275,7 +297,7 @@ export function App() {
         const week = getWeek(dashboard, route.item);
         localStorage.setItem(activeWeekKey, JSON.stringify(week.id));
         reread((count) => count + 1);
-        return `Semana ${week.number} definida como início do ForgeOS.`;
+        return `Semana ${week.number} definida como padrão de /semana.`;
       }
       if (route.section !== "roteiro" || !route.item) return "Abra uma semana com cd /semana/<número> e execute start.";
       const day = formation.days[Number(route.item) - 1];
@@ -311,6 +333,24 @@ export function App() {
       return "Uso: cat [caminho/]enunciado, cat [caminho/]código ou cat [caminho/]README.md";
     }
     if (command.kind === "write" || command.kind === "run") return executeCode(command.kind === "run");
+    if (route.section === "conteudo" && (command.kind === "check" || command.kind === "uncheck" || command.kind === "evidence")) {
+      const { legacy } = plansAt(route.item, route.exercise);
+      if (!route.item || (!route.exercise && !legacy) || (route.item === "trilhas" && !route.lesson)) {
+        return "Abra uma pauta para registrar seu exemplo ou revisar o roteiro.";
+      }
+      if (command.kind === "evidence" ? !command.argument : Boolean(command.argument)) {
+        return "Use evidence <texto>, check ou uncheck.";
+      }
+      const key = contentKey(route.item, route.exercise, route.lesson);
+      const drafts = contentDrafts();
+      const draft = { ...drafts[key] };
+      if (command.kind === "evidence") draft.evidence = command.argument;
+      else draft.ready = command.kind === "check";
+      localStorage.setItem(contentNotesKey, JSON.stringify({ ...drafts, [key]: draft }));
+      reread((count) => count + 1);
+      return command.kind === "evidence" ? "Evidência salva neste navegador." :
+        command.kind === "check" ? "Roteiro marcado como revisado." : "Marcação de revisão removida.";
+    }
     if (command.kind === "check" || command.kind === "uncheck") {
       const checked = command.kind === "check";
       if (route.section === "trilha" && route.item && details?.trail) {
@@ -364,7 +404,7 @@ export function App() {
       }
     }
     if ((command.kind === "meta" || command.kind === "check" || command.kind === "uncheck" || command.kind === "evidence") &&
-      (route.section === "semana" || route.section === "hoje")) {
+      route.section === "semana") {
       const week = getWeek(dashboard, route.item);
       const records = readLocal<Record<string, { goals?: string[]; evidence?: string; nextStep?: string }>>(weekStorageKey, {});
       const record = { ...records[week.id] };
@@ -426,7 +466,8 @@ export function App() {
     }).catch((error: Error) => setMessage({ path, text: error.message }));
   }
 
-  const needsDetails = (route.section === "unidade" && route.item) || route.section === "algoritmos" || route.section === "trilha";
+  const needsDetails = (route.section === "unidade" && route.item) || route.section === "algoritmos" || route.section === "trilha" ||
+    (route.section === "conteudo" && route.item === "algoritmos" && route.exercise);
   const screenProblem = !data ? fatal || "Inicializando ForgeOS…"
     : loaded?.path === path && loaded.error ? loaded.error
       : needsDetails && !details ? "Lendo diretório…" : undefined;

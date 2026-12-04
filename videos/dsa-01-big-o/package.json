@@ -1,0 +1,20 @@
+{
+  "name": "forge-dsa-01-big-o",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.tsx",
+    "render": "remotion render src/index.tsx BigO out/dsa-01-remotion.mp4 --muted --concurrency=10 --crf=18",
+    "master": "ffmpeg -y -i out/dsa-01-remotion.mp4 -i public/mix.mp3 -map 0:v:0 -map 1:a:0 -vf fps=24 -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -af apad -shortest -movflags +faststart out/dsa-01-big-o.mp4"
+  },
+  "dependencies": {
+    "@fontsource-variable/caveat": "5.3.0",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/jetbrains-mono": "5.2.8",
+    "@remotion/cli": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.548"
+  }
+}

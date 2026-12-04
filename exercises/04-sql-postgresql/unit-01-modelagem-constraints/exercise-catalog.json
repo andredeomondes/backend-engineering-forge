@@ -1,0 +1,30 @@
+[
+  {
+    "index": 1,
+    "id": "sql-ex-1",
+    "name": "customers",
+    "group": "Exercícios",
+    "summary": "Modelar customers conforme requisitos do enunciado e validar com checks.sql."
+  },
+  {
+    "index": 2,
+    "id": "sql-ex-2",
+    "name": "products",
+    "group": "Exercícios",
+    "summary": "Modelar products conforme requisitos do enunciado e validar com checks.sql."
+  },
+  {
+    "index": 3,
+    "id": "sql-ex-3",
+    "name": "orders",
+    "group": "Exercícios",
+    "summary": "Modelar orders conforme requisitos do enunciado e validar com checks.sql."
+  },
+  {
+    "index": 4,
+    "id": "sql-ex-4",
+    "name": "order_items",
+    "group": "Exercícios",
+    "summary": "Modelar order_items conforme requisitos do enunciado e validar com checks.sql."
+  }
+]

@@ -1,0 +1,137 @@
+* { box-sizing: border-box; }
+
+.forge-film {
+  font-family: "JetBrains Mono Variable", monospace;
+  color: #f4f4f1;
+  background: #060708;
+  overflow: hidden;
+}
+
+.shot {
+  background:
+    linear-gradient(90deg, transparent 44px, #ffffff0c 45px, transparent 46px, transparent calc(100% - 46px), #ffffff0c calc(100% - 45px), transparent calc(100% - 44px)),
+    #060708;
+  overflow: hidden;
+}
+
+.theme-hook, .theme-ident, .theme-chapter, .theme-grid, .theme-challenge, .theme-recap {
+  background:
+    radial-gradient(ellipse at 72% 62%, #35220d 0%, transparent 55%),
+    radial-gradient(circle, #ffffff1f 1px, transparent 1px) 0 0 / 29px 29px,
+    #060708;
+}
+
+.scene-main { position: absolute; inset: 126px 83px auto; }
+.theme-hook .scene-main { top: 100px; }
+.theme-ident .scene-main { top: 104px; }
+.chapter-ident {
+  min-height: 390px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 25px; align-items: center;
+}
+.chapter-copy > span { color: #ffd43b; font-size: 17px; font-weight: 750; letter-spacing: .14em; }
+.chapter-copy h2 {
+  margin: 14px 0 8px; color: #f4f4f1; font: 780 89px/0.95 "Geist Variable", sans-serif;
+  letter-spacing: -0.085em;
+}
+.chapter-copy > svg { width: 340px; height: 24px; }
+.chapter-icon { width: 100%; height: 335px; }
+h1 {
+  margin: 12px 0 24px; max-width: 1100px; font: 760 55px/1.02 "Geist Variable", sans-serif;
+  letter-spacing: -0.065em;
+}
+
+.watermark {
+  position: absolute; right: 43px; bottom: 27px; color: #f4f4f180;
+  font: 560 16px/1 "Geist Variable", sans-serif;
+}
+
+.caption { position: absolute; bottom: 65px; left: 90px; right: 90px; text-align: center; }
+.caption-chip {
+  display: inline-flex; align-items: baseline; flex-wrap: wrap; column-gap: 0.23em; justify-content: center;
+  max-width: 985px; border-radius: 8px; background: #ffda5f; color: #201707;
+  box-shadow: 0 4px 0 #0009; font: 760 29px/1.19 "Geist Variable", sans-serif; padding: 6px 12px;
+}
+.caption-chip > span { border-radius: 5px; padding: 2px 3px; }
+.caption-chip .spoken-word { background: #ff9f1c; color: #150d02; }
+
+.hook { height: 346px; display: grid; grid-template-columns: 56% 44%; align-items: center; }
+.hook-main { font: 840 186px/0.93 "Geist Variable", sans-serif; letter-spacing: -0.1em; }
+.hook-main span { color: #ffd43b; }
+.hook-main small {
+  display: block; margin-top: 29px; color: #b9b4a1;
+  font: 650 15px/1.3 "JetBrains Mono Variable", monospace; letter-spacing: 0.1em;
+}
+svg text { font: 21px "JetBrains Mono Variable", monospace; }
+svg text:not([fill]) { fill: #e6e7dd; }
+.hook svg text { font-size: 44px; font-weight: 750; }
+.hand, .hook svg .sketch-note { font: 680 34px "Caveat Variable", cursive; fill: #eeeae1; }
+.hook svg .sketch-note { transform: rotate(-5deg); transform-origin: 50% 70%; }
+.hook svg text.hand { fill: #eeeae1; font: 660 29px/1 "Caveat Variable", cursive; }
+.series-ident { position: relative; height: 448px; display: grid; place-items: center; }
+.series-ident > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.series-ident svg text { font-size: 13px; }
+.ident-type { position: relative; margin: -45px 0 0; text-align: center; }
+.ident-type strong {
+  display: block; color: #f4f4f1; font: 850 153px/0.8 "Geist Variable", sans-serif; letter-spacing: -0.094em;
+}
+.ident-type span {
+  display: block; margin-top: 18px; color: #ffd43b; font: 680 65px/0.78 "Caveat Variable", cursive;
+  transform: rotate(-5deg);
+}
+.chalkboard {
+  border: 1px solid #ffffff22; border-radius: 15px; overflow: hidden;
+  background:
+    radial-gradient(ellipse at 37% 38%, #ede6d009 0%, transparent 34%),
+    radial-gradient(ellipse at 72% 67%, #d5cabc13 0%, transparent 36%),
+    radial-gradient(circle, #efe3ce15 0.65px, transparent 1.25px) 0 0 / 11px 13px,
+    radial-gradient(circle, #efe3ce11 0.5px, transparent 1px) 3px 4px / 7px 9px,
+    #131414;
+}
+.graph { display: block; width: 1000px; height: 400px; margin: auto; }
+
+.workspace { background: #0f1012; border: 1px solid #ffffff22; border-radius: 13px; overflow: hidden; }
+.terminal-label {
+  display: flex; justify-content: space-between; align-items: center; padding: 15px 24px;
+  border-bottom: 1px solid #ffffff22; color: #9c9ca3; background: #141518; font-size: 16px;
+}
+.cells { display: grid; gap: 12px; grid-template-columns: repeat(8, 1fr); padding: 35px 32px 28px; }
+.cell {
+  height: 106px; background: #16171a; border: 1px solid #ffffff22; border-radius: 7px; color: #f4f4f1;
+  display: flex; flex-direction: column; gap: 7px; justify-content: center; align-items: center;
+  font-size: 38px; font-weight: 740;
+}
+.cell small { font-size: 16px; font-weight: 500; opacity: 0.8; }
+.cell.active { background: #ffd43b; border-color: #ffd43b; color: #221a03; }
+.cell.visited { background: #3b310e; }
+.cell-footer { display: flex; margin: 0 33px 27px; padding: 16px 0 0; gap: 62px; border-top: 1px solid #ffffff22; }
+.cell-footer div, .pair-note { display: flex; flex-direction: column; gap: 4px; }
+.cell-footer span, .pair-note span { font-size: 16px; letter-spacing: 0.07em; color: #b9b6ad; }
+.cell-footer strong, .pair-note strong { font-size: 42px; color: #ffd43b; }
+.pair-stage { display: grid; grid-template-columns: 490px 1fr; align-items: center; }
+.pair-stage svg { width: 445px; height: 344px; }
+.pair-stage svg text { font-size: 16px; }
+.pair-note strong { font-size: 116px; color: #ffd43b; line-height: 1; }
+.pair-note span.hand { font-size: 38px; color: #eeeae1; }
+
+.terminal-code { min-height: 237px; padding: 18px 28px 25px; white-space: pre; font-size: 25px; line-height: 1.42; }
+.terminal-code .prompt-line { color: #ffd43b; font-weight: 660; }
+.code-line { padding: 0 7px; margin: 0 -7px; }
+.code-line.current-line { background: #ffd43b0d; }
+.code-cursor {
+  display: inline-block; width: 8px; height: 0.9em; background: #ffd43b;
+  margin-left: 4px; vertical-align: -0.1em;
+}
+.exercise-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 38px; align-items: center; }
+.theme-challenge .terminal-code { font-size: 21px; line-height: 1.62; }
+.exercise-notes { width: 100%; }
+.exercise-notes .hand { font-size: 30px; }
+.exercise-source { grid-column: 1 / -1; margin-top: -16px; color: #bfbbaa; font-size: 16px; }
+.notes { display: grid; gap: 12px; }
+.note {
+  display: grid; grid-template-columns: 78px 1fr 1fr; align-items: center; gap: 20px;
+  min-height: 79px; background: #0f1012; border: 1px solid #ffffff22; border-left: 3px solid #ffd43b;
+  padding: 13px 23px; border-radius: 7px;
+}
+.note span { font-size: 16px; color: #9c9ca3; }
+.note strong { font: 670 30px/1.05 "Geist Variable", sans-serif; letter-spacing: -0.04em; }
+.note p { margin: 0; font-size: 19px; color: #c2bfb5; }
+.theme-recap .note { background: #15130e; border-color: #ffd43b3d; border-left-color: #ffd43b; }
