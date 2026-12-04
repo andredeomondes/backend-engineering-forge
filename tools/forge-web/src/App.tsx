@@ -3,7 +3,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import { CommandBar } from "./components/CommandBar";
 import { projects } from "./components/ProjectsView";
-import { dsaSelection, type PracticeLanguage } from "./lib/dsa-practice";
+import { dsaSelection, practiceDraftKey, practiceFiles, practiceLanguages, type PracticeLanguage } from "./lib/dsa-practice";
 import { contentDrafts, contentKey } from "./lib/content-screen";
 import { contentNotesKey, plansAt } from "./lib/content-series";
 import { activeWeekKey, directoryAt, formation, listDirectory, milestoneStorageKey, projectSlug, readLocal, sessionChecksKey, sessionSteps, studyDomains, validateDirectory, weekStorageKey } from "./lib/forge-directories";
@@ -16,21 +16,6 @@ import { closeWorkspaceTab, initialTabs, openWorkspaceTab, selectWorkspaceTab } 
 import type { DashboardData, ExerciseSource, TestResult } from "./types";
 
 const CodePad = lazy(async () => ({ default: (await import("./components/unit/CodePad")).CodePad }));
-const javaTemplate = `import java.util.Scanner;
-
-public class Main {
-    public static void main(String[] args) {
-        Scanner input = new Scanner(System.in);
-        // Escreva a sua tentativa.
-    }
-}
-`;
-const javascriptTemplate = `let input = "";
-process.stdin.setEncoding("utf8");
-for await (const chunk of process.stdin) input += chunk;
-
-// Escreva a sua tentativa e imprima a resposta com console.log.
-`;
 
 type Editor = ExerciseSource & { path: string; key: string; practice?: string; language?: PracticeLanguage };
 const editorKey = (unit: string, exercise: string) => `forge-code-draft-v2:${unit}:${exercise}`;
@@ -115,10 +100,9 @@ export function App() {
       const day = Number(route.item ?? algorithms.currentDay ?? 60);
       const { practice } = dsaSelection(algorithms, day, route.exercise);
       if (practice && !practice.url && practice.sampleInput !== undefined) {
-        const language = route.lesson === "javascript" ? "javascript" : "java";
-        const key = `forge-algorithm-draft-v1:${practice.id}${language === "javascript" ? ":javascript" : ""}`;
-        const template = language === "java" ? javaTemplate : javascriptTemplate;
-        const filename = language === "java" ? "Main.java" : "solution.mjs";
+        const language = practiceLanguages.find((entry) => entry === route.lesson) ?? "python";
+        const key = practiceDraftKey(practice.id, language);
+        const { template, filename } = practiceFiles[language];
         setEditor({ path, key, practice: practice.id, language, filename, content: localStorage.getItem(key) ?? template, revision: "" });
         return;
       }

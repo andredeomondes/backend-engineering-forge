@@ -61,7 +61,7 @@ function displayWeek(data: DashboardData, item?: string, front?: string): Screen
         ...(unit.testsFailed > 0 ? [`    ${unit.status === "completed" ? "Concluída. " : ""}Última suíte falhou. Rode test para revisar.`]
           : unit.task && outstanding(unit) ? [`    ${unit.task}`] : []),
       ])] : []),
-      ...(goal.id === "dsa" ? ["", "$ cd /algoritmos   Exercícios em Java ou JavaScript"] : []),
+      ...(goal.id === "dsa" ? ["", "$ cd /algoritmos   Exercícios em Python, com testes na plataforma"] : []),
       ...(goal.id === "projects" ? ["", ...projectLines] : []),
       ...(goal.module ? ["", `Módulo da matriz · $ cd /competencias/${goal.id}/${goal.module}`] : []),
       "", "$ check   $ uncheck   $ cd .."];
@@ -202,7 +202,7 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
   if (section === "algoritmos" && details.algorithms) {
     const algorithms = details.algorithms;
     const day = Number(item ?? algorithms.currentDay ?? 60);
-    if (!item) return ["DSA / Exercícios", "Dois exercícios por sessão. As práticas locais têm IDE e testes em Java ou JavaScript.", "",
+    if (!item) return ["DSA / Exercícios", "Dois exercícios por sessão. As práticas locais têm editor e testes aqui na plataforma, em Python (Java e JavaScript opcionais).", "",
       `$ cd ${day}   Abrir a sessão atual`, "$ cd /unidade/dsa/dsa-01   Big O e arrays", "",
       ...algorithms.calendar.map(({ day, concept }) =>
         `${marker(algorithms.completedDays.includes(day))} Sessão ${day} · ${concept}   $ cd ${day}`)];
@@ -221,9 +221,9 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
     return [practice.title, `Sessão ${day} · Exercício ${exercise}`, "", practice.statement,
       ...(practice.sampleInput !== undefined ? ["", ">> EXEMPLO", practice.sampleInput, `=> ${practice.sampleOutput}`] : []),
       ...(practice.url ? ["", practice.url] : lesson
-        ? ["", lesson === "javascript" ? "JavaScript" : "Java", "$ ide   Abrir editor", "$ test  Rodar casos",
+        ? ["", ({ python: "Python", java: "Java", javascript: "JavaScript" } as Record<string, string>)[lesson] ?? lesson, "$ ide   Abrir editor", "$ test  Rodar casos",
           `$ cd ${exercisePath}   Voltar à escolha de linguagem`]
-        : ["", "$ cd java         Abrir em Java", "$ cd javascript   Abrir em JavaScript", "$ ide             Abrir em Java agora"]),
+        : ["", "$ cd python       Abrir em Python", "$ cd java         Abrir em Java", "$ cd javascript   Abrir em JavaScript", "$ ide             Abrir em Python agora"]),
       `$ cd /algoritmos/${day}   Voltar para a sessão`];
   }
   if (section === "trilha" && details.trail) {

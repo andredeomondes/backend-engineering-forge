@@ -99,7 +99,41 @@ test("the first three DSA sessions have two local exercises with separate cases"
   assert.equal(result.cases[0].actual, "8");
   assert.equal(result.cases[0].passed, false);
   assert.ok(result.cases.every((fixture) => fixture.error === ""));
-  await assert.rejects(runAlgorithmPractice("algo-02-variation", code, "unsupported"), /Escolha Java ou JavaScript/);
+  await assert.rejects(runAlgorithmPractice("algo-02-variation", code, "unsupported"), /Escolha Java, JavaScript ou Python\./);
+});
+
+import { execFileSync } from "node:child_process";
+const hasPython = (() => {
+  try { execFileSync("python", ["--version"], { stdio: "ignore", windowsHide: true }); return true; }
+  catch { return false; }
+})();
+
+test("Python solutions run inside the platform with the same cases", { skip: !hasPython }, async () => {
+  const { runAlgorithmPractice } = await import("./algorithm-runner.js");
+  const result = await runAlgorithmPractice("algo-01", "a,b=map(int,open(0).read().split());print(a+b)", "python");
+  assert.equal(result.compileError, "");
+  assert.ok(result.cases.length > 1);
+  assert.ok(result.cases.every((fixture) => fixture.passed), JSON.stringify(result.cases));
+});
+
+test("a Python syntax error fails the case with the interpreter message", { skip: !hasPython }, async () => {
+  const { runAlgorithmPractice } = await import("./algorithm-runner.js");
+  const result = await runAlgorithmPractice("algo-01", "print(", "python");
+  assert.equal(result.cases[0].passed, false);
+  assert.match(result.cases[0].error, /SyntaxError/);
+});
+
+test("other languages are rejected and a missing python is reported", async () => {
+  const { runAlgorithmPractice } = await import("./algorithm-runner.js");
+  await assert.rejects(runAlgorithmPractice("algo-01", "puts 1", "ruby"), /Escolha Java, JavaScript ou Python\./);
+  const savedPath = process.env.PATH;
+  process.env.PATH = "";
+  try {
+    const result = await runAlgorithmPractice("algo-01", "print(0)", "python");
+    assert.equal(result.cases[0].error, "Executável não encontrado: python.");
+  } finally {
+    process.env.PATH = savedPath;
+  }
 });
 
 test("session completion is independent from resolving problems and can be reopened", () => {

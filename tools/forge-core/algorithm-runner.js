@@ -35,7 +35,7 @@ function execute(command, args, cwd, timeout, input = "") {
 
 export async function runAlgorithmPractice(id, code, language = "java") {
   if (!Object.hasOwn(extraCases, id)) throw new Error("Esta prática usa a plataforma indicada no enunciado.");
-  if (!["java", "javascript"].includes(language)) throw new Error("Escolha Java ou JavaScript.");
+  if (!["java", "javascript", "python"].includes(language)) throw new Error("Escolha Java, JavaScript ou Python.");
   if (typeof code !== "string" || !code.trim() || Buffer.byteLength(code) > 32 * 1024) {
     throw new Error("Escreva a tentativa com até 32 KB.");
   }
@@ -48,14 +48,16 @@ export async function runAlgorithmPractice(id, code, language = "java") {
   }
   try {
     const isJava = language === "java";
-    const source = path.join(directory, isJava ? "Main.java" : "solution.mjs");
+    const isPython = language === "python";
+    const source = path.join(directory, isJava ? "Main.java" : isPython ? "solution.py" : "solution.mjs");
     await writeFile(source, code, "utf8");
     if (isJava) {
       const compile = await execute("javac", ["-encoding", "UTF-8", "Main.java"], directory, 12_000);
       if (!compile.ok) return { compileError: compile.message, cases: [] };
     }
-    const command = isJava ? "java" : process.execPath;
+    const command = isJava ? "java" : isPython ? "python" : process.execPath;
     const args = isJava ? ["-Xmx64m", "-Dfile.encoding=UTF-8", "-cp", directory, "Main"]
+      : isPython ? ["-I", "-X", "utf8", source]
       : ["--permission", `--allow-fs-read=${source}`, "--max-old-space-size=64", source];
 
     const cases = [];

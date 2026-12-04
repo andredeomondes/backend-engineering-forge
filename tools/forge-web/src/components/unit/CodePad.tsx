@@ -53,7 +53,7 @@ export function CodePad({ filename, initial, busy, autoFocus = false, onChange, 
           terminalTheme,
           EditorView.lineWrapping,
           syntaxHighlighting(terminalSyntax),
-          filename.endsWith(".java") ? java() : javascript({ typescript: filename.endsWith(".ts") }),
+          ...(filename.endsWith(".py") ? [] : [filename.endsWith(".java") ? java() : javascript({ typescript: filename.endsWith(".ts") })]),
           readonly.of(EditorState.readOnly.of(false)),
           EditorView.contentAttributes.of({ "aria-label": `Código de ${filename}`, spellcheck: "false" }),
           EditorView.updateListener.of((update) => {

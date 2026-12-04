@@ -273,12 +273,11 @@ export function AlgorithmsView() {
                 </p>
               ) : (
                 <p>
-                  Crie Main.java com public class Main e public static void main(String[]
-                  args). Leia System.in com Scanner no começo; use System.out para a
-                  saída. No terminal, rode javac Main.java e java Main, digite os valores
-                  e confira a saída. No Codeforces, envie o programa completo na linguagem
-                  Java disponível e evite mensagens adicionais. Consulte as restrições
-                  originais.
+                  Resolva no terminal de algoritmos desta plataforma, em Python: leia a
+                  entrada com sys.stdin.read(), imprima só a resposta com print() e rode os
+                  casos de teste aqui mesmo. Java e JavaScript seguem disponíveis no
+                  seletor. No Codeforces, envie o programa completo e evite mensagens
+                  adicionais. Consulte as restrições originais.
                 </p>
               )}
               <p>

@@ -7,7 +7,7 @@ export const screenMap = {
   projetos: ["/projetos", "Projetos", "Catálogo, marcos e critérios de entrega."],
   unidade: ["/unidade", "Unidades", "Linguagens, unidades, exercícios e editor."],
   roteiro: ["/roteiro", "Roteiro", "Sessões por dia e ponto de retomada."],
-  algoritmos: ["/algoritmos", "DSA", "Duas práticas por sessão. Editor local em Java ou JavaScript."],
+  algoritmos: ["/algoritmos", "DSA", "Duas práticas por sessão. Editor e testes na plataforma, em Python."],
   trilha: ["/trilha", "Trilha", "Fases, tópicos, unidades e XP."],
   progresso: ["/progresso", "Progresso", "Horas, dias estudados e sessões registradas."],
   dashboard: ["/dashboard", "Dashboard", "Unidade em foco e atalhos de estudo."],
@@ -80,7 +80,7 @@ export function contextActions(
     case "algoritmos": return [
       ...(!item ? ["cd + Tab escolhe uma sessão", "cd 1 abre a primeira sessão"]
         : !exercise ? ["cd 1 abre o primeiro exercício", "cd 2 abre o segundo exercício"]
-        : localAlgorithm ? [...(!lesson ? ["cd + Tab escolhe Java ou JavaScript"] : []),
+        : localAlgorithm ? [...(!lesson ? ["cd + Tab escolhe Python, Java ou JavaScript"] : []),
           "ide abre o exercício", "test executa os casos"] : ["Veja o enunciado e a referência na tela"]),
       "check | uncheck atualiza a sessão",
     ];
