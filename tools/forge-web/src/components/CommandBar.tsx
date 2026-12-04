@@ -17,22 +17,7 @@ type Props = {
   onComplete: (input: string) => Promise<string[]>;
 };
 
-const suggestions = ["help", "man", "ls", "pwd", "clear", "history", "tabs", "tab", "exit", "cd", "cat", "dia", "edit", "write", "test", "check", "uncheck", "reflect", "start", ...routes];
-const help = [
-  "+--[ MANUAL DO FORGEOS ]--+",
-  "ls [-al] [caminho]  lista diretórios e itens",
-  "cd /unidade/js-01   abre o diretório da unidade",
-  "cd .. | cd ~ | cd - sobe, volta ao início ou alterna",
-  "tabs | tab 2 | exit lista, troca ou fecha abas",
-  "edit | write | test abre, salva ou testa a tentativa",
-  "cat enunciado       lê o arquivo virtual do exercício",
-  "pwd | clear | history   utilitários da sessão",
-  "check | uncheck [item]  registra ou desfaz uma marca",
-  "man cd | cd /linux      manual e práticas de terminal",
-  "cd + Tab abre o menu de pastas. ↑/↓ escolhe e Enter abre.",
-  "Tab completa comandos. ↑/↓ percorre histórico fora do menu.",
-  "Ctrl+A/E move o cursor. Ctrl+L limpa. Esc libera foco.",
-];
+const suggestions = ["help", "man", "map", "ls", "pwd", "clear", "history", "tabs", "tab", "exit", "cd", "cat", "dia", "edit", "write", "test", "check", "uncheck", "reflect", "start", "focus", ...routes];
 
 export function CommandBar({ location, onNavigate, onComplete }: Props) {
   const host = useRef<HTMLDivElement>(null);
@@ -158,8 +143,7 @@ export function CommandBar({ location, onNavigate, onComplete }: Props) {
       const command = parseForgeCommand(request);
       busy = true;
       try {
-        if (command.kind === "help") { setExpanded(true); print(help.join("\n")); }
-        else if (command.kind === "pwd") print(actions.current.location);
+        if (command.kind === "pwd") print(actions.current.location);
         else if (command.kind === "history") { setExpanded(true); print(history.slice(-10).map((item, index) => `${Math.max(1, history.length - 9) + index}  ${item}`).join("\n")); }
         else if (command.kind === "clear") { term.clear(); term.write("\u001b[2J\u001b[H"); setAnnouncement(""); }
         else if (command.kind === "error") print(command.message);

@@ -35,12 +35,27 @@ button { font: inherit; cursor: pointer; }
 
 .os-desktop { width: min(1050px, calc(100% - clamp(20px, 7vw, 92px))); margin: 0 auto; padding: clamp(16px, 5vh, 56px) 0 310px; min-width: 0; }
 .os-window { border: 1px solid #555; min-width: 0; background: #131313; }
-.os-window-title, .os-editor header {
+.os-editor header {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
   gap: 4px 12px; padding: 8px 14px; border-bottom: 1px solid #434343;
   background: #202020; color: #bfbfbf; font-size: 12px; overflow-wrap: anywhere;
 }
-.os-window-title code, .os-editor header strong { color: #f4f4f4; font: inherit; font-weight: 700; }
+.os-editor header strong { color: #f4f4f4; font: inherit; font-weight: 700; }
+.os-ascii-title {
+  display: flex; align-items: center; gap: clamp(10px, 3vw, 20px);
+  padding: clamp(12px, 3vw, 24px); background: #191919; border-bottom: 1px solid #464646;
+}
+.os-ascii-title > div { min-width: 0; }
+.os-ascii-title pre { flex: none; margin: 0; font: 12px/1 var(--font-read); color: #a7dfa0; }
+.os-ascii-title p { margin: 0 0 4px; color: #9dcadd; font: 12px/1.4 var(--font-read); overflow-wrap: anywhere; }
+.os-ascii-title h1 { margin: 0; color: #f4f4f4; font-size: clamp(15px, 3vw, 22px); line-height: 1.35; overflow-wrap: anywhere; }
+.os-ascii-title h1 span { color: #a7dfa0; }
+.os-screen-commands {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+  border-top: 1px solid #343434; padding: 7px 12px; font-size: 11px; color: #b9b9b9;
+}
+.os-screen-commands code { color: #b8e7b4; font-family: inherit; }
+.os-screen-commands code:not(:first-child) { margin-left: 8px; }
 .os-screen, .os-result {
   margin: 0; padding: clamp(12px, 3vw, 28px); overflow-wrap: anywhere; white-space: pre-wrap;
   color: #ededed; font: 13px/1.65 var(--font-read); tab-size: 4;

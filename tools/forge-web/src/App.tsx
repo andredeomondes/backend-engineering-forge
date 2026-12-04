@@ -1,10 +1,12 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 
 import { api } from "./api";
+import { AsciiTitle } from "./components/AsciiTitle";
 import { CommandBar } from "./components/CommandBar";
 import { projects } from "./components/ProjectsView";
-import { directoryAt, formation, listDirectory, milestoneStorageKey, readLocal, sessionChecksKey, sessionSteps, studyDomains, validateDirectory, weekStorageKey } from "./lib/forge-directories";
+import { directoryAt, formation, listDirectory, milestoneStorageKey, projectSlug, readLocal, sessionChecksKey, sessionSteps, studyDomains, validateDirectory, weekStorageKey } from "./lib/forge-directories";
 import { pathCompletion, resolveForgePath, type ForgeCommand } from "./lib/forge-commands";
+import { commandHelp, contextActions, screenMap } from "./lib/forge-help";
 import { currentFormationDay, formatListing, getWeek, renderForgeScreen, type Details } from "./lib/forge-screen";
 import { formationStorageKey, readBrowserFormationDays, setStudyStart } from "./lib/roadmap-progress";
 import { linuxChecksKey, linuxManual } from "./lib/linux-guide";
@@ -30,6 +32,23 @@ const showResult = (result: TestResult) =>
 function updateMark<T>(marks: Set<T>, item: T, complete: boolean) {
   if (complete) marks.add(item);
   else marks.delete(item);
+}
+
+async function loadDetails(path: string): Promise<Details> {
+  const { section, item } = directoryAt(path);
+  if (section === "unidade" && item) return { unit: await api.unit(item) };
+  if (section === "algoritmos") return { algorithms: await api.algorithms() };
+  if (section === "trilha") return { trail: await api.trail() };
+  return {};
+}
+
+function commandManual(command: string) {
+  const manual = Object.hasOwn(linuxManual, command) ? linuxManual[command] : undefined;
+  if (manual) return [manual.usage, manual.description, `Exemplo: ${manual.example}`].join("\n");
+  const name = ({ run: "test", done: "check", close: "exit" } as Record<string, string>)[command] ?? command;
+  if (!Object.hasOwn(commandHelp, name)) return;
+  const [usage, description, example] = commandHelp[name as keyof typeof commandHelp];
+  return [usage, description, `Exemplo: ${example}`].join("\n");
 }
 
 export function App() {
@@ -59,14 +78,7 @@ export function App() {
 
   useEffect(() => {
     let active = true;
-    const destination = directoryAt(path);
-    async function load(): Promise<Details> {
-      if (destination.section === "unidade" && destination.item) return { unit: await api.unit(destination.item) };
-      if (destination.section === "algoritmos") return { algorithms: await api.algorithms() };
-      if (destination.section === "trilha") return { trail: await api.trail() };
-      return {};
-    }
-    load().then((result) => { if (active) setLoaded({ path, details: result }); })
+    loadDetails(path).then((result) => { if (active) setLoaded({ path, details: result }); })
       .catch((error: Error) => { if (active) setLoaded({ path, details: {}, error: error.message }); });
     return () => { active = false; };
   }, [path]);
@@ -164,11 +176,12 @@ export function App() {
     try {
       const dashboard = data ?? await pendingDashboard.current;
       if (!dashboard) return [];
-      const directory = validateDirectory(parent, dashboard.units);
+      const trail = directoryAt(parent).section === "trilha" ? details?.trail ?? await api.trail() : undefined;
+      const directory = validateDirectory(parent, dashboard, trail);
       const unit = directory.section === "unidade" && directory.item && !directory.exercise
         ? details?.unit?.id === directory.item ? details.unit : await api.unit(directory.item)
         : undefined;
-      const entries = listDirectory(parent, dashboard, unit);
+      const entries = listDirectory(parent, dashboard, { unit, trail });
       if (verb === "cd" && parent !== "/") entries.push("../");
       return entries
         .filter((entry) => (verb !== "cd" || entry.endsWith("/")) && entry.toLowerCase().startsWith(search.toLowerCase()))
@@ -178,13 +191,60 @@ export function App() {
     }
   }
 
+  async function help(argument: string) {
+    const requested = argument.trim();
+    if (requested === "all") return [
+      ">> COMANDOS DO FORGEOS", "",
+      `Linux     ${Object.keys(linuxManual).join("  ")}`,
+      `ForgeOS   ${Object.keys(commandHelp).join("  ")}`, "",
+      "cd + Tab abre as pastas. Setas escolhem. Enter abre.",
+      "Ctrl+K foca o prompt. Ctrl+L limpa o terminal.",
+      "help <comando> mostra exemplos. map mostra as telas.",
+    ].join("\n");
+    const manual = commandManual(requested.toLowerCase());
+    if (manual) return manual;
+    if (requested && !Object.hasOwn(screenMap, requested) && !/^[./~]/.test(requested)) {
+      return `Sem ajuda para "${requested}". Use help all ou map.`;
+    }
+    const section = Object.hasOwn(screenMap, requested) ? screenMap[requested as keyof typeof screenMap][0] : undefined;
+    const target = requested ? resolveForgePath(path, section ?? requested) : path;
+    const targetRoute = directoryAt(target);
+    const dashboard = data ?? await pendingDashboard.current;
+    if (!dashboard) return "Carregando o currículo. Digite map para consultar as telas.";
+    const nearby = target === path && details ? details : await loadDetails(target);
+    validateDirectory(target, dashboard, nearby.trail);
+    if (targetRoute.section === "unidade" && targetRoute.exercise &&
+      !nearby.unit?.exercises.some((exercise) => exercise.id.toLowerCase() === targetRoute.exercise?.toLowerCase())) {
+      return "Exercício desconhecido. Use ls na unidade para descobrir o ID.";
+    }
+    const algorithms = nearby.algorithms;
+    const day = algorithms?.calendar[Number(targetRoute.item ?? algorithms.currentDay ?? 60) - 1];
+    const practice = algorithms?.practices.find((entry) => entry.id === day?.practiceId);
+    const trailItem = nearby.trail?.nodes.find((node) => node.id === targetRoute.item)?.items.find((item) => item.id === targetRoute.exercise);
+    const [, title, description] = screenMap[targetRoute.section];
+    return [
+      `+--[ ${title} / ${target} ]--+`, description, "",
+      ...contextActions(targetRoute, {
+        sql: nearby.unit?.track === "sql",
+        localAlgorithm: Boolean(practice && !practice.url && practice.sampleInput !== undefined),
+        trailTopic: trailItem?.kind === "topic",
+        projectMilestones: projects.some((project) => projectSlug(project.id) === targetRoute.item),
+      }).map((action) => `  ${action}`),
+      "", "ls lista entradas. cd .. volta. map mostra as telas.",
+    ].join("\n");
+  }
+
   async function navigate(command: ForgeCommand): Promise<string | void> {
-    if (!data) return "Carregando o currículo…";
+    if (command.kind === "help") return help(command.argument);
+    if (command.kind === "man") return commandManual(command.argument) ?? "Comando indisponível. Consulte help all.";
+    const dashboard = data ?? await pendingDashboard.current;
+    if (!dashboard) return "Carregando o currículo…";
     if (command.kind === "cd" || command.kind === "list") {
       const requested = command.kind === "cd" && command.path === "-" ? workspace.previousPath : command.path;
       if (!requested) return "cd: nenhum diretório anterior nesta sessão.";
       let target = resolveForgePath(path, requested);
-      const selected = validateDirectory(target, data.units);
+      const trail = directoryAt(target).section === "trilha" ? details?.trail ?? await api.trail() : undefined;
+      const selected = validateDirectory(target, dashboard, trail);
       let unit;
       if (selected.section === "unidade" && selected.item && (selected.exercise || command.kind === "list")) {
         unit = await api.unit(selected.item);
@@ -194,7 +254,7 @@ export function App() {
           target = `/unidade/${selected.item}/${exercise.id}`;
         }
       }
-      if (command.kind === "list") return formatListing(target, data, unit, command.long, command.showHidden);
+      if (command.kind === "list") return formatListing(target, dashboard, { unit, trail }, command.long, command.showHidden);
       setWorkspace((state) => openWorkspaceTab(state, target));
       return;
     }
@@ -207,6 +267,13 @@ export function App() {
       return;
     }
     if (command.kind === "edit") return openEditor();
+    if (command.kind === "focus") {
+      if (route.section !== "unidade" || !route.item) return "Abra uma unidade e use focus.";
+      const unit = await api.focus(route.item);
+      setLoaded({ path, details: { unit } });
+      setData(await api.dashboard());
+      return `Unidade em foco: ${unit.id}.`;
+    }
     if (command.kind === "start") {
       if (route.section !== "roteiro" || !route.item) return "Escolha um dia com cd /roteiro/<dia> e execute start.";
       const day = formation.days[Number(route.item) - 1];
@@ -214,15 +281,17 @@ export function App() {
       reread((count) => count + 1);
       return `Ponto de retomada definido no Dia ${day.number}. Use cd ~ para abrir Hoje.`;
     }
-    if (command.kind === "man") {
-      const manual = Object.hasOwn(linuxManual, command.argument) ? linuxManual[command.argument] : undefined;
-      return manual ? `${manual.usage}\n${manual.description}\n$ ${manual.example}` : "Tópico indisponível. Consulte help ou cd /linux.";
-    }
     if (command.kind === "cat") {
       const target = resolveForgePath(path, command.argument);
       const split = target.lastIndexOf("/");
       const filename = target.slice(split + 1);
       const directory = directoryAt(target.slice(0, split));
+      if (filename === "README.md" && directory.section === "projetos" && directory.item && !directory.exercise) {
+        const project = dashboard.projects.find((entry) => projectSlug(entry.id) === directory.item);
+        if (!project) return "Projeto desconhecido.";
+        setMessage({ path, text: project.markdown });
+        return "README.md exibido na aba.";
+      }
       if (filename === "README.md" && directory.section === "unidade" && directory.item && !directory.exercise) {
         const unit = details?.unit?.id === directory.item ? details.unit : await api.unit(directory.item);
         setMessage({ path, text: unit.markdown });
@@ -242,6 +311,15 @@ export function App() {
     if (command.kind === "write" || command.kind === "run") return executeCode(command.kind === "run");
     if (command.kind === "check" || command.kind === "uncheck") {
       const checked = command.kind === "check";
+      if (route.section === "trilha" && route.item && details?.trail) {
+        const node = details.trail.nodes.find((entry) => entry.id === route.item);
+        const topic = node?.items.find((entry) => entry.id === (route.exercise ?? command.argument));
+        if (topic?.kind !== "topic" || (route.exercise && command.argument)) return "Abra um tópico da trilha e use check ou uncheck.";
+        const trail = await api.trailItem(topic.id, checked);
+        setLoaded({ path, details: { trail } });
+        setData(await api.dashboard());
+        return checked ? "Tópico marcado." : "Marcação do tópico removida.";
+      }
       if (route.section === "linux" && route.item && !command.argument) {
         const checkedLabs = new Set(readLocal<string[]>(linuxChecksKey, []));
         updateMark(checkedLabs, route.item, checked);
@@ -301,9 +379,10 @@ export function App() {
       return "Semana atualizada.";
     }
     if ((command.kind === "meta" || command.kind === "check" || command.kind === "uncheck") && route.section === "projetos" && route.item) {
-      const project = projects.find((entry) => entry.name.toLowerCase() === route.item);
-      if (!project?.milestones.some((item) => item.id === command.argument)) return "Marco desconhecido nesta pasta.";
-      const key = `${project.id}/${command.argument}`;
+      const project = projects.find((entry) => projectSlug(entry.id) === route.item);
+      const milestone = route.exercise ?? command.argument;
+      if ((route.exercise && command.argument) || !project?.milestones.some((item) => item.id === milestone)) return "Abra um marco ou informe o ID com check <marco>.";
+      const key = `${project.id}/${milestone}`;
       const marks = new Set(readLocal<string[]>(milestoneStorageKey, []));
       updateMark(marks, key, command.kind === "meta" ? !marks.has(key) : command.kind === "check");
       localStorage.setItem(milestoneStorageKey, JSON.stringify([...marks]));
@@ -328,7 +407,7 @@ export function App() {
     if (command.kind === "log") {
       const [minutes, ...summary] = command.argument.split(" ");
       if (!/^\d+$/.test(minutes) || !summary.length) return "Uso: log <minutos> <resumo>";
-      await api.session({ minutes: Number(minutes), summary: summary.join(" "), unitId: route.section === "unidade" ? route.item ?? data.currentUnit.id : data.currentUnit.id });
+      await api.session({ minutes: Number(minutes), summary: summary.join(" "), unitId: route.section === "unidade" ? route.item ?? dashboard.currentUnit.id : dashboard.currentUnit.id });
       setData(await api.dashboard());
       return "Sessão registrada.";
     }
@@ -342,11 +421,12 @@ export function App() {
   }
 
   const needsDetails = (route.section === "unidade" && route.item) || route.section === "algoritmos" || route.section === "trilha";
-  const screen = !data ? fatal || "Inicializando ForgeOS…" : needsDetails && !details
-    ? "Lendo diretório…"
-    : loaded?.path === path && loaded.error
-      ? loaded.error
-      : renderForgeScreen(path, data, details ?? {}).join("\n");
+  const screenProblem = !data ? fatal || "Inicializando ForgeOS…"
+    : loaded?.path === path && loaded.error ? loaded.error
+      : needsDetails && !details ? "Lendo diretório…" : undefined;
+  const [title, ...body] = data && !screenProblem
+    ? renderForgeScreen(path, data, details ?? {})
+    : [screenMap[route.section][1], screenProblem ?? ""];
 
   return (
     <div className="forge-os">
@@ -362,8 +442,8 @@ export function App() {
       </header>
       <main className="os-desktop">
         <section className="os-window" aria-label={`Tela ${path}`}>
-          <header className="os-window-title"><code>{path}</code><span>stdout</span></header>
-          <pre className="os-screen">{screen}</pre>
+          <AsciiTitle title={title} path={path} />
+          <pre className="os-screen">{body.join("\n")}</pre>
           {activeEditor ? (
             <section className="os-editor" aria-label="Editor de código">
               <header><strong>{activeEditor.filename}</strong><span>^S salvar · ^Enter rodar · ^K terminal</span></header>
@@ -374,6 +454,7 @@ export function App() {
             </section>
           ) : null}
           {message?.path === path ? <pre className="os-result" role="region" aria-label="Resultado da execução">{message.text}</pre> : null}
+          <footer className="os-screen-commands"><code>help</code> ajuda desta tela <code>map</code> mapa de telas</footer>
         </section>
       </main>
       <div className="os-dock"><CommandBar location={path} onNavigate={navigate} onComplete={complete} /></div>

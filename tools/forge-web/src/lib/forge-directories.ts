@@ -1,10 +1,11 @@
 import formation from "../../../../docs/curriculum/formation-plan.json";
+import { projects } from "../components/ProjectsView";
 import { contentIdeas } from "./content-ideas";
 import { routes } from "./forge-commands";
 import { studyDomains } from "./study-domains";
 import { linuxLabs } from "./linux-guide";
 import { studyWeeks } from "./weekly-plan";
-import type { DashboardData, UnitDetail } from "../types";
+import type { DashboardData, TrailData, UnitDetail } from "../types";
 
 export { formation, studyDomains, studyWeeks };
 export const weekStorageKey = "forge-weekly-mission-evidence-v1";
@@ -23,27 +24,33 @@ export function directoryAt(path: string): Directory {
 const matchesNumber = (input: string, max: number) =>
   /^[1-9]\d*$/.test(input) && Number(input) <= max;
 
-export function validateDirectory(path: string, units: DashboardData["units"]) {
+export const projectSlug = (id: string) => id.replace(/^project-\d+-/, "");
+
+export function validateDirectory(path: string, data: DashboardData, trail?: TrailData) {
   const directory = directoryAt(path);
   const { section, item, exercise } = directory;
   const depth = path.split("/").filter(Boolean).length;
   if (!item) return directory;
-  const valid = depth <= (section === "unidade" || section === "competencias" ? 3 : 2) && (
-    (section === "unidade" && units.some((unit) => unit.id === item)) ||
+  const valid = depth <= (["unidade", "competencias", "trilha", "projetos"].includes(section) ? 3 : 2) && (
+    (section === "unidade" && data.units.some((unit) => unit.id === item)) ||
     (section === "roteiro" && matchesNumber(item, formation.totalDays)) ||
     (section === "semana" && matchesNumber(item, studyWeeks.length)) ||
     (section === "algoritmos" && matchesNumber(item, 60)) ||
     (section === "competencias" && studyDomains.some((domain) =>
       domain.id === item && (!exercise || (domain.modules as readonly string[]).includes(exercise)))) ||
-    (section === "projetos" && ["ticketatlas", "ledgerflow"].includes(item)) ||
+    (section === "projetos" && data.projects.some((project) =>
+      projectSlug(project.id) === item && (!exercise ||
+        projects.find((entry) => entry.id === project.id)?.milestones.some((milestone) => milestone.id === exercise)))) ||
     (section === "conteudo" && contentIdeas.some((idea) => idea.id === item)) ||
+    (section === "trilha" && trail?.nodes.some((node) =>
+      node.id === item && (!exercise || node.items.some((entry) => entry.id === exercise)))) ||
     (section === "linux" && linuxLabs.some((lab) => lab.id === item))
   );
   if (!valid) throw new Error(`cd: diretório inexistente: ${path}`);
   return directory;
 }
 
-export function listDirectory(path: string, data: DashboardData, unit?: UnitDetail): string[] {
+export function listDirectory(path: string, data: DashboardData, { unit, trail }: { unit?: UnitDetail; trail?: TrailData } = {}): string[] {
   const { section, item, exercise } = directoryAt(path);
   if (path === "/") return routes.filter((route) => route !== "hoje").map((route) => route + "/");
   if (section === "unidade") {
@@ -58,7 +65,14 @@ export function listDirectory(path: string, data: DashboardData, unit?: UnitDeta
   if (section === "semana" && !item) return studyWeeks.map((week) => week.number + "/");
   if (section === "roteiro" && !item) return formation.days.map((day) => day.number + "/");
   if (section === "algoritmos" && !item) return Array.from({ length: 60 }, (_, index) => index + 1 + "/");
-  if (section === "projetos" && !item) return ["ticketatlas/", "ledgerflow/"];
+  if (section === "projetos" && !exercise) {
+    if (!item) return data.projects.map((project) => projectSlug(project.id) + "/");
+    return [...(projects.find((project) => projectSlug(project.id) === item)?.milestones.map((milestone) => milestone.id + "/") ?? []), "README.md"];
+  }
+  if (section === "trilha" && !exercise) {
+    const entries = item ? trail?.nodes.find((node) => node.id === item)?.items : trail?.nodes;
+    return entries?.map((entry) => entry.id + "/") ?? [];
+  }
   if (section === "conteudo" && !item) return contentIdeas.map((idea) => idea.id + "/");
   if (section === "linux" && !item) return linuxLabs.map((lab) => lab.id + "/");
   return [];

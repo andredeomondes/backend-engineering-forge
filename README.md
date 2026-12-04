@@ -179,7 +179,9 @@ Abra `http://127.0.0.1:4310`. O banco SQLite é criado em `.forge/forge.db`
 na primeira execução.
 
 O ForgeOS usa o prompt xterm.js na parte inferior da tela. Use **Ctrl+K** para
-focar e `help` para ver os comandos. `ls` lista diretórios, `pwd` mostra o
+focar e `help` para ver as ações da tela atual. `map` lista as telas e
+`help /semana` consulta outra tela. `help test` explica um comando.
+`ls` lista diretórios, `pwd` mostra o
 caminho e `cd ..` sobe um nível. Digite `cd` e pressione **Tab** para abrir
 o menu de pastas. Use **↑/↓** ou **Tab** para escolher, **Enter** para abrir,
 **→** para explorar subpastas e **Esc** para cancelar.

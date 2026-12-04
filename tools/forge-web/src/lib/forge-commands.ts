@@ -1,18 +1,18 @@
 export const routes = [
   "hoje", "semana", "competencias", "projetos", "unidade",
-  "roteiro", "algoritmos", "trilha", "progresso", "dashboard", "linux", "conteudo",
+  "roteiro", "algoritmos", "trilha", "progresso", "dashboard", "linux", "conteudo", "mapa",
 ] as const;
 
 export type ForgeCommand =
   | { kind: "cd"; path: string }
   | { kind: "list"; path: string; long: boolean; showHidden: boolean }
   | { kind: "tab" | "close"; index?: number }
-  | { kind: "help" | "pwd" | "clear" | "history" | "tabs" | "edit" | "write" | "run" | "start" }
-  | { kind: "check" | "uncheck" | "meta" | "evidence" | "hint" | "log" | "cat" | "man" | "reflect"; argument: string }
+  | { kind: "pwd" | "clear" | "history" | "tabs" | "edit" | "write" | "run" | "start" | "focus" }
+  | { kind: "help" | "check" | "uncheck" | "meta" | "evidence" | "hint" | "log" | "cat" | "man" | "reflect"; argument: string }
   | { kind: "error"; message: string };
 
 const aliases = new Set<string>(routes);
-const actions = new Set(["edit", "write", "run", "tabs", "start"]);
+const actions = new Set(["edit", "write", "run", "tabs", "start", "focus"]);
 const withArguments = new Set(["check", "uncheck", "meta", "evidence", "hint", "log", "cat", "man", "reflect"]);
 const normalize = (value: string) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
@@ -28,7 +28,8 @@ export function parseForgeCommand(value: string): ForgeCommand {
       return { kind: "list", path: paths[0] ?? ".", long: flags.includes("l"), showHidden: flags.includes("a") };
     }
   }
-  if (["help", "ajuda", "?"].includes(command) || (!argument && command === "man")) return { kind: "help" };
+  if (["help", "ajuda", "?"].includes(command) || (!argument && command === "man")) return { kind: "help", argument };
+  if (!argument && command === "map") return { kind: "cd", path: "/mapa" };
   if (!argument && command === "pwd") return { kind: "pwd" };
   if (!argument && command === "clear") return { kind: "clear" };
   if (!argument && command === "history") return { kind: "history" };
@@ -43,7 +44,7 @@ export function parseForgeCommand(value: string): ForgeCommand {
   if (!argument && command === "cloud") return { kind: "cd", path: "/competencias/cloud" };
   if (!argument && command === "test") return { kind: "run" };
   if (!argument && command === "done") return { kind: "check", argument: "" };
-  if (!argument && actions.has(command)) return { kind: command as "edit" | "write" | "run" | "tabs" | "start" };
+  if (!argument && actions.has(command)) return { kind: command as "edit" | "write" | "run" | "tabs" | "start" | "focus" };
   if (withArguments.has(command)) return { kind: command as "check" | "uncheck" | "meta" | "evidence" | "hint" | "log" | "cat" | "man" | "reflect", argument };
   return { kind: "error", message: `${name || "comando"}: comando desconhecido. Use help.` };
 }
