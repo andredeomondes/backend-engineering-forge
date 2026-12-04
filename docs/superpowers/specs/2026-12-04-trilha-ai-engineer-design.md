@@ -92,7 +92,7 @@ a cada 1–3 semanas) e **estações** (projetos de portfólio).
 | **Dados** | (dentro do backend) | SQL, modelagem, PostgreSQL (índices, EXPLAIN, transações, locks, N+1, migrations), Drizzle/Prisma, SQLAlchemy, pgvector, Redis, Mem0 |
 | **Arquitetura + System Design** | ~10% | Monolito modular, hexagonal, 12-factor, ADRs, resiliência (circuit breaker, backpressure, throttling), escala de banco, CAP, casos de entrevista |
 | **Cloud + DevOps** | ~10% | Git, Docker/Compose, GitHub Actions, AWS (IAM, ECS/Fargate, Lambda, S3, RDS, SQS, CloudWatch, Bedrock), Terraform; K8s só conceito |
-| **React básico** | ~5% | HTML/CSS mínimo, React + TS + Vite + Tailwind para UI de chat com streaming e estados de erro |
+| **React suficiente para o front** | ~7% | HTML/CSS mínimo; React essencial (componentes, props, estado, efeitos), TanStack Query, formulário com Zod, chat com streaming (Estação 1, Vite); Next.js no front do App de treino (Estação 3). Suficiente para construir e entender o front, sem aprofundar |
 
 **"Só saber o que é"** (sem unidade própria): GraphQL, gRPC, Kafka, MongoDB,
 bancos colunares, Elasticsearch, Kubernetes, VPC/SES a fundo.
@@ -129,7 +129,7 @@ de preparação para entrevista substitui 1 h do bloco corrente.
 | 15–17 | Python | sintaxe, tipos, uv, pytest, Pydantic, async, FastAPI, SQLAlchemy | API Python pequena testada |
 | 18–25 | **Estação 2 — cérebro de IA do TicketAtlas (Python)** | **ingestão de documentos** (parsing, OCR, pipeline idempotente), embeddings, pgvector, RAG (híbrido, citação), ReAct manual → LangGraph, tools, guardrails, Langfuse, evals, contrato TS↔Python, GitHub Actions com evals, AWS (ECS, RDS, S3) | 2 serviços no ar; TS chama agente Python; respostas com fonte e medidas |
 | — | **Aplicar** | | junho/2027 (alvo com folga de 20%) |
-| 26–38 | **Estação 3 — App de treino (TS + Python)** | API de regras NestJS, MCP server TS, agente Python com Mem0 + Redis, roteador de skills, **agentes de longa duração** (workflow durável, retomada, aprovação humana), **AI Gateway** (fallback, cache semântico, roteamento de modelos, orçamento de tokens/latência), Terraform, ADRs, multi-tenant, LGPD | Diagrama "ponta a ponta" funcionando + doc de system design |
+| 26–38 | **Estação 3 — App de treino (TS + Python)** | front em Next.js (login, chat do agente, painel), API de regras NestJS, MCP server TS, agente Python com Mem0 + Redis, roteador de skills, **agentes de longa duração** (workflow durável, retomada, aprovação humana), **AI Gateway** (fallback, cache semântico, roteamento de modelos, orçamento de tokens/latência), Terraform, ADRs, multi-tenant, LGPD | Diagrama "ponta a ponta" funcionando + doc de system design |
 
 **Regra de atraso:** se a agenda escorregar, corta-se escopo da Estação 3,
 nunca da Estação 2.
@@ -268,6 +268,11 @@ conteúdo ≈ 30 h, antes do freela.
 - Semana estourou → corta nesta ordem: Reels de notícia → Reels de skill →
   2º carrossel → DSA vai a 1/dia. **Nunca** o estudo das estações.
 - A hora de conteúdo dentro das 10 h de estudo vira a hora de roteiro.
+
+**Decisão de 04/12/2026 (React):** como os projetos são full stack, React sai
+de "básico" para "suficiente para fazer o front": o que cada tela dos projetos
+usa, aprendido na hora (base puxada). Fora: otimização de render, state
+managers, SSR avançado, design system próprio.
 
 ## 7. Horizonte 2 (até Senior, anos 2–3)
 

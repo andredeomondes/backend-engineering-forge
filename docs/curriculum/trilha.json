@@ -1102,7 +1102,7 @@
       "title": "TicketAtlas: Express, React e evolução em NestJS",
       "shortTitle": "TICKETATLAS",
       "who": "Você pratica JavaScript, TypeScript, Node e SQL em rotação.",
-      "becomes": "Entrega um fluxo web de chamados e evolui um módulo em NestJS. Depois do primeiro fluxo, começa Java em paralelo.",
+      "becomes": "Entrega um fluxo web de chamados de ponta a ponta (API + React) e evolui um módulo em NestJS.",
       "items": [
         {
           "id": "f26-express-http",
@@ -1113,8 +1113,16 @@
           "label": "Schema, persistência e filtros em PostgreSQL"
         },
         {
+          "id": "f26-react-base",
+          "label": "React essencial: componentes, props, estado e efeitos (só o que o fluxo usa)"
+        },
+        {
           "id": "f26-react",
           "label": "Lista e formulário React conectados à API"
+        },
+        {
+          "id": "f26-react-dados",
+          "label": "Dados da API com TanStack Query e formulário validado com Zod"
         },
         {
           "id": "f26-autonomia",
@@ -1142,6 +1150,10 @@
         {
           "id": "f27-web-estados",
           "label": "Verificar carregamento, lista vazia e erro"
+        },
+        {
+          "id": "f27-chat-streaming",
+          "label": "Tela de chat com a resposta da IA em streaming"
         },
         {
           "id": "f27-web-acesso",
@@ -1485,6 +1497,10 @@
         {
           "id": "f36-api-nestjs",
           "label": "API de regras em NestJS"
+        },
+        {
+          "id": "f36-front-next",
+          "label": "Front em Next.js: login, chat do agente e painel do treino"
         },
         {
           "id": "f36-mcp-server",

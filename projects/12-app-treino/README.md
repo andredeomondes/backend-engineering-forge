@@ -15,7 +15,7 @@ sistema só e é o projeto de system design do portfólio. Repositório público
 próprio (`app-treino`), criado no início da estação.
 
 ```
-Frontend (React)          app do usuário
+Frontend (Next.js)        app do usuário: login, chat do agente, painel
    ↓
 API (TS)                  expõe o agente
    ↓

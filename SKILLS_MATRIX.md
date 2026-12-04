@@ -7,7 +7,9 @@
 | Competência | Estação | Evidência |
 |---|---|---|
 | TS no produto: API, auth, PostgreSQL, Redis | 1 | Teste de acesso negado, `EXPLAIN` antes/depois, rate limit |
-| React suficiente para chat com streaming | 1 | Estados de erro e carregamento; 1 e2e |
+| React suficiente para o front: componentes, estado, efeitos, TanStack Query, formulário com Zod | 1 | Lista, detalhe e formulário do TicketAtlas; estados de erro e carregamento; 1 e2e |
+| Chat com streaming no front | 1 e 3 | Resposta em streaming com cancelar |
+| Next.js (App Router) no front do App de treino | 3 | Login, chat do agente e painel no ar |
 | Python, pytest, Pydantic, FastAPI | Python | API pequena testada |
 | RAG: ingestão, pgvector, busca híbrida, citação | 2 | Pergunta coberta, não coberta e sem permissão |
 | Agentes: ReAct manual → LangGraph, tools, limite de passos | 2 | Trace de execução e teste do limite |
