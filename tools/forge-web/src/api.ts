@@ -1,4 +1,18 @@
+import { invoke, isTauri } from "@tauri-apps/api/core";
+
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
+  if (isTauri()) {
+    try {
+      return await invoke<T>("desktop_api", {
+        path,
+        method: options?.method ?? "GET",
+        body: options?.body ?? null,
+      });
+    } catch (error) {
+      throw error instanceof Error ? error : new Error(String(error));
+    }
+  }
+
   const response = await fetch(path, {
     ...options,
     headers: { "Content-Type": "application/json", ...options?.headers },

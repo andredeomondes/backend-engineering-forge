@@ -1,4 +1,5 @@
 import express from "express";
+import { timingSafeEqual } from "node:crypto";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,10 +33,25 @@ const clientRoot = path.join(currentDirectory, "src");
 const distRoot = path.join(currentDirectory, "dist");
 const port = Number(process.env.FORGE_PORT || 4310);
 const isProduction = process.argv.includes("--production");
+const isDesktop = process.argv.includes("--desktop");
+const desktopToken = Buffer.from(process.env.FORGE_DESKTOP_TOKEN || "");
+if (isDesktop && desktopToken.length === 0) {
+  throw new Error("Inicie o modo desktop pelo ForgeOS.");
+}
+if (isDesktop) delete process.env.FORGE_DESKTOP_TOKEN;
 const app = express();
 
 getDatabase();
 app.disable("x-powered-by");
+if (isDesktop) {
+  app.use((request, response, next) => {
+    const token = Buffer.from(request.get("x-forge-desktop-token") || "");
+    if (token.length !== desktopToken.length || !timingSafeEqual(token, desktopToken)) {
+      return response.status(403).json({ error: "Abra a API pelo aplicativo ForgeOS." });
+    }
+    next();
+  });
+}
 app.use(express.json({ limit: "256kb" }));
 
 function api(handler) {
@@ -180,7 +196,11 @@ app.use("/api", (error, _request, response, _next) => {
     .json({ error: error.message || "Não foi possível concluir a operação." });
 });
 
-if (isProduction) {
+if (isDesktop) {
+  app.use((_request, response) =>
+    response.status(404).json({ error: "Rota da API local indisponível." }),
+  );
+} else if (isProduction) {
   if (!existsSync(distRoot))
     throw new Error("Execute npm run build:web antes do modo de produção.");
   app.use(express.static(distRoot));
@@ -197,5 +217,6 @@ if (isProduction) {
 }
 
 app.listen(port, "127.0.0.1", () => {
+  if (isDesktop) console.log("FORGE_DESKTOP_READY");
   console.log(`Forge Web disponível em http://127.0.0.1:${port}`);
 });

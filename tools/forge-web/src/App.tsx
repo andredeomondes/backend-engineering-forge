@@ -6,6 +6,8 @@ import { CommandBar } from "./components/CommandBar";
 import { BootScreen, shouldBoot } from "./components/ide/BootScreen";
 import { BottomPanel, type PanelTab } from "./components/ide/BottomPanel";
 import { CommandPalette } from "./components/ide/CommandPalette";
+import { DesktopLesson } from "./components/ide/DesktopLesson";
+import { DesktopHeader, DesktopInspector, DesktopRail, DesktopStatus, TitleBar } from "./components/ide/DesktopShell";
 import { EditorTabs } from "./components/ide/EditorTabs";
 import { Explorer } from "./components/ide/Explorer";
 import { OsBar } from "./components/ide/OsBar";
@@ -127,12 +129,17 @@ function commandManual(command: string) {
   return [usage, description, `Exemplo: ${example}`].join("\n");
 }
 
-export function App() {
-  const [workspace, setWorkspace] = useState(initialTabs);
+export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) {
+  const desktop = Boolean(desktopDashboard);
+  const [workspace, setWorkspace] = useState(() =>
+    desktopDashboard?.currentUnit
+      ? openWorkspaceTab(initialTabs, `/unidade/${desktopDashboard.currentUnit.id}`)
+      : initialTabs,
+  );
   const output = useRef<HTMLDivElement>(null);
   const path = workspace.tabs.find((tab) => tab.id === workspace.active)!.path;
   const route = directoryAt(path);
-  const [data, setData] = useState<DashboardData>();
+  const [data, setData] = useState(desktopDashboard);
   const pendingDashboard = useRef<Promise<DashboardData> | undefined>(undefined);
   const [loaded, setLoaded] = useState<{
     path: string;
@@ -150,7 +157,7 @@ export function App() {
   const [testLog, setTestLog] = useState("");
   const [palette, setPalette] = useState(false);
   const [drawer, setDrawer] = useState(false);
-  const [booting, setBooting] = useState(shouldBoot);
+  const [booting, setBooting] = useState(() => !desktop && shouldBoot());
   const [dsaToday, setDsaToday] = useState(() => readDsaToday().length);
   const [focus, setFocus] = useState({ running: true, seconds: 0 });
   const [now, setNow] = useState(() => new Date());
@@ -160,6 +167,7 @@ export function App() {
 
   useEffect(() => {
     let active = true;
+    if (desktopDashboard) return;
     const request = pendingDashboard.current ?? api.dashboard();
     pendingDashboard.current = request;
     request
@@ -172,7 +180,7 @@ export function App() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [desktopDashboard]);
 
   useEffect(() => {
     let active = true;
@@ -871,7 +879,8 @@ export function App() {
   };
 
   return (
-    <main className="ide">
+    <main className={desktop ? "ide ide--desktop" : "ide"}>
+      {desktop && <TitleBar />}
       {booting ? (
         <BootScreen
           onDone={endBoot}
@@ -882,7 +891,9 @@ export function App() {
           ]}
         />
       ) : null}
-      <OsBar
+      {desktop
+        ? <DesktopHeader path={path} onOpen={go} onPalette={() => setPalette(true)} onExplorer={() => setDrawer(true)} />
+        : <OsBar
         left={bar.left}
         right={bar.right}
         onOpen={go}
@@ -890,22 +901,32 @@ export function App() {
         onExplorer={() => setDrawer(true)}
         onFocusToggle={() => setFocus((state) => ({ ...state, running: !state.running }))}
         onTerminal={() => setPanel("terminal")}
-      />
+      />}
       <div className="ide-body">
+        {desktop && <DesktopRail onOpen={go} onPalette={() => setPalette(true)} />}
         <Explorer
           roots={roots}
+          active={desktop ? path : undefined}
           open={drawer}
           onOpen={go}
           onClose={() => setDrawer(false)}
         />
         <section className="ide-main" aria-label={`Tela ${path}`}>
           <EditorTabs
+            desktop={desktop}
             tabs={workspace.tabs}
             active={workspace.active}
             onSelect={(id) => setWorkspace((state) => selectWorkspaceTab(state, id))}
             onClose={(id) => setWorkspace((state) => closeWorkspaceTab(state, id))}
           />
           <div className="ide-editor os-output" ref={output}>
+            {desktop && details?.unit && !route.exercise && data
+              ? <DesktopLesson key={details.unit.id} unit={details.unit} units={data.units} onOpen={go}
+                  busy={busy} onRun={() => {
+                    void executeCode(true).catch((error: Error) => setTestLog(error.message))
+                      .finally(() => setPanel("testes"));
+                  }} />
+              : <>
             {path === "/" ? (
               <pre className="os-wordmark" aria-hidden="true">
                 {[
@@ -936,6 +957,7 @@ export function App() {
                 );
               })}
             </pre>
+              </>}
             {activeEditor ? (
               <section className="os-editor" aria-label="Editor de código">
                 <header>
@@ -963,6 +985,7 @@ export function App() {
             ) : null}
           </div>
           <BottomPanel
+            desktop={desktop}
             tab={panel}
             onTab={setPanel}
             panes={{
@@ -1003,7 +1026,11 @@ export function App() {
             }}
           />
         </section>
+        {desktop && <DesktopInspector sheet={trail?.sheet} focus={focus} dsaToday={dsaToday} onOpen={go}
+          onFocusToggle={() => setFocus((state) => ({ ...state, running: !state.running }))}
+          onFocusStop={() => setFocus({ running: false, seconds: 0 })} />}
       </div>
+      {desktop && <DesktopStatus level={currentLevel?.label} clock={now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })} />}
       <CommandPalette open={palette} onClose={() => setPalette(false)} onOpen={go} />
     </main>
   );
