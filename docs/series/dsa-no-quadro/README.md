@@ -4,6 +4,8 @@ Série do Backend Engineering Forge para começar com um problema que dá pra de
 
 ## Episódio 01 · Adivinhe um número de 1 a 100
 
+[Leia a postagem do episódio no site](https://andredeomondes.dev/posts/dsa-no-quadro-busca-binaria).
+
 Imagine que o número é 73. Comece pelo meio e use a resposta de cada palpite para manter apenas o lado onde o alvo ainda pode estar. Arredondando o meio para baixo, os palpites são **50 → 75 → 62 → 68 → 71 → 73**. Foram seis nessa partida. No pior caso, são até sete para 100 candidatos.
 
 O mesmo raciocínio serve para encontrar um ID em uma lista de pedidos que já está ordenada. Para um milhão de IDs em memória, uma busca linear pode consultar um milhão de posições. A binária pode consultar até 20. Essas contagens medem o trabalho da busca. Para prever a latência real, também importa saber quanto custa acessar os dados e se foi necessário ordenar ou carregar a lista primeiro.
