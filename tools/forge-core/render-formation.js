@@ -9,7 +9,9 @@ export function renderFormation() {
   const row = (value) => String(value).replaceAll("|", "/").replaceAll("\n", " ");
   const map = new Map(plan.days.map((day) => [day.id, day.number]));
   const sessionHeader = "| Dia | Foco principal | Rotação e entrega | Inglês falado (20 min) |\n|---|---|---|---|\n";
-  let schedule = `# Roteiro de ${plan.totalDays} dias de estudo\n\n` +
+  let schedule = `# Roteiro de ${plan.totalDays} dias de estudo (legado)\n\n` +
+    "> **Legado.** Desde a [ADR 0007](../adr/0007-ai-engineer-ts-python.md) o eixo é a trilha (`trilha.json`): " +
+    "trilhas paralelas que se encaixam em checkpoints e estações. Este roteiro fica como referência histórica.\n\n" +
     `Núcleo: **${plan.coreDays} sessões / ${plan.coreTechnicalHours} h técnicas**. ` +
     `Aprofundamento: **${plan.totalDays-plan.coreDays} sessões / ${plan.advancedTechnicalHours} h**. ` +
     `Total: **${plan.technicalHours} h técnicas**, mais **${plan.englishMinutes/60} h de inglês**.\n\n` +

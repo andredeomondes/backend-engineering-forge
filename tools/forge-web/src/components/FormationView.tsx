@@ -7,7 +7,7 @@ import type { UnitSummary } from "../types";
 import { Button } from "./ui/8bit/button";
 
 const modeLabels: Record<string, string> = {
-  core: "Núcleo", advanced: "Aprofundamento", parallel: "Prática recorrente", optional: "Opcional",
+  core: "Núcleo", advanced: "Aprofundamento", parallel: "Prática recorrente", optional: "Opcional", trail: "Trilha (sem roteiro por dia)",
 };
 type Props = {
   units: UnitSummary[];

@@ -2,7 +2,7 @@
   "version": 3,
   "coreDays": 498,
   "totalDays": 540,
-  "technicalHours": 1157.0,
+  "technicalHours": 1157,
   "englishMinutes": 10800,
   "modules": [
     {
@@ -825,7 +825,7 @@
       "number": 21,
       "title": "Java: fundamentos",
       "phase": 2,
-      "mode": "core",
+      "mode": "optional",
       "topics": [
         "JDK JVM bytecode",
         "compilação",
@@ -869,7 +869,7 @@
       "number": 22,
       "title": "Java: OO e modelagem",
       "phase": 2,
-      "mode": "core",
+      "mode": "optional",
       "topics": [
         "classes e construtores",
         "encapsulamento",
@@ -907,7 +907,7 @@
       "number": 23,
       "title": "Java: biblioteca aplicada",
       "phase": 2,
-      "mode": "core",
+      "mode": "optional",
       "topics": [
         "List Set Map",
         "generics",
@@ -947,7 +947,7 @@
       "number": 24,
       "title": "Java: ferramentas e concorrência",
       "phase": 2,
-      "mode": "core",
+      "mode": "optional",
       "topics": [
         "Maven",
         "dependências e build",
@@ -985,7 +985,7 @@
       "number": 25,
       "title": "Java sem Spring",
       "phase": 32,
-      "mode": "core",
+      "mode": "optional",
       "topics": [
         "CLI",
         "domínio aplicação infraestrutura",
@@ -1027,7 +1027,7 @@
       "number": 26,
       "title": "Spring Core e Boot",
       "phase": 4,
-      "mode": "core",
+      "mode": "optional",
       "topics": [
         "IoC e DI",
         "beans e lifecycle",
@@ -1063,7 +1063,7 @@
       "number": 27,
       "title": "Spring JPA e transações",
       "phase": 4,
-      "mode": "core",
+      "mode": "optional",
       "topics": [
         "entidades",
         "relacionamentos",
@@ -1307,7 +1307,7 @@
       "number": 32,
       "title": "C: linguagem e memória",
       "phase": 29,
-      "mode": "core",
+      "mode": "optional",
       "topics": [
         "compilação e linkedição",
         "tipos",
@@ -1349,7 +1349,7 @@
       "number": 33,
       "title": "TCP e HTTP em C",
       "phase": 29,
-      "mode": "core",
+      "mode": "optional",
       "topics": [
         "socket bind listen accept",
         "bytes",
@@ -1577,18 +1577,17 @@
       "number": 38,
       "title": "Cloud e infraestrutura",
       "phase": 33,
-      "mode": "core",
+      "mode": "trail",
       "topics": [
-        "GCP",
+        "AWS",
         "IAM",
-        "rede",
-        "Cloud Run",
-        "Cloud SQL",
-        "Artifact Registry",
-        "objetos",
+        "rede básica",
+        "ECS/Fargate",
+        "RDS",
+        "S3 e ECR",
         "secrets",
-        "monitoramento",
-        "orçamento",
+        "CloudWatch",
+        "alarme de gasto",
         "deploy rollback restore",
         "Terraform state plan apply",
         "Kubernetes como extensão"
@@ -1807,8 +1806,8 @@
     {
       "id": "m43",
       "number": 43,
-      "title": "Python aplicado",
-      "phase": 8,
+      "title": "Python aplicado a IA",
+      "phase": 34,
       "mode": "core",
       "topics": [
         "sintaxe",
@@ -1927,7 +1926,7 @@
       "id": "m46",
       "number": 46,
       "title": "RAG em TS e Java",
-      "phase": 8,
+      "phase": 35,
       "mode": "core",
       "topics": [
         "ingestão",
@@ -1981,7 +1980,7 @@
       "id": "m47",
       "number": 47,
       "title": "Evals MCP e agentes",
-      "phase": 8,
+      "phase": 35,
       "mode": "core",
       "topics": [
         "dataset",
@@ -2035,7 +2034,7 @@
       "id": "m48",
       "number": 48,
       "title": "Segurança e operação de IA",
-      "phase": 8,
+      "phase": 35,
       "mode": "core",
       "topics": [
         "prompt injection",
@@ -3078,6 +3077,158 @@
       "prerequisites": [],
       "objective": "Aplicar Extensões por escolha em uma mudança verificável no projeto e explicar as decisões.",
       "evidence": "Demonstre Extensões por escolha com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.",
+      "sessionIds": [],
+      "delivery": "Brief planejado; material completo conforme avanço."
+    },
+    {
+      "id": "m61",
+      "number": 61,
+      "title": "LLM por dentro",
+      "phase": 8,
+      "mode": "trail",
+      "topics": [
+        "transformers e atenção",
+        "tokenização (BPE)",
+        "janela de contexto e KV cache",
+        "sampling: temperature, top-p",
+        "por que alucina",
+        "custo de entrada x saída"
+      ],
+      "unitIds": [],
+      "status": "planned",
+      "prerequisites": [],
+      "objective": "Aplicar LLM por dentro em uma mudança verificável no projeto e explicar as decisões.",
+      "evidence": "Demonstre LLM por dentro com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.",
+      "sessionIds": [],
+      "delivery": "Brief planejado; material completo conforme avanço."
+    },
+    {
+      "id": "m62",
+      "number": 62,
+      "title": "Python e FastAPI para IA",
+      "phase": 34,
+      "mode": "trail",
+      "topics": [
+        "uv e ambientes",
+        "type hints",
+        "pytest",
+        "Pydantic",
+        "async",
+        "FastAPI",
+        "SQLAlchemy"
+      ],
+      "unitIds": [],
+      "status": "planned",
+      "prerequisites": [],
+      "objective": "Aplicar Python e FastAPI para IA em uma mudança verificável no projeto e explicar as decisões.",
+      "evidence": "Demonstre Python e FastAPI para IA com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.",
+      "sessionIds": [],
+      "delivery": "Brief planejado; material completo conforme avanço."
+    },
+    {
+      "id": "m63",
+      "number": 63,
+      "title": "Ingestão de documentos",
+      "phase": 35,
+      "mode": "trail",
+      "topics": [
+        "parsing de PDF",
+        "OCR",
+        "limpeza e normalização",
+        "chunking com sobreposição",
+        "metadados e permissões",
+        "pipeline idempotente"
+      ],
+      "unitIds": [],
+      "status": "planned",
+      "prerequisites": [],
+      "objective": "Aplicar Ingestão de documentos em uma mudança verificável no projeto e explicar as decisões.",
+      "evidence": "Demonstre Ingestão de documentos com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.",
+      "sessionIds": [],
+      "delivery": "Brief planejado; material completo conforme avanço."
+    },
+    {
+      "id": "m64",
+      "number": 64,
+      "title": "Agentes de longa duração",
+      "phase": 36,
+      "mode": "trail",
+      "topics": [
+        "workflow durável",
+        "checkpoint e retomada",
+        "jobs em background",
+        "aprovação humana",
+        "limite de passos e custo"
+      ],
+      "unitIds": [],
+      "status": "planned",
+      "prerequisites": [],
+      "objective": "Aplicar Agentes de longa duração em uma mudança verificável no projeto e explicar as decisões.",
+      "evidence": "Demonstre Agentes de longa duração com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.",
+      "sessionIds": [],
+      "delivery": "Brief planejado; material completo conforme avanço."
+    },
+    {
+      "id": "m65",
+      "number": 65,
+      "title": "AI Gateway, custo e performance",
+      "phase": 36,
+      "mode": "trail",
+      "topics": [
+        "fallback entre provedores",
+        "cache semântico",
+        "roteamento de modelos",
+        "orçamento de tokens",
+        "orçamento de latência",
+        "rate limit"
+      ],
+      "unitIds": [],
+      "status": "planned",
+      "prerequisites": [],
+      "objective": "Aplicar AI Gateway, custo e performance em uma mudança verificável no projeto e explicar as decisões.",
+      "evidence": "Demonstre AI Gateway, custo e performance com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.",
+      "sessionIds": [],
+      "delivery": "Brief planejado; material completo conforme avanço."
+    },
+    {
+      "id": "m66",
+      "number": 66,
+      "title": "LGPD e governança de IA",
+      "phase": 36,
+      "mode": "trail",
+      "topics": [
+        "dados pessoais em prompts",
+        "retenção e exclusão",
+        "log de auditoria",
+        "o que pode ir ao provedor",
+        "multi-tenant"
+      ],
+      "unitIds": [],
+      "status": "planned",
+      "prerequisites": [],
+      "objective": "Aplicar LGPD e governança de IA em uma mudança verificável no projeto e explicar as decisões.",
+      "evidence": "Demonstre LGPD e governança de IA com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.",
+      "sessionIds": [],
+      "delivery": "Brief planejado; material completo conforme avanço."
+    },
+    {
+      "id": "m67",
+      "number": 67,
+      "title": "Preparação para entrevista",
+      "phase": 11,
+      "mode": "trail",
+      "topics": [
+        "DSA cronometrado",
+        "system design de LLM",
+        "comportamental STAR",
+        "mock de código",
+        "perguntas de FDE: discovery e escopo"
+      ],
+      "unitIds": [],
+      "status": "planned",
+      "prerequisites": [],
+      "objective": "Aplicar Preparação para entrevista em uma mudança verificável no projeto e explicar as decisões.",
+      "evidence": "Demonstre Preparação para entrevista com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.",
       "sessionIds": [],
       "delivery": "Brief planejado; material completo conforme avanço."
     }
@@ -15140,8 +15291,8 @@
       "status": "prepared"
     }
   ],
-  "coreTechnicalHours": 1067.0,
-  "advancedTechnicalHours": 90.0,
+  "coreTechnicalHours": 1067,
+  "advancedTechnicalHours": 90,
   "notebookGuide": "Conceito com suas palavras, diagrama, aplicação, limite e exemplo observado. Reserve os últimos 10 min de prática e indexe a folha A4.",
   "evidenceGuide": "Guarde teste ou execução com entrada, previsão, resultado e erro observado.",
   "materialGuide": "Brief de sessão; aula aprofundada e novos exercícios preparados conforme avanço."

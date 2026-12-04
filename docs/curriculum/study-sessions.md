@@ -1,4 +1,6 @@
-# Roteiro de 540 dias de estudo
+# Roteiro de 540 dias de estudo (legado)
+
+> **Legado.** Desde a [ADR 0007](../adr/0007-ai-engineer-ts-python.md) o eixo é a trilha (`trilha.json`): trilhas paralelas que se encaixam em checkpoints e estações. Este roteiro fica como referência histórica.
 
 Núcleo: **498 sessões / 1067 h técnicas**. Aprofundamento: **42 sessões / 90 h**. Total: **1157 h técnicas**, mais **180 h de inglês**.
 

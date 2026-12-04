@@ -470,7 +470,7 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 
 ## 21. Java: fundamentos
 
-**Eixo:** core. **Fase do painel:** 2. **Material:** Unidades vinculadas já existem; aplicação e aprofundamento planejados.
+**Eixo:** optional. **Fase do painel:** 2. **Material:** Unidades vinculadas já existem; aplicação e aprofundamento planejados.
 
 **Pré-requisitos recomendados:** m17.
 
@@ -495,7 +495,7 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 
 ## 22. Java: OO e modelagem
 
-**Eixo:** core. **Fase do painel:** 2. **Material:** Unidades vinculadas já existem; aplicação e aprofundamento planejados.
+**Eixo:** optional. **Fase do painel:** 2. **Material:** Unidades vinculadas já existem; aplicação e aprofundamento planejados.
 
 **Pré-requisitos recomendados:** m21.
 
@@ -520,7 +520,7 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 
 ## 23. Java: biblioteca aplicada
 
-**Eixo:** core. **Fase do painel:** 2. **Material:** Unidades vinculadas já existem; aplicação e aprofundamento planejados.
+**Eixo:** optional. **Fase do painel:** 2. **Material:** Unidades vinculadas já existem; aplicação e aprofundamento planejados.
 
 **Pré-requisitos recomendados:** m22.
 
@@ -546,7 +546,7 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 
 ## 24. Java: ferramentas e concorrência
 
-**Eixo:** core. **Fase do painel:** 2. **Material:** Unidades vinculadas já existem; aplicação e aprofundamento planejados.
+**Eixo:** optional. **Fase do painel:** 2. **Material:** Unidades vinculadas já existem; aplicação e aprofundamento planejados.
 
 **Pré-requisitos recomendados:** m21.
 
@@ -569,7 +569,7 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 
 ## 25. Java sem Spring
 
-**Eixo:** core. **Fase do painel:** 32. **Material:** Brief planejado; material completo conforme avanço.
+**Eixo:** optional. **Fase do painel:** 32. **Material:** Brief planejado; material completo conforme avanço.
 
 **Pré-requisitos recomendados:** m23, m24, m15.
 
@@ -593,7 +593,7 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 
 ## 26. Spring Core e Boot
 
-**Eixo:** core. **Fase do painel:** 4. **Material:** Brief planejado; material completo conforme avanço.
+**Eixo:** optional. **Fase do painel:** 4. **Material:** Brief planejado; material completo conforme avanço.
 
 **Pré-requisitos recomendados:** m25.
 
@@ -617,7 +617,7 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 
 ## 27. Spring JPA e transações
 
-**Eixo:** core. **Fase do painel:** 4. **Material:** Brief planejado; material completo conforme avanço.
+**Eixo:** optional. **Fase do painel:** 4. **Material:** Brief planejado; material completo conforme avanço.
 
 **Pré-requisitos recomendados:** m26, m16.
 
@@ -745,7 +745,7 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 
 ## 32. C: linguagem e memória
 
-**Eixo:** core. **Fase do painel:** 29. **Material:** Brief planejado; material completo conforme avanço.
+**Eixo:** optional. **Fase do painel:** 29. **Material:** Brief planejado; material completo conforme avanço.
 
 **Pré-requisitos recomendados:** m17.
 
@@ -769,7 +769,7 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 
 ## 33. TCP e HTTP em C
 
-**Eixo:** core. **Fase do painel:** 29. **Material:** Brief planejado; material completo conforme avanço.
+**Eixo:** optional. **Fase do painel:** 29. **Material:** Brief planejado; material completo conforme avanço.
 
 **Pré-requisitos recomendados:** m32, m13.
 
@@ -895,22 +895,21 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 
 ## 38. Cloud e infraestrutura
 
-**Eixo:** core. **Fase do painel:** 33. **Material:** Brief planejado; material completo conforme avanço.
+**Eixo:** trail. **Fase do painel:** 33. **Material:** Brief planejado; material completo conforme avanço.
 
 **Pré-requisitos recomendados:** m35, m36.
 
 **Sessões relacionadas:** 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411.
 
-- GCP
+- AWS
 - IAM
-- rede
-- Cloud Run
-- Cloud SQL
-- Artifact Registry
-- objetos
+- rede básica
+- ECS/Fargate
+- RDS
+- S3 e ECR
 - secrets
-- monitoramento
-- orçamento
+- CloudWatch
+- alarme de gasto
 - deploy rollback restore
 - Terraform state plan apply
 - Kubernetes como extensão
@@ -1023,9 +1022,9 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 
 **Evidência:** Demonstre Sistemas distribuídos Java–TS com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.
 
-## 43. Python aplicado
+## 43. Python aplicado a IA
 
-**Eixo:** core. **Fase do painel:** 8. **Material:** Brief planejado; material completo conforme avanço.
+**Eixo:** core. **Fase do painel:** 34. **Material:** Brief planejado; material completo conforme avanço.
 
 **Pré-requisitos recomendados:** conforme projeto e diagnóstico.
 
@@ -1099,7 +1098,7 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 
 ## 46. RAG em TS e Java
 
-**Eixo:** core. **Fase do painel:** 8. **Material:** Brief planejado; material completo conforme avanço.
+**Eixo:** core. **Fase do painel:** 35. **Material:** Brief planejado; material completo conforme avanço.
 
 **Pré-requisitos recomendados:** m45.
 
@@ -1125,7 +1124,7 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 
 ## 47. Evals MCP e agentes
 
-**Eixo:** core. **Fase do painel:** 8. **Material:** Brief planejado; material completo conforme avanço.
+**Eixo:** core. **Fase do painel:** 35. **Material:** Brief planejado; material completo conforme avanço.
 
 **Pré-requisitos recomendados:** m46.
 
@@ -1152,7 +1151,7 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 
 ## 48. Segurança e operação de IA
 
-**Eixo:** core. **Fase do painel:** 8. **Material:** Brief planejado; material completo conforme avanço.
+**Eixo:** core. **Fase do painel:** 35. **Material:** Brief planejado; material completo conforme avanço.
 
 **Pré-requisitos recomendados:** m47.
 
@@ -1487,3 +1486,134 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 **Unidades existentes:** sem unidade própria preparada.
 
 **Evidência:** Demonstre Extensões por escolha com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.
+
+## 61. LLM por dentro
+
+**Eixo:** trail. **Fase do painel:** 8. **Material:** Brief planejado; material completo conforme avanço.
+
+**Pré-requisitos recomendados:** conforme projeto e diagnóstico.
+
+**Sessões relacionadas:** extensão por escolha ou prática recorrente.
+
+- transformers e atenção
+- tokenização (BPE)
+- janela de contexto e KV cache
+- sampling: temperature, top-p
+- por que alucina
+- custo de entrada x saída
+
+**Unidades existentes:** sem unidade própria preparada.
+
+**Evidência:** Demonstre LLM por dentro com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.
+
+## 62. Python e FastAPI para IA
+
+**Eixo:** trail. **Fase do painel:** 34. **Material:** Brief planejado; material completo conforme avanço.
+
+**Pré-requisitos recomendados:** conforme projeto e diagnóstico.
+
+**Sessões relacionadas:** extensão por escolha ou prática recorrente.
+
+- uv e ambientes
+- type hints
+- pytest
+- Pydantic
+- async
+- FastAPI
+- SQLAlchemy
+
+**Unidades existentes:** sem unidade própria preparada.
+
+**Evidência:** Demonstre Python e FastAPI para IA com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.
+
+## 63. Ingestão de documentos
+
+**Eixo:** trail. **Fase do painel:** 35. **Material:** Brief planejado; material completo conforme avanço.
+
+**Pré-requisitos recomendados:** conforme projeto e diagnóstico.
+
+**Sessões relacionadas:** extensão por escolha ou prática recorrente.
+
+- parsing de PDF
+- OCR
+- limpeza e normalização
+- chunking com sobreposição
+- metadados e permissões
+- pipeline idempotente
+
+**Unidades existentes:** sem unidade própria preparada.
+
+**Evidência:** Demonstre Ingestão de documentos com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.
+
+## 64. Agentes de longa duração
+
+**Eixo:** trail. **Fase do painel:** 36. **Material:** Brief planejado; material completo conforme avanço.
+
+**Pré-requisitos recomendados:** conforme projeto e diagnóstico.
+
+**Sessões relacionadas:** extensão por escolha ou prática recorrente.
+
+- workflow durável
+- checkpoint e retomada
+- jobs em background
+- aprovação humana
+- limite de passos e custo
+
+**Unidades existentes:** sem unidade própria preparada.
+
+**Evidência:** Demonstre Agentes de longa duração com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.
+
+## 65. AI Gateway, custo e performance
+
+**Eixo:** trail. **Fase do painel:** 36. **Material:** Brief planejado; material completo conforme avanço.
+
+**Pré-requisitos recomendados:** conforme projeto e diagnóstico.
+
+**Sessões relacionadas:** extensão por escolha ou prática recorrente.
+
+- fallback entre provedores
+- cache semântico
+- roteamento de modelos
+- orçamento de tokens
+- orçamento de latência
+- rate limit
+
+**Unidades existentes:** sem unidade própria preparada.
+
+**Evidência:** Demonstre AI Gateway, custo e performance com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.
+
+## 66. LGPD e governança de IA
+
+**Eixo:** trail. **Fase do painel:** 36. **Material:** Brief planejado; material completo conforme avanço.
+
+**Pré-requisitos recomendados:** conforme projeto e diagnóstico.
+
+**Sessões relacionadas:** extensão por escolha ou prática recorrente.
+
+- dados pessoais em prompts
+- retenção e exclusão
+- log de auditoria
+- o que pode ir ao provedor
+- multi-tenant
+
+**Unidades existentes:** sem unidade própria preparada.
+
+**Evidência:** Demonstre LGPD e governança de IA com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.
+
+## 67. Preparação para entrevista
+
+**Eixo:** trail. **Fase do painel:** 11. **Material:** Brief planejado; material completo conforme avanço.
+
+**Pré-requisitos recomendados:** conforme projeto e diagnóstico.
+
+**Sessões relacionadas:** extensão por escolha ou prática recorrente.
+
+- DSA cronometrado
+- system design de LLM
+- comportamental STAR
+- mock de código
+- perguntas de FDE: discovery e escopo
+
+**Unidades existentes:** sem unidade própria preparada.
+
+**Evidência:** Demonstre Preparação para entrevista com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.

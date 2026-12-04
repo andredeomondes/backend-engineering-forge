@@ -1,7 +1,7 @@
 {
   "totalDays": 540,
   "coreDays": 498,
-  "modules": 60,
+  "modules": 67,
   "technicalHours": 1157,
   "legacyToCurrent": {
     "1": 15,

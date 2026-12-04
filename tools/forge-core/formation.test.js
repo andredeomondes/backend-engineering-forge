@@ -7,7 +7,7 @@ import { listUnits } from "./curriculum.js";
 import { loadTrailContent } from "./trail-content.js";
 
 test("formation covers modules, units and topics without inventing prepared material", () => {
-  assert.equal(plan.modules.length,60);
+  assert.equal(plan.modules.length,67);
   assert.equal(new Set(plan.days.map((day) => day.id)).size,plan.totalDays);
   assert.equal(plan.days.filter((day) => day.cycle === "core").length,plan.coreDays);
   assert.equal(plan.days.reduce((sum,day) => sum+day.technicalMinutes,0)/60,plan.technicalHours);
@@ -20,7 +20,7 @@ test("formation covers modules, units and topics without inventing prepared mate
     assert.ok(module.topics.length >= 4,module.id);
     for (const prereq of module.prerequisites) assert.ok(modules.has(prereq),prereq);
     for (const id of module.unitIds) assert.ok(units.has(id),id);
-    if (module.mode !== "optional" && module.mode !== "parallel") {
+    if (!["optional","parallel","trail"].includes(module.mode)) {
       assert.ok(module.sessionIds.length,module.id);
       const topics = new Set(plan.days.filter((day) => module.sessionIds.includes(day.id)).flatMap((day) => day.topics));
       for (const topic of module.topics) assert.ok(topics.has(topic),`${module.id}: ${topic}`);
@@ -57,4 +57,21 @@ test("379 original activities retain identity and framework prerequisites are ex
 test("SQL missions survive removal of learner TODO comments", () => {
   const unit=listUnits().find((entry)=>entry.id==="sql-01");
   assert.deepEqual(unit.exercises.map((mission)=>mission.id),["sql-ex-1","sql-ex-2","sql-ex-3","sql-ex-4"]);
+});
+
+test("módulos da trilha AI Engineer usam o modo trail e ficam nas fases novas", () => {
+  const byId = new Map(plan.modules.map((module) => [module.id, module]));
+  for (let number = 61; number <= 67; number += 1) {
+    const module = byId.get(`m${number}`);
+    assert.ok(module, `m${number}`);
+    assert.equal(module.mode, "trail", module.id);
+    assert.ok([8, 11, 34, 35, 36].includes(module.phase), module.id);
+    assert.ok(module.topics.length >= 4, module.id);
+    assert.deepEqual(module.unitIds, [], module.id);
+  }
+  for (const id of ["m21", "m22", "m23", "m24", "m25", "m26", "m27", "m32", "m33"]) {
+    assert.equal(byId.get(id).mode, "optional", id);
+  }
+  assert.ok(byId.get("m38").topics.includes("AWS"));
+  assert.ok(!byId.get("m38").topics.includes("GCP"));
 });
