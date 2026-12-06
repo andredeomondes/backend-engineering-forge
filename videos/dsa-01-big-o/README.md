@@ -1,5 +1,9 @@
 # Episódio 01 · Se a entrada dobra, o trabalho dobra?
 
+## Versão da busca binária
+
+[Roteiro de Busca Binária](./roteiro-busca-binaria.md) e [descrição com os capítulos reais e créditos](./descricao-busca-binaria-youtube.md). Além de Silence e Cyberpunk, baixe [Talk — Beave](https://ncs.io/Talk) na versão instrumental e salve em `out/ncs/talk-instrumental.mp3`. Rode `python audio.py --binary --keep-timing`, `npm run render:busca-binaria` e `npm run master:busca-binaria`. O MP4 com o quadro e a mixagem sai em `out/dsa-no-quadro-busca-binaria-quadro.mp4`.
+
 Piloto de DSA em português, com teoria, uma demonstração em JavaScript e um exercício sobre Big O. O visual segue o grafite e o amarelo do portfólio, com Geist nos títulos, JetBrains Mono nos trechos de terminal e traços de giz nos gráficos. A legenda tem fundo amarelo e destaca em laranja a palavra falada. A voz é sintética, em português do Brasil. Cada vinheta tem uma fala curta e uma subida na música. O FFmpeg abaixa a trilha durante as explicações.
 
 ## Material da aula

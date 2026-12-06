@@ -1,16 +1,25 @@
 import React from "react";
-import {AbsoluteFill, Composition, Easing, Sequence, interpolate, registerRoot, spring, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
+import {AbsoluteFill, Composition, Easing, Img, Sequence, interpolate, registerRoot, spring, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import {Audio} from "@remotion/media";
 import "@fontsource-variable/jetbrains-mono";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/caveat";
 import roteiro from "./roteiro.json";
 import timing from "./timing.json";
+import binaryScenes from "./binary-scenes.json";
+import binaryTiming from "./binary-timing.json";
+import binaryMotion from "./binary-motion.json";
 import "./video.css";
+import {BigOPro} from "./bigo-pro";
+import {BigOBoard} from "./bigo-board";
+import {BigOAula} from "./bigo-aula";
+import aula from "./aula-timing.json";
 
 const yellow = "#ffd43b";
 const chalk = "#eeeae1";
 const amber = "#ff9f1c";
+const coral = "#ff6d71";
+const mint = "#a8e6b9";
 const sourceFps = 24;
 const editFps = 12;
 const transitionFrames = 14;
@@ -80,6 +89,10 @@ const chapterMotion = [
   {
     icon: ["M73 63 Q144 52 221 62 L224 174 Q145 182 71 173 Z", "M116 59 V43 H180 V58", "M107 120 L133 148 L189 94"],
     accent: "M194 152 L202 162 L217 138",
+  },
+  {
+    icon: ["M68 52 H226 V181 H68 Z", "M105 82 L129 106 L105 131", "M152 136 H196"],
+    accent: "M98 171 Q158 185 212 169",
   },
 ];
 
@@ -177,7 +190,8 @@ function Cells({mode, progress}: {mode: "constant" | "linear" | "trace"; progres
   </div>;
 }
 
-function PairGrid({progress}: {progress: number}) {
+function PairGrid({progress, elapsed}: {progress: number; elapsed?: number}) {
+  if (elapsed !== undefined) return <HandshakeBoard elapsed={elapsed}/>;
   const max = Math.min(6, Math.floor(progress * 8));
   let ordinal = 0;
   return <div className="pair-stage chalkboard">
@@ -193,6 +207,56 @@ function PairGrid({progress}: {progress: number}) {
     </svg>
     <div className="pair-note"><span>DUPLAS ÚNICAS</span><strong>{max}</strong><span className="hand">n × (n − 1) / 2</span></div>
   </div>;
+}
+
+function HandshakeBoard({elapsed}: {elapsed: number}) {
+  const expanding = elapsed >= 16.15 && elapsed < 22.2;
+  const size = expanding ? 8 : 4;
+  const positions = Array.from({length: size}, (_, index) => {
+    const angle = -Math.PI / 2 + index * Math.PI * 2 / size;
+    return {x: 327 + 171 * Math.cos(angle), y: 227 + 146 * Math.sin(angle)};
+  });
+  const beats = expanding ? [16.45, 16.72, 17, 17.28, 17.56, 17.84, 18.12] : [7, 9.58, 12.25];
+  let count = 0;
+  const paths = positions.flatMap((a, row) => positions.slice(row + 1).map((b, col) => {
+    const age = elapsed - beats[row] - col * (expanding ? .036 : .13);
+    if (age >= .22) count++;
+    return <Stroke key={`${row}-${col}`} color={[yellow, mint, "#90c5fc"][row % 3]}
+      d={`M${a.x} ${a.y} Q${(a.x + b.x) / 2 + 12} ${(a.y + b.y) / 2 - 8} ${b.x} ${b.y}`}
+      progress={grow(age, 0, .29)} width={expanding ? 1.7 : 3.7}/>;
+  }));
+  const revealGrid = grow(elapsed, 23.7, 24.65);
+  return <svg className="handshake-board" viewBox="0 0 1100 465" aria-hidden="true">
+    <text x="66" y="38" className="hand">cada dupla se cumprimenta uma vez</text>
+    <g opacity={1 - revealGrid * .67}>
+      {paths}
+      {positions.map(({x, y}, index) => <g key={index} opacity={grow(elapsed, 2 + index * .12, 2.58 + index * .12)}>
+        <circle cx={x} cy={y} r={expanding ? 16 : 24} fill="#1d241d" stroke={mint} strokeWidth="2.5"/>
+        <text x={x} y={y + 7} textAnchor="middle" fill={mint}>{index + 1}</text>
+      </g>)}
+    </g>
+    <g transform="translate(622 33)" opacity={1 - revealGrid}>
+      <text y="110" fill={chalk}>{size} pessoas</text>
+      <text y="215" className="handshake-count" fill={yellow}>{count}</text>
+      <text y="252" className="hand">apertos de mão</text>
+      <Stroke d="M0 266 Q119 274 258 263" progress={grow(elapsed, 7, 8)} width={3}/>
+    </g>
+    <g opacity={revealGrid} transform="translate(660 48)">
+      {Array.from({length: 16}, (_, index) => {
+        const row = Math.floor(index / 4), col = index % 4;
+        const x = col * 59, y = row * 58;
+        const tone = col > row ? mint : col === row ? coral : "#817d71";
+        return <g key={index} opacity={grow(elapsed, 24 + index * .065, 24.44 + index * .065)}>
+          <rect x={x} y={y} width="48" height="48" rx="3" fill={col > row ? "#a8e6b924" : "#1b1e1a"} stroke={tone}/>
+          <text x={x + 24} y={y + 30} textAnchor="middle" fill={tone}>{row + 1},{col + 1}</text>
+          {col === row && <Stroke d={`M${x + 4} ${y + 5} l39 36 m-38 0 l38 -36`} color={coral} width={2} progress={grow(elapsed, 24.95 + row * .12, 25.65 + row * .12)}/>}
+        </g>;
+      })}
+      <Stroke d="M0 12 L188 200" color={coral} width={2.5} progress={grow(elapsed, 24.4, 25.8)}/>
+      <text x="0" y="285" className="hand" style={{fill: mint}} opacity={grow(elapsed, 29, 30.2)}>só uma metade conta</text>
+      <text x="0" y="335" fill={yellow} opacity={grow(elapsed, 32.2, 33.5)}>n × (n − 1) / 2</text>
+    </g>
+  </svg>;
 }
 
 function Terminal({lines, progress, path}: {lines: string[]; progress: number; path: string}) {
@@ -217,7 +281,172 @@ function Notes({notes, progress}: {notes: [string, string][]; progress: number})
   })}</div>;
 }
 
-function Visual({kind, progress}: {kind: Scene["visual"]; progress: number}) {
+function RangeBoard({opening, elapsed}: {opening?: boolean; elapsed: number}) {
+  const {guesses} = binaryMotion;
+  const step = opening ? 0 : guesses.findLastIndex(({at}) => elapsed >= at);
+  const {left, right, guess, hint, at, answerAt} = guesses[step];
+  const response = elapsed - (opening ? binaryMotion.openingAnswer : answerAt);
+  const guessAge = elapsed - (opening ? binaryMotion.openingGuess : at);
+  const entry = grow(guessAge, 0, .32);
+  const draw = grow(response, 0, .41);
+  const correct = hint === "acertou";
+  const higher = hint === "é maior";
+  const nextLeft = correct ? guess : higher ? guess + 1 : left;
+  const nextRight = correct ? guess : higher ? right : guess - 1;
+  const cutStart = higher ? left : guess;
+  const cutEnd = higher ? guess : right;
+  const settleCamera = grow(Math.max(0, response), .26, 1.3) * (1 - grow(response, 1.6, 2.9));
+  const x = (n: number) => 115 + (n - 1) * 9.6;
+  const a = x(cutStart) - 12;
+  const b = x(cutEnd) + 12;
+  const hatchCount = Math.max(2, Math.ceil((b - a) / 28));
+  const marker = x(guess);
+  const current = response >= 0 ? nextRight - nextLeft + 1 : right - left + 1;
+  const countSlide = response < 0 ? 1 : grow(response, 0, .38);
+  const zoom = 1 + .07 * entry + .17 * settleCamera;
+  const cameraShift = (590 - x((nextLeft + nextRight) / 2)) * settleCamera * .33;
+  const tone = correct && response >= 0 ? mint : yellow;
+  const question = opening ? grow(elapsed, binaryMotion.openingQuestion, binaryMotion.openingQuestion + .55) : 0;
+  return <svg className="range-canvas" viewBox="0 0 1180 500" aria-hidden="true">
+    {!opening && response >= 0 && countSlide < 1 && <text x="85" y={59 - 18 * countSlide} className="hand range-hand" opacity={1 - countSlide}>{right - left + 1} candidatos</text>}
+    <text x="85" y={59 + 16 * (1 - countSlide)} className="hand range-hand" opacity={countSlide}>{opening ? "escolha um número" : `${current} ${current === 1 ? "candidato" : "candidatos"}`}</text>
+    <Stroke d="M85 69 Q173 77 286 67" color={mint} width={3} progress={grow(elapsed, .25, 1.1) * countSlide}/>
+    <text x={1095 + (opening ? 0 : 14 * (1 - entry))} y="57" textAnchor="end" fill={yellow} opacity={opening ? 1 : entry}>{opening ? "01 – 100" : `palpite ${step + 1}`}</text>
+    <g transform={`translate(${590 + cameraShift} 236) scale(${zoom}) translate(-590 -236)`}>
+      <Stroke d="M115 240 Q590 243 1065 240" color="#a9a99c" width={2.6} progress={grow(elapsed, 0, .58)}/>
+      {Array.from({length: 21}, (_, i) => <path key={i} d={`M${115 + i * 47.52} 232 v18`} stroke="#a19789" strokeWidth="1.35" opacity={grow(elapsed, i * .023, .45 + i * .023)}/>)}
+      {!correct && response >= 0 && <g opacity={(1 - .55 * grow(response, .73, 1.8)) * (.72 + .28 * Math.cos(Math.PI * Math.min(response, .66) / .33) ** 2)}>
+        <path d={`M${a} 207 L${b} 205 L${b - 2} 270 L${a + 3} 266Z`} fill="#ff525523" opacity={draw}/>
+        <Stroke d={`M${a} 207 Q${(a + b) / 2} 203 ${b} 205 L${b - 2} 270 Q${(a + b) / 2} 264 ${a + 3} 266 Z`} color={coral} progress={draw}/>
+        {Array.from({length: hatchCount}, (_, index) => {
+          const start = a + (index + .35) / hatchCount * (b - a);
+          return <Stroke key={index} d={`M${start} 263 l${Math.min(13, b - start)} -48`} color={coral} width={1.75} progress={grow(response, .045 + index * .012, .2 + index * .012)}/>;
+        })}
+      </g>}
+      <Stroke d={`M${x(left) + (x(nextLeft) - x(left)) * draw} 240 H${x(right) + (x(nextRight) - x(right)) * draw + 1}`} color={tone} width={7} progress={opening ? grow(elapsed, .6, 2) : entry}/>
+      {draw > 0 && <Stroke d={`M${x(nextLeft)} 256 v20 H${x(nextRight) + 2} v-20`} color={mint} width={2.8} progress={draw}/>}
+      <g transform={`translate(${marker} ${232 - 9 * (1 - entry)})`} opacity={entry}>
+        <circle cy="8" r="11" fill="#1a1a13" stroke={tone} strokeWidth="4"/>
+        <circle cy="8" r={11 + 34 * grow(guessAge, 0, .54)} fill="none" stroke={tone} strokeWidth="2" opacity={1 - grow(guessAge, .02, .6)}/>
+        <text textAnchor="middle" y="-54" className="range-guess" fill={tone}>{guess}</text>
+      </g>
+      <text x="115" y="307" textAnchor="middle">1</text><text x="1065" y="307" textAnchor="middle">100</text>
+    </g>
+    {response >= 0 && <g opacity={grow(response, 0, .22) * (1 - question)} transform={`translate(0 ${9 * (1 - draw)})`}>
+      <text x="590" y="372" className="hand range-result" textAnchor="middle" style={{fill: correct ? mint : chalk}}>{hint}</text>
+      <Stroke d="M514 382 Q592 394 667 383" color={correct ? mint : coral} progress={draw} width={3.2}/>
+      {!correct && <text x="590" y={420 + 8 * (1 - draw)} textAnchor="middle" fill={mint} opacity={grow(response, .11, .46)}>{nextLeft}–{nextRight} continuam</text>}
+    </g>}
+    {opening && <g opacity={question}>
+      <text x="590" y="383" className="hand range-result" textAnchor="middle" style={{fill: yellow}}>em até 7 palpites?</text>
+      <Stroke d="M343 398 Q572 414 829 390 M817 381 L831 390 L822 401" color={yellow} width={3} progress={question}/>
+      <text x="590" y="452" className="hand" textAnchor="middle" style={{fill: mint}} opacity={grow(elapsed, 18.5, 19.3)}>e se fosse o ID de um pedido?</text>
+    </g>}
+    {!opening && guesses.slice(0, step + 1).map((item, index) => <g key={item.guess} opacity={index === step ? entry : .55}>
+      <text x={400 + index * 76} y="477" textAnchor="middle" fill={index === step ? tone : chalk}>{item.guess}</text>
+      {index === step && <Stroke d={`M${377 + index * 76} 487 q25 5 46 0`} color={tone} width={2} progress={entry}/>}
+    </g>)}
+  </svg>;
+}
+
+function Comparison({progress, big}: {progress: number; big: boolean}) {
+  const labels = big ? ["1.000.000", "20"] : ["100", "7"];
+  return <div className="chalkboard comparison" aria-label="Comparação no pior caso">
+    <div className="comparison-label">PIOR CASO · {big ? "POSIÇÕES CONSULTADAS" : "PALPITES"}</div>
+    {["Em ordem", "Busca binária"].map((label, index) => {
+      const reveal = grow(progress, .07 + index * .20, .24 + index * .20);
+      return <div className="comparison-row" key={label} style={{opacity: reveal}}>
+        <span>{label}</span><div><i style={{width: index === 1 && big ? `${3 * reveal}px` : `${(index === 0 ? 100 : 7) * reveal}%`, background: index === 0 ? coral : mint}}/></div>
+        <strong>{labels[index]}</strong>
+      </div>;
+    })}
+  </div>;
+}
+
+const growthSamples = [
+  {label: "O(1)", path: "M105 300 Q365 296 718 299", y: 306, color: "#eeeae1"},
+  {label: "O(log n)", path: "M105 298 C178 270 404 263 718 259", y: 265, color: mint},
+  {label: "O(n)", path: "M105 302 L718 210", y: 217, color: "#f7d673"},
+  {label: "O(n log n)", path: "M105 303 C302 294 530 217 718 141", y: 148, color: "#90c5fc"},
+  {label: "O(n²)", path: "M105 304 C414 298 615 186 718 53", y: 61, color: coral},
+];
+
+function GrowthBoard({progress}: {progress: number}) {
+  return <div className="chalkboard binary-board"><svg viewBox="0 0 1000 360" aria-hidden="true">
+    <text x="108" y="29" className="hand">crescimento do trabalho</text>
+    <text x="820" y="340" className="hand">tamanho da entrada</text>
+    <Stroke d="M101 50 Q99 185 101 315 Q520 312 899 315" progress={grow(progress, 0, .18)} color={chalk} width={2.6}/>
+    {[106, 172, 238].map((y) => <path key={y} d={`M103 ${y} H892`} stroke="#f7f4dc1c" strokeDasharray="4 9" opacity={grow(progress, .08, .23)}/>)}
+    {growthSamples.map(({label, path, y, color}, index) => <g key={label}>
+      <Stroke d={path} color={color} progress={grow(progress, .07 + index * .14, .28 + index * .14)}/>
+      <text x="738" y={y} fill={color} opacity={grow(progress, .20 + index * .14, .37 + index * .14)}>{label}</text>
+      <Stroke d={`M736 ${y + 8} q48 5 126 -2`} color={color} width={2} progress={grow(progress, .23 + index * .14, .43 + index * .14)}/>
+    </g>)}
+  </svg></div>;
+}
+
+function MergeBoard({progress}: {progress: number}) {
+  const rows = [
+    [["[73, 12, 90, 41]", 500]], [["[73, 12]", 265], ["[90, 41]", 739]],
+    [["73", 156], ["12", 368], ["90", 631], ["41", 842]],
+    [["[12, 41, 73, 90]", 500]],
+  ] as const;
+  return <div className="chalkboard binary-board"><svg viewBox="0 0 1000 360" aria-hidden="true">
+    <text x="73" y="45" className="hand">divide em níveis</text>
+    <text x="74" y="335" className="hand" opacity={grow(progress, .65, .74)}>junta em ordem</text>
+    {["M499 68 L265 125 M499 68 L739 125", "M265 142 L156 198 M265 142 L368 198 M739 142 L631 198 M739 142 L842 198",
+      "M156 220 Q330 310 500 293 M842 220 Q683 311 500 293"].map((d, index) =>
+      <Stroke key={d} d={d} progress={grow(progress, .16 + index * .19, .32 + index * .19)} color={index === 2 ? mint : index === 1 ? "#90c5fc" : yellow} width={2.5}/>)}
+    <Stroke d="M393 307 Q498 320 608 305 L620 271 Q512 258 386 271 Z" color={mint} progress={grow(progress, .68, .87)} width={3}/>
+    {rows.map((row, level) => row.map(([label, pos]) => <text key={label} x={pos} y={61 + level * 78}
+      textAnchor="middle" fill={level === 3 ? yellow : chalk} opacity={grow(progress, .04 + level * .2, .14 + level * .2)}>
+      {label}
+    </text>))}
+  </svg></div>;
+}
+
+const exerciseExamples = [
+  {name: "countHalvingSteps(n)", goal: "Quantas vezes dá para dividir por 2 até sobrar 1?", cases: ["1   →  0", "8   →  3", "16  →  4", "100 →  6"], unit: "JavaScript 27"},
+  {name: "sumArray(arr)", goal: "Devolva a soma de todos os valores.", cases: ["[1, 2, 3, 4]  →  10", "[]           →   0"], unit: "DSA 01"},
+  {name: "countAllPairsNested(arr)", goal: "Conte as duplas de posições i < j com dois laços.", cases: ["[1, 2, 3, 4]  →   6", "[1]           →   0", "[]            →   0", "8 itens        →  28"], unit: "JavaScript 27"},
+];
+
+function ExerciseBoard({number, progress}: {number: number; progress: number}) {
+  const {name, goal, cases, unit} = exerciseExamples[number - 1];
+  return <div className="exercise-layout binary-exercise">
+    <Terminal lines={[name, "", ...cases]} path={`${unit} · saída esperada`} progress={progress}/>
+    <div className="exercise-brief" style={{opacity: grow(progress, .06, .26)}}>
+      <span>DESAFIO {number} · FORGE</span><strong>{goal}</strong>
+      <p style={{opacity: grow(progress, .24, .45)}}>Pause e resolva em JavaScript ou Python.</p>
+    </div>
+    <div className="exercise-source">github.com/andredeomondes/backend-engineering-forge</div>
+  </div>;
+}
+
+function Visual({kind, progress, elapsed}: {kind: Scene["visual"]; progress: number; elapsed: number}) {
+  if (kind === "binary-hook" || kind === "binary-game") return <RangeBoard elapsed={elapsed} opening={kind === "binary-hook"}/>;
+  if (kind === "binary-small" || kind === "binary-scale") return <Comparison progress={progress} big={kind === "binary-scale"}/>;
+  if (kind === "binary-orders") return <Terminal path="~/pedidos-ordenados" progress={progress}
+    lines={["IDs   [12, 27, 41, 73, 90]", "alvo   73", "meio   41", "41 < 73  →  procure à direita", "encontrado: índice 3"]}/>;
+  if (kind === "binary-code") return <Terminal path="~/buscar-pedido.js" progress={progress}
+    lines={["let inicio = 0, fim = ids.length - 1;", "while (inicio <= fim) {", "  const meio = Math.floor((inicio + fim) / 2);",
+      "  if (ids[meio] === alvo) return meio;", "  if (ids[meio] < alvo) inicio = meio + 1;", "  else fim = meio - 1;", "}", "return -1;"]}/>;
+  if (kind === "binary-choices") return <Notes progress={progress} notes={[
+    ["Já ordenado", "Aproveite a ordem para buscar"],
+    ["Uma busca pontual", "Considere percorrer a lista"],
+    ["Dados no banco", "Consulte o ID no próprio banco"],
+  ]}/>;
+  if (kind === "binary-big-o" || kind === "binary-recap") return <GrowthBoard progress={progress}/>;
+  if (kind === "binary-halving") return <Terminal path="~/placar" progress={progress} lines={[
+    "n = 100        até 7 palpites", "n = 200        até 8 palpites", "", "Dobrou a entrada · +1 no pior caso", "O(log n)",
+  ]}/>;
+  if (kind === "binary-merge") return <MergeBoard progress={progress}/>;
+  if (kind === "binary-quadratic") return <PairGrid progress={progress} elapsed={elapsed}/>;
+  if (kind === "binary-space") return <Notes progress={progress} notes={[
+    ["Tempo", "Quantas posições o código visita?"],
+    ["Memória extra", "Quantos dados auxiliares o código guarda?"],
+  ]}/>;
+  if (kind.startsWith("binary-exercise-")) return <ExerciseBoard number={Number(kind.slice(-1))} progress={progress}/>;
   if (kind === "hook") return <OrderCounter progress={progress}/>;
   if (kind === "ident") return <SeriesIdent progress={progress}/>;
   if (kind === "definition" || kind === "growth") return <SeriesGraph progress={progress} annotate={kind === "growth"}/>;
@@ -270,56 +499,74 @@ function Visual({kind, progress}: {kind: Scene["visual"]; progress: number}) {
   ]}/>;
 }
 
-function Shot({scene, index, length}: {scene: Scene; index: number; length: number}) {
+function Shot({scene, index, length, binary}: {scene: Scene; index: number; length: number; binary: boolean}) {
   const {fps} = useVideoConfig();
   const frame = useCurrentFrame() * sourceFps / fps;
-  const cut = grow(frame, 0, transitionFrames);
+  const cut = grow(frame, 0, binary ? 8 : transitionFrames);
   const settle = spring({frame, fps: sourceFps, config: {damping: 21, mass: 0.75}, durationInFrames: 22});
   const progress = Math.min(1, frame / Math.max(length - 10, 1));
   const exit = grow(frame, length - 12, length + transitionFrames);
   const isOpening = index === 0;
   const chapterNumber = scene.visual.startsWith("chapter-") ? Number(scene.visual.slice(-1)) : 0;
-  const zoom = 1.075 - 0.075 * settle + exit * (scene.section === "VINHETA" ? 0.19 : 0.07);
+  const rangeShot = scene.visual === "binary-hook" || scene.visual === "binary-game";
+  const accent = binaryMotion.accents[scene.visual as keyof typeof binaryMotion.accents];
+  const sinceAccent = accent === undefined ? -1 : frame / sourceFps - accent;
+  const punch = grow(sinceAccent, 0, .74) * (1 - grow(sinceAccent, 1.28, 3.3));
+  const direction = index % 2 === 0 ? 1 : -1;
+  const drift = binary && !rangeShot ? grow(progress, .05, .95) : 0;
+  const zoom = rangeShot ? 1 : 1.075 - 0.075 * settle + exit * (scene.section === "VINHETA" ? 0.19 : 0.07) + .068 * punch + .025 * drift;
   const theme = chapterNumber ? "chapter" : scene.section === "TEORIA" ? "theory" : scene.visual;
-  return <AbsoluteFill className={`shot theme-${theme}`} style={{opacity: isOpening ? 1 : cut}}>
-    <div className="scene-main" style={{transform: `translateY(${11 * (1 - settle)}px) scale(${zoom})`, transformOrigin: scene.visual === "definition" ? "22% 70%" : "50% 51%"}}>
+  return <AbsoluteFill className={`shot theme-${theme}${binary ? " board-film-shot" : ""}${rangeShot ? " range-shot" : ""}`} style={{opacity: isOpening ? 1 : cut}}>
+    <div className="scene-main" style={{transform: `translate(${direction * (12 * punch + 7 * drift)}px, ${11 * (1 - settle) - 6 * punch}px) scale(${zoom})`, transformOrigin: scene.visual === "definition" ? "22% 70%" : "50% 51%"}}>
       {isOpening && <h1>{scene.title}</h1>}
       {chapterNumber > 0 ? <ChapterIdent number={chapterNumber} title={scene.title} progress={progress}/>
-        : <Visual kind={scene.visual} progress={progress}/>}
+        : <Visual kind={scene.visual} progress={progress} elapsed={frame / sourceFps}/>}
     </div>
   </AbsoluteFill>;
 }
 
-function BigO({previewFrom}: {previewFrom?: string}) {
+function BigO({previewFrom, binary = false, orchestral = false}: {previewFrom?: string; binary?: boolean; orchestral?: boolean}) {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const previewIndex = roteiro.findIndex(({visual}) => visual === previewFrom);
-  const offset = previewIndex >= 0 ? timing.scenes[previewIndex].start / sourceFps : 0;
+  const scenes = binary ? binaryScenes : roteiro;
+  const marks = binary ? binaryTiming : timing;
+  const previewIndex = scenes.findIndex(({visual}) => visual === previewFrom);
+  const offset = previewIndex >= 0 ? marks.scenes[previewIndex].start / sourceFps : 0;
   const time = frame / fps + offset;
-  const caption = timing.captions.find((item) => item.start <= time && time < item.end);
+  const caption = marks.captions.find((item) => item.start <= time && time < item.end);
   const activeWord = caption?.words.findLastIndex((word) => word.start <= time);
   return <AbsoluteFill className="forge-film">
-    <Audio src={staticFile("mix.mp3")} trimBefore={Math.round(offset * fps)}/>
-    {timing.scenes.map(({start, frames}, index) => {
+    <Audio src={staticFile(orchestral ? "mix-busca-binaria-orquestral.mp3" : binary ? "mix-busca-binaria.mp3" : "mix.mp3")} trimBefore={Math.round(offset * fps)}/>
+    {marks.scenes.map(({start, frames}, index) => {
       const from = Math.round((start / sourceFps - offset) * fps);
-      const until = Math.round(((start + frames + (index < timing.scenes.length - 1 ? transitionFrames : 0)) / sourceFps - offset) * fps);
+      const until = Math.round(((start + frames + (index < marks.scenes.length - 1 ? transitionFrames : 0)) / sourceFps - offset) * fps);
       if (previewFrom && (until <= 0 || from >= 5 * fps)) return null;
-      return <Sequence key={roteiro[index].visual} from={from}
-        durationInFrames={until - from} name={roteiro[index].title}>
-        <Shot scene={roteiro[index]} index={index} length={frames}/>
+      return <Sequence key={scenes[index].visual} from={from}
+        durationInFrames={until - from} name={scenes[index].title}>
+        <Shot scene={scenes[index]} index={index} length={frames} binary={binary}/>
       </Sequence>;
     })}
     {caption && <div className="caption">
       <span className="caption-chip">{caption.words.map((word, index) =>
         <span key={word.start} className={index === activeWord ? "spoken-word" : undefined}>{word.text}</span>)}</span>
     </div>}
-    <div className="watermark">andredeomondes.dev</div>
+    <div className={binary ? "watermark watermark-ad" : "watermark"}>
+      {binary && <Img src={staticFile("ad-mark.webp")} alt="" />}
+      andredeomondes.dev
+    </div>
   </AbsoluteFill>;
 }
 
 registerRoot(() => <>
+  <Composition id="BigOAula" component={BigOAula} width={1280} height={720} fps={sourceFps} durationInFrames={Math.round(aula.duration * sourceFps)}/>
+  <Composition id="BigOBoard" component={BigOBoard} width={1280} height={720} fps={sourceFps} durationInFrames={timing.frames}/>
+  <Composition id="BigOPro" component={BigOPro} width={1280} height={720} fps={sourceFps} durationInFrames={timing.frames}/>
   <Composition id="BigO" component={BigO} width={1280} height={720}
     fps={editFps} durationInFrames={Math.round(timing.frames * editFps / sourceFps)}/>
+  <Composition id="BuscaBinaria" component={BigO} defaultProps={{binary: true}} width={1280} height={720}
+    fps={sourceFps} durationInFrames={binaryTiming.frames}/>
+  <Composition id="BuscaBinariaOrquestral" component={BigO} defaultProps={{binary: true, orchestral: true}} width={1280} height={720}
+    fps={sourceFps} durationInFrames={binaryTiming.frames}/>
   <Composition id="AberturaDSA" component={BigO} defaultProps={{previewFrom: "ident"}} width={1280} height={720}
     fps={24} durationInFrames={120}/>
   <Composition id="CapituloDSA" component={BigO} defaultProps={{previewFrom: "chapter-1"}} width={1280} height={720}

@@ -43,6 +43,8 @@ h1 {
   position: absolute; right: 43px; bottom: 27px; color: #f4f4f180;
   font: 560 16px/1 "Geist Variable", sans-serif;
 }
+.watermark-ad { display: grid; justify-items: end; gap: 5px; color: #f1efe2b8; font: 560 14px/1 "JetBrains Mono Variable", monospace; }
+.watermark-ad img { width: 36px; height: 36px; object-fit: contain; }
 
 .caption { position: absolute; bottom: 65px; left: 90px; right: 90px; text-align: center; }
 .caption-chip {
@@ -125,6 +127,22 @@ svg text:not([fill]) { fill: #e6e7dd; }
 .exercise-notes { width: 100%; }
 .exercise-notes .hand { font-size: 30px; }
 .exercise-source { grid-column: 1 / -1; margin-top: -16px; color: #bfbbaa; font-size: 16px; }
+.binary-board { padding: 17px 23px; }
+.binary-board > svg { width: 100%; height: 353px; display: block; }
+.binary-board .range-guess { font: 780 63px/1 "Geist Variable", sans-serif; }
+.binary-board .range-result { font-size: 47px; }
+.comparison { min-height: 360px; display: grid; padding: 34px 43px; gap: 20px; }
+.comparison-label { color: #ffd43b; font: 700 17px/1.2 "JetBrains Mono Variable", monospace; letter-spacing: .12em; }
+.comparison-row { display: grid; grid-template-columns: 180px 1fr 276px; align-items: center; gap: 26px; }
+.comparison-row > span { font: 690 27px/1.1 "Geist Variable", sans-serif; }
+.comparison-row > div { height: 16px; border-radius: 5px; overflow: hidden; background: #ffffff16; }
+.comparison-row i { display: block; height: 100%; background: #ffd43b; }
+.comparison-row strong { color: #ffd43b; font: 780 63px/1 "Geist Variable", sans-serif; text-align: right; }
+.exercise-brief { display: grid; gap: 12px; }
+.exercise-brief span { color: #ffd43b; font-size: 16px; font-weight: 700; }
+.exercise-brief strong { font: 710 42px/1.03 "Geist Variable", sans-serif; letter-spacing: -.045em; }
+.exercise-brief p { color: #ddd4c3; margin: 0; font-size: 20px; }
+.binary-exercise .terminal-code { font-size: 22px; }
 .notes { display: grid; gap: 12px; }
 .note {
   display: grid; grid-template-columns: 78px 1fr 1fr; align-items: center; gap: 20px;
@@ -135,3 +153,28 @@ svg text:not([fill]) { fill: #e6e7dd; }
 .note strong { font: 670 30px/1.05 "Geist Variable", sans-serif; letter-spacing: -0.04em; }
 .note p { margin: 0; font-size: 19px; color: #c2bfb5; }
 .theme-recap .note { background: #15130e; border-color: #ffd43b3d; border-left-color: #ffd43b; }
+
+.board-film-shot {
+  background:
+    radial-gradient(ellipse at 31% 33%, #c7f6c50c, transparent 66%),
+    radial-gradient(ellipse at 84% 57%, #36301b46, transparent 49%),
+    radial-gradient(circle, #f5ebcd20 .65px, transparent 1.2px) 0 1px / 12px 12px,
+    radial-gradient(circle, #e4eadb0e .45px, transparent 1px) 3px 7px / 7px 9px,
+    #101411;
+}
+.board-film-shot .chalkboard {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.board-film-shot .binary-board > svg { height: 418px; }
+.board-film-shot:not(.theme-chapter) .scene-main { top: 100px; }
+.board-film-shot.range-shot .scene-main { inset: 60px 44px auto; }
+.range-shot h1 { position: absolute; top: 2px; left: 86px; margin: 0; font-size: 48px; }
+.range-shot h1 + .range-canvas { margin-top: 69px; height: 477px; }
+.range-canvas { display: block; width: 100%; height: 515px; }
+.range-canvas .range-hand { font-size: 43px; }
+.range-canvas .range-guess { font: 820 89px/1 "Geist Variable", sans-serif; }
+.range-canvas .range-result { font-size: 65px; }
+.handshake-board { width: 100%; height: 464px; }
+.handshake-board .handshake-count { font: 800 112px/1 "Geist Variable", sans-serif; }

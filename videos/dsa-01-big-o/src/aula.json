@@ -1,0 +1,76 @@
+[
+ {"id":"abertura","lines":[
+  "Imagina que você cuida dos pedidos de uma padaria. Hoje chegaram quatro. Amanhã podem chegar quatro mil.",
+  "O programa que funciona com quatro vai continuar rápido com quatro mil?",
+  "Dá pra responder isso antes de rodar. A ferramenta se chama Big O. E no final você vai testar se entendeu."
+ ]},
+ {"id":"ideia","lines":[
+  "Primeiro, duas palavras. A letra n é o tamanho da entrada. Aqui, a quantidade de pedidos.",
+  "E operação é cada passinho que o programa faz: ler um pedido, somar, comparar.",
+  "Big O não mede segundos. Ele responde uma pergunta: quando o n cresce, quantas operações a mais eu faço?"
+ ]},
+ {"id":"constante","lines":[
+  "Caso um. Você quer só o primeiro pedido da lista.",
+  "Você vai direto na posição zero. Um passo.",
+  "A lista pode ter quatro, quatrocentos ou quatro mil pedidos. Continua sendo um passo.",
+  "O trabalho não cresce. Chamamos de O de um, ou tempo constante."
+ ]},
+ {"id":"linear","lines":[
+  "Caso dois. Agora você quer o valor total do dia.",
+  "Não tem atalho: precisa olhar pedido por pedido, somando. Dois, seis, sete, dez.",
+  "Quatro pedidos, quatro visitas. Oito pedidos, oito visitas.",
+  "Dobrou a entrada, dobrou o trabalho. Isso é O de n, crescimento linear."
+ ]},
+ {"id":"quadratico","lines":[
+  "Caso três. Você quer comparar cada pedido com todos os outros.",
+  "Com quatro pedidos, o primeiro compara com três, o segundo com dois, o terceiro com um. Seis comparações.",
+  "Com oito pedidos, não vira doze. Vira vinte e oito.",
+  "Em código, isso costuma ser um laço dentro de outro laço. É O de n ao quadrado."
+ ]},
+ {"id":"grafico","lines":[
+  "Agora coloca os três lado a lado.",
+  "Com dez pedidos, a diferença parece pequena: um, dez e cem passos.",
+  "Com mil pedidos: um passo, mil passos, ou um milhão de passos.",
+  "É por isso que o formato da curva importa mais do que o computador."
+ ]},
+ {"id":"regras","lines":[
+  "Como ler isso no código? Três regras.",
+  "Regra um: um laço que passa por todos os itens costuma ser O de n.",
+  "Regra dois: um laço dentro do outro, sobre a mesma lista, costuma ser O de n ao quadrado.",
+  "Regra três: constantes saem da conta. Dois n mais três continua sendo O de n, porque o que importa é o jeito de crescer."
+ ]},
+ {"id":"quiz1","lines":[
+  "Sua vez. Pergunta um: este código tem dois laços, um depois do outro. Não um dentro do outro. Qual é o Big O?",
+  {"pause":10},
+  "A resposta é B, O de n.",
+  "São duas passadas pela lista: dois n operações. A constante dois sai, e sobra O de n."
+ ]},
+ {"id":"quiz2","lines":[
+  "Pergunta dois: um algoritmo O de n ao quadrado leva um segundo com mil itens. Com dois mil itens, quanto você espera?",
+  {"pause":10},
+  "A resposta é C, perto de quatro segundos.",
+  "A entrada dobrou, e dois ao quadrado é quatro. É uma estimativa: a máquina e o ambiente ainda influenciam."
+ ]},
+ {"id":"quiz3","lines":[
+  "Pergunta três, verdadeiro ou falso: um algoritmo O de n é sempre mais rápido que um O de n ao quadrado.",
+  {"pause":10},
+  "Falso.",
+  "Big O fala de crescimento. Numa entrada pequena, o quadrático pode ganhar. Quando o n cresce o bastante, o linear passa na frente."
+ ]},
+ {"id":"desafio","lines":[
+  "Agora um exercício de código. Escreva uma função que devolve o maior valor de uma lista com pelo menos um número.",
+  "Pensa em três coisas: o que guardar, quando trocar, e qual o Big O. Você tem dez segundos, ou pause o vídeo.",
+  {"pause":10},
+  "Vamos corrigir. Eu começo guardando o primeiro item como o maior.",
+  "Depois visito os outros. Se aparecer um número maior, eu troco.",
+  "No final, devolvo o maior.",
+  "Segue comigo: três, nove, nove, onze, onze. Resposta: onze.",
+  "Uma visita por item: O de n no tempo. E uma variável só: O de um de memória extra.",
+  "Cuidado com um erro comum: começar com zero. Se a lista só tiver negativos, a função devolve zero, que nem está na lista."
+ ]},
+ {"id":"final","lines":[
+  "Fechando. Antes de rodar um código, faça três perguntas.",
+  "O que é o n? Quantas operações a mais ele causa quando cresce? E quanta memória extra eu uso?",
+  "Se você acertou as três perguntas e o exercício, já sabe ler Big O básico. Se errou alguma, volta no trecho dela. Até o próximo."
+ ]}
+]
