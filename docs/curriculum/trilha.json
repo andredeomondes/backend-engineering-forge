@@ -304,7 +304,7 @@
         },
         {
           "id": "f07-eventos-dominio",
-          "label": "Eventos de transferência concluída"
+          "label": "Eventos de domínio do TicketAtlas: chamado criado e atribuído"
         },
         {
           "id": "f07-outbox",
@@ -316,7 +316,7 @@
         },
         {
           "id": "f07-service-identity",
-          "label": "Laboratório Spring e NestJS: identidade por serviço e REST/gRPC"
+          "label": "Laboratório NestJS: identidade por serviço e REST/gRPC"
         },
         {
           "id": "f07-inbox-failures",
@@ -339,11 +339,11 @@
         },
         {
           "id": "f08-llm-custo-latencia",
-          "label": "Medir custo, tokens e latência de um LLM"
+          "label": "Medir custo, tokens e latência de um LLM, com prompt caching"
         },
         {
           "id": "f08-claude-api",
-          "label": "Claude API em TypeScript: mensagens e papéis"
+          "label": "Claude API em TypeScript: mensagens, papéis e tool use (function calling)"
         },
         {
           "id": "f08-saida-estruturada",
@@ -391,7 +391,7 @@
         },
         {
           "id": "f09-di-vs-spring",
-          "label": "Injeção de dependência comparada ao Spring"
+          "label": "Injeção de dependência: container, escopos e testes com mocks"
         },
         {
           "id": "f09-dto-validation-pipe",
@@ -513,7 +513,12 @@
       "shortTitle": "DSA",
       "who": "Você resolve problemas por tentativa e erro, sem medir o custo da solução. Trilha própria, fora das 10 h: 2 exercícios por dia, em Python, no terminal de algoritmos.",
       "becomes": "Reconhece o padrão certo (hash map, janela, BFS/DFS, heap, busca binária) e liga cada um a um uso em IA: top-k no RAG, grafo no LangGraph, LRU no cache.",
-      "items": [],
+      "items": [
+        {
+          "id": "f12-python-dsa",
+          "label": "Python para DSA: sintaxe, list/dict/set, funções e testes simples"
+        }
+      ],
       "units": true
     },
     {
@@ -1061,6 +1066,14 @@
           "label": "Schema, persistência e filtros em PostgreSQL"
         },
         {
+          "id": "f26-docker-compose",
+          "label": "Docker: Dockerfile multi-stage e Compose com Postgres e Redis"
+        },
+        {
+          "id": "f26-auth-backend",
+          "label": "Autenticação no backend: hash de senha, sessão ou JWT e autorização por papel"
+        },
+        {
           "id": "f26-react-base",
           "label": "React essencial: componentes, props, estado e efeitos (só o que o fluxo usa)"
         },
@@ -1283,7 +1296,7 @@
       "title": "Cloud e infraestrutura como código",
       "shortTitle": "CLOUD + IAC",
       "who": "Você precisa conectar os conceitos estudados ao funcionamento da aplicação por baixo das abstrações.",
-      "becomes": "Explica o mecanismo, executa uma prática verificável e resolve uma variação com autonomia.",
+      "becomes": "Provisiona o TicketAtlas na AWS com Terraform e prova deploy, rollback e restore com evidência.",
       "items": [
         {
           "id": "f33-topico-1",
@@ -1291,19 +1304,19 @@
         },
         {
           "id": "f33-topico-2",
-          "label": "rede; Cloud Run · catálogo planejado"
+          "label": "rede; ECS/Fargate · catálogo planejado"
         },
         {
           "id": "f33-topico-3",
-          "label": "Cloud SQL; Artifact Registry · catálogo planejado"
+          "label": "RDS; ECR · catálogo planejado"
         },
         {
           "id": "f33-topico-4",
-          "label": "objetos; secrets · catálogo planejado"
+          "label": "S3; Secrets Manager · catálogo planejado"
         },
         {
           "id": "f33-topico-5",
-          "label": "monitoramento; orçamento · catálogo planejado"
+          "label": "CloudWatch; orçamento · catálogo planejado"
         },
         {
           "id": "f33-topico-6",
@@ -1361,7 +1374,7 @@
       "title": "Estação 2 · Cérebro de IA do TicketAtlas",
       "shortTitle": "CÉREBRO DE IA",
       "who": "O TicketAtlas funciona, mas a IA dele é uma chamada solta, sem fontes, sem medição e sem defesa.",
-      "becomes": "Opera um serviço Python que o backend TS chama: responde com fontes, usa tools, é medido por evals e está no ar na AWS.",
+      "becomes": "Opera um serviço Python que o backend TS chama: responde com fontes, usa tools, integra com sistemas externos, é medido por evals e está no ar na AWS.",
       "items": [
         {
           "id": "f35-ingestao-docs",
@@ -1398,6 +1411,10 @@
         {
           "id": "f35-contrato-ts-python",
           "label": "Contrato entre o backend TS e o serviço Python"
+        },
+        {
+          "id": "f35-integracao-externa",
+          "label": "Integrar com sistema externo: webhook assinado, API de terceiro e OAuth/SSO"
         }
       ]
     },
@@ -1408,7 +1425,7 @@
       "title": "Estação 3 · App de treino (TS + Python)",
       "shortTitle": "APP DE TREINO",
       "who": "Você já tem um agente no ar, mas ainda não desenhou um sistema de IA ponta a ponta com memória, MCP e controle de custo.",
-      "becomes": "Constrói o app de treino ponta a ponta e defende o system design: memória, MCP, AI Gateway, agentes longos e multi-tenant.",
+      "becomes": "Constrói o app de treino ponta a ponta, valida o problema com usuário real e defende o system design: memória, MCP, AI Gateway, agentes longos e multi-tenant.",
       "items": [
         {
           "id": "f36-api-nestjs",
@@ -1445,6 +1462,10 @@
         {
           "id": "f36-multitenant-lgpd",
           "label": "Multi-tenant e LGPD"
+        },
+        {
+          "id": "f36-discovery-demo",
+          "label": "Discovery com usuário real, spec do problema e demo gravada (FDE)"
         }
       ]
     }
