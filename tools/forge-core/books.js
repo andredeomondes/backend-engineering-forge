@@ -102,7 +102,7 @@ export function listBooks() {
 }
 
 export function getBook(slug) {
-  const { meta, chapters } = loadBook(slug);
+  const { dir, meta, chapters } = loadBook(slug);
   const done = statuses(slug);
   const counts = new Map(
     getDatabase()
@@ -114,12 +114,17 @@ export function getBook(slug) {
   );
   return {
     ...summarize(slug, meta, chapters),
-    chapters: chapters.map(({ file: _file, ...chapter }) => ({
+    chapters: chapters.map(({ file, ...chapter }) => ({
       ...chapter,
       status: done.get(chapter.number) ?? null,
       highlights: counts.get(chapter.number) ?? 0,
+      translated: existsSync(translationFile(dir, { file })),
     })),
   };
+}
+
+function translationFile(dir, chapter) {
+  return path.join(dir, "translations", "pt", path.basename(chapter.file));
 }
 
 function highlightRow(row) {
@@ -134,14 +139,16 @@ function highlightRow(row) {
   };
 }
 
-export function getChapter(slug, number) {
+export function getChapter(slug, number, lang = "en") {
   const { dir, meta, chapters } = loadBook(slug);
   const chapter = chapters.find((entry) => entry.number === Number(number));
   if (!chapter) throw new Error("Capítulo não encontrado.");
   const file = path.join(dir, chapter.file);
   if (!file.startsWith(dir + path.sep) || !existsSync(file))
     throw new Error("Capítulo não encontrado.");
-  const markdown = readFileSync(file, "utf8")
+  const translation = translationFile(dir, chapter);
+  const useTranslation = lang === "pt" && existsSync(translation);
+  const markdown = readFileSync(useTranslation ? translation : file, "utf8")
     .replace(
       /<!-- pdf-page: (\d+)(?: printed: ([^ ]+))? -->/g,
       (_m, pdf, printed) => `\n\n%%PAGINA:${printed ?? pdf}%%\n\n`,
@@ -152,9 +159,9 @@ export function getChapter(slug, number) {
     );
   const highlights = getDatabase()
     .prepare(
-      "SELECT * FROM book_highlights WHERE book = ? AND chapter = ? ORDER BY start_offset",
+      "SELECT * FROM book_highlights WHERE book = ? AND chapter = ? AND lang = ? ORDER BY start_offset",
     )
-    .all(slug, chapter.number)
+    .all(slug, chapter.number, useTranslation ? "pt" : "en")
     .map(highlightRow);
   const index = chapters.findIndex((entry) => entry.number === chapter.number);
   return {
@@ -173,6 +180,8 @@ export function getChapter(slug, number) {
       ? { number: chapters[index + 1].number, title: chapters[index + 1].title }
       : null,
     status: statuses(slug).get(chapter.number) ?? null,
+    lang: useTranslation ? "pt" : "en",
+    translated: existsSync(translation),
     markdown,
     highlights,
   };
@@ -215,19 +224,20 @@ function cleanHighlight(body) {
     throw new Error("Posição inválida.");
   const color = COLORS.includes(body?.color) ? body.color : "amarelo";
   const note = String(body?.note ?? "").slice(0, 5000);
-  return { quote, start, end, color, note };
+  const lang = body?.lang === "pt" ? "pt" : "en";
+  return { quote, start, end, color, note, lang };
 }
 
 export function addHighlight(slug, number, body) {
   const { chapters } = loadBook(slug);
   if (!chapters.some((entry) => entry.number === Number(number)))
     throw new Error("Capítulo não encontrado.");
-  const { quote, start, end, color, note } = cleanHighlight(body);
+  const { quote, start, end, color, note, lang } = cleanHighlight(body);
   const result = getDatabase()
     .prepare(
-      "INSERT INTO book_highlights (book, chapter, quote, start_offset, end_offset, color, note) VALUES (?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO book_highlights (book, chapter, quote, start_offset, end_offset, color, note, lang) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
     )
-    .run(slug, Number(number), quote, start, end, color, note);
+    .run(slug, Number(number), quote, start, end, color, note, lang);
   return highlightRow(
     getDatabase()
       .prepare("SELECT * FROM book_highlights WHERE id = ?")
@@ -284,7 +294,7 @@ export function exportBookData() {
       .all(),
     bookHighlights: db
       .prepare(
-        "SELECT book, chapter, quote, start_offset AS start, end_offset AS end, color, note, created_at AS createdAt FROM book_highlights ORDER BY id",
+        "SELECT book, chapter, quote, start_offset AS start, end_offset AS end, color, note, created_at AS createdAt, lang FROM book_highlights ORDER BY id",
       )
       .all(),
   };

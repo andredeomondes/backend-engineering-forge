@@ -104,15 +104,15 @@ export const api = {
     }),
   books: () => request<{ available: boolean; books: import("./types").BookSummary[] }>("/api/books"),
   book: (slug: string) => request<import("./types").BookDetail>(`/api/books/${slug}`),
-  bookChapter: (slug: string, chapter: number) =>
-    request<import("./types").BookChapterData>(`/api/books/${slug}/chapters/${chapter}`),
+  bookChapter: (slug: string, chapter: number, lang: "en" | "pt" = "en") =>
+    request<import("./types").BookChapterData>(`/api/books/${slug}/chapters/${chapter}${lang === "pt" ? "?lang=pt" : ""}`),
   bookAsset: (slug: string, file: string) =>
     request<{ dataUrl: string }>(`/api/books/${slug}/assets/${encodeURIComponent(file)}`),
   chapterStatus: (slug: string, chapter: number, status: "lido" | "pulado" | null) =>
     request<{ status: string | null }>(`/api/books/${slug}/chapters/${chapter}/status`, {
       method: "PUT", body: JSON.stringify({ status }),
     }),
-  addHighlight: (slug: string, chapter: number, input: { quote: string; start: number; end: number; color: string; note?: string }) =>
+  addHighlight: (slug: string, chapter: number, input: { quote: string; start: number; end: number; color: string; note?: string; lang?: "en" | "pt" }) =>
     request<import("./types").BookHighlight>(`/api/books/${slug}/chapters/${chapter}/highlights`, {
       method: "POST", body: JSON.stringify(input),
     }),

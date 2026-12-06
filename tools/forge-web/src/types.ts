@@ -232,6 +232,7 @@ export type BookChapterRow = {
   minutes: number;
   status: "lido" | "pulado" | null;
   highlights: number;
+  translated: boolean;
 };
 
 export type BookDetail = BookSummary & { chapters: BookChapterRow[] };
@@ -255,6 +256,8 @@ export type BookChapterData = {
   previous: { number: number; title: string } | null;
   next: { number: number; title: string } | null;
   status: "lido" | "pulado" | null;
+  lang: "en" | "pt";
+  translated: boolean;
   markdown: string;
   highlights: BookHighlight[];
 };

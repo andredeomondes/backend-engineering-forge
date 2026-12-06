@@ -105,7 +105,7 @@ app.put("/api/theory/:itemId/note", requireLocalEditor, api((request) => saveThe
 app.get("/api/books", api(() => listBooks()));
 app.get("/api/books/:slug", api((request) => getBook(request.params.slug)));
 app.get("/api/books/:slug/highlights", api((request) => listHighlights(request.params.slug)));
-app.get("/api/books/:slug/chapters/:number", api((request) => getChapter(request.params.slug, request.params.number)));
+app.get("/api/books/:slug/chapters/:number", api((request) => getChapter(request.params.slug, request.params.number, request.query.lang === "pt" ? "pt" : "en")));
 app.put("/api/books/:slug/chapters/:number/status", requireLocalEditor, api((request) =>
   setChapterStatus(request.params.slug, request.params.number, request.body?.status ?? null),
 ));

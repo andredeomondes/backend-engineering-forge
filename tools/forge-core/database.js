@@ -142,6 +142,14 @@ function initializeSchema(db) {
   ) {
     db.exec("ALTER TABLE study_sessions ADD COLUMN duration_seconds INTEGER");
   }
+  if (
+    !db
+      .prepare("PRAGMA table_info(book_highlights)")
+      .all()
+      .some(({ name }) => name === "lang")
+  ) {
+    db.exec("ALTER TABLE book_highlights ADD COLUMN lang TEXT NOT NULL DEFAULT 'en'");
+  }
 }
 
 function unitIdFromLegacyFocus(focus) {
@@ -644,12 +652,12 @@ export function restoreData(data) {
     if (Array.isArray(data.bookHighlights)) {
       db.exec("DELETE FROM book_highlights");
       const insertHighlight = db.prepare(
-        "INSERT INTO book_highlights (book, chapter, quote, start_offset, end_offset, color, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, COALESCE(?, CURRENT_TIMESTAMP))",
+        "INSERT INTO book_highlights (book, chapter, quote, start_offset, end_offset, color, note, created_at, lang) VALUES (?, ?, ?, ?, ?, ?, ?, COALESCE(?, CURRENT_TIMESTAMP), ?)",
       );
       for (const row of data.bookHighlights) {
         if (/^[a-z0-9-]{1,64}$/.test(row.book) && Number.isInteger(row.chapter) && typeof row.quote === "string") {
           insertHighlight.run(row.book, row.chapter, row.quote.slice(0, 5000), Number(row.start) || 0, Number(row.end) || 0,
-            String(row.color || "amarelo"), String(row.note ?? "").slice(0, 5000), row.createdAt || null);
+            String(row.color || "amarelo"), String(row.note ?? "").slice(0, 5000), row.createdAt || null, row.lang === "pt" ? "pt" : "en");
         }
       }
     }

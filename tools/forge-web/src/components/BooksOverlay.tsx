@@ -197,6 +197,7 @@ function Book({ slug, onOpen }: { slug: string; onOpen: (chapter: number) => voi
               <small>
                 p. {chapter.printedPages.join("–")} · {chapter.minutes} min
               </small>
+              {chapter.translated && <small>PT</small>}
               {chapter.highlights > 0 && <small>{chapter.highlights} grifos</small>}
               {chapter.status && <em>{statusLabel(chapter.status)}</em>}
             </button>
@@ -244,6 +245,13 @@ function Chapter({
 }) {
   const [data, setData] = useState<BookChapterData>();
   const [error, setError] = useState("");
+  const [lang, setLangState] = useState<"en" | "pt">(
+    () => (localStorage.getItem("forge.books.lang") === "en" ? "en" : "pt"),
+  );
+  const setLang = (next: "en" | "pt") => {
+    localStorage.setItem("forge.books.lang", next);
+    setLangState(next);
+  };
   const [highlights, setHighlights] = useState<BookHighlight[]>([]);
   const [status, setStatus] = useState<"lido" | "pulado" | null>(null);
   const [pending, setPending] = useState<{
@@ -257,7 +265,7 @@ function Chapter({
 
   useEffect(() => {
     let active = true;
-    api.bookChapter(slug, chapter).then(
+    api.bookChapter(slug, chapter, lang).then(
       (result) => {
         if (!active) return;
         setData(result);
@@ -269,7 +277,7 @@ function Chapter({
     return () => {
       active = false;
     };
-  }, [slug, chapter]);
+  }, [slug, chapter, lang]);
 
   // Aplica os grifos com a CSS Custom Highlight API: não altera o DOM do capítulo.
   useEffect(() => {
@@ -321,7 +329,7 @@ function Chapter({
 
   const highlight = async (color: HighlightColor) => {
     if (!pending) return;
-    const saved = await api.addHighlight(slug, chapter, { ...pending, color });
+    const saved = await api.addHighlight(slug, chapter, { ...pending, color, lang: data?.lang });
     setHighlights((current) => [...current, saved].sort((a, b) => a.start - b.start));
     setPending(undefined);
     window.getSelection()?.removeAllRanges();
@@ -350,6 +358,14 @@ function Chapter({
           <ArrowLeft size={15} /> {data.book.title}
         </button>
         <span className="books-spacer" />
+        <span className="books-lang" role="group" aria-label="Idioma">
+          <button type="button" aria-pressed={lang === "pt"} onClick={() => setLang("pt")}>
+            PT
+          </button>
+          <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>
+            EN
+          </button>
+        </span>
         <button
           type="button"
           disabled={!data.previous}
@@ -389,6 +405,16 @@ function Chapter({
             Capítulo {data.chapter.number} · p. {data.chapter.printedPages.join("–")} ·{" "}
             {data.chapter.minutes} min
           </p>
+          {lang === "pt" && !data.translated && (
+            <p className="books-untranslated" role="note">
+              Este capítulo ainda não foi traduzido (mostrando o original em inglês). Peça
+              no chat do Claude Code:{" "}
+              <code>
+                traduzir {slug} capítulo {chapter}
+              </code>
+              . A tradução fica só neste computador.
+            </p>
+          )}
           <ChapterText markdown={data.markdown} />
           {data.next && (
             <button

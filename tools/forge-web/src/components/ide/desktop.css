@@ -591,3 +591,10 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .readings-priority { margin-left: auto; font: 11px var(--desktop-mono); color: var(--green); }
 .readings-priority[data-priority="essential"] { color: #e5a50a; }
 @media (max-width: 1000px) { .books-columns { grid-template-columns: minmax(0, 1fr); } .books-notes { position: static; max-height: none; } }
+
+.books-lang { display: inline-flex; }
+.books-toolbar .books-lang button { border-radius: 0; }
+.books-toolbar .books-lang button:first-child { border-radius: 8px 0 0 8px; }
+.books-toolbar .books-lang button:last-child { border-radius: 0 8px 8px 0; border-left: 0; }
+.books-toolbar .books-lang button[aria-pressed="true"] { color: var(--green); border-color: var(--green); }
+.books-untranslated { margin: 0 0 16px; padding: 10px 14px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 13px; }
