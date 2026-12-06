@@ -74,10 +74,27 @@ function unitSummary(unit, progress) {
 function completedProjects() {
   try {
     const text = readFileSync(PROGRESS_PATH, "utf8");
-    return new Set([...text.matchAll(/^\s*- \[x\] Project (\d+)\b/gmi)].map((entry) => Number(entry[1])));
+    return new Set(
+      [...text.matchAll(/^\s*- \[x\] Project (\d+)\b/gim)].map((entry) =>
+        Number(entry[1]),
+      ),
+    );
   } catch {
     return new Set();
   }
+}
+
+/**
+ * A unidade atual guardada pode estar concluída (ex.: o estudante avançou sem
+ * trocar o foco). Nesse caso a próxima missão é a primeira unidade não
+ * concluída depois dela, ou a primeira não concluída da trilha.
+ */
+export function resolveCurrentUnit(units, progress, storedUnitId) {
+  const done = (unit) => progress.get(unit.id)?.status === "completed";
+  const stored = units.find((unit) => unit.id === storedUnitId) || units[0];
+  if (!stored || !done(stored)) return stored;
+  const after = units.slice(units.indexOf(stored) + 1).find((unit) => !done(unit));
+  return after || units.find((unit) => !done(unit)) || stored;
 }
 
 export function getDashboard() {
@@ -85,8 +102,8 @@ export function getDashboard() {
   const units = listUnits();
   const progressRows = listUnitProgress();
   const progress = new Map(progressRows.map((row) => [row.unitId, row]));
-  const currentUnitId = getSetting("current_unit", units[0]?.id || "js-01");
-  const currentUnit = units.find((unit) => unit.id === currentUnitId) || units[0];
+  const storedUnitId = getSetting("current_unit", units[0]?.id || "js-01");
+  const currentUnit = resolveCurrentUnit(units, progress, storedUnitId);
   const stats = getStudyStats();
   const completed = progressRows.filter((row) => row.status === "completed").length;
   const assisted = progressRows.filter((row) => row.attempts > 0);
@@ -99,7 +116,10 @@ export function getDashboard() {
 
   const activeExercises = new Map();
   for (const exercise of listExerciseProgress()) {
-    const timestamp = [exercise.lastRunAt, exercise.manualAt].filter(Boolean).sort().at(-1);
+    const timestamp = [exercise.lastRunAt, exercise.manualAt]
+      .filter(Boolean)
+      .sort()
+      .at(-1);
     const latest = activeExercises.get(exercise.unitId);
     if (timestamp && (!latest || timestamp > latest.timestamp)) {
       activeExercises.set(exercise.unitId, { id: exercise.exerciseId, timestamp });
@@ -415,7 +435,11 @@ export function getTrail() {
     content: loadTrailContent(),
     units,
     checkedItemIds: listTopicChecks().map((check) => check.itemId),
-    currentUnitId: getSetting("current_unit", units[0]?.id || "js-01"),
+    currentUnitId: resolveCurrentUnit(
+      units,
+      new Map(listUnitProgress().map((row) => [row.unitId, row])),
+      getSetting("current_unit", units[0]?.id || "js-01"),
+    )?.id,
   });
 }
 

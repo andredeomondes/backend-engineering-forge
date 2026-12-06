@@ -130,3 +130,15 @@ test("detalhe da unidade traz testPath relativo com barras", () => {
     "exercises/01-javascript-core/unit-09-map-filter-reduce/exercises.test.js",
   );
 });
+
+test("resolveCurrentUnit avança quando a unidade guardada já está concluída", () => {
+  const units = ["js-01", "js-02", "js-03", "sql-01"].map((id) => ({ id }));
+  const done = (...ids) => new Map(ids.map((id) => [id, { status: "completed" }]));
+  assert.equal(services.resolveCurrentUnit(units, done(), "js-02").id, "js-02");
+  assert.equal(services.resolveCurrentUnit(units, done("js-01", "js-02"), "js-01").id, "js-03");
+  assert.equal(services.resolveCurrentUnit(units, done("js-03"), "js-02").id, "js-02");
+  assert.equal(services.resolveCurrentUnit(units, done("js-02", "js-03"), "js-02").id, "sql-01");
+  assert.equal(services.resolveCurrentUnit(units, done("js-01", "js-02", "js-03", "sql-01"), "js-01").id, "js-01");
+  assert.equal(services.resolveCurrentUnit(units, done("js-02", "js-03"), "js-03").id, "sql-01");
+  assert.equal(services.resolveCurrentUnit(units, done("js-03", "sql-01"), "sql-01").id, "js-01");
+});
