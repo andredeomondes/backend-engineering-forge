@@ -264,7 +264,7 @@ avançado em 9 níveis (A0–A8, cerca de 150 h): LLMs, saída estruturada, RAG,
 MCP, agentes com aprovação humana, segurança e LLMOps. Cada nível entra no
 TicketAtlas (TypeScript) ou no LedgerFlow (Java/Spring AI), sem projeto novo.
 
-Os [cinco níveis de competência](docs/curriculum/competency-levels.md) agrupam
+Os [três níveis de carreira](docs/curriculum/competency-levels.md) (Júnior, Pleno, Sênior) agrupam
 as fases por evidência. O [catálogo de projetos](projects/README.md) organiza
 as entregas: TicketAtlas (Estações 1 e 2) e App de treino (Estação 3); Java e LedgerFlow são opcionais. Tabela fase a fase em
 [`ROADMAP.md`](ROADMAP.md); índice completo em

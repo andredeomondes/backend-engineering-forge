@@ -24,3 +24,6 @@ estão no [ADR 0003](0003-competency-levels-and-gcp.md).
 - [`0007-ai-engineer-ts-python.md`](0007-ai-engineer-ts-python.md)
   — trilha AI Engineer: TS no produto, Python na IA, trilhas paralelas em
   estações e Java opcional. Substitui a 0002 e ajusta a 0003 (AWS).
+- [`0008-niveis-por-evidencia-era-ia.md`](0008-niveis-por-evidencia-era-ia.md)
+  — três níveis (Júnior, Pleno, Sênior) por evidência em 11 eixos, código à
+  mão como instrumento de julgamento. Ajusta a 0003.
