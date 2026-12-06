@@ -213,7 +213,7 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .ide--desktop :is(.desktop-missions, .desktop-study-list) button:hover { border-color: var(--green); background: var(--desktop-accent); }
 .desktop-missions button > svg:last-child, .desktop-study-list button > svg:last-child { margin-left: auto; color: var(--muted); }
 .desktop-missions button span { margin-left: auto; color: var(--green); font-size: 11px; }
-.desktop-missions button span + svg { margin-left: 0; }
+.desktop-missions button span + svg:last-child { margin-left: 0; }
 .desktop-study-list strong, .desktop-study-list small { display: block; }
 .desktop-study-list small, .desktop-page-meta { color: var(--muted); }
 .desktop-study-list .desktop-complete { color: var(--green); }
