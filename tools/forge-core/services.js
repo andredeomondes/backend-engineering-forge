@@ -26,6 +26,7 @@ import {
   setTopicCheck,
   upsertExerciseResult,
 } from "./database.js";
+import { exportBookData } from "./books.js";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -395,6 +396,7 @@ export function exportData() {
     exerciseProgress: listExerciseProgress(),
     topicChecks: listTopicChecks(),
     studyNotes: listStudyNotes(),
+    ...exportBookData(),
     algorithmAttempts: listAlgorithmAttempts(),
     algorithmDays: listAlgorithmDays(),
   };

@@ -211,3 +211,76 @@ export type TheoryPage = {
   readingMinutes: number;
   note: StudyNote;
 };
+
+export type BookSummary = {
+  slug: string;
+  title: string;
+  authors: string[];
+  area: string;
+  edition: string;
+  pages: number;
+  chapterCount: number;
+  read: number;
+  skipped: number;
+};
+
+export type BookChapterRow = {
+  number: number;
+  title: string;
+  pdfPages: [number, number];
+  printedPages: string[];
+  minutes: number;
+  status: "lido" | "pulado" | null;
+  highlights: number;
+};
+
+export type BookDetail = BookSummary & { chapters: BookChapterRow[] };
+
+export type HighlightColor = "amarelo" | "verde" | "azul" | "rosa";
+
+export type BookHighlight = {
+  id: number;
+  quote: string;
+  start: number;
+  end: number;
+  color: HighlightColor;
+  note: string;
+  createdAt: string;
+  chapter?: number;
+};
+
+export type BookChapterData = {
+  book: { slug: string; title: string };
+  chapter: { number: number; title: string; pdfPages: [number, number]; printedPages: string[]; minutes: number };
+  previous: { number: number; title: string } | null;
+  next: { number: number; title: string } | null;
+  status: "lido" | "pulado" | null;
+  markdown: string;
+  highlights: BookHighlight[];
+};
+
+export type ReadingPointer = {
+  chapter: number;
+  chapterTitle: string;
+  section: string | null;
+  page: number | null;
+  printedPages: string[] | null;
+  status: "lido" | "pulado" | null;
+};
+
+export type ReadingEntry = {
+  topic: string;
+  competency: string;
+  application: string;
+  priority: string;
+  book: string;
+  bookTitle: string;
+  pointers: ReadingPointer[];
+};
+
+export type Readings = {
+  module: string | null;
+  available: boolean;
+  entries: ReadingEntry[];
+  books: { slug: string; title: string }[];
+};

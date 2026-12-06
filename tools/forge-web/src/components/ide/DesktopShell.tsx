@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import {
+  BookMarked,
   BookOpen,
   Boxes,
   ChevronRight,
@@ -23,6 +24,8 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { api } from "../../api";
+import { BooksOverlay } from "../BooksOverlay";
+import { openBook } from "../../lib/books";
 import { formatStudyDuration } from "../../lib/ide-status";
 import type {
   DashboardData,
@@ -127,7 +130,14 @@ export function DesktopRoot({
     };
   }, [startup]);
 
-  if (result?.data) return children(result.data);
+  if (result?.data) {
+    return (
+      <>
+        {children(result.data)}
+        <BooksOverlay />
+      </>
+    );
+  }
   const retry = (choose: boolean) => {
     setResult(undefined);
     setStartup(startDesktop(choose));
@@ -234,6 +244,15 @@ export function DesktopHeader({
         >
           <kbd>Ctrl K</kbd>
           <span>Buscar conteúdo</span>
+        </button>
+        <button
+          type="button"
+          className="desktop-mode"
+          title="Livros (B)"
+          aria-label="Livros"
+          onClick={() => openBook()}
+        >
+          <BookMarked size={17} />
         </button>
         <button
           type="button"

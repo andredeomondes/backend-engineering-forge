@@ -1,6 +1,6 @@
 import express from "express";
 import { timingSafeEqual } from "node:crypto";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -29,6 +29,10 @@ import { getAlgorithms, markAlgorithmDay, recordAlgorithmAttempt } from "../forg
 import { runAlgorithmPractice } from "../forge-core/algorithm-runner.js";
 import { getExerciseSource, saveExerciseSource } from "../forge-core/exercise-source.js";
 import { getTheory, saveTheoryNote } from "../forge-core/theory.js";
+import {
+  addHighlight, deleteHighlight, getBook, getBookAsset, getChapter, listBooks, listHighlights,
+  readingsFor, setChapterStatus, updateHighlight,
+} from "../forge-core/books.js";
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const clientRoot = path.join(currentDirectory, "src");
@@ -98,6 +102,24 @@ app.get(
 );
 app.get("/api/theory/:itemId", api((request) => getTheory(request.params.itemId)));
 app.put("/api/theory/:itemId/note", requireLocalEditor, api((request) => saveTheoryNote(request.params.itemId, request.body)));
+app.get("/api/books", api(() => listBooks()));
+app.get("/api/books/:slug", api((request) => getBook(request.params.slug)));
+app.get("/api/books/:slug/highlights", api((request) => listHighlights(request.params.slug)));
+app.get("/api/books/:slug/chapters/:number", api((request) => getChapter(request.params.slug, request.params.number)));
+app.put("/api/books/:slug/chapters/:number/status", requireLocalEditor, api((request) =>
+  setChapterStatus(request.params.slug, request.params.number, request.body?.status ?? null),
+));
+app.post("/api/books/:slug/chapters/:number/highlights", requireLocalEditor, api((request) =>
+  addHighlight(request.params.slug, request.params.number, request.body),
+));
+app.put("/api/highlights/:id", requireLocalEditor, api((request) => updateHighlight(request.params.id, request.body)));
+app.delete("/api/highlights/:id", requireLocalEditor, api((request) => deleteHighlight(request.params.id)));
+app.get("/api/books/:slug/assets/:file", api((request) => {
+  const file = getBookAsset(request.params.slug, request.params.file);
+  const mime = /.png$/i.test(file) ? "image/png" : /.jpe?g$/i.test(file) ? "image/jpeg" : /.gif$/i.test(file) ? "image/gif" : "application/octet-stream";
+  return { dataUrl: `data:${mime};base64,${readFileSync(file).toString("base64")}` };
+}));
+app.get("/api/readings/:id", api((request) => readingsFor(request.params.id, typeof request.query.track === "string" ? request.query.track : undefined)));
 app.get("/api/algorithms", api(() => getAlgorithms()));
 app.post("/api/algorithms/attempts", api((request) => recordAlgorithmAttempt(request.body)));
 app.post("/api/algorithms/days", api((request) => markAlgorithmDay(request.body)));

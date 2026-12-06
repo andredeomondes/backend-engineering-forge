@@ -5,6 +5,7 @@ import {
   ClipboardList,
   Code2,
   FileText,
+  BookMarked,
   Network,
   NotebookPen,
   Play,
@@ -13,6 +14,7 @@ import { useState } from "react";
 import Markdown from "react-markdown";
 
 import type { UnitDetail, UnitSummary } from "../../types";
+import { Readings } from "../Readings";
 import { StudyNote } from "../TheoryReader";
 import { TechIcon, techFor } from "../TechIcon";
 
@@ -30,6 +32,7 @@ const tabs = [
   { name: "Exemplos", icon: Code2 },
   { name: "Exercícios", icon: ClipboardList },
   { name: "Notas", icon: FileText },
+  { name: "Livros", icon: BookMarked },
   { name: "Resumo", icon: NotebookPen },
   { name: "Mapa", icon: Network },
 ] as const;
@@ -152,7 +155,7 @@ export function DesktopLesson({
         ))}
       </div>
       <div
-        className={`desktop-lesson-content${tab === "Resumo" || tab === "Mapa" ? " is-wide" : ""}`}
+        className={`desktop-lesson-content${tab === "Resumo" || tab === "Mapa" || tab === "Livros" ? " is-wide" : ""}`}
         role="tabpanel"
         id="study-tab-content"
         aria-labelledby={`study-tab-${tab}`}
@@ -196,6 +199,7 @@ export function DesktopLesson({
             )}
           </>
         )}
+        {tab === "Livros" && <Readings key={unit.id} id={unit.id} track={unit.track} />}
         {tab === "Resumo" && <StudyNote key={unit.id} itemId={unit.id} kind="resumo" />}
         {tab === "Mapa" && <StudyNote key={unit.id} itemId={unit.id} kind="mapa" />}
         {tab === "Notas" && (

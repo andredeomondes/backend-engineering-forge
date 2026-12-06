@@ -9,6 +9,7 @@ import { CommandPalette } from "./components/ide/CommandPalette";
 import { DesktopContextMenu } from "./components/ide/DesktopContextMenu";
 import { DesktopExercise } from "./components/ide/DesktopExercise";
 import { DesktopLesson } from "./components/ide/DesktopLesson";
+import { openBook } from "./lib/books";
 import { DesktopPages } from "./components/ide/DesktopPages";
 import {
   accents,
@@ -342,6 +343,9 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
         if (tab) {
           event.preventDefault();
           goRef.current(tab.path);
+        } else if (event.key.toLowerCase() === "b") {
+          event.preventDefault();
+          openBook();
         } else if (event.key.toLowerCase() === "i") {
           event.preventDefault();
           setInspector((open) => !open);

@@ -1,5 +1,6 @@
 import {
   AlertTriangle,
+  BookMarked,
   BookOpen,
   Check,
   Clock,
@@ -34,6 +35,7 @@ import {
   type CalloutKind,
 } from "../lib/theory";
 import type { TheoryPage } from "../types";
+import { Readings } from "./Readings";
 import { TechIcon, techFor } from "./TechIcon";
 
 const MarkdownEditor = lazy(() => import("./MarkdownEditor"));
@@ -41,6 +43,7 @@ const MindMapBoard = lazy(() => import("./MindMapBoard"));
 
 const tabs = [
   { id: "teoria", label: "Teoria", icon: BookOpen },
+  { id: "livros", label: "Livros", icon: BookMarked },
   { id: "resumo", label: "Resumo", icon: NotebookPen },
   { id: "mapa", label: "Mapa mental", icon: Network },
 ] as const;
@@ -349,6 +352,7 @@ export function TheoryReader({
             </p>
           </div>
         ))}
+      {tab === "livros" && <Readings id={page.itemId} />}
       {tab === "resumo" && (
         <SummaryEditor itemId={page.itemId} initial={page.note.summary} />
       )}

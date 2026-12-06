@@ -1,0 +1,563 @@
+import {
+  ArrowLeft,
+  BookMarked,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Library,
+  SkipForward,
+  Trash2,
+  Undo2,
+  X,
+} from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import Markdown, { type Components } from "react-markdown";
+import remarkGfm from "remark-gfm";
+
+import { api } from "../api";
+import { onOpenBook, rangeFromOffsets, textOffset } from "../lib/books";
+import { createIdFactory } from "../lib/theory";
+import type {
+  BookChapterData,
+  BookDetail,
+  BookHighlight,
+  BookSummary,
+  HighlightColor,
+} from "../types";
+
+declare const Highlight: new (...ranges: Range[]) => unknown;
+type HighlightRegistry = {
+  set(name: string, value: unknown): void;
+  delete(name: string): void;
+};
+
+const colors: { id: HighlightColor; label: string }[] = [
+  { id: "amarelo", label: "Amarelo" },
+  { id: "verde", label: "Verde" },
+  { id: "azul", label: "Azul" },
+  { id: "rosa", label: "Rosa" },
+];
+
+type View =
+  | { kind: "library" }
+  | { kind: "book"; slug: string }
+  | { kind: "chapter"; slug: string; chapter: number; section?: string | null };
+
+const assetCache = new Map<string, Promise<string>>();
+
+function BookImage({ src, alt }: { src?: string; alt?: string }) {
+  const [url, setUrl] = useState("");
+  useEffect(() => {
+    const match = /^\/api\/books\/([^/]+)\/assets\/([^/]+)$/.exec(src ?? "");
+    if (!match) return;
+    const [, slug, file] = match;
+    const key = `${slug}/${file}`;
+    let active = true;
+    if (!assetCache.has(key)) {
+      assetCache.set(
+        key,
+        api.bookAsset(slug, decodeURIComponent(file)).then((asset) => asset.dataUrl),
+      );
+    }
+    void assetCache.get(key)!.then(
+      (dataUrl) => active && setUrl(dataUrl),
+      () => assetCache.delete(key),
+    );
+    return () => {
+      active = false;
+    };
+  }, [src]);
+  return url ? (
+    <img src={url} alt={alt} loading="lazy" />
+  ) : (
+    <span className="book-image-loading">{alt ?? "imagem"}</span>
+  );
+}
+
+function textOf(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join("");
+  if (node && typeof node === "object" && "props" in node)
+    return textOf((node as { props: { children?: ReactNode } }).props.children);
+  return "";
+}
+
+function ChapterText({ markdown }: { markdown: string }) {
+  const components = useMemo<Components>(() => {
+    const nextId = createIdFactory();
+    const heading =
+      (Tag: "h1" | "h2" | "h3" | "h4") =>
+      ({ children }: { children?: ReactNode }) => (
+        <Tag id={nextId(textOf(children))}>{children}</Tag>
+      );
+    return {
+      h1: heading("h1"),
+      h2: heading("h2"),
+      h3: heading("h3"),
+      h4: heading("h4"),
+      img: ({ src, alt }) => (
+        <BookImage src={typeof src === "string" ? src : undefined} alt={alt} />
+      ),
+      p: ({ children }) => {
+        const mark = /^%%PAGINA:(.+)%%$/.exec(textOf(children).trim());
+        return mark ? (
+          <span className="book-page-mark">p. {mark[1]}</span>
+        ) : (
+          <p>{children}</p>
+        );
+      },
+      table: ({ children }) => (
+        <div className="theory-table">
+          <table>{children}</table>
+        </div>
+      ),
+    };
+  }, []);
+  return (
+    <Markdown remarkPlugins={[remarkGfm]} components={components}>
+      {markdown}
+    </Markdown>
+  );
+}
+
+function BookList({ onOpen }: { onOpen: (slug: string) => void }) {
+  const [data, setData] = useState<{ available: boolean; books: BookSummary[] }>();
+  const [error, setError] = useState("");
+  useEffect(() => {
+    api.books().then(setData, (failure: Error) => setError(failure.message));
+  }, []);
+  if (error) return <p role="alert">{error}</p>;
+  if (!data) return <p role="status">Carregando livros…</p>;
+  if (!data.available) {
+    return (
+      <p className="books-empty">
+        Nenhum livro convertido nesta máquina. Coloque os PDFs em <code>books/</code> e
+        rode <code>npm run kb -- build</code>. Os livros ficam só no seu computador.
+      </p>
+    );
+  }
+  return (
+    <ul className="books-grid">
+      {data.books.map((book) => (
+        <li key={book.slug}>
+          <button type="button" onClick={() => onOpen(book.slug)}>
+            <BookMarked size={22} />
+            <strong>{book.title}</strong>
+            <small>{book.authors.join(", ")}</small>
+            <span className="books-bar" aria-hidden>
+              <i
+                style={{
+                  width: `${(book.read / Math.max(1, book.chapterCount)) * 100}%`,
+                }}
+              />
+            </span>
+            <small>
+              {book.read}/{book.chapterCount} capítulos lidos
+              {book.skipped ? ` · ${book.skipped} pulados` : ""}
+            </small>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function statusLabel(status: "lido" | "pulado" | null) {
+  return status === "lido" ? "Lido" : status === "pulado" ? "Pulado" : "";
+}
+
+function Book({ slug, onOpen }: { slug: string; onOpen: (chapter: number) => void }) {
+  const [book, setBook] = useState<BookDetail>();
+  const [error, setError] = useState("");
+  useEffect(() => {
+    api.book(slug).then(setBook, (failure: Error) => setError(failure.message));
+  }, [slug]);
+  const mark = async (chapter: number, status: "lido" | "pulado" | null) => {
+    await api.chapterStatus(slug, chapter, status);
+    setBook(await api.book(slug));
+  };
+  if (error) return <p role="alert">{error}</p>;
+  if (!book) return <p role="status">Carregando…</p>;
+  return (
+    <>
+      <p className="books-sub">
+        {book.authors.join(", ")} · {book.edition && `${book.edition} ed. · `}
+        {book.pages} páginas · {book.read}/{book.chapterCount} lidos
+      </p>
+      <ol className="books-chapters">
+        {book.chapters.map((chapter) => (
+          <li key={chapter.number} data-status={chapter.status ?? undefined}>
+            <button
+              type="button"
+              className="books-chapter-open"
+              onClick={() => onOpen(chapter.number)}
+            >
+              <span className="books-number">{chapter.number}</span>
+              <span className="books-title">{chapter.title}</span>
+              <small>
+                p. {chapter.printedPages.join("–")} · {chapter.minutes} min
+              </small>
+              {chapter.highlights > 0 && <small>{chapter.highlights} grifos</small>}
+              {chapter.status && <em>{statusLabel(chapter.status)}</em>}
+            </button>
+            <span className="books-chapter-actions">
+              <button
+                type="button"
+                title="Marcar como lido"
+                aria-label={`Marcar capítulo ${chapter.number} como lido`}
+                onClick={() =>
+                  void mark(chapter.number, chapter.status === "lido" ? null : "lido")
+                }
+              >
+                <Check size={15} />
+              </button>
+              <button
+                type="button"
+                title="Pular (não preciso)"
+                aria-label={`Pular capítulo ${chapter.number}`}
+                onClick={() =>
+                  void mark(chapter.number, chapter.status === "pulado" ? null : "pulado")
+                }
+              >
+                <SkipForward size={15} />
+              </button>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </>
+  );
+}
+
+function Chapter({
+  slug,
+  chapter,
+  section,
+  onOpen,
+  onBook,
+}: {
+  slug: string;
+  chapter: number;
+  section?: string | null;
+  onOpen: (chapter: number) => void;
+  onBook: () => void;
+}) {
+  const [data, setData] = useState<BookChapterData>();
+  const [error, setError] = useState("");
+  const [highlights, setHighlights] = useState<BookHighlight[]>([]);
+  const [status, setStatus] = useState<"lido" | "pulado" | null>(null);
+  const [pending, setPending] = useState<{
+    start: number;
+    end: number;
+    quote: string;
+    x: number;
+    y: number;
+  }>();
+  const article = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    api.bookChapter(slug, chapter).then(
+      (result) => {
+        if (!active) return;
+        setData(result);
+        setHighlights(result.highlights);
+        setStatus(result.status);
+      },
+      (failure: Error) => active && setError(failure.message),
+    );
+    return () => {
+      active = false;
+    };
+  }, [slug, chapter]);
+
+  // Aplica os grifos com a CSS Custom Highlight API: não altera o DOM do capítulo.
+  useEffect(() => {
+    const root = article.current;
+    const registry = (CSS as unknown as { highlights?: HighlightRegistry }).highlights;
+    if (!root || !registry || !data) return;
+    for (const { id } of colors) {
+      const ranges = highlights
+        .filter((item) => item.color === id)
+        .map((item) => rangeFromOffsets(root, item.start, item.end, item.quote))
+        .filter((range): range is Range => Boolean(range));
+      if (ranges.length) registry.set(`book-${id}`, new Highlight(...ranges));
+      else registry.delete(`book-${id}`);
+    }
+    return () => colors.forEach(({ id }) => registry.delete(`book-${id}`));
+  }, [highlights, data]);
+
+  useEffect(() => {
+    const root = article.current;
+    if (!root || !data) return;
+    const wanted = section?.toLowerCase();
+    const target = wanted
+      ? [...root.querySelectorAll("h1, h2, h3, h4")].find((node) =>
+          node.textContent?.toLowerCase().includes(wanted),
+        )
+      : null;
+    if (target) target.scrollIntoView({ block: "start" });
+    else root.closest(".books-body")?.scrollTo({ top: 0 });
+  }, [data, section]);
+
+  const capture = () => {
+    const selection = window.getSelection();
+    const root = article.current;
+    if (!root || !selection || selection.isCollapsed || !selection.rangeCount)
+      return setPending(undefined);
+    const range = selection.getRangeAt(0);
+    if (!root.contains(range.commonAncestorContainer)) return setPending(undefined);
+    const quote = range.toString().trim();
+    if (!quote) return setPending(undefined);
+    const rect = range.getBoundingClientRect();
+    setPending({
+      start: textOffset(root, range.startContainer, range.startOffset),
+      end: textOffset(root, range.endContainer, range.endOffset),
+      quote,
+      x: rect.left + rect.width / 2,
+      y: rect.top,
+    });
+  };
+
+  const highlight = async (color: HighlightColor) => {
+    if (!pending) return;
+    const saved = await api.addHighlight(slug, chapter, { ...pending, color });
+    setHighlights((current) => [...current, saved].sort((a, b) => a.start - b.start));
+    setPending(undefined);
+    window.getSelection()?.removeAllRanges();
+  };
+
+  const mark = async (next: "lido" | "pulado" | null) => {
+    await api.chapterStatus(slug, chapter, next);
+    setStatus(next);
+  };
+
+  const jump = (item: BookHighlight) => {
+    const root = article.current;
+    const range = root && rangeFromOffsets(root, item.start, item.end, item.quote);
+    range?.startContainer.parentElement?.scrollIntoView({
+      block: "center",
+      behavior: "smooth",
+    });
+  };
+
+  if (error) return <p role="alert">{error}</p>;
+  if (!data) return <p role="status">Carregando capítulo…</p>;
+  return (
+    <div className="books-reader" onMouseUp={capture} onKeyUp={capture}>
+      <div className="books-toolbar">
+        <button type="button" onClick={onBook}>
+          <ArrowLeft size={15} /> {data.book.title}
+        </button>
+        <span className="books-spacer" />
+        <button
+          type="button"
+          disabled={!data.previous}
+          onClick={() => data.previous && onOpen(data.previous.number)}
+        >
+          <ChevronLeft size={15} /> Anterior
+        </button>
+        <button
+          type="button"
+          disabled={!data.next}
+          onClick={() => data.next && onOpen(data.next.number)}
+        >
+          Próximo <ChevronRight size={15} />
+        </button>
+        {status ? (
+          <button type="button" onClick={() => void mark(null)}>
+            <Undo2 size={15} /> {statusLabel(status)} · desfazer
+          </button>
+        ) : (
+          <>
+            <button
+              type="button"
+              className="desktop-primary"
+              onClick={() => void mark("lido")}
+            >
+              <Check size={15} /> Marcar como lido
+            </button>
+            <button type="button" onClick={() => void mark("pulado")}>
+              <SkipForward size={15} /> Pular
+            </button>
+          </>
+        )}
+      </div>
+      <div className="books-columns">
+        <article className="books-article" ref={article}>
+          <p className="books-meta">
+            Capítulo {data.chapter.number} · p. {data.chapter.printedPages.join("–")} ·{" "}
+            {data.chapter.minutes} min
+          </p>
+          <ChapterText markdown={data.markdown} />
+          {data.next && (
+            <button
+              type="button"
+              className="books-next"
+              onClick={() => onOpen(data.next!.number)}
+            >
+              Próximo: {data.next.title} <ChevronRight size={16} />
+            </button>
+          )}
+        </article>
+        <aside className="books-notes" aria-label="Grifos deste capítulo">
+          <small>Grifos ({highlights.length})</small>
+          {!highlights.length && (
+            <p>Selecione um trecho do texto para grifar e anotar.</p>
+          )}
+          {highlights.map((item) => (
+            <HighlightCard
+              key={item.id}
+              item={item}
+              onJump={() => jump(item)}
+              onChange={(next) =>
+                setHighlights((current) =>
+                  current.map((entry) => (entry.id === next.id ? next : entry)),
+                )
+              }
+              onDelete={() =>
+                setHighlights((current) =>
+                  current.filter((entry) => entry.id !== item.id),
+                )
+              }
+            />
+          ))}
+        </aside>
+      </div>
+      {pending && (
+        <div
+          className="books-picker"
+          style={{ left: pending.x, top: pending.y }}
+          onMouseUp={(event) => event.stopPropagation()}
+        >
+          {colors.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              className={`books-dot books-dot--${id}`}
+              aria-label={`Grifar de ${label}`}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => void highlight(id)}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function HighlightCard({
+  item,
+  onJump,
+  onChange,
+  onDelete,
+}: {
+  item: BookHighlight;
+  onJump: () => void;
+  onChange: (item: BookHighlight) => void;
+  onDelete: () => void;
+}) {
+  const [note, setNote] = useState(item.note);
+  return (
+    <div className={`books-card books-card--${item.color}`}>
+      <button type="button" className="books-quote" onClick={onJump}>
+        {item.quote.length > 220 ? `${item.quote.slice(0, 220)}…` : item.quote}
+      </button>
+      <textarea
+        value={note}
+        rows={2}
+        placeholder="Anotação…"
+        aria-label="Anotação do grifo"
+        onChange={(event) => setNote(event.target.value)}
+        onBlur={() =>
+          note !== item.note && void api.updateHighlight(item.id, { note }).then(onChange)
+        }
+      />
+      <div className="books-card-actions">
+        {colors.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            className={`books-dot books-dot--${id}`}
+            aria-label={`Mudar para ${label}`}
+            aria-pressed={item.color === id}
+            onClick={() =>
+              void api.updateHighlight(item.id, { color: id }).then(onChange)
+            }
+          />
+        ))}
+        <button
+          type="button"
+          aria-label="Apagar grifo"
+          onClick={() => void api.deleteHighlight(item.id).then(onDelete)}
+        >
+          <Trash2 size={14} />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Biblioteca de livros por cima do app: lista, capítulos e leitor com grifos e anotações. */
+export function BooksOverlay() {
+  const [view, setView] = useState<View | null>(null);
+  useEffect(
+    () =>
+      onOpenBook(({ slug, chapter, section }) =>
+        setView(
+          slug && chapter
+            ? { kind: "chapter", slug, chapter, section }
+            : slug
+              ? { kind: "book", slug }
+              : { kind: "library" },
+        ),
+      ),
+    [],
+  );
+  useEffect(() => {
+    if (!view) return;
+    const close = (event: KeyboardEvent) => event.key === "Escape" && setView(null);
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [view]);
+  if (!view) return null;
+  return (
+    <div className="books-overlay" role="dialog" aria-modal="true" aria-label="Livros">
+      <header className="books-header">
+        <button
+          type="button"
+          onClick={() => setView({ kind: "library" })}
+          aria-label="Biblioteca"
+        >
+          <Library size={18} /> Livros
+        </button>
+        <span className="books-spacer" />
+        <button type="button" onClick={() => setView(null)} aria-label="Fechar livros">
+          <X size={18} /> Fechar
+        </button>
+      </header>
+      <div className="books-body">
+        {view.kind === "library" && (
+          <BookList onOpen={(slug) => setView({ kind: "book", slug })} />
+        )}
+        {view.kind === "book" && (
+          <Book
+            key={view.slug}
+            slug={view.slug}
+            onOpen={(chapter) => setView({ kind: "chapter", slug: view.slug, chapter })}
+          />
+        )}
+        {view.kind === "chapter" && (
+          <Chapter
+            key={`${view.slug}/${view.chapter}`}
+            slug={view.slug}
+            chapter={view.chapter}
+            section={view.section}
+            onOpen={(chapter) => setView({ kind: "chapter", slug: view.slug, chapter })}
+            onBook={() => setView({ kind: "book", slug: view.slug })}
+          />
+        )}
+      </div>
+    </div>
+  );
+}

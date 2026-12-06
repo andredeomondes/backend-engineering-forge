@@ -114,6 +114,25 @@ function initializeSchema(db) {
       mindmap TEXT NOT NULL DEFAULT '',
       updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
+    CREATE TABLE IF NOT EXISTS book_progress (
+      book TEXT NOT NULL,
+      chapter INTEGER NOT NULL,
+      status TEXT NOT NULL CHECK (status IN ('lido', 'pulado')),
+      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (book, chapter)
+    );
+    CREATE TABLE IF NOT EXISTS book_highlights (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      book TEXT NOT NULL,
+      chapter INTEGER NOT NULL,
+      quote TEXT NOT NULL,
+      start_offset INTEGER NOT NULL,
+      end_offset INTEGER NOT NULL,
+      color TEXT NOT NULL DEFAULT 'amarelo',
+      note TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+    CREATE INDEX IF NOT EXISTS idx_book_highlights_chapter ON book_highlights (book, chapter);
   `);
   if (
     !db
@@ -607,6 +626,30 @@ export function restoreData(data) {
             String(note.mindmap ?? ""),
             note.updatedAt || null,
           );
+        }
+      }
+    }
+
+    if (Array.isArray(data.bookProgress)) {
+      db.exec("DELETE FROM book_progress");
+      const insertProgress = db.prepare(
+        "INSERT OR IGNORE INTO book_progress (book, chapter, status, updated_at) VALUES (?, ?, ?, COALESCE(?, CURRENT_TIMESTAMP))",
+      );
+      for (const row of data.bookProgress) {
+        if (/^[a-z0-9-]{1,64}$/.test(row.book) && Number.isInteger(row.chapter) && ["lido", "pulado"].includes(row.status)) {
+          insertProgress.run(row.book, row.chapter, row.status, row.updatedAt || null);
+        }
+      }
+    }
+    if (Array.isArray(data.bookHighlights)) {
+      db.exec("DELETE FROM book_highlights");
+      const insertHighlight = db.prepare(
+        "INSERT INTO book_highlights (book, chapter, quote, start_offset, end_offset, color, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, COALESCE(?, CURRENT_TIMESTAMP))",
+      );
+      for (const row of data.bookHighlights) {
+        if (/^[a-z0-9-]{1,64}$/.test(row.book) && Number.isInteger(row.chapter) && typeof row.quote === "string") {
+          insertHighlight.run(row.book, row.chapter, row.quote.slice(0, 5000), Number(row.start) || 0, Number(row.end) || 0,
+            String(row.color || "amarelo"), String(row.note ?? "").slice(0, 5000), row.createdAt || null);
         }
       }
     }

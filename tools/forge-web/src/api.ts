@@ -102,6 +102,25 @@ export const api = {
     request<import("./types").StudyNote>(`/api/theory/${encodeURIComponent(itemId)}/note`, {
       method: "PUT", body: JSON.stringify(note),
     }),
+  books: () => request<{ available: boolean; books: import("./types").BookSummary[] }>("/api/books"),
+  book: (slug: string) => request<import("./types").BookDetail>(`/api/books/${slug}`),
+  bookChapter: (slug: string, chapter: number) =>
+    request<import("./types").BookChapterData>(`/api/books/${slug}/chapters/${chapter}`),
+  bookAsset: (slug: string, file: string) =>
+    request<{ dataUrl: string }>(`/api/books/${slug}/assets/${encodeURIComponent(file)}`),
+  chapterStatus: (slug: string, chapter: number, status: "lido" | "pulado" | null) =>
+    request<{ status: string | null }>(`/api/books/${slug}/chapters/${chapter}/status`, {
+      method: "PUT", body: JSON.stringify({ status }),
+    }),
+  addHighlight: (slug: string, chapter: number, input: { quote: string; start: number; end: number; color: string; note?: string }) =>
+    request<import("./types").BookHighlight>(`/api/books/${slug}/chapters/${chapter}/highlights`, {
+      method: "POST", body: JSON.stringify(input),
+    }),
+  updateHighlight: (id: number, input: { color?: string; note?: string }) =>
+    request<import("./types").BookHighlight>(`/api/highlights/${id}`, { method: "PUT", body: JSON.stringify(input) }),
+  deleteHighlight: (id: number) => request<{ deleted: boolean }>(`/api/highlights/${id}`, { method: "DELETE" }),
+  readings: (id: string, track?: string) =>
+    request<import("./types").Readings>(`/api/readings/${encodeURIComponent(id)}${track ? `?track=${track}` : ""}`),
   trailItem: (itemId: string, done: boolean) =>
     request<import("./types").TrailData>(
       `/api/trail/items/${encodeURIComponent(itemId)}`,
