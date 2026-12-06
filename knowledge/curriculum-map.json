@@ -1,0 +1,2045 @@
+{
+  "generatedBy": "kb.py index",
+  "activeLanguages": [
+    "C",
+    "TypeScript",
+    "Python"
+  ],
+  "note": "Ponteiros resolvidos contra o sumário real de cada livro; entradas sem correspondência ficam em unresolved.",
+  "entries": [
+    {
+      "module": "f01",
+      "topic": "closures-and-scope",
+      "competency": "Funções, escopo e closures em JavaScript",
+      "book": "eloquent-javascript",
+      "priority": "essential",
+      "application": "Reescrever utilitários do Order Workbench com funções puras e closures",
+      "level": "lv1",
+      "moduleTitle": "JavaScript essencial para backend",
+      "pointers": [
+        {
+          "chapter": 3,
+          "chapterTitle": "Program Structure",
+          "section": "Functions",
+          "page": 54
+        },
+        {
+          "chapter": 4,
+          "chapterTitle": "Functions",
+          "section": null,
+          "pdfPages": [
+            74,
+            99
+          ],
+          "printedPages": [
+            "58",
+            "83"
+          ]
+        },
+        {
+          "chapter": 6,
+          "chapterTitle": "Higher-Order Functions",
+          "section": null,
+          "pdfPages": [
+            138,
+            159
+          ],
+          "printedPages": [
+            "122",
+            "143"
+          ]
+        },
+        {
+          "chapter": 13,
+          "chapterTitle": "Project: A Programming Language",
+          "section": "Functions",
+          "page": 330
+        },
+        {
+          "chapter": 23,
+          "chapterTitle": "Exercise Hints",
+          "section": "Functions",
+          "page": 599
+        },
+        {
+          "chapter": 23,
+          "chapterTitle": "Exercise Hints",
+          "section": "Higher-Order Functions",
+          "page": 603
+        }
+      ]
+    },
+    {
+      "module": "f01",
+      "topic": "event-loop-async",
+      "competency": "Assincronia em JavaScript",
+      "book": "eloquent-javascript",
+      "priority": "essential",
+      "application": "Entender por que o servidor do TicketAtlas não bloqueia em I/O",
+      "level": "lv1",
+      "moduleTitle": "JavaScript essencial para backend",
+      "pointers": [
+        {
+          "chapter": 12,
+          "chapterTitle": "Asynchronous Programming",
+          "section": "Asynchronicity",
+          "page": 285
+        },
+        {
+          "chapter": 12,
+          "chapterTitle": "Asynchronous Programming",
+          "section": "Async functions",
+          "page": 299
+        },
+        {
+          "chapter": 12,
+          "chapterTitle": "Asynchronous Programming",
+          "section": "The event loop",
+          "page": 308
+        },
+        {
+          "chapter": 16,
+          "chapterTitle": "Handling Events",
+          "section": "Events and the event loop",
+          "page": 398
+        }
+      ]
+    },
+    {
+      "module": "f01",
+      "topic": "error-handling",
+      "competency": "Erros, bugs e testes básicos",
+      "book": "eloquent-javascript",
+      "priority": "essential",
+      "application": "Tratar entradas inválidas nas regras do domínio",
+      "level": "lv1",
+      "moduleTitle": "JavaScript essencial para backend",
+      "pointers": [
+        {
+          "chapter": 9,
+          "chapterTitle": "Bugs and Errors",
+          "section": null,
+          "pdfPages": [
+            207,
+            229
+          ],
+          "printedPages": [
+            "191",
+            "213"
+          ]
+        },
+        {
+          "chapter": 23,
+          "chapterTitle": "Exercise Hints",
+          "section": "Bugs and Errors",
+          "page": 607
+        }
+      ]
+    },
+    {
+      "module": "f31",
+      "topic": "generics-types",
+      "competency": "Sistema de tipos e generics em TypeScript",
+      "book": "effective-typescript",
+      "priority": "essential",
+      "application": "Tipar contratos da API do TicketAtlas e do cliente React",
+      "level": "lv1",
+      "moduleTitle": "TypeScript aplicado e contratos",
+      "pointers": [
+        {
+          "chapter": 4,
+          "chapterTitle": "Chapter 2. TypeScript’s Type System",
+          "section": "Item 15: Use Type Operations and Generic Types to Avoid Repeating Yourself",
+          "page": 97
+        },
+        {
+          "chapter": 8,
+          "chapterTitle": "Chapter 6. Generics and Type-Level Programming",
+          "section": null,
+          "pdfPages": [
+            240,
+            285
+          ],
+          "printedPages": [
+            "215",
+            "259"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f31",
+      "topic": "generics-types",
+      "competency": "Tipos estruturais e inferência",
+      "book": "effective-typescript",
+      "priority": "essential",
+      "application": "Modelar entidades do domínio com uniões discriminadas",
+      "level": "lv1",
+      "moduleTitle": "TypeScript aplicado e contratos",
+      "pointers": [
+        {
+          "chapter": 3,
+          "chapterTitle": "Chapter 1. Getting to Know TypeScript",
+          "section": "Item 4: Get Comfortable with Structural Typing",
+          "page": 43
+        },
+        {
+          "chapter": 4,
+          "chapterTitle": "Chapter 2. TypeScript’s Type System",
+          "section": null,
+          "pdfPages": [
+            52,
+            113
+          ],
+          "printedPages": [
+            "27",
+            "88"
+          ]
+        },
+        {
+          "chapter": 5,
+          "chapterTitle": "Chapter 3. Type Inference and Control Flow Analysis",
+          "section": null,
+          "pdfPages": [
+            114,
+            161
+          ],
+          "printedPages": [
+            "89",
+            "135"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f06",
+      "topic": "generics-types",
+      "competency": "TypeScript no front-end",
+      "book": "effective-typescript",
+      "priority": "recommended",
+      "application": "Tipar props e estado nos componentes React",
+      "level": "lv3",
+      "moduleTitle": "TypeScript e fundamentos de React",
+      "pointers": [
+        {
+          "chapter": 4,
+          "chapterTitle": "Chapter 2. TypeScript’s Type System",
+          "section": null,
+          "pdfPages": [
+            52,
+            113
+          ],
+          "printedPages": [
+            "27",
+            "88"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f37",
+      "topic": "memory-allocation-c",
+      "competency": "Alocação dinâmica e gerência de heap",
+      "book": "csapp",
+      "priority": "recommended",
+      "application": "Implementar um alocador simples em C no laboratório de memória",
+      "level": "lv2",
+      "moduleTitle": "Linguagem C e memória",
+      "pointers": [
+        {
+          "chapter": 10,
+          "chapterTitle": "Virtual Memory",
+          "section": "Dynamic Memory Allocation",
+          "page": 864
+        }
+      ]
+    },
+    {
+      "module": "f37",
+      "topic": "memory-allocation-c",
+      "competency": "API de memória e erros comuns (malloc/free)",
+      "book": "ostep",
+      "priority": "recommended",
+      "application": "Revisar vazamentos e uso após liberação nos exercícios em C",
+      "level": "lv2",
+      "moduleTitle": "Linguagem C e memória",
+      "pointers": [
+        {
+          "chapter": 14,
+          "chapterTitle": "14 Interlude - Memory API",
+          "section": null,
+          "pdfPages": [
+            141,
+            151
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f37",
+      "topic": "pointers-c",
+      "competency": "Ponteiros, endereços e representação em memória",
+      "book": "csapp",
+      "priority": "recommended",
+      "application": "Ler e depurar ponteiros com gdb nos exercícios em C (base principal: King, ausente do lote)",
+      "level": "lv2",
+      "moduleTitle": "Linguagem C e memória",
+      "pointers": [
+        {
+          "chapter": 3,
+          "chapterTitle": "Representing & Manipulating Information",
+          "section": "Information Storage",
+          "page": 63
+        },
+        {
+          "chapter": 4,
+          "chapterTitle": "Machine-Level Representation",
+          "section": null,
+          "pdfPages": [
+            191,
+            378
+          ],
+          "printedPages": [
+            "C",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f37",
+      "topic": "virtual-memory",
+      "competency": "Memória virtual e espaços de endereço",
+      "book": "csapp",
+      "priority": "essential",
+      "application": "Explicar por que cada processo vê seu próprio espaço de endereços",
+      "level": "lv2",
+      "moduleTitle": "Linguagem C e memória",
+      "pointers": [
+        {
+          "chapter": 10,
+          "chapterTitle": "Virtual Memory",
+          "section": null,
+          "pdfPages": [
+            826,
+            910
+          ],
+          "printedPages": [
+            "0",
+            "12"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f38",
+      "topic": "virtual-memory",
+      "competency": "Paginação, TLB e políticas de substituição",
+      "book": "ostep",
+      "priority": "essential",
+      "application": "Simular paginação e TLB nos exercícios de SO",
+      "level": "lv2",
+      "moduleTitle": "Computadores e sistemas operacionais",
+      "pointers": [
+        {
+          "chapter": 13,
+          "chapterTitle": "13 The Abstraction - Address Spaces",
+          "section": null,
+          "pdfPages": [
+            132,
+            140
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "chapter": 21,
+          "chapterTitle": "21 Beyond Physical Memory - Mechanisms",
+          "section": null,
+          "pdfPages": [
+            241,
+            249
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "chapter": 22,
+          "chapterTitle": "22 Beyond Physical Memory - Policies",
+          "section": null,
+          "pdfPages": [
+            250,
+            267
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f38",
+      "topic": "stack-and-call-frames",
+      "competency": "Pilha, chamadas e código de máquina",
+      "book": "csapp",
+      "priority": "essential",
+      "application": "Ler assembly gerado por gcc de uma função recursiva",
+      "level": "lv2",
+      "moduleTitle": "Computadores e sistemas operacionais",
+      "pointers": [
+        {
+          "chapter": 4,
+          "chapterTitle": "Machine-Level Representation",
+          "section": null,
+          "pdfPages": [
+            191,
+            378
+          ],
+          "printedPages": [
+            "C",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f38",
+      "topic": "memory-hierarchy-cache",
+      "competency": "Hierarquia de memória e localidade",
+      "book": "csapp",
+      "priority": "recommended",
+      "application": "Medir o efeito de localidade em loops sobre matrizes",
+      "level": "lv2",
+      "moduleTitle": "Computadores e sistemas operacionais",
+      "pointers": [
+        {
+          "chapter": 7,
+          "chapterTitle": "Memory Hierarchy",
+          "section": null,
+          "pdfPages": [
+            607,
+            694
+          ],
+          "printedPages": [
+            "6",
+            "0"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f38",
+      "topic": "processes-os",
+      "competency": "Processos e API de processos",
+      "book": "ostep",
+      "priority": "essential",
+      "application": "Escrever um mini shell com fork/exec/wait em C",
+      "level": "lv2",
+      "moduleTitle": "Computadores e sistemas operacionais",
+      "pointers": [
+        {
+          "chapter": 4,
+          "chapterTitle": "04 The Abstraction - The Process",
+          "section": null,
+          "pdfPages": [
+            46,
+            57
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "chapter": 5,
+          "chapterTitle": "05 Interlude - Process API",
+          "section": null,
+          "pdfPages": [
+            58,
+            68
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "chapter": 6,
+          "chapterTitle": "06 Mechanism - Limited Direct Execution",
+          "section": null,
+          "pdfPages": [
+            69,
+            82
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f38",
+      "topic": "scheduling",
+      "competency": "Escalonamento de CPU",
+      "book": "ostep",
+      "priority": "essential",
+      "application": "Comparar FIFO, SJF e MLFQ num simulador",
+      "level": "lv2",
+      "moduleTitle": "Computadores e sistemas operacionais",
+      "pointers": [
+        {
+          "chapter": 7,
+          "chapterTitle": "07 Scheduling - Introduction",
+          "section": null,
+          "pdfPages": [
+            83,
+            94
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "chapter": 8,
+          "chapterTitle": "08 Scheduling - The Multi-Level Feedback Queue",
+          "section": null,
+          "pdfPages": [
+            95,
+            106
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f38",
+      "topic": "concurrency-threads-locks",
+      "competency": "Threads, locks e semáforos",
+      "book": "ostep",
+      "priority": "essential",
+      "application": "Corrigir uma corrida de dados em C com mutex",
+      "level": "lv2",
+      "moduleTitle": "Computadores e sistemas operacionais",
+      "pointers": [
+        {
+          "chapter": 26,
+          "chapterTitle": "26 Concurrency - An Introduction",
+          "section": null,
+          "pdfPages": [
+            284,
+            298
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "chapter": 27,
+          "chapterTitle": "27 Interlude - Thread API",
+          "section": null,
+          "pdfPages": [
+            299,
+            309
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "chapter": 28,
+          "chapterTitle": "28 Locks",
+          "section": null,
+          "pdfPages": [
+            310,
+            332
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "chapter": 31,
+          "chapterTitle": "31 Semaphores",
+          "section": null,
+          "pdfPages": [
+            361,
+            378
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "chapter": 54,
+          "chapterTitle": "D. Monitors (Deprecated)",
+          "section": "Using Monitors To Implement Semaphores",
+          "page": 629
+        }
+      ]
+    },
+    {
+      "module": "f38",
+      "topic": "concurrency-threads-locks",
+      "competency": "Programação concorrente com threads",
+      "book": "csapp",
+      "priority": "recommended",
+      "application": "Paralelizar uma soma com threads e medir ganho",
+      "level": "lv2",
+      "moduleTitle": "Computadores e sistemas operacionais",
+      "pointers": [
+        {
+          "chapter": 13,
+          "chapterTitle": "Concurrent Programming",
+          "section": null,
+          "pdfPages": [
+            993,
+            1062
+          ],
+          "printedPages": [
+            "1",
+            "9"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f38",
+      "topic": "file-systems",
+      "competency": "Sistemas de arquivos e consistência após falha",
+      "book": "ostep",
+      "priority": "recommended",
+      "application": "Entender journaling antes de estudar WAL de bancos",
+      "level": "lv2",
+      "moduleTitle": "Computadores e sistemas operacionais",
+      "pointers": [
+        {
+          "chapter": 39,
+          "chapterTitle": "39 Interlude - Files and Directories",
+          "section": null,
+          "pdfPages": [
+            459,
+            477
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "chapter": 40,
+          "chapterTitle": "40 File System Implementation",
+          "section": null,
+          "pdfPages": [
+            478,
+            495
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        },
+        {
+          "chapter": 41,
+          "chapterTitle": "41 Locality and The Fast File System",
+          "section": "41.4 Policies: How To Allocate Files and Directories",
+          "page": 500
+        },
+        {
+          "chapter": 42,
+          "chapterTitle": "42 Crash Consistency - FSCK and Journaling",
+          "section": null,
+          "pdfPages": [
+            508,
+            527
+          ],
+          "printedPages": [
+            "1",
+            "1"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f38",
+      "topic": "error-handling",
+      "competency": "Fluxo de controle excepcional e chamadas de sistema",
+      "book": "csapp",
+      "priority": "recommended",
+      "application": "Tratar erros de chamadas de sistema com wrappers",
+      "level": "lv2",
+      "moduleTitle": "Computadores e sistemas operacionais",
+      "pointers": [
+        {
+          "chapter": 9,
+          "chapterTitle": "Exceptional Control Flow",
+          "section": null,
+          "pdfPages": [
+            747,
+            825
+          ],
+          "printedPages": [
+            "0",
+            "9"
+          ]
+        },
+        {
+          "chapter": 14,
+          "chapterTitle": "Error Handling",
+          "section": null,
+          "pdfPages": [
+            1063,
+            1067
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f29",
+      "topic": "networking-tcp",
+      "competency": "TCP: conexão, confiabilidade e congestionamento",
+      "book": "computer-networking",
+      "priority": "essential",
+      "application": "Implementar um servidor HTTP mínimo sobre sockets TCP em C",
+      "level": "lv2",
+      "moduleTitle": "C avançado, redes e HTTP por TCP",
+      "pointers": [
+        {
+          "chapter": 3,
+          "chapterTitle": "Chapter 3 Transport Layer",
+          "section": "3.4 Principles of Reliable Data Transfer",
+          "page": 231
+        },
+        {
+          "chapter": 3,
+          "chapterTitle": "Chapter 3 Transport Layer",
+          "section": "3.5 Connection-Oriented Transport: TCP",
+          "page": 257
+        },
+        {
+          "chapter": 3,
+          "chapterTitle": "Chapter 3 Transport Layer",
+          "section": "3.7 TCP Congestion Control",
+          "page": 296
+        }
+      ]
+    },
+    {
+      "module": "f29",
+      "topic": "networking-http",
+      "competency": "HTTP: mensagens, métodos e cache",
+      "book": "computer-networking",
+      "priority": "essential",
+      "application": "Ler e escrever requisições HTTP na mão no servidor em C",
+      "level": "lv2",
+      "moduleTitle": "C avançado, redes e HTTP por TCP",
+      "pointers": [
+        {
+          "chapter": 2,
+          "chapterTitle": "Chapter 2 Application Layer",
+          "section": "2.2 The Web and HTTP",
+          "page": 125
+        },
+        {
+          "chapter": 2,
+          "chapterTitle": "Chapter 2 Application Layer",
+          "section": "2.2.3 HTTP Message Format",
+          "page": 130
+        },
+        {
+          "chapter": 2,
+          "chapterTitle": "Chapter 2 Application Layer",
+          "section": "2.2.5 Web Caching",
+          "page": 137
+        }
+      ]
+    },
+    {
+      "module": "f29",
+      "topic": "networking-dns-sockets",
+      "competency": "Sockets e DNS",
+      "book": "computer-networking",
+      "priority": "essential",
+      "application": "Programar cliente e servidor TCP com a API de sockets",
+      "level": "lv2",
+      "moduleTitle": "C avançado, redes e HTTP por TCP",
+      "pointers": [
+        {
+          "chapter": 2,
+          "chapterTitle": "Chapter 2 Application Layer",
+          "section": "2.5 DNS—The Internet’s Directory Service",
+          "page": 157
+        },
+        {
+          "chapter": 2,
+          "chapterTitle": "Chapter 2 Application Layer",
+          "section": "2.7 Socket Programming: Creating Network Applications",
+          "page": 183
+        },
+        {
+          "chapter": 2,
+          "chapterTitle": "Chapter 2 Application Layer",
+          "section": "2.7.1 Socket Programming with UDP",
+          "page": 184
+        },
+        {
+          "chapter": 2,
+          "chapterTitle": "Chapter 2 Application Layer",
+          "section": "2.7.2 Socket Programming with TCP",
+          "page": 190
+        },
+        {
+          "chapter": 2,
+          "chapterTitle": "Chapter 2 Application Layer",
+          "section": "Socket Programming Assignments",
+          "page": 206
+        }
+      ]
+    },
+    {
+      "module": "f29",
+      "topic": "networking-dns-sockets",
+      "competency": "Interface de sockets em C",
+      "book": "csapp",
+      "priority": "recommended",
+      "application": "Escrever o servidor TCP do bloco de redes em C",
+      "level": "lv2",
+      "moduleTitle": "C avançado, redes e HTTP por TCP",
+      "pointers": [
+        {
+          "chapter": 12,
+          "chapterTitle": "Network Programming",
+          "section": null,
+          "pdfPages": [
+            940,
+            992
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f00",
+      "topic": "networking-http",
+      "competency": "Caminho de uma requisição HTTP",
+      "book": "computer-networking",
+      "priority": "recommended",
+      "application": "Explicar o caminho cliente → DNS → TCP → HTTP no Order Workbench",
+      "level": "lv1",
+      "moduleTitle": "Ambiente profissional e fundamentos da Web",
+      "pointers": [
+        {
+          "chapter": 2,
+          "chapterTitle": "Chapter 2 Application Layer",
+          "section": "2.2.1 Overview of HTTP",
+          "page": 125
+        },
+        {
+          "chapter": 5,
+          "chapterTitle": "Chapter 5 The Link Layer: Links, Access Networks, and LANs",
+          "section": "5.7.4 Web Client-Server Interaction: TCP and HTTP",
+          "page": 526
+        }
+      ]
+    },
+    {
+      "module": "f19",
+      "topic": "network-security",
+      "competency": "TLS, criptografia e segurança de rede",
+      "book": "computer-networking",
+      "priority": "recommended",
+      "application": "Configurar HTTPS e revisar ameaças da API",
+      "level": "lv7",
+      "moduleTitle": "Security Engineering avançada & Supply Chain",
+      "pointers": [
+        {
+          "chapter": 8,
+          "chapterTitle": "Chapter 8 Security in Computer Networks",
+          "section": "8.1 What Is Network Security?",
+          "page": 699
+        },
+        {
+          "chapter": 8,
+          "chapterTitle": "Chapter 8 Security in Computer Networks",
+          "section": "8.3.1 Cryptographic Hash Functions",
+          "page": 716
+        },
+        {
+          "chapter": 8,
+          "chapterTitle": "Chapter 8 Security in Computer Networks",
+          "section": "8.6 Securing TCP Connections: SSL",
+          "page": 738
+        }
+      ]
+    },
+    {
+      "module": "f09",
+      "topic": "event-loop-async",
+      "competency": "Padrões assíncronos em Node",
+      "book": "nodejs-design-patterns",
+      "priority": "essential",
+      "application": "Estruturar fluxo assíncrono do servidor Express/NestJS do TicketAtlas",
+      "level": "lv3",
+      "moduleTitle": "Node.js e fundamentos HTTP",
+      "pointers": [
+        {
+          "chapter": 5,
+          "chapterTitle": "Chapter 3: Callbacks and Events",
+          "section": null,
+          "pdfPages": [
+            92,
+            117
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        },
+        {
+          "chapter": 6,
+          "chapterTitle": "Chapter 4: Asynchronous Control Flow Patterns with Callbacks",
+          "section": null,
+          "pdfPages": [
+            118,
+            151
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        },
+        {
+          "chapter": 7,
+          "chapterTitle": "Chapter 5: Asynchronous Control Flow Patterns with Promises and Async/Await",
+          "section": null,
+          "pdfPages": [
+            152,
+            187
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        },
+        {
+          "chapter": 8,
+          "chapterTitle": "Chapter 6: Coding with Streams",
+          "section": "Asynchronous control flow patterns with streams",
+          "page": 232
+        }
+      ]
+    },
+    {
+      "module": "f09",
+      "topic": "streams-io",
+      "competency": "Streams em Node",
+      "book": "nodejs-design-patterns",
+      "priority": "essential",
+      "application": "Processar exportações do TicketAtlas sem carregar tudo em memória",
+      "level": "lv3",
+      "moduleTitle": "Node.js e fundamentos HTTP",
+      "pointers": [
+        {
+          "chapter": 8,
+          "chapterTitle": "Chapter 6: Coding with Streams",
+          "section": null,
+          "pdfPages": [
+            188,
+            261
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f09",
+      "topic": "modules-packaging",
+      "competency": "Sistema de módulos de Node",
+      "book": "nodejs-design-patterns",
+      "priority": "essential",
+      "application": "Organizar módulos ESM/CommonJS do backend",
+      "level": "lv3",
+      "moduleTitle": "Node.js e fundamentos HTTP",
+      "pointers": [
+        {
+          "chapter": 3,
+          "chapterTitle": "Chapter 1: The Node.js Platform",
+          "section": "The module system",
+          "page": 43
+        },
+        {
+          "chapter": 4,
+          "chapterTitle": "Chapter 2: The Module System",
+          "section": null,
+          "pdfPages": [
+            46,
+            91
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f09",
+      "topic": "design-patterns",
+      "competency": "Padrões criacionais, estruturais e comportamentais em Node",
+      "book": "nodejs-design-patterns",
+      "priority": "recommended",
+      "application": "Aplicar Factory, Proxy e Observer no TicketAtlas",
+      "level": "lv3",
+      "moduleTitle": "Node.js e fundamentos HTTP",
+      "pointers": [
+        {
+          "chapter": 9,
+          "chapterTitle": "Chapter 7: Creational Design Patterns",
+          "section": null,
+          "pdfPages": [
+            262,
+            297
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        },
+        {
+          "chapter": 10,
+          "chapterTitle": "Chapter 8: Structural Design Patterns",
+          "section": null,
+          "pdfPages": [
+            298,
+            329
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        },
+        {
+          "chapter": 11,
+          "chapterTitle": "Chapter 9: Behavioral Design Patterns",
+          "section": null,
+          "pdfPages": [
+            330,
+            385
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f09",
+      "topic": "microservices-integration",
+      "competency": "Escalabilidade e mensageria em Node",
+      "book": "nodejs-design-patterns",
+      "priority": "recommended",
+      "application": "Desenhar a fila de notificações do TicketAtlas",
+      "level": "lv3",
+      "moduleTitle": "Node.js e fundamentos HTTP",
+      "pointers": [
+        {
+          "chapter": 14,
+          "chapterTitle": "Chapter 12: Scalability and Architectural Patterns",
+          "section": null,
+          "pdfPages": [
+            504,
+            569
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        },
+        {
+          "chapter": 15,
+          "chapterTitle": "Chapter 13: Messaging and Integration Patterns",
+          "section": null,
+          "pdfPages": [
+            570,
+            643
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f42",
+      "topic": "refactoring",
+      "competency": "Princípios e catálogo de refatoração",
+      "book": "refactoring",
+      "priority": "essential",
+      "application": "Refatorar o Order Workbench em passos pequenos com testes verdes",
+      "level": "lv3",
+      "moduleTitle": "Design de software, testes e arquitetura base",
+      "pointers": [
+        {
+          "chapter": 2,
+          "chapterTitle": "Chapter 2 Principles in Refactoring",
+          "section": null,
+          "pdfPages": [
+            56,
+            84
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        },
+        {
+          "chapter": 3,
+          "chapterTitle": "Chapter 3 Bad Smells in Code",
+          "section": null,
+          "pdfPages": [
+            85,
+            99
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        },
+        {
+          "chapter": 6,
+          "chapterTitle": "Chapter 6 A First Set of Refactorings",
+          "section": null,
+          "pdfPages": [
+            121,
+            182
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f42",
+      "topic": "testing",
+      "competency": "Testes que sustentam a refatoração",
+      "book": "refactoring",
+      "priority": "essential",
+      "application": "Escrever testes automáticos antes de mexer em código legado",
+      "level": "lv3",
+      "moduleTitle": "Design de software, testes e arquitetura base",
+      "pointers": [
+        {
+          "chapter": 4,
+          "chapterTitle": "Chapter 4 Building Tests",
+          "section": null,
+          "pdfPages": [
+            100,
+            117
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f42",
+      "topic": "design-patterns",
+      "competency": "Padrões com funções de primeira classe",
+      "book": "fluent-python",
+      "priority": "recommended",
+      "application": "Comparar Strategy em classes e em funções, em Python e TS",
+      "level": "lv3",
+      "moduleTitle": "Design de software, testes e arquitetura base",
+      "pointers": [
+        {
+          "chapter": 13,
+          "chapterTitle": "Chapter 10. Design Patterns with First-Class Functions",
+          "section": null,
+          "pdfPages": [
+            371,
+            390
+          ],
+          "printedPages": [
+            "341",
+            "360"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f11",
+      "topic": "software-architecture",
+      "competency": "Estilos arquiteturais e trade-offs",
+      "book": "fundamentals-of-software-architecture",
+      "priority": "essential",
+      "application": "Registrar ADRs justificando a arquitetura do TicketAtlas",
+      "level": "lv7",
+      "moduleTitle": "Arquitetura, portfólio e entrevistas",
+      "pointers": [
+        {
+          "chapter": 6,
+          "chapterTitle": "Chapter 4. Architecture Characteristics Defined",
+          "section": null,
+          "pdfPages": [
+            75,
+            84
+          ],
+          "printedPages": [
+            "55",
+            "64"
+          ]
+        },
+        {
+          "chapter": 13,
+          "chapterTitle": "Chapter 10. Layered Architecture Style",
+          "section": null,
+          "pdfPages": [
+            153,
+            162
+          ],
+          "printedPages": [
+            "133",
+            "141"
+          ]
+        },
+        {
+          "chapter": 20,
+          "chapterTitle": "Chapter 17. Microservices Architecture",
+          "section": null,
+          "pdfPages": [
+            265,
+            286
+          ],
+          "printedPages": [
+            "245",
+            "265"
+          ]
+        },
+        {
+          "chapter": 21,
+          "chapterTitle": "Chapter 18. Choosing the Appropriate Architecture Style",
+          "section": null,
+          "pdfPages": [
+            287,
+            298
+          ],
+          "printedPages": [
+            "267",
+            "277"
+          ]
+        },
+        {
+          "chapter": 29,
+          "chapterTitle": "Self-Assessment Questions",
+          "section": "Chapter 4: Architecture Characteristics Defined",
+          "page": 394
+        },
+        {
+          "chapter": 29,
+          "chapterTitle": "Self-Assessment Questions",
+          "section": "Chapter 10: Layered Architecture Style",
+          "page": 396
+        }
+      ]
+    },
+    {
+      "module": "f22",
+      "topic": "software-architecture",
+      "competency": "Decisões e risco arquitetural",
+      "book": "fundamentals-of-software-architecture",
+      "priority": "recommended",
+      "application": "Conduzir uma revisão de arquitetura com ADRs",
+      "level": "lv7",
+      "moduleTitle": "System Design avançado, RFCs & Code Review sênior",
+      "pointers": [
+        {
+          "chapter": 2,
+          "chapterTitle": "Chapter 1. Introduction",
+          "section": "Make Architecture Decisions",
+          "page": 29
+        },
+        {
+          "chapter": 23,
+          "chapterTitle": "Chapter 19. Architecture Decisions",
+          "section": null,
+          "pdfPages": [
+            301,
+            316
+          ],
+          "printedPages": [
+            "281",
+            "295"
+          ]
+        },
+        {
+          "chapter": 24,
+          "chapterTitle": "Chapter 20. Analyzing Architecture Risk",
+          "section": null,
+          "pdfPages": [
+            317,
+            334
+          ],
+          "printedPages": [
+            "297",
+            "314"
+          ]
+        },
+        {
+          "chapter": 29,
+          "chapterTitle": "Self-Assessment Questions",
+          "section": "Chapter 19: Architecture Decisions",
+          "page": 400
+        },
+        {
+          "chapter": 29,
+          "chapterTitle": "Self-Assessment Questions",
+          "section": "Chapter 20: Analyzing Architecture Risk",
+          "page": 400
+        }
+      ]
+    },
+    {
+      "module": "f17",
+      "topic": "storage-indexes",
+      "competency": "Armazenamento e índices de bancos",
+      "book": "ddia",
+      "priority": "essential",
+      "application": "Explicar por que um índice acelera a consulta do TicketAtlas",
+      "level": "lv7",
+      "moduleTitle": "PostgreSQL avançado, Concorrência & Sistemas Distribuídos",
+      "pointers": [
+        {
+          "chapter": 4,
+          "chapterTitle": "Chapter 2. Data Models and Query Languages",
+          "section": null,
+          "pdfPages": [
+            47,
+            88
+          ],
+          "printedPages": [
+            "25",
+            "66"
+          ]
+        },
+        {
+          "chapter": 5,
+          "chapterTitle": "Chapter 3. Storage and Retrieval",
+          "section": null,
+          "pdfPages": [
+            89,
+            128
+          ],
+          "printedPages": [
+            "67",
+            "105"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f17",
+      "topic": "transactions",
+      "competency": "Transações e isolamento",
+      "book": "ddia",
+      "priority": "essential",
+      "application": "Evitar overselling de ingressos com isolamento adequado",
+      "level": "lv7",
+      "moduleTitle": "PostgreSQL avançado, Concorrência & Sistemas Distribuídos",
+      "pointers": [
+        {
+          "chapter": 10,
+          "chapterTitle": "Chapter 7. Transactions",
+          "section": null,
+          "pdfPages": [
+            235,
+            286
+          ],
+          "printedPages": [
+            "213",
+            "263"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f17",
+      "topic": "distributed-consistency",
+      "competency": "Consistência e consenso distribuídos",
+      "book": "ddia",
+      "priority": "essential",
+      "application": "Raciocinar sobre falhas parciais em sistemas distribuídos",
+      "level": "lv7",
+      "moduleTitle": "PostgreSQL avançado, Concorrência & Sistemas Distribuídos",
+      "pointers": [
+        {
+          "chapter": 11,
+          "chapterTitle": "Chapter 8. The Trouble with Distributed Systems",
+          "section": null,
+          "pdfPages": [
+            287,
+            332
+          ],
+          "printedPages": [
+            "265",
+            "309"
+          ]
+        },
+        {
+          "chapter": 12,
+          "chapterTitle": "Chapter 9. Consistency and Consensus",
+          "section": null,
+          "pdfPages": [
+            333,
+            396
+          ],
+          "printedPages": [
+            "311",
+            "374"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f17",
+      "topic": "replication-partitioning",
+      "competency": "Replicação e particionamento",
+      "book": "ddia",
+      "priority": "essential",
+      "application": "Escolher estratégia de réplicas de leitura",
+      "level": "lv7",
+      "moduleTitle": "PostgreSQL avançado, Concorrência & Sistemas Distribuídos",
+      "pointers": [
+        {
+          "chapter": 8,
+          "chapterTitle": "Chapter 5. Replication",
+          "section": null,
+          "pdfPages": [
+            167,
+            212
+          ],
+          "printedPages": [
+            "145",
+            "190"
+          ]
+        },
+        {
+          "chapter": 9,
+          "chapterTitle": "Chapter 6. Partitioning",
+          "section": null,
+          "pdfPages": [
+            213,
+            234
+          ],
+          "printedPages": [
+            "191",
+            "211"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f18",
+      "topic": "batch-stream-processing",
+      "competency": "Mensageria e processamento em fluxo",
+      "book": "ddia",
+      "priority": "essential",
+      "application": "Modelar eventos do TicketAtlas como log",
+      "level": "lv7",
+      "moduleTitle": "Mensageria avançada & Cache avançado",
+      "pointers": [
+        {
+          "chapter": 14,
+          "chapterTitle": "Chapter 10. Batch Processing",
+          "section": null,
+          "pdfPages": [
+            399,
+            446
+          ],
+          "printedPages": [
+            "377",
+            "424"
+          ]
+        },
+        {
+          "chapter": 15,
+          "chapterTitle": "Chapter 11. Stream Processing",
+          "section": null,
+          "pdfPages": [
+            447,
+            491
+          ],
+          "printedPages": [
+            "425",
+            "469"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f34",
+      "topic": "python-data-model",
+      "competency": "Modelo de dados e estruturas do Python",
+      "book": "fluent-python",
+      "priority": "essential",
+      "application": "Implementar coleções e classes de dados idiomáticas para o cérebro de IA",
+      "level": "lv4",
+      "moduleTitle": "Python para IA",
+      "pointers": [
+        {
+          "chapter": 3,
+          "chapterTitle": "Chapter 1. The Python Data Model",
+          "section": null,
+          "pdfPages": [
+            33,
+            50
+          ],
+          "printedPages": [
+            "3",
+            "20"
+          ]
+        },
+        {
+          "chapter": 4,
+          "chapterTitle": "Chapter 2. An Array of Sequences",
+          "section": null,
+          "pdfPages": [
+            51,
+            106
+          ],
+          "printedPages": [
+            "21",
+            "75"
+          ]
+        },
+        {
+          "chapter": 5,
+          "chapterTitle": "Chapter 3. Dictionaries and Sets",
+          "section": null,
+          "pdfPages": [
+            107,
+            146
+          ],
+          "printedPages": [
+            "77",
+            "115"
+          ]
+        },
+        {
+          "chapter": 7,
+          "chapterTitle": "Chapter 5. Data Class Builders",
+          "section": null,
+          "pdfPages": [
+            193,
+            230
+          ],
+          "printedPages": [
+            "163",
+            "199"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f34",
+      "topic": "python-functions-decorators",
+      "competency": "Funções, closures e decoradores",
+      "book": "fluent-python",
+      "priority": "essential",
+      "application": "Criar decoradores de log e retry para chamadas de LLM",
+      "level": "lv4",
+      "moduleTitle": "Python para IA",
+      "pointers": [
+        {
+          "chapter": 10,
+          "chapterTitle": "Chapter 7. Functions as First-Class Objects",
+          "section": null,
+          "pdfPages": [
+            261,
+            282
+          ],
+          "printedPages": [
+            "231",
+            "252"
+          ]
+        },
+        {
+          "chapter": 12,
+          "chapterTitle": "Chapter 9. Decorators and Closures",
+          "section": null,
+          "pdfPages": [
+            333,
+            370
+          ],
+          "printedPages": [
+            "303",
+            "340"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f34",
+      "topic": "generics-types",
+      "competency": "Type hints em Python",
+      "book": "fluent-python",
+      "priority": "recommended",
+      "application": "Tipar o código do agente e validar com mypy",
+      "level": "lv4",
+      "moduleTitle": "Python para IA",
+      "pointers": [
+        {
+          "chapter": 11,
+          "chapterTitle": "Chapter 8. Type Hints in Functions",
+          "section": null,
+          "pdfPages": [
+            283,
+            332
+          ],
+          "printedPages": [
+            "253",
+            "302"
+          ]
+        },
+        {
+          "chapter": 19,
+          "chapterTitle": "Chapter 15. More About Type Hints",
+          "section": null,
+          "pdfPages": [
+            549,
+            590
+          ],
+          "printedPages": [
+            "519",
+            "559"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f34",
+      "topic": "python-concurrency",
+      "competency": "asyncio e concorrência em Python",
+      "book": "fluent-python",
+      "priority": "recommended",
+      "application": "Chamar LLMs em paralelo com asyncio",
+      "level": "lv4",
+      "moduleTitle": "Python para IA",
+      "pointers": [
+        {
+          "chapter": 24,
+          "chapterTitle": "Chapter 19. Concurrency Models in Python",
+          "section": null,
+          "pdfPages": [
+            725,
+            772
+          ],
+          "printedPages": [
+            "695",
+            "741"
+          ]
+        },
+        {
+          "chapter": 26,
+          "chapterTitle": "Chapter 21. Asynchronous Programming",
+          "section": null,
+          "pdfPages": [
+            805,
+            862
+          ],
+          "printedPages": [
+            "775",
+            "831"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f40",
+      "topic": "embeddings",
+      "competency": "Tokens e embeddings",
+      "book": "hands-on-llms",
+      "priority": "essential",
+      "application": "Gerar embeddings para o RAG do TicketAtlas",
+      "level": "lv4",
+      "moduleTitle": "Matemática e fundamentos de Machine Learning para IA",
+      "pointers": [
+        {
+          "chapter": 4,
+          "chapterTitle": "Chapter 2. Tokens and Embeddings",
+          "section": null,
+          "pdfPages": [
+            59,
+            94
+          ],
+          "printedPages": [
+            "37",
+            "71"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f40",
+      "topic": "transformers-llm-internals",
+      "competency": "Como funcionam os LLMs por dentro",
+      "book": "hands-on-llms",
+      "priority": "essential",
+      "application": "Explicar atenção e janela de contexto ao decidir chunking",
+      "level": "lv4",
+      "moduleTitle": "Matemática e fundamentos de Machine Learning para IA",
+      "pointers": [
+        {
+          "chapter": 3,
+          "chapterTitle": "Chapter 1. An Introduction to Large Language Models",
+          "section": null,
+          "pdfPages": [
+            25,
+            58
+          ],
+          "printedPages": [
+            "3",
+            "35"
+          ]
+        },
+        {
+          "chapter": 5,
+          "chapterTitle": "Chapter 3. Looking Inside Large Language Models",
+          "section": null,
+          "pdfPages": [
+            95,
+            130
+          ],
+          "printedPages": [
+            "73",
+            "107"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f35",
+      "topic": "rag",
+      "competency": "Busca semântica e RAG",
+      "book": "hands-on-llms",
+      "priority": "recommended",
+      "application": "Construir o RAG do cérebro de IA do TicketAtlas",
+      "level": "lv5",
+      "moduleTitle": "Estação 2 · Cérebro de IA do TicketAtlas",
+      "pointers": [
+        {
+          "chapter": 11,
+          "chapterTitle": "Chapter 8. Semantic Search and Retrieval-Augmented Generation",
+          "section": null,
+          "pdfPages": [
+            247,
+            280
+          ],
+          "printedPages": [
+            "225",
+            "258"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f35",
+      "topic": "rag",
+      "competency": "RAG e agentes em produção",
+      "book": "ai-engineering",
+      "priority": "essential",
+      "application": "Escolher chunking e re-ranking para o RAG",
+      "level": "lv5",
+      "moduleTitle": "Estação 2 · Cérebro de IA do TicketAtlas",
+      "pointers": [
+        {
+          "chapter": 7,
+          "chapterTitle": "6. RAG and Agents",
+          "section": null,
+          "pdfPages": [
+            494,
+            593
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f35",
+      "topic": "prompt-engineering",
+      "competency": "Prompts e defesas",
+      "book": "ai-engineering",
+      "priority": "essential",
+      "application": "Versionar prompts e defender contra injeção",
+      "level": "lv5",
+      "moduleTitle": "Estação 2 · Cérebro de IA do TicketAtlas",
+      "pointers": [
+        {
+          "chapter": 6,
+          "chapterTitle": "5. Prompt Engineering",
+          "section": null,
+          "pdfPages": [
+            416,
+            493
+          ],
+          "printedPages": [
+            "7",
+            "18"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f41",
+      "topic": "agents-tools",
+      "competency": "Agentes e uso de ferramentas",
+      "book": "ai-engineering",
+      "priority": "essential",
+      "application": "Projetar o agente do TicketAtlas com ferramentas e limites",
+      "level": "lv5",
+      "moduleTitle": "Agentes, MCP, evals e segurança de IA",
+      "pointers": [
+        {
+          "chapter": 7,
+          "chapterTitle": "6. RAG and Agents",
+          "section": "Agents",
+          "page": 535
+        },
+        {
+          "chapter": 7,
+          "chapterTitle": "6. RAG and Agents",
+          "section": "Agent Overview",
+          "page": 536
+        },
+        {
+          "chapter": 7,
+          "chapterTitle": "6. RAG and Agents",
+          "section": "Agent Failure Modes and Evaluation",
+          "page": 576
+        }
+      ]
+    },
+    {
+      "module": "f41",
+      "topic": "ai-evals",
+      "competency": "Avaliação de sistemas de IA",
+      "book": "ai-engineering",
+      "priority": "essential",
+      "application": "Criar o conjunto de evals e o juiz de IA do agente",
+      "level": "lv5",
+      "moduleTitle": "Agentes, MCP, evals e segurança de IA",
+      "pointers": [
+        {
+          "chapter": 4,
+          "chapterTitle": "3. Evaluation Methodology",
+          "section": null,
+          "pdfPages": [
+            232,
+            314
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        },
+        {
+          "chapter": 5,
+          "chapterTitle": "4. Evaluate AI Systems",
+          "section": null,
+          "pdfPages": [
+            315,
+            415
+          ],
+          "printedPages": [
+            "15",
+            "15"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f41",
+      "topic": "ai-application-architecture",
+      "competency": "Arquitetura de aplicações de IA e guardrails",
+      "book": "ai-engineering",
+      "priority": "essential",
+      "application": "Adicionar guardrails e feedback de usuário ao app de treino",
+      "level": "lv5",
+      "moduleTitle": "Agentes, MCP, evals e segurança de IA",
+      "pointers": [
+        {
+          "chapter": 11,
+          "chapterTitle": "10. AI Engineering Architecture and User Feedback",
+          "section": null,
+          "pdfPages": [
+            852,
+            929
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f36",
+      "topic": "fine-tuning-training",
+      "competency": "Fine-tuning e engenharia de dados",
+      "book": "ai-engineering",
+      "priority": "recommended",
+      "application": "Decidir entre prompt, RAG e fine-tuning no app de treino",
+      "level": "lv6",
+      "moduleTitle": "Estação 3 · App de treino (TS + Python)",
+      "pointers": [
+        {
+          "chapter": 3,
+          "chapterTitle": "2. Understanding Foundation Models",
+          "section": "Supervised Finetuning",
+          "page": 173
+        },
+        {
+          "chapter": 3,
+          "chapterTitle": "2. Understanding Foundation Models",
+          "section": "Preference Finetuning",
+          "page": 179
+        },
+        {
+          "chapter": 8,
+          "chapterTitle": "7. Finetuning",
+          "section": null,
+          "pdfPages": [
+            594,
+            693
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        },
+        {
+          "chapter": 9,
+          "chapterTitle": "8. Dataset Engineering",
+          "section": null,
+          "pdfPages": [
+            694,
+            772
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        },
+        {
+          "chapter": 10,
+          "chapterTitle": "9. Inference Optimization",
+          "section": null,
+          "pdfPages": [
+            773,
+            851
+          ],
+          "printedPages": [
+            null,
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "module": "f39",
+      "topic": "complexity-analysis",
+      "competency": "Complexidade e ordens de crescimento",
+      "book": "sicp-javascript",
+      "priority": "complementary",
+      "application": "Analisar custo de algoritmos dos exercícios de DSA (base principal: Grokking, ausente do lote)",
+      "level": "lv2",
+      "moduleTitle": "Algoritmos, estruturas de dados e matemática discreta",
+      "pointers": [
+        {
+          "chapter": 6,
+          "chapterTitle": "1 Building Abstractions with Functions",
+          "section": "1.2.3 Orders of Growth",
+          "page": 68
+        }
+      ]
+    },
+    {
+      "module": "f39",
+      "topic": "recursion",
+      "competency": "Recursão e iteração",
+      "book": "sicp-javascript",
+      "priority": "complementary",
+      "application": "Praticar recursão linear e em árvore nos exercícios de algoritmos em Python",
+      "level": "lv2",
+      "moduleTitle": "Algoritmos, estruturas de dados e matemática discreta",
+      "pointers": [
+        {
+          "chapter": 6,
+          "chapterTitle": "1 Building Abstractions with Functions",
+          "section": "1.2.1 Linear Recursion and Iteration",
+          "page": 59
+        },
+        {
+          "chapter": 6,
+          "chapterTitle": "1 Building Abstractions with Functions",
+          "section": "1.2.2 Tree Recursion",
+          "page": 64
+        }
+      ]
+    },
+    {
+      "module": "f38",
+      "topic": "recursion",
+      "competency": "Pilha para recursão em máquinas de registradores",
+      "book": "sicp-javascript",
+      "priority": "complementary",
+      "application": "Conectar a pilha de chamadas ao modelo de máquina",
+      "level": "lv2",
+      "moduleTitle": "Computadores e sistemas operacionais",
+      "pointers": [
+        {
+          "chapter": 10,
+          "chapterTitle": "5 Computing with Register Machines",
+          "section": "5.1.4 Using a Stack to Implement Recursion",
+          "page": 494
+        }
+      ]
+    }
+  ],
+  "unresolved": []
+}

@@ -25,6 +25,7 @@
     "sql:down": "node tools/forge-sql/compose.js down -v",
     "sql:test": "node tools/forge-sql/run-unit.js",
     "build:web": "vite build --config tools/forge-web/vite.config.js",
+    "kb": "python .claude/skills/forge-knowledge/scripts/kb.py",
     "forge:desktop": "tauri dev",
     "build:desktop": "tauri build",
     "dev:desktop:web": "node tools/forge-web/prepare-desktop.js && vite --config tools/forge-web/vite.config.js --host 127.0.0.1 --port 1420 --strictPort",

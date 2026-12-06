@@ -46,6 +46,7 @@ Antes de qualquer alteração:
 | Projeto ativo | `projects/<projeto>/README.md` |
 | Painel local | `docs/architecture/forge-web-local.md` |
 | Decisões | `docs/adr/` |
+| Biblioteca técnica (livros) | skill `forge-knowledge`; `knowledge/INDEX.md`; `docs/knowledge-library.md` |
 
 Não leia toda a documentação por padrão. `BACKEND_ENGINEERING_FORGE.md` é um
 índice; siga apenas os links necessários.

@@ -8,8 +8,15 @@ tools/forge-web/dist/
 !.env.example
 *.log
 .DS_Store
-.claude/
+.claude/*
+!.claude/skills/
 .obsidian/
 .superpowers/
 *.stackdump
 target/
+
+# Biblioteca de conhecimento: PDFs e conversões integrais de livros protegidos ficam privados
+books/
+knowledge/private/
+__pycache__/
+*.pyc

@@ -1,0 +1,289 @@
+{
+  "generatedBy": "kb.py index",
+  "books": [
+    {
+      "slug": "c-programming-modern-approach",
+      "title": "C Programming: A Modern Approach",
+      "authors": [
+        "K. N. King"
+      ],
+      "language": "en",
+      "area": "cs",
+      "edition": null,
+      "license": null,
+      "status": "missing",
+      "path": "knowledge/private/books/c-programming-modern-approach",
+      "converted": false
+    },
+    {
+      "slug": "grokking-algorithms",
+      "title": "Grokking Algorithms",
+      "authors": [
+        "Aditya Bhargava"
+      ],
+      "language": "en",
+      "area": "cs",
+      "edition": null,
+      "license": null,
+      "status": "missing",
+      "path": "knowledge/private/books/grokking-algorithms",
+      "converted": false
+    },
+    {
+      "slug": "sicp-javascript",
+      "title": "Structure and Interpretation of Computer Programs: JavaScript Edition",
+      "authors": [
+        "Harold Abelson",
+        "Gerald Jay Sussman",
+        "Martin Henz",
+        "Tobias Wrigstad"
+      ],
+      "language": "en",
+      "area": "cs",
+      "edition": "JavaScript Edition",
+      "license": "Creative Commons (conforme o livro)",
+      "status": null,
+      "path": "knowledge/private/books/sicp-javascript",
+      "converted": true,
+      "pages": 640,
+      "chapters": 12,
+      "sourceFile": "sicpjs.pdf",
+      "sourceSha256": "7b3995bf22b1118138a663b88bc93389fe3bac93c1156d5d6b7d98acee24bda8",
+      "converterVersion": "1.2.0"
+    },
+    {
+      "slug": "csapp",
+      "title": "Computer Systems: A Programmer's Perspective",
+      "authors": [
+        "Randal E. Bryant",
+        "David R. O'Hallaron"
+      ],
+      "language": "en",
+      "area": "cs",
+      "edition": "3rd (Global Edition)",
+      "license": null,
+      "status": null,
+      "path": "knowledge/private/books/csapp",
+      "converted": true,
+      "pages": 1105,
+      "chapters": 15,
+      "sourceFile": "CSAPP_2016.pdf",
+      "sourceSha256": "a1f35ba73d658d57b2a46145b8610b070041947dd2e42f626b48c3abbdd7cbab",
+      "converterVersion": "1.2.0"
+    },
+    {
+      "slug": "ostep",
+      "title": "Operating Systems: Three Easy Pieces",
+      "authors": [
+        "Remzi H. Arpaci-Dusseau",
+        "Andrea C. Arpaci-Dusseau"
+      ],
+      "language": "en",
+      "area": "cs",
+      "edition": null,
+      "license": "Disponível gratuitamente pelos autores",
+      "status": null,
+      "path": "knowledge/private/books/ostep",
+      "converted": true,
+      "pages": 675,
+      "chapters": 59,
+      "sourceFile": "Operating Systems - Three Easy Pieces.pdf",
+      "sourceSha256": "8f3fc8a97699d0417ea764a6508c7c5c7dbbd5dbbb046652ba6f05da3dea659b",
+      "converterVersion": "1.2.0"
+    },
+    {
+      "slug": "computer-networking",
+      "title": "Computer Networking: A Top-Down Approach",
+      "authors": [
+        "James F. Kurose",
+        "Keith W. Ross"
+      ],
+      "language": "en",
+      "area": "cs",
+      "edition": "6th",
+      "license": null,
+      "status": null,
+      "path": "knowledge/private/books/computer-networking",
+      "converted": true,
+      "pages": 889,
+      "chapters": 10,
+      "sourceFile": "ComputerNetworking.pdf",
+      "sourceSha256": "087e97425a3f91fdcdcf36f6c867bc7787e7e5b6e4e7fa04518f0c5c32028978",
+      "converterVersion": "1.2.0"
+    },
+    {
+      "slug": "eloquent-javascript",
+      "title": "Eloquent JavaScript",
+      "authors": [
+        "Marijn Haverbeke"
+      ],
+      "language": "en",
+      "area": "programming",
+      "edition": "4th",
+      "license": "Creative Commons BY-NC (conforme o livro)",
+      "status": null,
+      "path": "knowledge/private/books/eloquent-javascript",
+      "converted": true,
+      "pages": 676,
+      "chapters": 23,
+      "sourceFile": "Eloquent_JavaScript_small.pdf",
+      "sourceSha256": "fce7c1131cc69f9aa4d392d4021d8702451315bf393b11afa4015aeff1bf2fba",
+      "converterVersion": "1.2.0"
+    },
+    {
+      "slug": "effective-typescript",
+      "title": "Effective TypeScript",
+      "authors": [
+        "Dan Vanderkam"
+      ],
+      "language": "en",
+      "area": "programming",
+      "edition": "2nd",
+      "license": null,
+      "status": null,
+      "path": "knowledge/private/books/effective-typescript",
+      "converted": true,
+      "pages": 403,
+      "chapters": 13,
+      "sourceFile": "Effective Typescript.pdf",
+      "sourceSha256": "3a262a82f68afb8627560a3c3e1b5812e408bed366e269b91ccc804b5dd451e3",
+      "converterVersion": "1.2.0"
+    },
+    {
+      "slug": "nodejs-design-patterns",
+      "title": "Node.js Design Patterns",
+      "authors": [
+        "Mario Casciaro",
+        "Luciano Mammino"
+      ],
+      "language": "en",
+      "area": "software",
+      "edition": "3rd",
+      "license": null,
+      "status": null,
+      "path": "knowledge/private/books/nodejs-design-patterns",
+      "converted": true,
+      "pages": 661,
+      "chapters": 16,
+      "sourceFile": "Mario Casciaro & Luciano Mammino - Node.js Design Patterns_ Design and implement production-grade Node.js applications using proven patterns and techniques - Packt Publishing (2020).pdf",
+      "sourceSha256": "0886eb18e9f70a6226929b8bdd46e508b4fd03b96a6c8973e637e81c43a022fb",
+      "converterVersion": "1.2.0"
+    },
+    {
+      "slug": "fluent-python",
+      "title": "Fluent Python",
+      "authors": [
+        "Luciano Ramalho"
+      ],
+      "language": "en",
+      "area": "python-ai",
+      "edition": "2nd",
+      "license": null,
+      "status": null,
+      "path": "knowledge/private/books/fluent-python",
+      "converted": true,
+      "pages": 1011,
+      "chapters": 31,
+      "sourceFile": "luciano-ramalho-fluent-python_-clear-concise-and-effective-programming-oreilly-media-2022.pdf",
+      "sourceSha256": "db97c77518c68ce3db19da8f65e9f8dd8f9494fcbba59dddb0ed1796973f7e35",
+      "converterVersion": "1.2.0"
+    },
+    {
+      "slug": "refactoring",
+      "title": "Refactoring: Improving the Design of Existing Code",
+      "authors": [
+        "Martin Fowler"
+      ],
+      "language": "en",
+      "area": "software",
+      "edition": "2nd",
+      "license": null,
+      "status": null,
+      "path": "knowledge/private/books/refactoring",
+      "converted": true,
+      "pages": 455,
+      "chapters": 12,
+      "sourceFile": "Refactoring.Improving.the.Design.of.Existing.Code.2nd.edition.www.EBooksWorld.ir.pdf",
+      "sourceSha256": "f7f166fd4c7799d0982467e94204cdbf0fa966be462d98634674f1f38b8523a8",
+      "converterVersion": "1.2.0"
+    },
+    {
+      "slug": "fundamentals-of-software-architecture",
+      "title": "Fundamentals of Software Architecture",
+      "authors": [
+        "Mark Richards",
+        "Neal Ford"
+      ],
+      "language": "en",
+      "area": "production",
+      "edition": "1st",
+      "license": null,
+      "status": null,
+      "path": "knowledge/private/books/fundamentals-of-software-architecture",
+      "converted": true,
+      "pages": 422,
+      "chapters": 29,
+      "sourceFile": "80c38480f758c21a27951ab1b210ad47.pdf",
+      "sourceSha256": "5008352574b214d08e4e831288a4e628355557fb73a927f91eda411c2ba1a546",
+      "converterVersion": "1.2.0"
+    },
+    {
+      "slug": "ddia",
+      "title": "Designing Data-Intensive Applications",
+      "authors": [
+        "Martin Kleppmann"
+      ],
+      "language": "en",
+      "area": "production",
+      "edition": "Early release (2016/2017)",
+      "license": null,
+      "status": null,
+      "path": "knowledge/private/books/ddia",
+      "converted": true,
+      "pages": 491,
+      "chapters": 15,
+      "sourceFile": "Martin-Kleppmann---Designing-Data-Intensive-Applications_-O’Reilly-Media-(2017).pdf",
+      "sourceSha256": "905e1348c2b7955a3e799998ce9b45993b5c8cfa9ef6b93931af7a780b71ac02",
+      "converterVersion": "1.2.0"
+    },
+    {
+      "slug": "ai-engineering",
+      "title": "AI Engineering",
+      "authors": [
+        "Chip Huyen"
+      ],
+      "language": "en",
+      "area": "python-ai",
+      "edition": "1st",
+      "license": null,
+      "status": null,
+      "path": "knowledge/private/books/ai-engineering",
+      "converted": true,
+      "pages": 991,
+      "chapters": 12,
+      "sourceFile": "AI Engineering by Chip Huyen.pdf",
+      "sourceSha256": "fb0915c2768d16bf146b730475e1fb3f4c0d942968705916fd614fee72c6ce03",
+      "converterVersion": "1.2.0"
+    },
+    {
+      "slug": "hands-on-llms",
+      "title": "Hands-On Large Language Models",
+      "authors": [
+        "Jay Alammar",
+        "Maarten Grootendorst"
+      ],
+      "language": "en",
+      "area": "python-ai",
+      "edition": "1st",
+      "license": null,
+      "status": null,
+      "path": "knowledge/private/books/hands-on-llms",
+      "converted": true,
+      "pages": 428,
+      "chapters": 17,
+      "sourceFile": "HandsOn Large Language Models LanguageAlammar.pdf",
+      "sourceSha256": "f016e5e7213dc430f6988d83c4baab015b26b66a04aba11ce5b705d34fb5c9ce",
+      "converterVersion": "1.2.0"
+    }
+  ]
+}

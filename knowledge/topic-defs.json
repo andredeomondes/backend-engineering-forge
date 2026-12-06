@@ -1,0 +1,369 @@
+{
+  "note": "Definições dos tópicos globais. 'match' é uma expressão regular aplicada aos TÍTULOS de capítulos e seções (sumário); o índice guarda só ponteiros, nunca trechos do texto.",
+  "topics": [
+    {
+      "id": "memory-allocation-c",
+      "label": "Alocação dinâmica (malloc/free, heap)",
+      "description": "malloc, free, heap, erros comuns de memória",
+      "match": "malloc|dynamic memory allocation|memory api|common errors|\\bheap\\b|allocator"
+    },
+    {
+      "id": "pointers-c",
+      "label": "Ponteiros e endereços",
+      "description": "ponteiros, aritmética de ponteiros, endereços",
+      "match": "pointer|pointers|address-of",
+      "maxPerBook": 6,
+      "fts": "pointer pointers",
+      "ftsBooks": [
+        "csapp",
+        "ostep"
+      ]
+    },
+    {
+      "id": "stack-and-call-frames",
+      "label": "Pilha e chamadas de função",
+      "description": "call stack, frames, procedimentos em nível de máquina",
+      "match": "call stack|\\bthe stack\\b|using a stack|procedures|stack frame",
+      "maxPerBook": 8
+    },
+    {
+      "id": "virtual-memory",
+      "label": "Memória virtual",
+      "description": "espaços de endereço, paginação, TLB, segmentação",
+      "match": "virtual memory|address space|paging|page table|translation lookaside|\\btlb\\b|segmentation|swapping|beyond physical memory",
+      "maxPerBook": 14
+    },
+    {
+      "id": "memory-hierarchy-cache",
+      "label": "Hierarquia de memória e caches",
+      "description": "localidade, caches, desempenho de memória",
+      "match": "memory hierarchy|cache memories|cache-friendly|locality|caches matter",
+      "maxPerBook": 8
+    },
+    {
+      "id": "data-representation",
+      "label": "Representação de dados e inteiros",
+      "description": "bits, inteiros, ponto flutuante",
+      "match": "information storage|integer representations|integer arithmetic|floating point|representing and manipulating",
+      "maxPerBook": 8
+    },
+    {
+      "id": "complexity-analysis",
+      "label": "Complexidade e análise de algoritmos",
+      "description": "ordens de crescimento, custo de algoritmos",
+      "match": "orders of growth|asymptotic|time complexity|algorithm analysis|big.?o"
+    },
+    {
+      "id": "recursion",
+      "label": "Recursão",
+      "description": "recursão linear, em árvore, e pilha de recursão",
+      "match": "recursion|recursive",
+      "maxPerBook": 8
+    },
+    {
+      "id": "closures-and-scope",
+      "label": "Closures e escopo",
+      "description": "closures, escopo, funções de primeira classe",
+      "match": "closure|higher-order|first-class|scope|bindings and scope|environment model",
+      "maxPerBook": 10
+    },
+    {
+      "id": "event-loop-async",
+      "label": "Event loop e programação assíncrona",
+      "description": "event loop, callbacks, promises, async/await",
+      "match": "event loop|asynchron|async functions|callbacks|event-based concurrency|promise",
+      "maxPerBook": 12
+    },
+    {
+      "id": "generics-types",
+      "label": "Generics e sistema de tipos",
+      "description": "generics, inferência, tipos estruturais, type hints",
+      "match": "generic|type system|structural typ|type inference|type hints|typevar|conditional types|mapped types|protocol",
+      "maxPerBook": 14
+    },
+    {
+      "id": "streams-io",
+      "label": "Streams e I/O",
+      "description": "streams em Node, I/O assíncrono, arquivos",
+      "match": "\\bstreams?\\b|asynchronous i/o|files and directories",
+      "maxPerBook": 10
+    },
+    {
+      "id": "modules-packaging",
+      "label": "Módulos e pacotes",
+      "description": "ES modules, CommonJS, sistema de módulos",
+      "match": "\\bmodules?\\b|commonjs|es modules|module system",
+      "maxPerBook": 8
+    },
+    {
+      "id": "error-handling",
+      "label": "Erros e depuração",
+      "description": "tratamento de erros, bugs, exceções",
+      "match": "error handling|bugs and errors|error propagation|exceptions|exceptional control flow",
+      "maxPerBook": 8
+    },
+    {
+      "id": "processes-os",
+      "label": "Processos e sistema operacional",
+      "description": "processo, fork/exec, controle excepcional, API de processos",
+      "match": "process api|abstraction - the process|fork|system call|exceptional control flow|limited direct execution",
+      "maxPerBook": 10
+    },
+    {
+      "id": "scheduling",
+      "label": "Escalonamento de CPU",
+      "description": "políticas de escalonamento",
+      "match": "scheduling",
+      "maxPerBook": 8
+    },
+    {
+      "id": "concurrency-threads-locks",
+      "label": "Concorrência: threads, locks, semáforos",
+      "description": "threads, sincronização, deadlock",
+      "match": "thread|\\blocks?\\b|semaphore|condition variable|deadlock|concurren",
+      "maxPerBook": 14
+    },
+    {
+      "id": "file-systems",
+      "label": "Sistemas de arquivos e persistência",
+      "description": "discos, arquivos, journaling, integridade",
+      "match": "file system|crash consistency|hard disk|journaling|raid",
+      "maxPerBook": 10
+    },
+    {
+      "id": "networking-tcp",
+      "label": "TCP e camada de transporte",
+      "description": "TCP, UDP, controle de congestionamento",
+      "match": "\\btcp\\b|transport layer|congestion control|\\budp\\b|reliable data transfer",
+      "maxPerBook": 10
+    },
+    {
+      "id": "networking-http",
+      "label": "HTTP e a Web",
+      "description": "protocolo HTTP, mensagens, caching, HTTPS",
+      "match": "\\bhttp\\b|the web and http|web caching|https",
+      "maxPerBook": 10
+    },
+    {
+      "id": "networking-dns-sockets",
+      "label": "DNS e programação com sockets",
+      "description": "DNS, sockets TCP/UDP",
+      "match": "\\bdns\\b|socket",
+      "maxPerBook": 8
+    },
+    {
+      "id": "network-security",
+      "label": "Segurança em redes e na web",
+      "description": "criptografia, TLS, firewalls, segurança de aplicações",
+      "match": "network security|cryptograph|securing tcp|ssl|firewall|security and https",
+      "maxPerBook": 8
+    },
+    {
+      "id": "refactoring",
+      "label": "Refatoração",
+      "description": "princípios, catálogo, code smells",
+      "match": "refactor|bad smells",
+      "books": [
+        "refactoring"
+      ],
+      "maxPerBook": 40
+    },
+    {
+      "id": "testing",
+      "label": "Testes automatizados",
+      "description": "testes, TDD, qualidade",
+      "match": "\\btesting\\b|building tests|self-testing|unit and functional",
+      "maxPerBook": 8
+    },
+    {
+      "id": "design-patterns",
+      "label": "Padrões de projeto",
+      "description": "padrões criacionais, estruturais, comportamentais",
+      "match": "design patterns?|creational|structural design|behavioral|observer|decorator|strategy|factory|proxy|singleton",
+      "maxPerBook": 16
+    },
+    {
+      "id": "software-architecture",
+      "label": "Arquitetura de software",
+      "description": "estilos arquiteturais, características, decisões",
+      "match": "architecture style|architecture characteristics|architecture decisions|layered|microkernel|event-driven|service-based|space-based|choosing the appropriate",
+      "books": [
+        "fundamentals-of-software-architecture"
+      ],
+      "maxPerBook": 20
+    },
+    {
+      "id": "microservices-integration",
+      "label": "Microsserviços, sagas e integração",
+      "description": "microsserviços, mensageria, integração",
+      "match": "microservice|sagas|messaging and integration|message broker|queue",
+      "maxPerBook": 10
+    },
+    {
+      "id": "storage-indexes",
+      "label": "Armazenamento, índices e modelos de dados",
+      "description": "LSM, B-trees, índices, modelos relacional/documento",
+      "match": "storage and retrieval|hash indexes|indexing|data models|b-trees|ss.?tables|lsm|secondary indexes",
+      "maxPerBook": 10
+    },
+    {
+      "id": "transactions",
+      "label": "Transações e isolamento",
+      "description": "ACID, isolamento, transações distribuídas",
+      "match": "transaction|isolation|serializab",
+      "maxPerBook": 10
+    },
+    {
+      "id": "replication-partitioning",
+      "label": "Replicação e particionamento",
+      "description": "replicação, líderes, particionamento, rebalanceamento",
+      "match": "replication|partitioning|rebalancing",
+      "maxPerBook": 12
+    },
+    {
+      "id": "distributed-consistency",
+      "label": "Consistência e consenso distribuídos",
+      "description": "linearizabilidade, consenso, falhas parciais, relógios",
+      "match": "consistency and consensus|consistency guarantees|linearizab|consensus|trouble with distributed|unreliable clocks|unreliable networks|total order broadcast|ordering guarantees",
+      "maxPerBook": 12
+    },
+    {
+      "id": "batch-stream-processing",
+      "label": "Processamento em lote e em fluxo",
+      "description": "batch, MapReduce, stream processing, logs",
+      "match": "batch processing|stream processing|mapreduce|partitioned logs|event streams",
+      "books": [
+        "ddia"
+      ],
+      "maxPerBook": 12
+    },
+    {
+      "id": "python-data-model",
+      "label": "Modelo de dados do Python",
+      "description": "métodos especiais, sequências, dicionários, classes de dados",
+      "match": "python data model|special methods|array of sequences|dictionaries and sets|data class|pythonic object",
+      "books": [
+        "fluent-python"
+      ],
+      "maxPerBook": 14
+    },
+    {
+      "id": "python-functions-decorators",
+      "label": "Funções, decoradores e closures em Python",
+      "description": "decoradores, closures, funções de primeira classe",
+      "match": "decorators and closures|first-class objects|decorators 101|closures|functions as",
+      "books": [
+        "fluent-python"
+      ],
+      "maxPerBook": 10
+    },
+    {
+      "id": "python-concurrency",
+      "label": "Concorrência e asyncio em Python",
+      "description": "asyncio, threads, processos, futures",
+      "match": "asynchronous programming|concurrency models|asyncio|futures|concurrent executors",
+      "books": [
+        "fluent-python"
+      ],
+      "maxPerBook": 10
+    },
+    {
+      "id": "tokenization",
+      "label": "Tokenização",
+      "description": "tokenizadores de LLMs",
+      "match": "tokeniz",
+      "books": [
+        "hands-on-llms",
+        "ai-engineering"
+      ],
+      "maxPerBook": 6
+    },
+    {
+      "id": "embeddings",
+      "label": "Embeddings",
+      "description": "embeddings de tokens, palavras e textos",
+      "match": "embedding",
+      "books": [
+        "hands-on-llms",
+        "ai-engineering"
+      ],
+      "maxPerBook": 10
+    },
+    {
+      "id": "transformers-llm-internals",
+      "label": "Transformers e funcionamento interno de LLMs",
+      "description": "atenção, bloco transformer, arquitetura",
+      "match": "transformer|attention|inside large language|foundation models|model architecture",
+      "books": [
+        "hands-on-llms",
+        "ai-engineering"
+      ],
+      "maxPerBook": 10
+    },
+    {
+      "id": "rag",
+      "label": "RAG e busca semântica",
+      "description": "recuperação, busca densa, RAG, chunking",
+      "match": "retrieval|semantic search|\\brag\\b|reranking|chunking",
+      "books": [
+        "hands-on-llms",
+        "ai-engineering"
+      ],
+      "maxPerBook": 12
+    },
+    {
+      "id": "agents-tools",
+      "label": "Agentes e uso de ferramentas",
+      "description": "agentes, ferramentas, planejamento, ReAct",
+      "match": "\\bagents?\\b|react agent|tool use|function calling",
+      "books": [
+        "hands-on-llms",
+        "ai-engineering"
+      ],
+      "maxPerBook": 10
+    },
+    {
+      "id": "ai-evals",
+      "label": "Avaliação de sistemas de IA (evals)",
+      "description": "métricas, AI como juiz, avaliação de sistemas",
+      "match": "evaluation methodology|evaluate ai systems|ai as a judge|evaluation criteria|evaluation pipeline|benchmark|metrics",
+      "books": [
+        "ai-engineering",
+        "hands-on-llms"
+      ],
+      "maxPerBook": 12
+    },
+    {
+      "id": "prompt-engineering",
+      "label": "Engenharia de prompts e segurança de prompts",
+      "description": "prompting, defesas, injeção de prompt",
+      "match": "prompt engineering|prompt injection|defensive prompt|system prompt|chain.of.thought|prompting",
+      "books": [
+        "ai-engineering",
+        "hands-on-llms"
+      ],
+      "maxPerBook": 12
+    },
+    {
+      "id": "fine-tuning-training",
+      "label": "Fine-tuning e dados",
+      "description": "fine-tuning, dataset engineering, otimização de inferência",
+      "match": "fine-?tuning|finetuning|dataset engineering|inference optimization|lora|peft",
+      "books": [
+        "ai-engineering",
+        "hands-on-llms"
+      ],
+      "maxPerBook": 10
+    },
+    {
+      "id": "ai-application-architecture",
+      "label": "Arquitetura de aplicações de IA",
+      "description": "stack de IA, guardrails, feedback de usuário, arquitetura",
+      "match": "ai engineering architecture|guardrails|ai engineering stack|user feedback|three layers",
+      "books": [
+        "ai-engineering"
+      ],
+      "maxPerBook": 10
+    }
+  ]
+}

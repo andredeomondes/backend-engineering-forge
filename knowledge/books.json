@@ -1,0 +1,291 @@
+{
+  "note": "Registro público dos livros: só metadados bibliográficos. PDFs e conversões ficam em books/ e knowledge/private/ (ignorados pelo Git).",
+  "books": [
+    {
+      "slug": "c-programming-modern-approach",
+      "match": "King",
+      "title": "C Programming: A Modern Approach",
+      "authors": [
+        "K. N. King"
+      ],
+      "language": "en",
+      "area": "cs",
+      "status": "missing"
+    },
+    {
+      "slug": "grokking-algorithms",
+      "match": "Grokking",
+      "title": "Grokking Algorithms",
+      "authors": [
+        "Aditya Bhargava"
+      ],
+      "language": "en",
+      "area": "cs",
+      "status": "missing"
+    },
+    {
+      "slug": "sicp-javascript",
+      "match": "sicpjs",
+      "title": "Structure and Interpretation of Computer Programs: JavaScript Edition",
+      "authors": [
+        "Harold Abelson",
+        "Gerald Jay Sussman",
+        "Martin Henz",
+        "Tobias Wrigstad"
+      ],
+      "language": "en",
+      "area": "cs",
+      "edition": "JavaScript Edition",
+      "license": "Creative Commons (conforme o livro)",
+      "chapterLevel": 1,
+      "context": {
+        "objective": "Ensinar abstração, recursão e modelos de computação (versão JavaScript do SICP).",
+        "scope": "Funções e recursão, ordens de crescimento, dados e abstração, estado e streams, avaliador metacircular e máquinas de registradores.",
+        "whenToConsult": "Complemento teórico em f38/f39: recursão, complexidade, modelo de avaliação e pilha.",
+        "prerequisites": "Programação básica.",
+        "related": "ostep e csapp (pilha e máquina)."
+      }
+    },
+    {
+      "slug": "csapp",
+      "match": "CSAPP",
+      "title": "Computer Systems: A Programmer's Perspective",
+      "authors": [
+        "Randal E. Bryant",
+        "David R. O'Hallaron"
+      ],
+      "language": "en",
+      "area": "cs",
+      "edition": "3rd (Global Edition)",
+      "chapterLevel": 1,
+      "context": {
+        "objective": "Entender o que o computador faz com o código: representação de dados, assembly, memória, E/S e redes, do ponto de vista do programador.",
+        "scope": "Representação de bits e inteiros, código de máquina x86-64, otimização, hierarquia de memória, ligação, controle excepcional, memória virtual, E/S de sistema, sockets e concorrência (C).",
+        "whenToConsult": "Ao estudar C e memória (f37), depurar com gdb, explicar memória virtual, pilha, caches ou threads.",
+        "prerequisites": "Programar em C básico.",
+        "related": "ostep (SO em profundidade); computer-networking (redes)."
+      }
+    },
+    {
+      "slug": "ostep",
+      "match": "Three Easy Pieces",
+      "title": "Operating Systems: Three Easy Pieces",
+      "authors": [
+        "Remzi H. Arpaci-Dusseau",
+        "Andrea C. Arpaci-Dusseau"
+      ],
+      "language": "en",
+      "area": "cs",
+      "license": "Disponível gratuitamente pelos autores",
+      "chapterLevel": 2,
+      "headingsFromFonts": true,
+      "context": {
+        "objective": "Ensinar sistemas operacionais em três peças: virtualização, concorrência e persistência.",
+        "scope": "Processos, escalonamento, memória virtual, threads, locks, semáforos, discos, sistemas de arquivos, NFS/AFS e laboratórios xv6.",
+        "whenToConsult": "Ao estudar f38 (SO), concorrência, memória virtual ou persistência.",
+        "prerequisites": "C básico e noções de arquitetura.",
+        "related": "csapp (visão do programador)."
+      }
+    },
+    {
+      "slug": "computer-networking",
+      "match": "ComputerNetworking",
+      "title": "Computer Networking: A Top-Down Approach",
+      "authors": [
+        "James F. Kurose",
+        "Keith W. Ross"
+      ],
+      "language": "en",
+      "area": "cs",
+      "edition": "6th",
+      "chapterLevel": 1,
+      "context": {
+        "objective": "Explicar redes de cima para baixo: aplicação, transporte, rede, enlace e segurança.",
+        "scope": "HTTP, DNS, sockets, TCP/UDP, roteamento, IP, camada de enlace, redes sem fio, multimídia, segurança e gerência de redes.",
+        "whenToConsult": "Ao estudar f29 (redes e HTTP por TCP), depurar problemas de rede ou explicar o caminho de uma requisição.",
+        "prerequisites": "Noções de programação.",
+        "related": "csapp (programação com sockets)."
+      }
+    },
+    {
+      "slug": "eloquent-javascript",
+      "match": "Eloquent_JavaScript",
+      "title": "Eloquent JavaScript",
+      "authors": [
+        "Marijn Haverbeke"
+      ],
+      "language": "en",
+      "area": "programming",
+      "edition": "4th",
+      "license": "Creative Commons BY-NC (conforme o livro)",
+      "chapterLevel": 1,
+      "context": {
+        "objective": "Ensinar JavaScript moderno e programação do zero.",
+        "scope": "Valores, funções, estruturas de dados, funções de ordem superior, objetos, módulos, assincronia, DOM, HTTP e Node.",
+        "whenToConsult": "Ao estudar JavaScript (f01), ponte de navegador (f28) e primeiros passos em Node.",
+        "prerequisites": "Nenhum.",
+        "related": "nodejs-design-patterns (Node avançado)."
+      }
+    },
+    {
+      "slug": "effective-typescript",
+      "match": "Effective Typescript",
+      "title": "Effective TypeScript",
+      "authors": [
+        "Dan Vanderkam"
+      ],
+      "language": "en",
+      "area": "programming",
+      "edition": "2nd",
+      "chapterLevel": 1,
+      "context": {
+        "objective": "Ensinar a usar o sistema de tipos do TypeScript de forma idiomática, item por item.",
+        "scope": "Tipos, inferência, fluxo de controle, design de tipos, generics, declarações e migração.",
+        "whenToConsult": "Ao estudar f31/f06 (TypeScript aplicado) ou desenhar contratos tipados.",
+        "prerequisites": "JavaScript.",
+        "related": "eloquent-javascript."
+      }
+    },
+    {
+      "slug": "nodejs-design-patterns",
+      "match": "Node.js Design Patterns",
+      "title": "Node.js Design Patterns",
+      "authors": [
+        "Mario Casciaro",
+        "Luciano Mammino"
+      ],
+      "language": "en",
+      "area": "software",
+      "edition": "3rd",
+      "chapterLevel": 1,
+      "context": {
+        "objective": "Ensinar padrões de projeto e arquitetura em Node.js.",
+        "scope": "Módulos, callbacks e eventos, fluxo assíncrono, streams, padrões criacionais/estruturais/comportamentais, JavaScript universal, escalabilidade e mensageria.",
+        "whenToConsult": "Ao estudar f09 (Node e HTTP), desenhar serviços e filas.",
+        "prerequisites": "JavaScript e Node básico.",
+        "related": "ddia (mensageria); fundamentals-of-software-architecture."
+      }
+    },
+    {
+      "slug": "fluent-python",
+      "match": "fluent-python",
+      "title": "Fluent Python",
+      "authors": [
+        "Luciano Ramalho"
+      ],
+      "language": "en",
+      "area": "python-ai",
+      "edition": "2nd",
+      "chapterLevel": 1,
+      "splitParts": true,
+      "context": {
+        "objective": "Ensinar Python idiomático e o modelo de dados da linguagem.",
+        "scope": "Modelo de dados, sequências, dicts, Unicode, classes de dados, funções e decoradores, type hints, orientação a objetos, controle de fluxo e concorrência.",
+        "whenToConsult": "Ao estudar f34 (Python para IA) ou escrever código Python idiomático e tipado.",
+        "prerequisites": "Python básico.",
+        "related": "hands-on-llms e ai-engineering (uso de Python em IA)."
+      }
+    },
+    {
+      "slug": "refactoring",
+      "match": "Refactoring",
+      "title": "Refactoring: Improving the Design of Existing Code",
+      "authors": [
+        "Martin Fowler"
+      ],
+      "language": "en",
+      "area": "software",
+      "edition": "2nd",
+      "chapterLevel": 1,
+      "noPrintedPages": true,
+      "headingsFromFonts": true,
+      "context": {
+        "objective": "Ensinar a melhorar o design de código existente em passos pequenos e seguros.",
+        "scope": "Princípios, code smells, construção de testes e catálogo de refatorações (exemplos em JavaScript).",
+        "whenToConsult": "Ao estudar f42 (design e testes), revisar código ou mexer em código legado.",
+        "prerequisites": "Programação e testes básicos.",
+        "related": "fluent-python (padrões); fundamentals-of-software-architecture."
+      }
+    },
+    {
+      "slug": "fundamentals-of-software-architecture",
+      "match": "80c38480",
+      "title": "Fundamentals of Software Architecture",
+      "authors": [
+        "Mark Richards",
+        "Neal Ford"
+      ],
+      "language": "en",
+      "area": "production",
+      "edition": "1st",
+      "chapterLevel": 1,
+      "splitParts": true,
+      "context": {
+        "objective": "Ensinar fundamentos de arquitetura de software: características, estilos e decisões.",
+        "scope": "Pensamento arquitetural, modularidade, características de arquitetura, estilos (camadas, microkernel, eventos, microsserviços), decisões, risco e habilidades de liderança.",
+        "whenToConsult": "Ao estudar f11/f22 (arquitetura, ADRs, system design) ou escolher um estilo arquitetural.",
+        "prerequisites": "Experiência com desenvolvimento de software.",
+        "related": "ddia; nodejs-design-patterns."
+      }
+    },
+    {
+      "slug": "ddia",
+      "match": "Kleppmann",
+      "title": "Designing Data-Intensive Applications",
+      "authors": [
+        "Martin Kleppmann"
+      ],
+      "language": "en",
+      "area": "production",
+      "edition": "Early release (2016/2017)",
+      "chapterLevel": 1,
+      "context": {
+        "objective": "Explicar os princípios por trás de sistemas de dados confiáveis, escaláveis e sustentáveis.",
+        "scope": "Modelos de dados, armazenamento e índices, codificação, replicação, particionamento, transações, sistemas distribuídos, consistência e consenso, batch e stream. Edição de pré-lançamento (2016/2017): sem o capítulo final 'O futuro dos sistemas de dados' do livro publicado.",
+        "whenToConsult": "Ao estudar f17/f18 (banco avançado, distribuídos, mensageria) ou escolher armazenamento/replicação.",
+        "prerequisites": "SQL e noções de bancos.",
+        "related": "nodejs-design-patterns (mensageria); fundamentals-of-software-architecture."
+      }
+    },
+    {
+      "slug": "ai-engineering",
+      "match": "AI Engineering",
+      "title": "AI Engineering",
+      "authors": [
+        "Chip Huyen"
+      ],
+      "language": "en",
+      "area": "python-ai",
+      "edition": "1st",
+      "chapterLevel": 1,
+      "context": {
+        "objective": "Ensinar a construir aplicações com modelos de fundação: avaliação, prompts, RAG, agentes, fine-tuning e produção.",
+        "scope": "Fundamentos de modelos, metodologia de avaliação, prompts e segurança, RAG e agentes, fine-tuning, engenharia de dados, otimização de inferência e arquitetura com feedback de usuário.",
+        "whenToConsult": "Ao estudar f35/f41/f36 (cérebro de IA, agentes, evals, app de treino) ou desenhar um sistema de IA.",
+        "prerequisites": "Python e noções de ML.",
+        "related": "hands-on-llms (prática com código)."
+      }
+    },
+    {
+      "slug": "hands-on-llms",
+      "match": "HandsOn Large Language",
+      "title": "Hands-On Large Language Models",
+      "authors": [
+        "Jay Alammar",
+        "Maarten Grootendorst"
+      ],
+      "language": "en",
+      "area": "python-ai",
+      "edition": "1st",
+      "chapterLevel": 1,
+      "splitParts": true,
+      "context": {
+        "objective": "Ensinar LLMs com intuição visual e código: tokens, embeddings, transformers, classificação, busca e RAG, fine-tuning.",
+        "scope": "Introdução a LLMs, tokens e embeddings, interior do transformer, classificação, clusterização, prompts, geração avançada, busca semântica/RAG, multimodal, treino de embeddings e fine-tuning.",
+        "whenToConsult": "Ao estudar f40/f35 (matemática/ML para IA, RAG) ou precisar de exemplos em Python.",
+        "prerequisites": "Python básico.",
+        "related": "ai-engineering (visão de produto e avaliação)."
+      }
+    }
+  ]
+}

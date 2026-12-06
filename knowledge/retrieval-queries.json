@@ -1,0 +1,89 @@
+{
+  "note": "Perguntas de validação da recuperação. 'topic' é o ponto de entrada no índice global; 'expect' é regex sobre livro/capítulo/seção esperados; 'fts' é a consulta de busca textual.",
+  "queries": [
+    {
+      "question": "Como funcionam ponteiros em C?",
+      "topic": "pointers-c",
+      "expect": "csapp.*(Combining Control and Data|Array Allocation|Heterogeneous|Memory-Related Bugs)",
+      "fts": "pointer arithmetic"
+    },
+    {
+      "question": "Como usar malloc e liberar memória corretamente?",
+      "topic": "memory-allocation-c",
+      "expect": "malloc|Dynamic Memory Allocation|Memory API",
+      "fts": "malloc free"
+    },
+    {
+      "question": "O que é complexidade de algoritmos?",
+      "topic": "complexity-analysis",
+      "expect": "Orders of Growth",
+      "fts": "orders of growth"
+    },
+    {
+      "question": "O que são closures em JavaScript?",
+      "topic": "closures-and-scope",
+      "expect": "eloquent-javascript.*Closure",
+      "fts": "closure"
+    },
+    {
+      "question": "Como funciona o event loop do Node?",
+      "topic": "event-loop-async",
+      "expect": "eloquent-javascript.*event loop|nodejs-design-patterns",
+      "fts": "event loop"
+    },
+    {
+      "question": "Como usar generics em TypeScript?",
+      "topic": "generics-types",
+      "expect": "effective-typescript.*(Generics as Functions|Type Operations and Generic)",
+      "fts": "generic types"
+    },
+    {
+      "question": "Como funciona memória virtual?",
+      "topic": "virtual-memory",
+      "expect": "Address Spaces|Translation Lookaside|Paging",
+      "fts": "virtual memory address space"
+    },
+    {
+      "question": "Como o TCP garante entrega confiável?",
+      "topic": "networking-tcp",
+      "expect": "Connection-Oriented Transport|Reliable Data Transfer|Congestion",
+      "fts": "TCP reliable data transfer"
+    },
+    {
+      "question": "Como funciona uma requisição HTTP?",
+      "topic": "networking-http",
+      "expect": "HTTP",
+      "fts": "HTTP message format"
+    },
+    {
+      "question": "Como refatorar código com segurança?",
+      "topic": "refactoring",
+      "expect": "refactoring.*(Principles in Refactoring|DEFINING REFACTORING|WHEN SHOULD)",
+      "fts": "refactoring tests"
+    },
+    {
+      "question": "O que é consistência em sistemas distribuídos?",
+      "topic": "distributed-consistency",
+      "expect": "ddia.*Consistency",
+      "fts": "linearizability consistency"
+    },
+    {
+      "question": "O que são embeddings?",
+      "topic": "embeddings",
+      "expect": "Embedding",
+      "fts": "embeddings"
+    },
+    {
+      "question": "Como construir um RAG?",
+      "topic": "rag",
+      "expect": "RAG|Retrieval-Augmented",
+      "fts": "retrieval augmented generation"
+    },
+    {
+      "question": "Como avaliar sistemas de IA (evals)?",
+      "topic": "ai-evals",
+      "expect": "Evaluat",
+      "fts": "evaluate AI systems"
+    }
+  ]
+}

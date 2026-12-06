@@ -1,0 +1,5041 @@
+{
+  "generatedBy": "kb.py index",
+  "topics": [
+    {
+      "id": "memory-allocation-c",
+      "label": "Alocação dinâmica (malloc/free, heap)",
+      "description": "malloc, free, heap, erros comuns de memória",
+      "pointers": [
+        {
+          "book": "csapp",
+          "hits": [
+            {
+              "chapter": 10,
+              "chapterTitle": "Virtual Memory",
+              "section": "Dynamic Memory Allocation",
+              "page": 864
+            }
+          ]
+        },
+        {
+          "book": "ostep",
+          "hits": [
+            {
+              "chapter": 14,
+              "chapterTitle": "14 Interlude - Memory API",
+              "section": "14 Interlude - Memory API",
+              "page": 141
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "14 Interlude - Memory API",
+              "section": "14.2 The malloc() Call",
+              "page": 142
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "14 Interlude - Memory API",
+              "section": "14.4 Common Errors",
+              "page": 144
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pointers-c",
+      "label": "Ponteiros e endereços",
+      "description": "ponteiros, aritmética de ponteiros, endereços",
+      "fts": "pointer pointers",
+      "ftsBooks": [
+        "csapp",
+        "ostep"
+      ],
+      "pointers": [
+        {
+          "book": "csapp",
+          "hits": [
+            {
+              "chapter": 4,
+              "chapterTitle": "Machine-Level Representation",
+              "section": "Array Allocation and Access",
+              "page": 283
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Machine-Level Representation",
+              "section": "Combining Control and Data in Machine-Level Programs",
+              "page": 304
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Virtual Memory",
+              "section": "Garbage Collection",
+              "page": 890
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Virtual Memory",
+              "section": "Common Memory-Related Bugs in C Programs",
+              "page": 895
+            }
+          ]
+        },
+        {
+          "book": "ostep",
+          "hits": [
+            {
+              "chapter": 27,
+              "chapterTitle": "27 Interlude - Thread API",
+              "section": "27.1 Thread Creation",
+              "page": 299
+            },
+            {
+              "chapter": 40,
+              "chapterTitle": "40 File System Implementation",
+              "section": "40.3 File Organization: The Inode",
+              "page": 481
+            },
+            {
+              "chapter": 42,
+              "chapterTitle": "42 Crash Consistency - FSCK and Journaling",
+              "section": "42.4 Solution #3: Other Approaches",
+              "page": 524
+            },
+            {
+              "chapter": 58,
+              "chapterTitle": "H. Laboratory - xv6 Projects",
+              "section": "Extent-based File System",
+              "page": 654
+            }
+          ]
+        },
+        {
+          "book": "eloquent-javascript",
+          "hits": [
+            {
+              "chapter": 16,
+              "chapterTitle": "Handling Events",
+              "section": "Pointer events",
+              "page": 388
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stack-and-call-frames",
+      "label": "Pilha e chamadas de função",
+      "description": "call stack, frames, procedimentos em nível de máquina",
+      "pointers": [
+        {
+          "book": "sicp-javascript",
+          "hits": [
+            {
+              "chapter": 10,
+              "chapterTitle": "5 Computing with Register Machines",
+              "section": "5.1.4 Using a Stack to Implement Recursion",
+              "page": 494
+            }
+          ]
+        },
+        {
+          "book": "csapp",
+          "hits": [
+            {
+              "chapter": 4,
+              "chapterTitle": "Machine-Level Representation",
+              "section": "Procedures",
+              "page": 266
+            }
+          ]
+        },
+        {
+          "book": "ostep",
+          "hits": [
+            {
+              "chapter": 16,
+              "chapterTitle": "16 Segmentation",
+              "section": "16.3 What About The Stack?",
+              "page": 170
+            }
+          ]
+        },
+        {
+          "book": "eloquent-javascript",
+          "hits": [
+            {
+              "chapter": 4,
+              "chapterTitle": "Functions",
+              "section": "The call stack",
+              "page": 82
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "virtual-memory",
+      "label": "Memória virtual",
+      "description": "espaços de endereço, paginação, TLB, segmentação",
+      "pointers": [
+        {
+          "book": "csapp",
+          "hits": [
+            {
+              "chapter": 10,
+              "chapterTitle": "Virtual Memory",
+              "section": "Virtual Memory",
+              "page": 826
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Virtual Memory",
+              "section": "Address Spaces",
+              "page": 829
+            }
+          ]
+        },
+        {
+          "book": "ostep",
+          "hits": [
+            {
+              "chapter": 13,
+              "chapterTitle": "13 The Abstraction - Address Spaces",
+              "section": "13 The Abstraction - Address Spaces",
+              "page": 132
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "13 The Abstraction - Address Spaces",
+              "section": "13.3 The Address Space",
+              "page": 134
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "16 Segmentation",
+              "section": "16 Segmentation",
+              "page": 166
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "16 Segmentation",
+              "section": "16.1 Segmentation: Generalized Base/Bounds",
+              "page": 166
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "16 Segmentation",
+              "section": "16.5 Fine-grained vs. Coarse-grained Segmentation",
+              "page": 172
+            },
+            {
+              "chapter": 18,
+              "chapterTitle": "18 Paging - Introduction",
+              "section": "18 Paging - Introduction",
+              "page": 195
+            },
+            {
+              "chapter": 18,
+              "chapterTitle": "18 Paging - Introduction",
+              "section": "18.2 Where Are Page Tables Stored?",
+              "page": 199
+            },
+            {
+              "chapter": 18,
+              "chapterTitle": "18 Paging - Introduction",
+              "section": "18.3 What’s Actually In The Page Table?",
+              "page": 200
+            },
+            {
+              "chapter": 19,
+              "chapterTitle": "19 Paging - Faster Translations (TLBs)",
+              "section": "19 Paging - Faster Translations (TLBs)",
+              "page": 209
+            },
+            {
+              "chapter": 20,
+              "chapterTitle": "20 Paging - Smaller Tables",
+              "section": "20 Paging - Smaller Tables",
+              "page": 226
+            },
+            {
+              "chapter": 20,
+              "chapterTitle": "20 Paging - Smaller Tables",
+              "section": "20.5 Swapping the Page Tables to Disk",
+              "page": 238
+            },
+            {
+              "chapter": 21,
+              "chapterTitle": "21 Beyond Physical Memory - Mechanisms",
+              "section": "21 Beyond Physical Memory - Mechanisms",
+              "page": 241
+            },
+            {
+              "chapter": 22,
+              "chapterTitle": "22 Beyond Physical Memory - Policies",
+              "section": "22 Beyond Physical Memory - Policies",
+              "page": 250
+            },
+            {
+              "chapter": 23,
+              "chapterTitle": "23 The VAX&VMS Virtual Memory System",
+              "section": "23 The VAX&VMS Virtual Memory System",
+              "page": 268
+            }
+          ]
+        },
+        {
+          "book": "nodejs-design-patterns",
+          "hits": [
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 10: Universal JavaScript for Web Applications",
+              "section": "Module swapping",
+              "page": 406
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory-hierarchy-cache",
+      "label": "Hierarquia de memória e caches",
+      "description": "localidade, caches, desempenho de memória",
+      "pointers": [
+        {
+          "book": "csapp",
+          "hits": [
+            {
+              "chapter": 2,
+              "chapterTitle": "Tour of Computer Systems",
+              "section": "Caches Matter",
+              "page": 41
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Memory Hierarchy",
+              "section": "Memory Hierarchy",
+              "page": 607
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Memory Hierarchy",
+              "section": "Locality",
+              "page": 632
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Memory Hierarchy",
+              "section": "The Memory Hierarchy",
+              "page": 637
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Memory Hierarchy",
+              "section": "Cache Memories",
+              "page": 642
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Memory Hierarchy",
+              "section": "Writing Cache-Friendly Code",
+              "page": 661
+            }
+          ]
+        },
+        {
+          "book": "ostep",
+          "hits": [
+            {
+              "chapter": 41,
+              "chapterTitle": "41 Locality and The Fast File System",
+              "section": "41 Locality and The Fast File System",
+              "page": 496
+            },
+            {
+              "chapter": 41,
+              "chapterTitle": "41 Locality and The Fast File System",
+              "section": "41.5 Measuring File Locality",
+              "page": 501
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-representation",
+      "label": "Representação de dados e inteiros",
+      "description": "bits, inteiros, ponto flutuante",
+      "pointers": [
+        {
+          "book": "csapp",
+          "hits": [
+            {
+              "chapter": 3,
+              "chapterTitle": "Representing & Manipulating Information",
+              "section": "Information Storage",
+              "page": 63
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Representing & Manipulating Information",
+              "section": "Integer Representations",
+              "page": 88
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Representing & Manipulating Information",
+              "section": "Integer Arithmetic",
+              "page": 113
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Representing & Manipulating Information",
+              "section": "Floating Point",
+              "page": 137
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "complexity-analysis",
+      "label": "Complexidade e análise de algoritmos",
+      "description": "ordens de crescimento, custo de algoritmos",
+      "pointers": [
+        {
+          "book": "sicp-javascript",
+          "hits": [
+            {
+              "chapter": 6,
+              "chapterTitle": "1 Building Abstractions with Functions",
+              "section": "1.2.3 Orders of Growth",
+              "page": 68
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recursion",
+      "label": "Recursão",
+      "description": "recursão linear, em árvore, e pilha de recursão",
+      "pointers": [
+        {
+          "book": "sicp-javascript",
+          "hits": [
+            {
+              "chapter": 6,
+              "chapterTitle": "1 Building Abstractions with Functions",
+              "section": "1.2.1 Linear Recursion and Iteration",
+              "page": 59
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "1 Building Abstractions with Functions",
+              "section": "1.2.2 Tree Recursion",
+              "page": 64
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "5 Computing with Register Machines",
+              "section": "5.1.4 Using a Stack to Implement Recursion",
+              "page": 494
+            }
+          ]
+        },
+        {
+          "book": "eloquent-javascript",
+          "hits": [
+            {
+              "chapter": 4,
+              "chapterTitle": "Functions",
+              "section": "Recursion",
+              "page": 88
+            }
+          ]
+        },
+        {
+          "book": "effective-typescript",
+          "hits": [
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6. Generics and Type-Level Programming",
+              "section": "Item 57: Prefer Tail-Recursive Generic Types",
+              "page": 277
+            }
+          ]
+        },
+        {
+          "book": "nodejs-design-patterns",
+          "hits": [
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 5: Asynchronous Control Flow Patterns with Promises and Async/Await",
+              "section": "The problem with infinite recursive promise resolution chains",
+              "page": 181
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "closures-and-scope",
+      "label": "Closures e escopo",
+      "description": "closures, escopo, funções de primeira classe",
+      "pointers": [
+        {
+          "book": "sicp-javascript",
+          "hits": [
+            {
+              "chapter": 6,
+              "chapterTitle": "1 Building Abstractions with Functions",
+              "section": "1.3 Formulating Abstractions with Higher-Order Functions",
+              "page": 80
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "2 Building Abstractions with Data",
+              "section": "2.2 Hierarchical Data and the Closure Property",
+              "page": 116
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "3 Modularity, Objects, and State",
+              "section": "3.2 The Environment Model of Evaluation",
+              "page": 238
+            }
+          ]
+        },
+        {
+          "book": "eloquent-javascript",
+          "hits": [
+            {
+              "chapter": 4,
+              "chapterTitle": "Functions",
+              "section": "Bindings and scopes",
+              "page": 76
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Functions",
+              "section": "Nested scope",
+              "page": 78
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Functions",
+              "section": "Closure",
+              "page": 86
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "Higher-Order Functions",
+              "section": "Higher-Order Functions",
+              "page": 138
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "Higher-Order Functions",
+              "section": "Higher-order functions",
+              "page": 142
+            },
+            {
+              "chapter": 23,
+              "chapterTitle": "Exercise Hints",
+              "section": "Higher-Order Functions",
+              "page": 603
+            }
+          ]
+        },
+        {
+          "book": "effective-typescript",
+          "hits": [
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 5. Unsoundness and the any Type",
+              "section": "Item 43: Use the Narrowest Possible Scope for any Types",
+              "page": 210
+            }
+          ]
+        },
+        {
+          "book": "nodejs-design-patterns",
+          "hits": [
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2: The Module System",
+              "section": "Modifying other modules or the global scope",
+              "page": 66
+            }
+          ]
+        },
+        {
+          "book": "fluent-python",
+          "hits": [
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 7. Functions as First-Class Objects",
+              "section": "Chapter 7. Functions as First-Class Objects",
+              "page": 261
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 7. Functions as First-Class Objects",
+              "section": "Higher-Order Functions",
+              "page": 264
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "Chapter 9. Decorators and Closures",
+              "page": 333
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "Variable Scope Rules",
+              "page": 338
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "Closures",
+              "page": 341
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Chapter 10. Design Patterns with First-Class Functions",
+              "section": "Chapter 10. Design Patterns with First-Class Functions",
+              "page": 371
+            },
+            {
+              "chapter": 23,
+              "chapterTitle": "Chapter 18. with, match, and else Blocks",
+              "section": "Procedure: A Class Implementing a Closure",
+              "page": 715
+            }
+          ]
+        },
+        {
+          "book": "refactoring",
+          "hits": [
+            {
+              "chapter": 6,
+              "chapterTitle": "Chapter 6 A First Set of Refactorings",
+              "section": "Example: No Variables Out of Scope",
+              "page": 125
+            }
+          ]
+        },
+        {
+          "book": "fundamentals-of-software-architecture",
+          "hits": [
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 7. Scope of Architecture Characteristics",
+              "section": "Chapter 7. Scope of Architecture Characteristics",
+              "page": 111
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 8. Component-Based Thinking",
+              "section": "Component Scope",
+              "page": 119
+            },
+            {
+              "chapter": 29,
+              "chapterTitle": "Self-Assessment Questions",
+              "section": "Chapter 7: Scope of Architecture Characteristics",
+              "page": 395
+            }
+          ]
+        },
+        {
+          "book": "ddia",
+          "hits": [
+            {
+              "chapter": 1,
+              "chapterTitle": "About this Book",
+              "section": "Scope of this Book",
+              "page": 17
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "event-loop-async",
+      "label": "Event loop e programação assíncrona",
+      "description": "event loop, callbacks, promises, async/await",
+      "pointers": [
+        {
+          "book": "ostep",
+          "hits": [
+            {
+              "chapter": 33,
+              "chapterTitle": "33 Event-based Concurrency (Advanced)",
+              "section": "33 Event-based Concurrency (Advanced)",
+              "page": 394
+            },
+            {
+              "chapter": 33,
+              "chapterTitle": "33 Event-based Concurrency (Advanced)",
+              "section": "33.1 The Basic Idea: An Event Loop",
+              "page": 394
+            },
+            {
+              "chapter": 33,
+              "chapterTitle": "33 Event-based Concurrency (Advanced)",
+              "section": "33.6 A Solution: Asynchronous I/O",
+              "page": 398
+            }
+          ]
+        },
+        {
+          "book": "eloquent-javascript",
+          "hits": [
+            {
+              "chapter": 12,
+              "chapterTitle": "Asynchronous Programming",
+              "section": "Asynchronous Programming",
+              "page": 284
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Asynchronous Programming",
+              "section": "Asynchronicity",
+              "page": 285
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Asynchronous Programming",
+              "section": "Callbacks",
+              "page": 287
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Asynchronous Programming",
+              "section": "Promises",
+              "page": 289
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Asynchronous Programming",
+              "section": "Async functions",
+              "page": 299
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Asynchronous Programming",
+              "section": "The event loop",
+              "page": 308
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Asynchronous Programming",
+              "section": "Asynchronous bugs",
+              "page": 310
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "Handling Events",
+              "section": "Events and the event loop",
+              "page": 398
+            },
+            {
+              "chapter": 23,
+              "chapterTitle": "Exercise Hints",
+              "section": "Asynchronous Programming",
+              "page": 612
+            }
+          ]
+        },
+        {
+          "book": "effective-typescript",
+          "hits": [
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Type Inference and Control Flow Analysis",
+              "section": "Callbacks",
+              "page": 143
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Type Inference and Control Flow Analysis",
+              "section": "Item 27: Use async Functions Instead of Callbacks to Improve Type Flow",
+              "page": 152
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 8. Type Declarations and @types",
+              "section": "Item 69: Provide a Type for this in Callbacks if It’s Part of Their API",
+              "page": 319
+            }
+          ]
+        },
+        {
+          "book": "nodejs-design-patterns",
+          "hits": [
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3: Callbacks and Events",
+              "section": "Chapter 3: Callbacks and Events",
+              "page": 92
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3: Callbacks and Events",
+              "section": "Synchronous or asynchronous?",
+              "page": 96
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3: Callbacks and Events",
+              "section": "Synchronous and asynchronous events",
+              "page": 112
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3: Callbacks and Events",
+              "section": "EventEmitter versus callbacks",
+              "page": 114
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3: Callbacks and Events",
+              "section": "Combining callbacks and events",
+              "page": 115
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "Chapter 4: Asynchronous Control Flow Patterns with Callbacks",
+              "section": "Chapter 4: Asynchronous Control Flow Patterns with Callbacks",
+              "page": 118
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "Chapter 4: Asynchronous Control Flow Patterns with Callbacks",
+              "section": "The difficulties of asynchronous programming",
+              "page": 119
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 5: Asynchronous Control Flow Patterns with Promises and Async/Await",
+              "section": "Chapter 5: Asynchronous Control Flow Patterns with Promises and Async/Await",
+              "page": 152
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 5: Asynchronous Control Flow Patterns with Promises and Async/Await",
+              "section": "Promises",
+              "page": 153
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 5: Asynchronous Control Flow Patterns with Promises and Async/Await",
+              "section": "What is a promise?",
+              "page": 154
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 5: Asynchronous Control Flow Patterns with Promises and Async/Await",
+              "section": "Promises/A+ and thenables",
+              "page": 156
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 5: Asynchronous Control Flow Patterns with Promises and Async/Await",
+              "section": "The problem with infinite recursive promise resolution chains",
+              "page": 181
+            }
+          ]
+        },
+        {
+          "book": "fluent-python",
+          "hits": [
+            {
+              "chapter": 26,
+              "chapterTitle": "Chapter 21. Asynchronous Programming",
+              "section": "Chapter 21. Asynchronous Programming",
+              "page": 805
+            },
+            {
+              "chapter": 26,
+              "chapterTitle": "Chapter 21. Asynchronous Programming",
+              "section": "Guido’s Trick to Read Asynchronous Code",
+              "page": 810
+            },
+            {
+              "chapter": 26,
+              "chapterTitle": "Chapter 21. Asynchronous Programming",
+              "section": "Asynchronous Context Managers",
+              "page": 816
+            },
+            {
+              "chapter": 26,
+              "chapterTitle": "Chapter 21. Asynchronous Programming",
+              "section": "Asynchronous Iteration and Asynchronous Iterables",
+              "page": 841
+            },
+            {
+              "chapter": 26,
+              "chapterTitle": "Chapter 21. Asynchronous Programming",
+              "section": "Asynchronous Generator Functions",
+              "page": 842
+            },
+            {
+              "chapter": 26,
+              "chapterTitle": "Chapter 21. Asynchronous Programming",
+              "section": "Type Hinting Asynchronous Objects",
+              "page": 854
+            }
+          ]
+        },
+        {
+          "book": "fundamentals-of-software-architecture",
+          "hits": [
+            {
+              "chapter": 17,
+              "chapterTitle": "Chapter 14. Event-Driven Architecture Style",
+              "section": "Asynchronous Capabilities",
+              "page": 216
+            }
+          ]
+        },
+        {
+          "book": "ddia",
+          "hits": [
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 5. Replication",
+              "section": "Synchronous vs. asynchronous replication",
+              "page": 169
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. The Trouble with Distributed Systems",
+              "section": "Synchronous vs. asynchronous networks",
+              "page": 298
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generics-types",
+      "label": "Generics e sistema de tipos",
+      "description": "generics, inferência, tipos estruturais, type hints",
+      "pointers": [
+        {
+          "book": "sicp-javascript",
+          "hits": [
+            {
+              "chapter": 7,
+              "chapterTitle": "2 Building Abstractions with Data",
+              "section": "2.5 Systems with Generic Operations",
+              "page": 195
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "2 Building Abstractions with Data",
+              "section": "2.5.1 Generic Arithmetic Operations",
+              "page": 196
+            }
+          ]
+        },
+        {
+          "book": "ostep",
+          "hits": [
+            {
+              "chapter": 36,
+              "chapterTitle": "36 IO Devices",
+              "section": "36.3 The Canonical Protocol",
+              "page": 412
+            },
+            {
+              "chapter": 48,
+              "chapterTitle": "48 Sun’s Network File System (NFS)",
+              "section": "48.5 The NFSv2 Protocol",
+              "page": 579
+            },
+            {
+              "chapter": 48,
+              "chapterTitle": "48 Sun’s Network File System (NFS)",
+              "section": "48.6 From Protocol to Distributed File System",
+              "page": 581
+            },
+            {
+              "chapter": 49,
+              "chapterTitle": "49 The Andrew File System (AFS)",
+              "section": "49.3 Improving the Protocol",
+              "page": 594
+            },
+            {
+              "chapter": 56,
+              "chapterTitle": "F. Laboratory - Tutorial",
+              "section": "this is a generic rule for .o files",
+              "page": 643
+            }
+          ]
+        },
+        {
+          "book": "computer-networking",
+          "hits": [
+            {
+              "chapter": 1,
+              "chapterTitle": "Chapter 1 Computer Networks and the Internet",
+              "section": "1.1.3 What Is a Protocol?",
+              "page": 34
+            },
+            {
+              "chapter": 1,
+              "chapterTitle": "Chapter 1 Computer Networks and the Internet",
+              "section": "1.5 Protocol Layers and Their Service Models",
+              "page": 74
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "2.1.5 Application-Layer Protocols",
+              "page": 123
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "2.4.4 Mail Access Protocols",
+              "page": 152
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 3 Transport Layer",
+              "section": "3.4.1 Building a Reliable Data Transfer Protocol",
+              "page": 233
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 3 Transport Layer",
+              "section": "3.4.2 Pipelined Reliable Data Transfer Protocols",
+              "page": 242
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 4 The Network Layer",
+              "section": "4.4 The Internet Protocol (IP): Forwarding and Addressing in the Internet",
+              "page": 358
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 4 The Network Layer",
+              "section": "4.4.3 Internet Control Message Protocol (ICMP)",
+              "page": 380
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 5 The Link Layer: Links, Access Networks, and LANs",
+              "section": "5.3 Multiple Access Links and Protocols",
+              "page": 472
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 5 The Link Layer: Links, Access Networks, and LANs",
+              "section": "5.3.1 Channel Partitioning Protocols",
+              "page": 475
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 5 The Link Layer: Links, Access Networks, and LANs",
+              "section": "5.3.2 Random Access Protocols",
+              "page": 476
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 5 The Link Layer: Links, Access Networks, and LANs",
+              "section": "5.3.3 Taking-Turns Protocols",
+              "page": 486
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "Chapter 6 Wireless and Mobile Networks",
+              "section": "6.8 Wireless and Mobility: Impact on Higher-Layer Protocols",
+              "page": 602
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 7 Multimedia Networking",
+              "section": "7.4 Protocols for Real-Time Conversational Applications",
+              "page": 650
+            }
+          ]
+        },
+        {
+          "book": "eloquent-javascript",
+          "hits": [
+            {
+              "chapter": 19,
+              "chapterTitle": "HTTP and Forms",
+              "section": "The protocol",
+              "page": 477
+            }
+          ]
+        },
+        {
+          "book": "effective-typescript",
+          "hits": [
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 1. Getting to Know TypeScript",
+              "section": "Item 4: Get Comfortable with Structural Typing",
+              "page": 43
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 1. Getting to Know TypeScript",
+              "section": "any Undermines Confidence in the Type System",
+              "page": 51
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. TypeScript’s Type System",
+              "section": "Chapter 2. TypeScript’s Type System",
+              "page": 52
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. TypeScript’s Type System",
+              "section": "Item 6: Use Your Editor to Interrogate and Explore the Type System",
+              "page": 52
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. TypeScript’s Type System",
+              "section": "Item 15: Use Type Operations and Generic Types to Avoid Repeating Yourself",
+              "page": 97
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Type Inference and Control Flow Analysis",
+              "section": "Chapter 3. Type Inference and Control Flow Analysis",
+              "page": 114
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6. Generics and Type-Level Programming",
+              "section": "Chapter 6. Generics and Type-Level Programming",
+              "page": 240
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6. Generics and Type-Level Programming",
+              "section": "Item 50: Think of Generics as Functions Between Types",
+              "page": 241
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6. Generics and Type-Level Programming",
+              "section": "Item 52: Prefer Conditional Types to Overload Signatures",
+              "page": 252
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6. Generics and Type-Level Programming",
+              "section": "Item 57: Prefer Tail-Recursive Generic Types",
+              "page": 277
+            }
+          ]
+        },
+        {
+          "book": "nodejs-design-patterns",
+          "hits": [
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 9: Behavioral Design Patterns",
+              "section": "The iterator protocol",
+              "page": 348
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 9: Behavioral Design Patterns",
+              "section": "The iterable protocol",
+              "page": 351
+            }
+          ]
+        },
+        {
+          "book": "fluent-python",
+          "hits": [
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Type Hints in Functions",
+              "section": "Chapter 8. Type Hints in Functions",
+              "page": 283
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Type Hints in Functions",
+              "section": "Generic Collections",
+              "page": 301
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Type Hints in Functions",
+              "section": "Generic Mappings",
+              "page": 306
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Type Hints in Functions",
+              "section": "Parameterized Generics and TypeVar",
+              "page": 312
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Part III. Classes and Protocols",
+              "section": "Part III. Classes and Protocols",
+              "page": 391
+            },
+            {
+              "chapter": 17,
+              "chapterTitle": "Chapter 13. Interfaces, Protocols, and ABCs",
+              "section": "Chapter 13. Interfaces, Protocols, and ABCs",
+              "page": 461
+            },
+            {
+              "chapter": 17,
+              "chapterTitle": "Chapter 13. Interfaces, Protocols, and ABCs",
+              "section": "Two Kinds of Protocols",
+              "page": 464
+            },
+            {
+              "chapter": 17,
+              "chapterTitle": "Chapter 13. Interfaces, Protocols, and ABCs",
+              "section": "Static Protocols",
+              "page": 496
+            },
+            {
+              "chapter": 19,
+              "chapterTitle": "Chapter 15. More About Type Hints",
+              "section": "Chapter 15. More About Type Hints",
+              "page": 549
+            },
+            {
+              "chapter": 19,
+              "chapterTitle": "Chapter 15. More About Type Hints",
+              "section": "overloaded type hints omitted, see next listing",
+              "page": 552
+            },
+            {
+              "chapter": 19,
+              "chapterTitle": "Chapter 15. More About Type Hints",
+              "section": "Reading Type Hints at Runtime",
+              "page": 567
+            },
+            {
+              "chapter": 19,
+              "chapterTitle": "Chapter 15. More About Type Hints",
+              "section": "Implementing a Generic Class",
+              "page": 571
+            },
+            {
+              "chapter": 19,
+              "chapterTitle": "Chapter 15. More About Type Hints",
+              "section": "Implementing a Generic Static Protocol",
+              "page": 582
+            },
+            {
+              "chapter": 22,
+              "chapterTitle": "Chapter 17. Iterators, Generators, \nand Classic Coroutines",
+              "section": "Generic Type Hints for Classic Coroutines",
+              "page": 680
+            }
+          ]
+        },
+        {
+          "book": "ddia",
+          "hits": [
+            {
+              "chapter": 6,
+              "chapterTitle": "Chapter 4. Encoding and Evolution",
+              "section": "Thrift and Protocol Buffers",
+              "page": 135
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "streams-io",
+      "label": "Streams e I/O",
+      "description": "streams em Node, I/O assíncrono, arquivos",
+      "pointers": [
+        {
+          "book": "sicp-javascript",
+          "hits": [
+            {
+              "chapter": 8,
+              "chapterTitle": "3 Modularity, Objects, and State",
+              "section": "3.5 Streams",
+              "page": 313
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "3 Modularity, Objects, and State",
+              "section": "3.5.1 Streams Are Delayed Lists",
+              "page": 314
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "3 Modularity, Objects, and State",
+              "section": "3.5.2 Infinite Streams",
+              "page": 321
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "3 Modularity, Objects, and State",
+              "section": "3.5.3 Exploiting the Stream Paradigm",
+              "page": 328
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "3 Modularity, Objects, and State",
+              "section": "3.5.4 Streams and Delayed Evaluation",
+              "page": 338
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "4 Metalinguistic Abstraction",
+              "section": "4.2.3 Streams as Lazy Lists",
+              "page": 402
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "4 Metalinguistic Abstraction",
+              "section": "4.4.4.6 Stream Operations",
+              "page": 467
+            }
+          ]
+        },
+        {
+          "book": "ostep",
+          "hits": [
+            {
+              "chapter": 33,
+              "chapterTitle": "33 Event-based Concurrency (Advanced)",
+              "section": "33.6 A Solution: Asynchronous I/O",
+              "page": 398
+            },
+            {
+              "chapter": 39,
+              "chapterTitle": "39 Interlude - Files and Directories",
+              "section": "39 Interlude - Files and Directories",
+              "page": 459
+            },
+            {
+              "chapter": 39,
+              "chapterTitle": "39 Interlude - Files and Directories",
+              "section": "39.1 Files and Directories",
+              "page": 459
+            },
+            {
+              "chapter": 41,
+              "chapterTitle": "41 Locality and The Fast File System",
+              "section": "41.4 Policies: How To Allocate Files and Directories",
+              "page": 500
+            }
+          ]
+        },
+        {
+          "book": "eloquent-javascript",
+          "hits": [
+            {
+              "chapter": 21,
+              "chapterTitle": "Node.js",
+              "section": "Streams",
+              "page": 555
+            }
+          ]
+        },
+        {
+          "book": "nodejs-design-patterns",
+          "hits": [
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6: Coding with Streams",
+              "section": "Chapter 6: Coding with Streams",
+              "page": 188
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6: Coding with Streams",
+              "section": "Discovering the importance of streams",
+              "page": 189
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6: Coding with Streams",
+              "section": "Getting started with streams",
+              "page": 199
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6: Coding with Streams",
+              "section": "Anatomy of streams",
+              "page": 199
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6: Coding with Streams",
+              "section": "Readable streams",
+              "page": 200
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6: Coding with Streams",
+              "section": "Writable streams",
+              "page": 208
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6: Coding with Streams",
+              "section": "Duplex streams",
+              "page": 214
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6: Coding with Streams",
+              "section": "Transform streams",
+              "page": 214
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6: Coding with Streams",
+              "section": "PassThrough streams",
+              "page": 222
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6: Coding with Streams",
+              "section": "Asynchronous control flow patterns with streams",
+              "page": 232
+            }
+          ]
+        },
+        {
+          "book": "ddia",
+          "hits": [
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 11. Stream Processing",
+              "section": "Chapter 11. Stream Processing",
+              "page": 447
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 11. Stream Processing",
+              "section": "Transmitting Event Streams",
+              "page": 448
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 11. Stream Processing",
+              "section": "Databases and streams",
+              "page": 458
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 11. Stream Processing",
+              "section": "State, streams, and immutability",
+              "page": 466
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 11. Stream Processing",
+              "section": "Processing Streams",
+              "page": 470
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 11. Stream Processing",
+              "section": "Uses of stream processing",
+              "page": 471
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 11. Stream Processing",
+              "section": "Stream joins",
+              "page": 479
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modules-packaging",
+      "label": "Módulos e pacotes",
+      "description": "ES modules, CommonJS, sistema de módulos",
+      "pointers": [
+        {
+          "book": "eloquent-javascript",
+          "hits": [
+            {
+              "chapter": 11,
+              "chapterTitle": "Modules",
+              "section": "Modules",
+              "page": 265
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Modules",
+              "section": "ES modules",
+              "page": 267
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Modules",
+              "section": "CommonJS modules",
+              "page": 272
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Modules",
+              "section": "Module design",
+              "page": 278
+            },
+            {
+              "chapter": 21,
+              "chapterTitle": "Node.js",
+              "section": "Modules",
+              "page": 545
+            },
+            {
+              "chapter": 21,
+              "chapterTitle": "Node.js",
+              "section": "The filesystem module",
+              "page": 550
+            },
+            {
+              "chapter": 21,
+              "chapterTitle": "Node.js",
+              "section": "The HTTP module",
+              "page": 553
+            },
+            {
+              "chapter": 23,
+              "chapterTitle": "Exercise Hints",
+              "section": "Modules",
+              "page": 609
+            }
+          ]
+        },
+        {
+          "book": "effective-typescript",
+          "hits": [
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 8. Type Declarations and @types",
+              "section": "Item 71: Use Module Augmentation to Improve Types",
+              "page": 326
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 10. Modernization and Migration",
+              "section": "Use ECMAScript Modules",
+              "page": 369
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 10. Modernization and Migration",
+              "section": "Item 82: Convert Module by Module Up Your ",
+              "page": 379
+            }
+          ]
+        },
+        {
+          "book": "nodejs-design-patterns",
+          "hits": [
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2: The Module System",
+              "section": "Chapter 2: The Module System",
+              "page": 46
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2: The Module System",
+              "section": "The need for modules",
+              "page": 47
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2: The Module System",
+              "section": "Module systems in JavaScript and Node.js",
+              "page": 48
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2: The Module System",
+              "section": "The module system and its patterns",
+              "page": 49
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2: The Module System",
+              "section": "CommonJS modules",
+              "page": 51
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2: The Module System",
+              "section": "Module definition patterns",
+              "page": 62
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2: The Module System",
+              "section": "ESM: ECMAScript modules",
+              "page": 67
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2: The Module System",
+              "section": "ESM and CommonJS differences and interoperability",
+              "page": 89
+            }
+          ]
+        },
+        {
+          "book": "fluent-python",
+          "hits": [
+            {
+              "chapter": 6,
+              "chapterTitle": "Chapter 4. Unicode Text Versus Bytes",
+              "section": "SyntaxError When Loading Modules with Unexpected Encoding",
+              "page": 158
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 7. Functions as First-Class Objects",
+              "section": "The operator Module",
+              "page": 273
+            },
+            {
+              "chapter": 30,
+              "chapterTitle": "Chapter 24. Class Metaprogramming",
+              "section": "evaldemo module start",
+              "page": 959
+            },
+            {
+              "chapter": 30,
+              "chapterTitle": "Chapter 24. Class Metaprogramming",
+              "section": "evaldemo module end",
+              "page": 959
+            },
+            {
+              "chapter": 30,
+              "chapterTitle": "Chapter 24. Class Metaprogramming",
+              "section": "evaldemo module end",
+              "page": 960
+            },
+            {
+              "chapter": 30,
+              "chapterTitle": "Chapter 24. Class Metaprogramming",
+              "section": "evaldemo_meta module start",
+              "page": 971
+            },
+            {
+              "chapter": 30,
+              "chapterTitle": "Chapter 24. Class Metaprogramming",
+              "section": "evaldemo_meta module end",
+              "page": 971
+            },
+            {
+              "chapter": 30,
+              "chapterTitle": "Chapter 24. Class Metaprogramming",
+              "section": "evaldemo_meta module end",
+              "page": 972
+            }
+          ]
+        },
+        {
+          "book": "fundamentals-of-software-architecture",
+          "hits": [
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Modularity",
+              "section": "From Modules to Components",
+              "page": 73
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "error-handling",
+      "label": "Erros e depuração",
+      "description": "tratamento de erros, bugs, exceções",
+      "pointers": [
+        {
+          "book": "csapp",
+          "hits": [
+            {
+              "chapter": 9,
+              "chapterTitle": "Exceptional Control Flow",
+              "section": "Exceptional Control Flow",
+              "page": 747
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Exceptional Control Flow",
+              "section": "Exceptions",
+              "page": 749
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Exceptional Control Flow",
+              "section": "System Call Error Handling",
+              "page": 763
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Error Handling",
+              "section": "Error Handling",
+              "page": 1063
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Error Handling",
+              "section": "Error Handling in Unix Systems",
+              "page": 1064
+            }
+          ]
+        },
+        {
+          "book": "eloquent-javascript",
+          "hits": [
+            {
+              "chapter": 9,
+              "chapterTitle": "Bugs and Errors",
+              "section": "Bugs and Errors",
+              "page": 207
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Bugs and Errors",
+              "section": "Error propagation",
+              "page": 216
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Bugs and Errors",
+              "section": "Exceptions",
+              "page": 218
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Bugs and Errors",
+              "section": "Cleaning up after exceptions",
+              "page": 220
+            },
+            {
+              "chapter": 23,
+              "chapterTitle": "Exercise Hints",
+              "section": "Bugs and Errors",
+              "page": 607
+            }
+          ]
+        },
+        {
+          "book": "nodejs-design-patterns",
+          "hits": [
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3: Callbacks and Events",
+              "section": "Uncaught exceptions",
+              "page": 104
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 5: Asynchronous Control Flow Patterns with Promises and Async/Await",
+              "section": "Error handling with async/await",
+              "page": 172
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6: Coding with Streams",
+              "section": "Pipes and error handling",
+              "page": 229
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6: Coding with Streams",
+              "section": "Better error handling with pipeline()",
+              "page": 230
+            }
+          ]
+        },
+        {
+          "book": "fluent-python",
+          "hits": [
+            {
+              "chapter": 25,
+              "chapterTitle": "Chapter 20. Concurrent Executors",
+              "section": "Downloads with Progress Display and Error Handling",
+              "page": 792
+            },
+            {
+              "chapter": 25,
+              "chapterTitle": "Chapter 20. Concurrent Executors",
+              "section": "Error Handling in the flags2 Examples",
+              "page": 796
+            }
+          ]
+        },
+        {
+          "book": "fundamentals-of-software-architecture",
+          "hits": [
+            {
+              "chapter": 17,
+              "chapterTitle": "Chapter 14. Event-Driven Architecture Style",
+              "section": "Error Handling",
+              "page": 217
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "processes-os",
+      "label": "Processos e sistema operacional",
+      "description": "processo, fork/exec, controle excepcional, API de processos",
+      "pointers": [
+        {
+          "book": "csapp",
+          "hits": [
+            {
+              "chapter": 9,
+              "chapterTitle": "Exceptional Control Flow",
+              "section": "Exceptional Control Flow",
+              "page": 747
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Exceptional Control Flow",
+              "section": "System Call Error Handling",
+              "page": 763
+            }
+          ]
+        },
+        {
+          "book": "ostep",
+          "hits": [
+            {
+              "chapter": 4,
+              "chapterTitle": "04 The Abstraction - The Process",
+              "section": "04 The Abstraction - The Process",
+              "page": 46
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "04 The Abstraction - The Process",
+              "section": "4.2 Process API",
+              "page": 48
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "05 Interlude - Process API",
+              "section": "05 Interlude - Process API",
+              "page": 58
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "05 Interlude - Process API",
+              "section": "5.1 The fork() System Call",
+              "page": 58
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "05 Interlude - Process API",
+              "section": "5.2 The wait() System Call",
+              "page": 60
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "05 Interlude - Process API",
+              "section": "5.3 Finally, The exec() System Call",
+              "page": 61
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "06 Mechanism - Limited Direct Execution",
+              "section": "06 Mechanism - Limited Direct Execution",
+              "page": 69
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "06 Mechanism - Limited Direct Execution",
+              "section": "6.1 Basic Technique: Limited Direct Execution",
+              "page": 69
+            },
+            {
+              "chapter": 33,
+              "chapterTitle": "33 Event-based Concurrency (Advanced)",
+              "section": "33.5 A Problem: Blocking System Calls",
+              "page": 398
+            }
+          ]
+        },
+        {
+          "book": "nodejs-design-patterns",
+          "hits": [
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6: Coding with Streams",
+              "section": "Forking streams",
+              "page": 248
+            }
+          ]
+        },
+        {
+          "book": "fluent-python",
+          "hits": [
+            {
+              "chapter": 18,
+              "chapterTitle": "Chapter 14. Inheritance: For Better or for Worse",
+              "section": "ThreadingMixIn and ForkingMixIn",
+              "page": 533
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scheduling",
+      "label": "Escalonamento de CPU",
+      "description": "políticas de escalonamento",
+      "pointers": [
+        {
+          "book": "ostep",
+          "hits": [
+            {
+              "chapter": 7,
+              "chapterTitle": "07 Scheduling - Introduction",
+              "section": "07 Scheduling - Introduction",
+              "page": 83
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "07 Scheduling - Introduction",
+              "section": "7.2 Scheduling Metrics",
+              "page": 84
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "08 Scheduling - The Multi-Level Feedback Queue",
+              "section": "08 Scheduling - The Multi-Level Feedback Queue",
+              "page": 95
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "09 Scheduling - Proportional Share",
+              "section": "09 Scheduling - Proportional Share",
+              "page": 107
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "10 Multiprocessor Scheduling (Advanced)",
+              "section": "10 Multiprocessor Scheduling (Advanced)",
+              "page": 117
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "10 Multiprocessor Scheduling (Advanced)",
+              "section": "10.4 Single-Queue Scheduling",
+              "page": 121
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "10 Multiprocessor Scheduling (Advanced)",
+              "section": "10.5 Multi-Queue Scheduling",
+              "page": 123
+            },
+            {
+              "chapter": 26,
+              "chapterTitle": "26 Concurrency - An Introduction",
+              "section": "26.3 The Heart Of The Problem: Uncontrolled Scheduling",
+              "page": 290
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "concurrency-threads-locks",
+      "label": "Concorrência: threads, locks, semáforos",
+      "description": "threads, sincronização, deadlock",
+      "pointers": [
+        {
+          "book": "sicp-javascript",
+          "hits": [
+            {
+              "chapter": 8,
+              "chapterTitle": "3 Modularity, Objects, and State",
+              "section": "3.4 Concurrency: Time Is of the Essence",
+              "page": 295
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "3 Modularity, Objects, and State",
+              "section": "3.4.1 The Nature of Time in Concurrent Systems",
+              "page": 297
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "3 Modularity, Objects, and State",
+              "section": "3.4.2 Mechanisms for Controlling Concurrency",
+              "page": 301
+            }
+          ]
+        },
+        {
+          "book": "csapp",
+          "hits": [
+            {
+              "chapter": 13,
+              "chapterTitle": "Concurrent Programming",
+              "section": "Concurrent Programming",
+              "page": 993
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Concurrent Programming",
+              "section": "Concurrent Programming with Processes",
+              "page": 995
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Concurrent Programming",
+              "section": "Concurrent Programming with I/O Multiplexing",
+              "page": 999
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Concurrent Programming",
+              "section": "Concurrent Programming with Threads",
+              "page": 1007
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Concurrent Programming",
+              "section": "Shared Variables in Threaded Programs",
+              "page": 1014
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Concurrent Programming",
+              "section": "Synchronizing Threads with Semaphores",
+              "page": 1017
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Concurrent Programming",
+              "section": "Using Threads for Parallelism",
+              "page": 1035
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Concurrent Programming",
+              "section": "Other Concurrency Issues",
+              "page": 1042
+            }
+          ]
+        },
+        {
+          "book": "ostep",
+          "hits": [
+            {
+              "chapter": 25,
+              "chapterTitle": "25 A Dialogue on Concurrency",
+              "section": "25 A Dialogue on Concurrency",
+              "page": 281
+            },
+            {
+              "chapter": 26,
+              "chapterTitle": "26 Concurrency - An Introduction",
+              "section": "26 Concurrency - An Introduction",
+              "page": 284
+            },
+            {
+              "chapter": 26,
+              "chapterTitle": "26 Concurrency - An Introduction",
+              "section": "26.1 An Example: Thread Creation",
+              "page": 285
+            },
+            {
+              "chapter": 27,
+              "chapterTitle": "27 Interlude - Thread API",
+              "section": "27 Interlude - Thread API",
+              "page": 299
+            },
+            {
+              "chapter": 28,
+              "chapterTitle": "28 Locks",
+              "section": "28 Locks",
+              "page": 310
+            },
+            {
+              "chapter": 28,
+              "chapterTitle": "28 Locks",
+              "section": "28.2 Pthread Locks",
+              "page": 311
+            },
+            {
+              "chapter": 29,
+              "chapterTitle": "29 Lock-based Concurrent Data Structures",
+              "section": "29 Lock-based Concurrent Data Structures",
+              "page": 333
+            },
+            {
+              "chapter": 30,
+              "chapterTitle": "30 Condition Variables",
+              "section": "30 Condition Variables",
+              "page": 346
+            },
+            {
+              "chapter": 31,
+              "chapterTitle": "31 Semaphores",
+              "section": "31 Semaphores",
+              "page": 361
+            },
+            {
+              "chapter": 31,
+              "chapterTitle": "31 Semaphores",
+              "section": "31.2 Binary Semaphores (Locks)",
+              "page": 363
+            },
+            {
+              "chapter": 31,
+              "chapterTitle": "31 Semaphores",
+              "section": "31.3 Semaphores As Condition Variables",
+              "page": 364
+            },
+            {
+              "chapter": 32,
+              "chapterTitle": "32 Common Concurrency Problems",
+              "section": "32 Common Concurrency Problems",
+              "page": 379
+            },
+            {
+              "chapter": 33,
+              "chapterTitle": "33 Event-based Concurrency (Advanced)",
+              "section": "33 Event-based Concurrency (Advanced)",
+              "page": 394
+            },
+            {
+              "chapter": 34,
+              "chapterTitle": "34 Summary Dialogue on Concurrency",
+              "section": "34 Summary Dialogue on Concurrency",
+              "page": 404
+            }
+          ]
+        },
+        {
+          "book": "nodejs-design-patterns",
+          "hits": [
+            {
+              "chapter": 6,
+              "chapterTitle": "Chapter 4: Asynchronous Control Flow Patterns with Callbacks",
+              "section": "Fixing race conditions with concurrent tasks",
+              "page": 137
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "Chapter 4: Asynchronous Control Flow Patterns with Callbacks",
+              "section": "Limiting concurrency",
+              "page": 141
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "Chapter 4: Asynchronous Control Flow Patterns with Callbacks",
+              "section": "Globally limiting concurrency",
+              "page": 142
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Chapter 11: Advanced Recipes",
+              "section": "Using worker threads",
+              "page": 497
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Chapter 11: Advanced Recipes",
+              "section": "Running the subset sum task in a worker thread",
+              "page": 498
+            }
+          ]
+        },
+        {
+          "book": "fluent-python",
+          "hits": [
+            {
+              "chapter": 24,
+              "chapterTitle": "Chapter 19. Concurrency Models in Python",
+              "section": "Chapter 19. Concurrency Models in Python",
+              "page": 725
+            },
+            {
+              "chapter": 24,
+              "chapterTitle": "Chapter 19. Concurrency Models in Python",
+              "section": "Processes, Threads, and Python’s Infamous GIL",
+              "page": 729
+            },
+            {
+              "chapter": 24,
+              "chapterTitle": "Chapter 19. Concurrency Models in Python",
+              "section": "A Concurrent Hello World",
+              "page": 731
+            },
+            {
+              "chapter": 24,
+              "chapterTitle": "Chapter 19. Concurrency Models in Python",
+              "section": "Spinner with Threads",
+              "page": 731
+            },
+            {
+              "chapter": 24,
+              "chapterTitle": "Chapter 19. Concurrency Models in Python",
+              "section": "[snip] the rest of spin and slow functions are unchanged from spinner_thread.py",
+              "page": 735
+            },
+            {
+              "chapter": 24,
+              "chapterTitle": "Chapter 19. Concurrency Models in Python",
+              "section": "Thread-Based Nonsolution",
+              "page": 754
+            },
+            {
+              "chapter": 24,
+              "chapterTitle": "Chapter 19. Concurrency Models in Python",
+              "section": "Concurrency with Threads and Processes",
+              "page": 764
+            },
+            {
+              "chapter": 24,
+              "chapterTitle": "Chapter 19. Concurrency Models in Python",
+              "section": "Concurrency Beyond the Standard Library",
+              "page": 766
+            },
+            {
+              "chapter": 24,
+              "chapterTitle": "Chapter 19. Concurrency Models in Python",
+              "section": "Concurrency and Scalability Beyond Python",
+              "page": 768
+            },
+            {
+              "chapter": 25,
+              "chapterTitle": "Chapter 20. Concurrent Executors",
+              "section": "Chapter 20. Concurrent Executors",
+              "page": 773
+            },
+            {
+              "chapter": 25,
+              "chapterTitle": "Chapter 20. Concurrent Executors",
+              "section": "Concurrent Web Downloads",
+              "page": 774
+            },
+            {
+              "chapter": 25,
+              "chapterTitle": "Chapter 20. Concurrent Executors",
+              "section": "Downloading with concurrent.futures",
+              "page": 779
+            },
+            {
+              "chapter": 25,
+              "chapterTitle": "Chapter 20. Concurrent Executors",
+              "section": "Launching Processes with concurrent.futures",
+              "page": 784
+            },
+            {
+              "chapter": 26,
+              "chapterTitle": "Chapter 21. Asynchronous Programming",
+              "section": "low concurrency default to avoid errors from remote site,",
+              "page": 819
+            }
+          ]
+        },
+        {
+          "book": "ddia",
+          "hits": [
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 5. Replication",
+              "section": "Detecting concurrent writes",
+              "page": 200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "file-systems",
+      "label": "Sistemas de arquivos e persistência",
+      "description": "discos, arquivos, journaling, integridade",
+      "pointers": [
+        {
+          "book": "ostep",
+          "hits": [
+            {
+              "chapter": 37,
+              "chapterTitle": "37 Hard Disk Drives",
+              "section": "37 Hard Disk Drives",
+              "page": 423
+            },
+            {
+              "chapter": 38,
+              "chapterTitle": "38 Redundant Arrays of Inexpensive Disks (RAID)",
+              "section": "38 Redundant Arrays of Inexpensive Disks (RAID)",
+              "page": 440
+            },
+            {
+              "chapter": 38,
+              "chapterTitle": "38 Redundant Arrays of Inexpensive Disks (RAID)",
+              "section": "(RAIDs)",
+              "page": 440
+            },
+            {
+              "chapter": 40,
+              "chapterTitle": "40 File System Implementation",
+              "section": "40 File System Implementation",
+              "page": 478
+            },
+            {
+              "chapter": 41,
+              "chapterTitle": "41 Locality and The Fast File System",
+              "section": "41 Locality and The Fast File System",
+              "page": 496
+            },
+            {
+              "chapter": 42,
+              "chapterTitle": "42 Crash Consistency - FSCK and Journaling",
+              "section": "42 Crash Consistency - FSCK and Journaling",
+              "page": 508
+            },
+            {
+              "chapter": 43,
+              "chapterTitle": "43 Log-structured File Systems",
+              "section": "43 Log-structured File Systems",
+              "page": 528
+            },
+            {
+              "chapter": 48,
+              "chapterTitle": "48 Sun’s Network File System (NFS)",
+              "section": "48 Sun’s Network File System (NFS)",
+              "page": 575
+            },
+            {
+              "chapter": 49,
+              "chapterTitle": "49 The Andrew File System (AFS)",
+              "section": "49 The Andrew File System (AFS)",
+              "page": 591
+            },
+            {
+              "chapter": 58,
+              "chapterTitle": "H. Laboratory - xv6 Projects",
+              "section": "Journaling File System",
+              "page": 655
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking-tcp",
+      "label": "TCP e camada de transporte",
+      "description": "TCP, UDP, controle de congestionamento",
+      "pointers": [
+        {
+          "book": "computer-networking",
+          "hits": [
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 3 Transport Layer",
+              "section": "Chapter 3 Transport Layer",
+              "page": 212
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 3 Transport Layer",
+              "section": "3.1.2 Overview of the Transport Layer in the Internet",
+              "page": 216
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 3 Transport Layer",
+              "section": "3.3 Connectionless Transport: UDP",
+              "page": 225
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 3 Transport Layer",
+              "section": "3.3.1 UDP Segment Structure",
+              "page": 229
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 3 Transport Layer",
+              "section": "3.3.2 UDP Checksum",
+              "page": 229
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 3 Transport Layer",
+              "section": "3.4 Principles of Reliable Data Transfer",
+              "page": 231
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 3 Transport Layer",
+              "section": "3.5 Connection-Oriented Transport: TCP",
+              "page": 257
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 3 Transport Layer",
+              "section": "3.6 Principles of Congestion Control",
+              "page": 286
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 3 Transport Layer",
+              "section": "3.7 TCP Congestion Control",
+              "page": 296
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 3 Transport Layer",
+              "section": "Wireshark Labs: TCP, UDP",
+              "page": 328
+            }
+          ]
+        },
+        {
+          "book": "fluent-python",
+          "hits": [
+            {
+              "chapter": 26,
+              "chapterTitle": "Chapter 21. Asynchronous Programming",
+              "section": "An asyncio TCP Server",
+              "page": 834
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking-http",
+      "label": "HTTP e a Web",
+      "description": "protocolo HTTP, mensagens, caching, HTTPS",
+      "pointers": [
+        {
+          "book": "computer-networking",
+          "hits": [
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "2.2 The Web and HTTP",
+              "page": 125
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "2.2.1 Overview of HTTP",
+              "page": 125
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "2.2.3 HTTP Message Format",
+              "page": 130
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "2.2.5 Web Caching",
+              "page": 137
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "2.4.2 Comparison with HTTP",
+              "page": 151
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "Wireshark Labs: HTTP, DNS",
+              "page": 208
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 5 The Link Layer: Links, Access Networks, and LANs",
+              "section": "5.7.4 Web Client-Server Interaction: TCP and HTTP",
+              "page": 526
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 7 Multimedia Networking",
+              "section": "7.2.2 HTTP Streaming",
+              "page": 623
+            }
+          ]
+        },
+        {
+          "book": "eloquent-javascript",
+          "hits": [
+            {
+              "chapter": 19,
+              "chapterTitle": "HTTP and Forms",
+              "section": "HTTP and Forms",
+              "page": 477
+            },
+            {
+              "chapter": 19,
+              "chapterTitle": "HTTP and Forms",
+              "section": "Browsers and HTTP",
+              "page": 480
+            },
+            {
+              "chapter": 19,
+              "chapterTitle": "HTTP and Forms",
+              "section": "HTTP sandboxing",
+              "page": 485
+            },
+            {
+              "chapter": 19,
+              "chapterTitle": "HTTP and Forms",
+              "section": "Appreciating HTTP",
+              "page": 486
+            },
+            {
+              "chapter": 19,
+              "chapterTitle": "HTTP and Forms",
+              "section": "Security and HTTPS",
+              "page": 487
+            },
+            {
+              "chapter": 21,
+              "chapterTitle": "Node.js",
+              "section": "The HTTP module",
+              "page": 553
+            },
+            {
+              "chapter": 22,
+              "chapterTitle": "Project: Skill-Sharing Website",
+              "section": "HTTP interface",
+              "page": 572
+            },
+            {
+              "chapter": 23,
+              "chapterTitle": "Exercise Hints",
+              "section": "HTTP and Forms",
+              "page": 624
+            }
+          ]
+        },
+        {
+          "book": "nodejs-design-patterns",
+          "hits": [
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 12: Scalability and Architectural Patterns",
+              "section": "Building a simple HTTP server",
+              "page": 511
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 12: Scalability and Architectural Patterns",
+              "section": "Implementing a dynamic load balancer with http-proxy and Consul",
+              "page": 532
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 12: Scalability and Architectural Patterns",
+              "section": "Implementing an HTTP client that can balance requests across multiple servers",
+              "page": 540
+            }
+          ]
+        },
+        {
+          "book": "hands-on-llms",
+          "hits": [
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. Tokens and Embeddings",
+              "section": "More options at https://github.com/RaRe-Technologies/gensim-data",
+              "page": 85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking-dns-sockets",
+      "label": "DNS e programação com sockets",
+      "description": "DNS, sockets TCP/UDP",
+      "pointers": [
+        {
+          "book": "csapp",
+          "hits": [
+            {
+              "chapter": 12,
+              "chapterTitle": "Network Programming",
+              "section": "The Sockets Interface",
+              "page": 955
+            }
+          ]
+        },
+        {
+          "book": "computer-networking",
+          "hits": [
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "2.5 DNS—The Internet’s Directory Service",
+              "page": 157
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "2.5.1 Services Provided by DNS",
+              "page": 158
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "2.5.2 Overview of How DNS Works",
+              "page": 160
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "2.5.3 DNS Records and Messages",
+              "page": 166
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "2.7 Socket Programming: Creating Network Applications",
+              "page": 183
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "2.7.1 Socket Programming with UDP",
+              "page": 184
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "Socket Programming Assignments",
+              "page": 206
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Application Layer",
+              "section": "Wireshark Labs: HTTP, DNS",
+              "page": 208
+            }
+          ]
+        },
+        {
+          "book": "nodejs-design-patterns",
+          "hits": [
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 9: Behavioral Design Patterns",
+              "section": "Implementing a basic failsafe socket",
+              "page": 339
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 13: Messaging and Integration Patterns",
+              "section": "Using the ZeroMQ PUB/SUB sockets",
+              "page": 588
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 13: Messaging and Integration Patterns",
+              "section": "PUSH/PULL sockets",
+              "page": 609
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network-security",
+      "label": "Segurança em redes e na web",
+      "description": "criptografia, TLS, firewalls, segurança de aplicações",
+      "pointers": [
+        {
+          "book": "computer-networking",
+          "hits": [
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 8 Security in Computer Networks",
+              "section": "8.1 What Is Network Security?",
+              "page": 699
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 8 Security in Computer Networks",
+              "section": "8.2 Principles of Cryptography",
+              "page": 702
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 8 Security in Computer Networks",
+              "section": "8.2.1 Symmetric Key Cryptography",
+              "page": 703
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 8 Security in Computer Networks",
+              "section": "8.3.1 Cryptographic Hash Functions",
+              "page": 716
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 8 Security in Computer Networks",
+              "section": "8.6 Securing TCP Connections: SSL",
+              "page": 738
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 8 Security in Computer Networks",
+              "section": "8.9 Operational Security: Firewalls and Intrusion Detection Systems",
+              "page": 758
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 8 Security in Computer Networks",
+              "section": "8.9.1 Firewalls",
+              "page": 758
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 8 Security in Computer Networks",
+              "section": "Wireshark Lab: SSL",
+              "page": 779
+            }
+          ]
+        },
+        {
+          "book": "eloquent-javascript",
+          "hits": [
+            {
+              "chapter": 19,
+              "chapterTitle": "HTTP and Forms",
+              "section": "Security and HTTPS",
+              "page": 487
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refactoring",
+      "label": "Refatoração",
+      "description": "princípios, catálogo, code smells",
+      "pointers": [
+        {
+          "book": "refactoring",
+          "hits": [
+            {
+              "chapter": 1,
+              "chapterTitle": "Chapter 1 Refactoring: A First Example",
+              "section": "Chapter 1 Refactoring: A First Example",
+              "page": 5
+            },
+            {
+              "chapter": 1,
+              "chapterTitle": "Chapter 1 Refactoring: A First Example",
+              "section": "THE FIRST STEP IN REFACTORING",
+              "page": 9
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "Chapter 2 Principles in Refactoring",
+              "page": 56
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "DEFINING REFACTORING",
+              "page": 56
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "WHY SHOULD WE REFACTOR?",
+              "page": 58
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "Refactoring Improves the Design of Software",
+              "page": 58
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "Refactoring Makes Software Easier to Understand",
+              "page": 58
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "Refactoring Helps Me Find Bugs",
+              "page": 59
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "Refactoring Helps Me Program Faster",
+              "page": 59
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "WHEN SHOULD WE REFACTOR?",
+              "page": 61
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "Preparatory Refactoring—Making It Easier to Add a Feature",
+              "page": 62
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "Comprehension Refactoring: Making Code Easier to Understand",
+              "page": 63
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "Litter-Pickup Refactoring",
+              "page": 63
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "Planned and Opportunistic Refactoring",
+              "page": 64
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "Long-Term Refactoring",
+              "page": 65
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "Refactoring in a Code Review",
+              "page": 65
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "When Should I Not Refactor?",
+              "page": 67
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "PROBLEMS WITH REFACTORING",
+              "page": 67
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "REFACTORING, ARCHITECTURE, AND YAGNI",
+              "page": 74
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "REFACTORING AND THE WIDER SOFTWARE DEVELOPMENT",
+              "page": 76
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "REFACTORING AND PERFORMANCE",
+              "page": 77
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "WHERE DID REFACTORING COME FROM?",
+              "page": 80
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "AUTOMATED REFACTORINGS",
+              "page": 81
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 3 Bad Smells in Code",
+              "section": "Chapter 3 Bad Smells in Code",
+              "page": 85
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 5 Introducing the Catalog",
+              "section": "FORMAT OF THE REFACTORINGS",
+              "page": 118
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 5 Introducing the Catalog",
+              "section": "THE CHOICE OF REFACTORINGS",
+              "page": 119
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "Chapter 6 A First Set of Refactorings",
+              "section": "Chapter 6 A First Set of Refactorings",
+              "page": 121
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 11 Refactoring APIs",
+              "section": "Chapter 11 Refactoring APIs",
+              "page": 342
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testing",
+      "label": "Testes automatizados",
+      "description": "testes, TDD, qualidade",
+      "pointers": [
+        {
+          "book": "sicp-javascript",
+          "hits": [
+            {
+              "chapter": 6,
+              "chapterTitle": "1 Building Abstractions with Functions",
+              "section": "1.2.6 Example: Testing for Primality",
+              "page": 75
+            }
+          ]
+        },
+        {
+          "book": "eloquent-javascript",
+          "hits": [
+            {
+              "chapter": 9,
+              "chapterTitle": "Bugs and Errors",
+              "section": "Testing",
+              "page": 212
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Regular Expressions",
+              "section": "Testing for matches",
+              "page": 232
+            }
+          ]
+        },
+        {
+          "book": "fluent-python",
+          "hits": [
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Type Hints in Functions",
+              "section": "Imperfect Typing and Strong Testing",
+              "page": 326
+            }
+          ]
+        },
+        {
+          "book": "refactoring",
+          "hits": [
+            {
+              "chapter": 2,
+              "chapterTitle": "Chapter 2 Principles in Refactoring",
+              "section": "Testing",
+              "page": 71
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 4 Building Tests",
+              "section": "Chapter 4 Building Tests",
+              "page": 100
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 4 Building Tests",
+              "section": "THE VALUE OF SELF-TESTING CODE",
+              "page": 100
+            }
+          ]
+        },
+        {
+          "book": "fundamentals-of-software-architecture",
+          "hits": [
+            {
+              "chapter": 26,
+              "chapterTitle": "Chapter 22. Making Teams Effective",
+              "section": "Unit and Functional Testing Checklist",
+              "page": 361
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design-patterns",
+      "label": "Padrões de projeto",
+      "description": "padrões criacionais, estruturais, comportamentais",
+      "pointers": [
+        {
+          "book": "effective-typescript",
+          "hits": [
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 9. Writing and Running Your Code",
+              "section": "experimentalDecorators",
+              "page": 335
+            }
+          ]
+        },
+        {
+          "book": "nodejs-design-patterns",
+          "hits": [
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3: Callbacks and Events",
+              "section": "The Observer pattern",
+              "page": 106
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 7: Creational Design Patterns",
+              "section": "Chapter 7: Creational Design Patterns",
+              "page": 262
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 7: Creational Design Patterns",
+              "section": "Factory",
+              "page": 263
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 7: Creational Design Patterns",
+              "section": "Singleton",
+              "page": 282
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 7: Creational Design Patterns",
+              "section": "Singleton dependencies",
+              "page": 287
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 8: Structural Design Patterns",
+              "section": "Chapter 8: Structural Design Patterns",
+              "page": 298
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 8: Structural Design Patterns",
+              "section": "Proxy",
+              "page": 298
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 8: Structural Design Patterns",
+              "section": "The built-in Proxy object",
+              "page": 306
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 8: Structural Design Patterns",
+              "section": "A comparison of the different proxying techniques",
+              "page": 309
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 8: Structural Design Patterns",
+              "section": "Change observer with Proxy",
+              "page": 311
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 8: Structural Design Patterns",
+              "section": "Decorator",
+              "page": 314
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 8: Structural Design Patterns",
+              "section": "Techniques for implementing decorators",
+              "page": 315
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 8: Structural Design Patterns",
+              "section": "Decorating with the Proxy object",
+              "page": 318
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 8: Structural Design Patterns",
+              "section": "The line between proxy and decorator",
+              "page": 323
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 9: Behavioral Design Patterns",
+              "section": "Chapter 9: Behavioral Design Patterns",
+              "page": 330
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 9: Behavioral Design Patterns",
+              "section": "Strategy",
+              "page": 331
+            }
+          ]
+        },
+        {
+          "book": "fluent-python",
+          "hits": [
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "Chapter 9. Decorators and Closures",
+              "page": 333
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "Decorators 101",
+              "page": 334
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "When Python Executes Decorators",
+              "page": 336
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "Registration Decorators",
+              "page": 338
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "Implementing a Simple Decorator",
+              "page": 347
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "Decorators in the Standard Library",
+              "page": 350
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "Parameterized Decorators",
+              "page": 359
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "A Parameterized Registration Decorator",
+              "page": 359
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "The Parameterized Clock Decorator",
+              "page": 362
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "A Class-Based Clock Decorator",
+              "page": 365
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Chapter 10. Design Patterns with First-Class Functions",
+              "section": "Chapter 10. Design Patterns with First-Class Functions",
+              "page": 371
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Chapter 10. Design Patterns with First-Class Functions",
+              "section": "Case Study: Refactoring Strategy",
+              "page": 372
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Chapter 10. Design Patterns with First-Class Functions",
+              "section": "Classic Strategy",
+              "page": 372
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Chapter 10. Design Patterns with First-Class Functions",
+              "section": "Function-Oriented Strategy",
+              "page": 377
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Chapter 10. Design Patterns with First-Class Functions",
+              "section": "Choosing the Best Strategy: Simple Approach",
+              "page": 380
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Chapter 10. Design Patterns with First-Class Functions",
+              "section": "Decorator-Enhanced Strategy Pattern",
+              "page": 383
+            }
+          ]
+        },
+        {
+          "book": "refactoring",
+          "hits": [
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 11 Refactoring APIs",
+              "section": "REPLACE CONSTRUCTOR WITH FACTORY FUNCTION",
+              "page": 373
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "software-architecture",
+      "label": "Arquitetura de software",
+      "description": "estilos arquiteturais, características, decisões",
+      "pointers": [
+        {
+          "book": "fundamentals-of-software-architecture",
+          "hits": [
+            {
+              "chapter": 6,
+              "chapterTitle": "Chapter 4. Architecture Characteristics Defined",
+              "section": "Chapter 4. Architecture Characteristics Defined",
+              "page": 75
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6. Measuring and Governing Architecture Characteristics",
+              "section": "Chapter 6. Measuring and Governing Architecture Characteristics",
+              "page": 97
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 6. Measuring and Governing Architecture Characteristics",
+              "section": "Measuring Architecture Characteristics",
+              "page": 97
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 7. Scope of Architecture Characteristics",
+              "section": "Chapter 7. Scope of Architecture Characteristics",
+              "page": 111
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Part II. Architecture Styles",
+              "section": "Part II. Architecture Styles",
+              "page": 137
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Chapter 10. Layered Architecture Style",
+              "section": "Chapter 10. Layered Architecture Style",
+              "page": 153
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Chapter 10. Layered Architecture Style",
+              "section": "Why Use This Architecture Style",
+              "page": 159
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Chapter 10. Layered Architecture Style",
+              "section": "Architecture Characteristics Ratings",
+              "page": 159
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 11. Pipeline Architecture Style",
+              "section": "Chapter 11. Pipeline Architecture Style",
+              "page": 163
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 11. Pipeline Architecture Style",
+              "section": "Architecture Characteristics Ratings",
+              "page": 166
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 12. Microkernel Architecture Style",
+              "section": "Chapter 12. Microkernel Architecture Style",
+              "page": 169
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 12. Microkernel Architecture Style",
+              "section": "Architecture Characteristics Ratings",
+              "page": 180
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "Chapter 13. Service-Based Architecture Style",
+              "section": "Chapter 13. Service-Based Architecture Style",
+              "page": 183
+            },
+            {
+              "chapter": 17,
+              "chapterTitle": "Chapter 14. Event-Driven Architecture Style",
+              "section": "Chapter 14. Event-Driven Architecture Style",
+              "page": 199
+            },
+            {
+              "chapter": 18,
+              "chapterTitle": "Chapter 15. Space-Based Architecture Style",
+              "section": "Chapter 15. Space-Based Architecture Style",
+              "page": 231
+            },
+            {
+              "chapter": 21,
+              "chapterTitle": "Chapter 18. Choosing the Appropriate Architecture Style",
+              "section": "Chapter 18. Choosing the Appropriate Architecture Style",
+              "page": 287
+            },
+            {
+              "chapter": 23,
+              "chapterTitle": "Chapter 19. Architecture Decisions",
+              "section": "Chapter 19. Architecture Decisions",
+              "page": 301
+            },
+            {
+              "chapter": 29,
+              "chapterTitle": "Self-Assessment Questions",
+              "section": "Chapter 10: Layered Architecture Style",
+              "page": 396
+            },
+            {
+              "chapter": 29,
+              "chapterTitle": "Self-Assessment Questions",
+              "section": "Chapter 14: Event-Driven Architecture Style",
+              "page": 397
+            },
+            {
+              "chapter": 29,
+              "chapterTitle": "Self-Assessment Questions",
+              "section": "Chapter 18: Choosing the Appropriate Architecture Style",
+              "page": 399
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microservices-integration",
+      "label": "Microsserviços, sagas e integração",
+      "description": "microsserviços, mensageria, integração",
+      "pointers": [
+        {
+          "book": "sicp-javascript",
+          "hits": [
+            {
+              "chapter": 8,
+              "chapterTitle": "3 Modularity, Objects, and State",
+              "section": "3.3.2 Representing Queues",
+              "page": 263
+            }
+          ]
+        },
+        {
+          "book": "ostep",
+          "hits": [
+            {
+              "chapter": 8,
+              "chapterTitle": "08 Scheduling - The Multi-Level Feedback Queue",
+              "section": "08 Scheduling - The Multi-Level Feedback Queue",
+              "page": 95
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "10 Multiprocessor Scheduling (Advanced)",
+              "section": "10.4 Single-Queue Scheduling",
+              "page": 121
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "10 Multiprocessor Scheduling (Advanced)",
+              "section": "10.5 Multi-Queue Scheduling",
+              "page": 123
+            },
+            {
+              "chapter": 28,
+              "chapterTitle": "28 Locks",
+              "section": "28.14 Using Queues: Sleeping Instead Of Spinning",
+              "page": 324
+            },
+            {
+              "chapter": 29,
+              "chapterTitle": "29 Lock-based Concurrent Data Structures",
+              "section": "29.3 Concurrent Queues",
+              "page": 341
+            }
+          ]
+        },
+        {
+          "book": "nodejs-design-patterns",
+          "hits": [
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 5: Asynchronous Control Flow Patterns with Promises and Async/Await",
+              "section": "Implementing the TaskQueue class with promises",
+              "page": 167
+            },
+            {
+              "chapter": 13,
+              "chapterTitle": "Chapter 11: Advanced Recipes",
+              "section": "Pre-initialization queues",
+              "page": 460
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 12: Scalability and Architectural Patterns",
+              "section": "The microservice architecture",
+              "page": 555
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 12: Scalability and Architectural Patterns",
+              "section": "An example of a microservice architecture",
+              "page": 555
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 12: Scalability and Architectural Patterns",
+              "section": "Integration patterns in a microservice architecture",
+              "page": 559
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 13: Messaging and Integration Patterns",
+              "section": "Chapter 13: Messaging and Integration Patterns",
+              "page": 570
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 13: Messaging and Integration Patterns",
+              "section": "Asynchronous messaging, queues, and streams",
+              "page": 574
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 13: Messaging and Integration Patterns",
+              "section": "Using Redis as a simple message broker",
+              "page": 583
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 13: Messaging and Integration Patterns",
+              "section": "Reliable message delivery with queues",
+              "page": 591
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 13: Messaging and Integration Patterns",
+              "section": "Streams versus message queues",
+              "page": 602
+            }
+          ]
+        },
+        {
+          "book": "fluent-python",
+          "hits": [
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. An Array of Sequences",
+              "section": "Deques and Other Queues",
+              "page": 97
+            },
+            {
+              "chapter": 24,
+              "chapterTitle": "Chapter 19. Concurrency Models in Python",
+              "section": "Distributed Task Queues",
+              "page": 762
+            }
+          ]
+        },
+        {
+          "book": "fundamentals-of-software-architecture",
+          "hits": [
+            {
+              "chapter": 20,
+              "chapterTitle": "Chapter 17. Microservices Architecture",
+              "section": "Chapter 17. Microservices Architecture",
+              "page": 265
+            },
+            {
+              "chapter": 20,
+              "chapterTitle": "Chapter 17. Microservices Architecture",
+              "section": "Transactions and Sagas",
+              "page": 280
+            },
+            {
+              "chapter": 29,
+              "chapterTitle": "Self-Assessment Questions",
+              "section": "Chapter 17: Microservices Architecture",
+              "page": 399
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "storage-indexes",
+      "label": "Armazenamento, índices e modelos de dados",
+      "description": "LSM, B-trees, índices, modelos relacional/documento",
+      "pointers": [
+        {
+          "book": "ddia",
+          "hits": [
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. Data Models and Query Languages",
+              "section": "Chapter 2. Data Models and Query Languages",
+              "page": 47
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. Data Models and Query Languages",
+              "section": "Graph-like Data Models",
+              "page": 70
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Storage and Retrieval",
+              "section": "Chapter 3. Storage and Retrieval",
+              "page": 89
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Storage and Retrieval",
+              "section": "Hash indexes",
+              "page": 92
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Storage and Retrieval",
+              "section": "SSTables and LSM-trees",
+              "page": 96
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Storage and Retrieval",
+              "section": "B-trees",
+              "page": 99
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Storage and Retrieval",
+              "section": "Other indexing structures",
+              "page": 104
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Partitioning",
+              "section": "Partitioning and secondary indexes",
+              "page": 219
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Partitioning",
+              "section": "Partitioning secondary indexes by document",
+              "page": 220
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Partitioning",
+              "section": "Partitioning secondary indexes by term",
+              "page": 222
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transactions",
+      "label": "Transações e isolamento",
+      "description": "ACID, isolamento, transações distribuídas",
+      "pointers": [
+        {
+          "book": "fundamentals-of-software-architecture",
+          "hits": [
+            {
+              "chapter": 13,
+              "chapterTitle": "Chapter 10. Layered Architecture Style",
+              "section": "Layers of Isolation",
+              "page": 155
+            },
+            {
+              "chapter": 20,
+              "chapterTitle": "Chapter 17. Microservices Architecture",
+              "section": "Data Isolation",
+              "page": 269
+            },
+            {
+              "chapter": 20,
+              "chapterTitle": "Chapter 17. Microservices Architecture",
+              "section": "Transactions and Sagas",
+              "page": 280
+            }
+          ]
+        },
+        {
+          "book": "ddia",
+          "hits": [
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Storage and Retrieval",
+              "section": "Transaction Processing or Analytics?",
+              "page": 109
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 7. Transactions",
+              "section": "Chapter 7. Transactions",
+              "page": 235
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 7. Transactions",
+              "section": "The slippery concept of a transaction",
+              "page": 236
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 7. Transactions",
+              "section": "Weak isolation levels",
+              "page": 246
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 7. Transactions",
+              "section": "Snapshot isolation and repeatable read",
+              "page": 250
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 7. Transactions",
+              "section": "Serializability",
+              "page": 264
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 7. Transactions",
+              "section": "Serializable snapshot isolation (SSI)",
+              "page": 274
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Consistency and Consensus",
+              "section": "Distributed Transactions and Consensus",
+              "page": 365
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Consistency and Consensus",
+              "section": "Distributed transactions in practice",
+              "page": 372
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "replication-partitioning",
+      "label": "Replicação e particionamento",
+      "description": "replicação, líderes, particionamento, rebalanceamento",
+      "pointers": [
+        {
+          "book": "computer-networking",
+          "hits": [
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 5 The Link Layer: Links, Access Networks, and LANs",
+              "section": "5.3.1 Channel Partitioning Protocols",
+              "page": 475
+            }
+          ]
+        },
+        {
+          "book": "fundamentals-of-software-architecture",
+          "hits": [
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 8. Component-Based Thinking",
+              "section": "Architecture Partitioning",
+              "page": 122
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 8. Component-Based Thinking",
+              "section": "Case Study: Silicon Sandwiches: Partitioning",
+              "page": 125
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "Chapter 13. Service-Based Architecture Style",
+              "section": "Database Partitioning",
+              "page": 189
+            }
+          ]
+        },
+        {
+          "book": "ddia",
+          "hits": [
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 5. Replication",
+              "section": "Chapter 5. Replication",
+              "page": 167
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 5. Replication",
+              "section": "Synchronous vs. asynchronous replication",
+              "page": 169
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 5. Replication",
+              "section": "Implementation of replication logs",
+              "page": 174
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 5. Replication",
+              "section": "Problems With Replication Lag",
+              "page": 177
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 5. Replication",
+              "section": "Solutions for replication lag",
+              "page": 182
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 5. Replication",
+              "section": "Multi-leader replication",
+              "page": 183
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "Chapter 5. Replication",
+              "section": "Leaderless replication",
+              "page": 193
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Partitioning",
+              "section": "Chapter 6. Partitioning",
+              "page": 213
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Partitioning",
+              "section": "Partitioning and replication",
+              "page": 214
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Partitioning",
+              "section": "Partitioning of key-value data",
+              "page": 215
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Partitioning",
+              "section": "Partitioning and secondary indexes",
+              "page": 219
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Partitioning",
+              "section": "Rebalancing partitions",
+              "page": 223
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "distributed-consistency",
+      "label": "Consistência e consenso distribuídos",
+      "description": "linearizabilidade, consenso, falhas parciais, relógios",
+      "pointers": [
+        {
+          "book": "fundamentals-of-software-architecture",
+          "hits": [
+            {
+              "chapter": 24,
+              "chapterTitle": "Chapter 20. Analyzing Architecture Risk",
+              "section": "Consensus",
+              "page": 324
+            }
+          ]
+        },
+        {
+          "book": "ddia",
+          "hits": [
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. The Trouble with Distributed Systems",
+              "section": "Chapter 8. The Trouble with Distributed Systems",
+              "page": 287
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. The Trouble with Distributed Systems",
+              "section": "Unreliable Networks",
+              "page": 291
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. The Trouble with Distributed Systems",
+              "section": "Unreliable Clocks",
+              "page": 300
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Consistency and Consensus",
+              "section": "Chapter 9. Consistency and Consensus",
+              "page": 333
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Consistency and Consensus",
+              "section": "Consistency Guarantees",
+              "page": 334
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Consistency and Consensus",
+              "section": "Linearizability",
+              "page": 336
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Consistency and Consensus",
+              "section": "What makes a system linearizable?",
+              "page": 337
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Consistency and Consensus",
+              "section": "Relying on linearizability",
+              "page": 342
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Consistency and Consensus",
+              "section": "Implementing linearizable systems",
+              "page": 345
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Consistency and Consensus",
+              "section": "The cost of linearizability",
+              "page": 348
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Consistency and Consensus",
+              "section": "Ordering Guarantees",
+              "page": 351
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Consistency and Consensus",
+              "section": "Distributed Transactions and Consensus",
+              "page": 365
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "batch-stream-processing",
+      "label": "Processamento em lote e em fluxo",
+      "description": "batch, MapReduce, stream processing, logs",
+      "pointers": [
+        {
+          "book": "ddia",
+          "hits": [
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. Data Models and Query Languages",
+              "section": "MapReduce querying",
+              "page": 67
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 10. Batch Processing",
+              "section": "Chapter 10. Batch Processing",
+              "page": 399
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 10. Batch Processing",
+              "section": "Batch Processing with Unix Tools",
+              "page": 401
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 10. Batch Processing",
+              "section": "MapReduce and Distributed Filesystems",
+              "page": 407
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 10. Batch Processing",
+              "section": "MapReduce job execution",
+              "page": 409
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 10. Batch Processing",
+              "section": "Comparing MapReduce to distributed databases",
+              "page": 424
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 10. Batch Processing",
+              "section": "Beyond MapReduce",
+              "page": 428
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 11. Stream Processing",
+              "section": "Chapter 11. Stream Processing",
+              "page": 447
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 11. Stream Processing",
+              "section": "Transmitting Event Streams",
+              "page": 448
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 11. Stream Processing",
+              "section": "Partitioned logs",
+              "page": 454
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 11. Stream Processing",
+              "section": "Uses of stream processing",
+              "page": 471
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-data-model",
+      "label": "Modelo de dados do Python",
+      "description": "métodos especiais, sequências, dicionários, classes de dados",
+      "pointers": [
+        {
+          "book": "fluent-python",
+          "hits": [
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 1. The Python Data Model",
+              "section": "Chapter 1. The Python Data Model",
+              "page": 33
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 1. The Python Data Model",
+              "section": "How Special Methods Are Used",
+              "page": 38
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 1. The Python Data Model",
+              "section": "Overview of Special Methods",
+              "page": 45
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. An Array of Sequences",
+              "section": "Chapter 2. An Array of Sequences",
+              "page": 51
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Dictionaries and Sets",
+              "section": "Chapter 3. Dictionaries and Sets",
+              "page": 107
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 5. Data Class Builders",
+              "section": "Chapter 5. Data Class Builders",
+              "page": 193
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 5. Data Class Builders",
+              "section": "Overview of Data Class Builders",
+              "page": 194
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 5. Data Class Builders",
+              "section": "Data Class as a Code Smell",
+              "page": 220
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 5. Data Class Builders",
+              "section": "Data Class as Scaffolding",
+              "page": 221
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "Chapter 5. Data Class Builders",
+              "section": "Data Class as Intermediate Representation",
+              "page": 221
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 11. A Pythonic Object",
+              "section": "Chapter 11. A Pythonic Object",
+              "page": 393
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "Chapter 12. Special Methods for Sequences",
+              "section": "Chapter 12. Special Methods for Sequences",
+              "page": 427
+            },
+            {
+              "chapter": 28,
+              "chapterTitle": "Chapter 22. Dynamic Attributes and Properties",
+              "section": "Special Methods for Attribute Handling",
+              "page": 901
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-functions-decorators",
+      "label": "Funções, decoradores e closures em Python",
+      "description": "decoradores, closures, funções de primeira classe",
+      "pointers": [
+        {
+          "book": "fluent-python",
+          "hits": [
+            {
+              "chapter": 9,
+              "chapterTitle": "Part II. Functions as Objects",
+              "section": "Part II. Functions as Objects",
+              "page": 259
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 7. Functions as First-Class Objects",
+              "section": "Chapter 7. Functions as First-Class Objects",
+              "page": 261
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "Chapter 9. Decorators and Closures",
+              "page": 333
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "Decorators 101",
+              "page": 334
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Decorators and Closures",
+              "section": "Closures",
+              "page": 341
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python-concurrency",
+      "label": "Concorrência e asyncio em Python",
+      "description": "asyncio, threads, processos, futures",
+      "pointers": [
+        {
+          "book": "fluent-python",
+          "hits": [
+            {
+              "chapter": 24,
+              "chapterTitle": "Chapter 19. Concurrency Models in Python",
+              "section": "Chapter 19. Concurrency Models in Python",
+              "page": 725
+            },
+            {
+              "chapter": 25,
+              "chapterTitle": "Chapter 20. Concurrent Executors",
+              "section": "Chapter 20. Concurrent Executors",
+              "page": 773
+            },
+            {
+              "chapter": 25,
+              "chapterTitle": "Chapter 20. Concurrent Executors",
+              "section": "Downloading with concurrent.futures",
+              "page": 779
+            },
+            {
+              "chapter": 25,
+              "chapterTitle": "Chapter 20. Concurrent Executors",
+              "section": "Launching Processes with concurrent.futures",
+              "page": 784
+            },
+            {
+              "chapter": 26,
+              "chapterTitle": "Chapter 21. Asynchronous Programming",
+              "section": "Chapter 21. Asynchronous Programming",
+              "page": 805
+            },
+            {
+              "chapter": 26,
+              "chapterTitle": "Chapter 21. Asynchronous Programming",
+              "section": "An asyncio Example: Probing Domains",
+              "page": 808
+            },
+            {
+              "chapter": 26,
+              "chapterTitle": "Chapter 21. Asynchronous Programming",
+              "section": "Downloading with asyncio and HTTPX",
+              "page": 812
+            },
+            {
+              "chapter": 26,
+              "chapterTitle": "Chapter 21. Asynchronous Programming",
+              "section": "Enhancing the asyncio Downloader",
+              "page": 817
+            },
+            {
+              "chapter": 26,
+              "chapterTitle": "Chapter 21. Asynchronous Programming",
+              "section": "Writing asyncio Servers",
+              "page": 829
+            },
+            {
+              "chapter": 26,
+              "chapterTitle": "Chapter 21. Asynchronous Programming",
+              "section": "async Beyond asyncio: Curio",
+              "page": 851
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tokenization",
+      "label": "Tokenização",
+      "description": "tokenizadores de LLMs",
+      "pointers": [
+        {
+          "book": "hands-on-llms",
+          "hits": [
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 1. An Introduction to Large Language Models",
+              "section": "Load model and tokenizer",
+              "page": 55
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. Tokens and Embeddings",
+              "section": "Load model and tokenizer",
+              "page": 61
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. Tokens and Embeddings",
+              "section": "Tokenize the input prompt",
+              "page": 62
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. Tokens and Embeddings",
+              "section": "Load a tokenizer",
+              "page": 81
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. Tokens and Embeddings",
+              "section": "Tokenize the sentence",
+              "page": 81
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Looking Inside Large Language Models",
+              "section": "Load model and tokenizer",
+              "page": 95
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embeddings",
+      "label": "Embeddings",
+      "description": "embeddings de tokens, palavras e textos",
+      "pointers": [
+        {
+          "book": "ai-engineering",
+          "hits": [
+            {
+              "chapter": 4,
+              "chapterTitle": "3. Evaluation Methodology",
+              "section": "Introduction to Embedding",
+              "page": 267
+            }
+          ]
+        },
+        {
+          "book": "hands-on-llms",
+          "hits": [
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. Tokens and Embeddings",
+              "section": "Chapter 2. Tokens and Embeddings",
+              "page": 59
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. Tokens and Embeddings",
+              "section": "Convert text to text embeddings",
+              "page": 84
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "Chapter 2. Tokens and Embeddings",
+              "section": "Download embeddings (66MB, glove, trained on wikipedia, vector size: 50)",
+              "page": 85
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 10. Creating Text Embedding Models",
+              "section": "Chapter 10. Creating Text Embedding Models",
+              "page": 311
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 10. Creating Text Embedding Models",
+              "section": "Create an embedding similarity evaluator for STSB",
+              "page": 320
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 10. Creating Text Embedding Models",
+              "section": "Train embedding model",
+              "page": 321
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 10. Creating Text Embedding Models",
+              "section": "Create an embedding similarity evaluator for stsb",
+              "page": 325
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 10. Creating Text Embedding Models",
+              "section": "Create an embedding similarity evaluator for stsb",
+              "page": 328
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 10. Creating Text Embedding Models",
+              "section": "Create an embedding similarity evaluator for stsb",
+              "page": 331
+            },
+            {
+              "chapter": 14,
+              "chapterTitle": "Chapter 10. Creating Text Embedding Models",
+              "section": "Create an embedding similarity evaluator for stsb",
+              "page": 336
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transformers-llm-internals",
+      "label": "Transformers e funcionamento interno de LLMs",
+      "description": "atenção, bloco transformer, arquitetura",
+      "pointers": [
+        {
+          "book": "ai-engineering",
+          "hits": [
+            {
+              "chapter": 2,
+              "chapterTitle": "1. Introduction to Building AI Applications with Foundation Models",
+              "section": "1. Introduction to Building AI Applications with Foundation Models",
+              "page": 32
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "1. Introduction to Building AI Applications with Foundation Models",
+              "section": "From Large Language Models to Foundation Models",
+              "page": 44
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "1. Introduction to Building AI Applications with Foundation Models",
+              "section": "From Foundation Models to AI Engineering",
+              "page": 51
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "2. Understanding Foundation Models",
+              "section": "2. Understanding Foundation Models",
+              "page": 119
+            },
+            {
+              "chapter": 3,
+              "chapterTitle": "2. Understanding Foundation Models",
+              "section": "Model Architecture",
+              "page": 135
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "3. Evaluation Methodology",
+              "section": "Challenges of Evaluating Foundation Models",
+              "page": 234
+            }
+          ]
+        },
+        {
+          "book": "hands-on-llms",
+          "hits": [
+            {
+              "chapter": 3,
+              "chapterTitle": "Chapter 1. An Introduction to Large Language Models",
+              "section": "Encoding and Decoding Context with Attention",
+              "page": 33
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Looking Inside Large Language Models",
+              "section": "Chapter 3. Looking Inside Large Language Models",
+              "page": 95
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Looking Inside Large Language Models",
+              "section": "An Overview of Transformer Models",
+              "page": 96
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Looking Inside Large Language Models",
+              "section": "The Inputs and Outputs of a Trained Transformer LLM",
+              "page": 96
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Looking Inside Large Language Models",
+              "section": "Inside the Transformer Block",
+              "page": 107
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Looking Inside Large Language Models",
+              "section": "Recent Improvements to the Transformer Architecture",
+              "page": 117
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Looking Inside Large Language Models",
+              "section": "More Efficient Attention",
+              "page": 118
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "Chapter 3. Looking Inside Large Language Models",
+              "section": "The Transformer Block",
+              "page": 123
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Multimodal Large Language Models",
+              "section": "Transformers for Vision",
+              "page": 282
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 11. Fine-Tuning Representation Models for Classification",
+              "section": "Load a pretrained SentenceTransformer model",
+              "page": 359
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "label": "RAG e busca semântica",
+      "description": "recuperação, busca densa, RAG, chunking",
+      "pointers": [
+        {
+          "book": "ai-engineering",
+          "hits": [
+            {
+              "chapter": 7,
+              "chapterTitle": "6. RAG and Agents",
+              "section": "6. RAG and Agents",
+              "page": 494
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "6. RAG and Agents",
+              "section": "RAG",
+              "page": 495
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "6. RAG and Agents",
+              "section": "RAG Architecture",
+              "page": 498
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "6. RAG and Agents",
+              "section": "Retrieval Algorithms",
+              "page": 500
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "6. RAG and Agents",
+              "section": "Retrieval Optimization",
+              "page": 520
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "6. RAG and Agents",
+              "section": "RAG Beyond Texts",
+              "page": 530
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "7. Finetuning",
+              "section": "Finetuning and RAG",
+              "page": 611
+            }
+          ]
+        },
+        {
+          "book": "hands-on-llms",
+          "hits": [
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Semantic Search and Retrieval-Augmented Generation",
+              "section": "Chapter 8. Semantic Search and Retrieval-Augmented Generation",
+              "page": 247
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Semantic Search and Retrieval-Augmented Generation",
+              "section": "Overview of Semantic Search and RAG",
+              "page": 248
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Semantic Search and Retrieval-Augmented Generation",
+              "section": "Semantic Search with Language Models",
+              "page": 250
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Semantic Search and Retrieval-Augmented Generation",
+              "section": "Dense Retrieval",
+              "page": 250
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Semantic Search and Retrieval-Augmented Generation",
+              "section": "Reranking",
+              "page": 262
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Semantic Search and Retrieval-Augmented Generation",
+              "section": "Retrieval Evaluation Metrics",
+              "page": 266
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Semantic Search and Retrieval-Augmented Generation",
+              "section": "Retrieval-Augmented Generation (RAG)",
+              "page": 271
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Semantic Search and Retrieval-Augmented Generation",
+              "section": "From Search to RAG",
+              "page": 272
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Semantic Search and Retrieval-Augmented Generation",
+              "section": "1- Retrieval",
+              "page": 274
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Semantic Search and Retrieval-Augmented Generation",
+              "section": "Example: RAG with Local Models",
+              "page": 274
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Semantic Search and Retrieval-Augmented Generation",
+              "section": "RAG pipeline",
+              "page": 276
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Semantic Search and Retrieval-Augmented Generation",
+              "section": "Advanced RAG Techniques",
+              "page": 277
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agents-tools",
+      "label": "Agentes e uso de ferramentas",
+      "description": "agentes, ferramentas, planejamento, ReAct",
+      "pointers": [
+        {
+          "book": "ai-engineering",
+          "hits": [
+            {
+              "chapter": 7,
+              "chapterTitle": "6. RAG and Agents",
+              "section": "6. RAG and Agents",
+              "page": 494
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "6. RAG and Agents",
+              "section": "Agents",
+              "page": 535
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "6. RAG and Agents",
+              "section": "Agent Overview",
+              "page": 536
+            },
+            {
+              "chapter": 7,
+              "chapterTitle": "6. RAG and Agents",
+              "section": "Agent Failure Modes and Evaluation",
+              "page": 576
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "10. AI Engineering Architecture and User Feedback",
+              "section": "Step 5. Add Agent Patterns",
+              "page": 875
+            }
+          ]
+        },
+        {
+          "book": "hands-on-llms",
+          "hits": [
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 7. Advanced Text Generation Techniques and Tools",
+              "section": "Agents: Creating a System of LLMs",
+              "page": 240
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 7. Advanced Text Generation Techniques and Tools",
+              "section": "The Driving Power Behind Agents: Step-by-step Reasoning",
+              "page": 241
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 7. Advanced Text Generation Techniques and Tools",
+              "section": "You can create the tool to pass to an agent",
+              "page": 244
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "Chapter 7. Advanced Text Generation Techniques and Tools",
+              "section": "Construct the ReAct agent",
+              "page": 244
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-evals",
+      "label": "Avaliação de sistemas de IA (evals)",
+      "description": "métricas, AI como juiz, avaliação de sistemas",
+      "pointers": [
+        {
+          "book": "ai-engineering",
+          "hits": [
+            {
+              "chapter": 4,
+              "chapterTitle": "3. Evaluation Methodology",
+              "section": "3. Evaluation Methodology",
+              "page": 232
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "3. Evaluation Methodology",
+              "section": "Understanding Language Modeling Metrics",
+              "page": 240
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "3. Evaluation Methodology",
+              "section": "AI as a Judge",
+              "page": 271
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "3. Evaluation Methodology",
+              "section": "Why AI as a Judge?",
+              "page": 272
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "3. Evaluation Methodology",
+              "section": "How to Use AI as a Judge",
+              "page": 274
+            },
+            {
+              "chapter": 4,
+              "chapterTitle": "3. Evaluation Methodology",
+              "section": "Limitations of AI as a Judge",
+              "page": 281
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "4. Evaluate AI Systems",
+              "section": "4. Evaluate AI Systems",
+              "page": 315
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "4. Evaluate AI Systems",
+              "section": "Evaluation Criteria",
+              "page": 316
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "4. Evaluate AI Systems",
+              "section": "Navigate Public Benchmarks",
+              "page": 377
+            },
+            {
+              "chapter": 5,
+              "chapterTitle": "4. Evaluate AI Systems",
+              "section": "Design Your Evaluation Pipeline",
+              "page": 393
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "9. Inference Optimization",
+              "section": "Inference Performance Metrics",
+              "page": 784
+            }
+          ]
+        },
+        {
+          "book": "hands-on-llms",
+          "hits": [
+            {
+              "chapter": 11,
+              "chapterTitle": "Chapter 8. Semantic Search and Retrieval-Augmented Generation",
+              "section": "Retrieval Evaluation Metrics",
+              "page": 266
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "Chapter 12. Fine-Tuning Generation Models",
+              "section": "Word-Level Metrics",
+              "page": 396
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "Chapter 12. Fine-Tuning Generation Models",
+              "section": "Benchmarks",
+              "page": 396
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prompt-engineering",
+      "label": "Engenharia de prompts e segurança de prompts",
+      "description": "prompting, defesas, injeção de prompt",
+      "pointers": [
+        {
+          "book": "ai-engineering",
+          "hits": [
+            {
+              "chapter": 6,
+              "chapterTitle": "5. Prompt Engineering",
+              "section": "5. Prompt Engineering",
+              "page": 416
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "5. Prompt Engineering",
+              "section": "Introduction to Prompting",
+              "page": 417
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "5. Prompt Engineering",
+              "section": "System Prompt and User Prompt",
+              "page": 423
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "5. Prompt Engineering",
+              "section": "Prompt Engineering Best Practices",
+              "page": 431
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "5. Prompt Engineering",
+              "section": "Evaluate Prompt Engineering Tools",
+              "page": 453
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "5. Prompt Engineering",
+              "section": "Defensive Prompt Engineering",
+              "page": 462
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "5. Prompt Engineering",
+              "section": "Proprietary Prompts and Reverse Prompt Engineering",
+              "page": 464
+            },
+            {
+              "chapter": 6,
+              "chapterTitle": "5. Prompt Engineering",
+              "section": "Jailbreaking and Prompt Injection",
+              "page": 467
+            }
+          ]
+        },
+        {
+          "book": "hands-on-llms",
+          "hits": [
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Prompt Engineering",
+              "section": "Chapter 6. Prompt Engineering",
+              "page": 189
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Prompt Engineering",
+              "section": "Intro to Prompt Engineering",
+              "page": 195
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Prompt Engineering",
+              "section": "Instruction-Based Prompting",
+              "page": 197
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Prompt Engineering",
+              "section": "Advanced Prompt Engineering",
+              "page": 199
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Prompt Engineering",
+              "section": "Chain Prompting: Breaking up the Problem",
+              "page": 204
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Prompt Engineering",
+              "section": "Chain-of-Thought: Think Before Answering",
+              "page": 207
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Prompt Engineering",
+              "section": "Answering with chain-of-thought",
+              "page": 208
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "Chapter 6. Prompt Engineering",
+              "section": "Zero-shot chain-of-thought",
+              "page": 209
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Multimodal Large Language Models",
+              "section": "Use Case 2: Multimodal Chat-Based Prompting",
+              "page": 305
+            },
+            {
+              "chapter": 12,
+              "chapterTitle": "Chapter 9. Multimodal Large Language Models",
+              "section": "Chat-like prompting",
+              "page": 306
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fine-tuning-training",
+      "label": "Fine-tuning e dados",
+      "description": "fine-tuning, dataset engineering, otimização de inferência",
+      "pointers": [
+        {
+          "book": "ai-engineering",
+          "hits": [
+            {
+              "chapter": 8,
+              "chapterTitle": "7. Finetuning",
+              "section": "7. Finetuning",
+              "page": 594
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "7. Finetuning",
+              "section": "Finetuning Overview",
+              "page": 596
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "7. Finetuning",
+              "section": "Finetuning and RAG",
+              "page": 611
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "7. Finetuning",
+              "section": "Finetuning Techniques",
+              "page": 638
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "7. Finetuning",
+              "section": "Parameter-Efficient Finetuning",
+              "page": 639
+            },
+            {
+              "chapter": 8,
+              "chapterTitle": "7. Finetuning",
+              "section": "Model Merging and Multi-Task Finetuning",
+              "page": 664
+            },
+            {
+              "chapter": 9,
+              "chapterTitle": "8. Dataset Engineering",
+              "section": "8. Dataset Engineering",
+              "page": 694
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "9. Inference Optimization",
+              "section": "9. Inference Optimization",
+              "page": 773
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "9. Inference Optimization",
+              "section": "Understanding Inference Optimization",
+              "page": 775
+            },
+            {
+              "chapter": 10,
+              "chapterTitle": "9. Inference Optimization",
+              "section": "Inference Optimization",
+              "page": 808
+            }
+          ]
+        },
+        {
+          "book": "hands-on-llms",
+          "hits": [
+            {
+              "chapter": 13,
+              "chapterTitle": "Part III. Training and Fine-Tuning Language Models",
+              "section": "Part III. Training and Fine-Tuning Language Models",
+              "page": 309
+            },
+            {
+              "chapter": 15,
+              "chapterTitle": "Chapter 11. Fine-Tuning Representation Models for Classification",
+              "section": "Chapter 11. Fine-Tuning Representation Models for Classification",
+              "page": 345
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "Chapter 12. Fine-Tuning Generation Models",
+              "section": "Chapter 12. Fine-Tuning Generation Models",
+              "page": 377
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "Chapter 12. Fine-Tuning Generation Models",
+              "section": "Parameter-Efficient Fine-Tuning (PEFT)",
+              "page": 381
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "Chapter 12. Fine-Tuning Generation Models",
+              "section": "4-bit quantization configuration - Q in QLoRA",
+              "page": 391
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "Chapter 12. Fine-Tuning Generation Models",
+              "section": "Prepare LoRA Configuration",
+              "page": 392
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "Chapter 12. Fine-Tuning Generation Models",
+              "section": "Set supervised fine-tuning parameters",
+              "page": 394
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "Chapter 12. Fine-Tuning Generation Models",
+              "section": "Save QLoRA weights",
+              "page": 394
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "Chapter 12. Fine-Tuning Generation Models",
+              "section": "Merge LoRA and base model",
+              "page": 395
+            },
+            {
+              "chapter": 16,
+              "chapterTitle": "Chapter 12. Fine-Tuning Generation Models",
+              "section": "4-bit quantization configuration - Q in QLoRA",
+              "page": 408
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-application-architecture",
+      "label": "Arquitetura de aplicações de IA",
+      "description": "stack de IA, guardrails, feedback de usuário, arquitetura",
+      "pointers": [
+        {
+          "book": "ai-engineering",
+          "hits": [
+            {
+              "chapter": 2,
+              "chapterTitle": "1. Introduction to Building AI Applications with Foundation Models",
+              "section": "The AI Engineering Stack",
+              "page": 91
+            },
+            {
+              "chapter": 2,
+              "chapterTitle": "1. Introduction to Building AI Applications with Foundation Models",
+              "section": "Three Layers of the AI Stack",
+              "page": 93
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "10. AI Engineering Architecture and User Feedback",
+              "section": "10. AI Engineering Architecture and User Feedback",
+              "page": 852
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "10. AI Engineering Architecture and User Feedback",
+              "section": "AI Engineering Architecture",
+              "page": 853
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "10. AI Engineering Architecture and User Feedback",
+              "section": "Step 2. Put in Guardrails",
+              "page": 856
+            },
+            {
+              "chapter": 11,
+              "chapterTitle": "10. AI Engineering Architecture and User Feedback",
+              "section": "User Feedback",
+              "page": 894
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
