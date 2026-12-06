@@ -20,8 +20,9 @@
         "minHeight": 600,
         "center": true,
         "decorations": false,
-        "theme": "Dark",
-        "backgroundColor": "#0b1012"
+        "transparent": true,
+        "windowEffects": { "effects": ["acrylic"], "color": "#12121299" },
+        "theme": "Dark"
       }
     ],
     "security": {

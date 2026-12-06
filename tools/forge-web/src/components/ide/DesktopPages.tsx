@@ -45,14 +45,17 @@ export function DesktopPages({ path, title, body, data, details, onOpen, onSolve
   const project = route.item && data.projects.find((entry) => projectSlug(entry.id) === route.item);
   let content: ReactNode;
   if (path === "/") {
-    title = "Espaço de estudo";
+    title = "Hoje";
     content = <>
-      <button type="button" className="desktop-primary" onClick={() => onOpen(`/unidade/${data.currentUnit.id}`)}><BookOpen size={17} /> Continuar {data.currentUnit.title}</button>
+      <button type="button" className="desktop-today" onClick={() => onOpen(`/unidade/${data.currentUnit.id}`)}>
+        <small>Próxima missão</small>
+        <strong>{data.currentUnit.title}</strong>
+        <span><BookOpen size={16} /> Continuar</span>
+      </button>
+      <p className="desktop-page-meta">{data.stats.days} dias de estudo · {data.stats.completedUnits} unidades concluídas</p>
       <StudyList onOpen={onOpen} rows={[
-        { id: "trilha", title: "Trilha", description: "Aulas e tópicos por etapa", path: "/trilha" },
-        { id: "exercicios", title: "Exercícios", description: "Prática e testes por unidade", path: "/unidade" },
-        { id: "projetos", title: "Projetos", description: "Do CLI ao sistema em produção", path: "/projetos" },
-        { id: "algoritmos", title: "DSA", description: "Prática de algoritmos", path: "/algoritmos" },
+        { id: "algoritmos", title: "DSA do dia", description: "2 exercícios em Python", path: "/algoritmos" },
+        { id: "semana", title: "Plano da semana", path: "/semana" },
       ]} />
     </>;
   } else if (route.section === "mapa") {

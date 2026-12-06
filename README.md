@@ -254,24 +254,50 @@ Unidades concluídas: 9/54
 
 ## Roadmap
 
-Abra **Roteiro** no painel para navegar pelos [540 dias de estudo (legado)](docs/curriculum/study-sessions.md). O eixo atual é a trilha.
-O TicketAtlas usa TypeScript, Express, NestJS e React. O LedgerFlow usa
-Java/Spring. Cada dia tem 20 minutos de inglês por voz e um prompt para copiar.
-MuleSoft/Salesforce é uma extensão opcional do TicketAtlas.
+### Trilha de estudo (AI Engineer)
 
-A [ementa de engenharia de IA](docs/curriculum/ai-engineering.md) vai do básico ao
-avançado em 9 níveis (A0–A8, cerca de 150 h): LLMs, saída estruturada, RAG, evals,
-MCP, agentes com aprovação humana, segurança e LLMOps. Cada nível entra no
-TicketAtlas (TypeScript) ou no LedgerFlow (Java/Spring AI), sem projeto novo.
+Fonte da verdade: [`docs/curriculum/trilha.json`](docs/curriculum/trilha.json).
+TypeScript no produto (API, regras, MCP, React) e Python no cérebro de IA
+(agente, RAG, memória, evals). Método: 10 h/semana em sessões de 2 h, base
+puxada pela estação.
 
-Os [três níveis de carreira](docs/curriculum/competency-levels.md) (Júnior, Pleno, Sênior) agrupam
-as fases por evidência. O [catálogo de projetos](projects/README.md) organiza
-as entregas: TicketAtlas (Estações 1 e 2) e App de treino (Estação 3); Java e LedgerFlow são opcionais. Tabela fase a fase em
-[`ROADMAP.md`](ROADMAP.md); índice completo em
-[`BACKEND_ENGINEERING_FORGE.md`](BACKEND_ENGINEERING_FORGE.md).
+| Nível | Foco | Entrega |
+| --- | --- | --- |
+| `lv1` Fundamentos | JS, SQL, TS, IA, HTTP e Python para DSA | Base para a Estação 1 |
+| `lv2` Estação 1 | TicketAtlas em TS: Express, React, Docker, auth | Produto web completo |
+| `lv3` Python para IA | Linguagem, testes, async | Base do cérebro de IA |
+| `lv4` Estação 2 | LLM, RAG, agentes, evals, integração externa | Cérebro de IA do TicketAtlas |
+| `lv5` Estação 3 | App de treino: MCP, memória, AI Gateway, multi-tenant | Produto de IA em produção |
+| `lv6` Horizonte 2 | Rumo a Sênior, sem prazo: cloud, SRE, arquitetura | Profundidade de Sênior |
+| `lv7` Opcionais | Java/Spring, C, MuleSoft, .NET, Go | Ocultos da trilha |
 
-Trilhas opcionais: C#/.NET ou Go podem ser ativados a qualquer momento.
-Detalhes em [`docs/tracks/POLYGLOT_BACKEND_TRACK.md`](docs/tracks/POLYGLOT_BACKEND_TRACK.md).
+Níveis de carreira por evidência (Júnior, Pleno, Sênior, era da IA):
+[`definicao-de-niveis.md`](docs/curriculum/definicao-de-niveis.md) e
+[ADR 0008](docs/adr/0008-niveis-por-evidencia-era-ia.md). Auditoria da
+trilha: [`trilha-audit.md`](docs/curriculum/trilha-audit.md). Catálogo de
+projetos em [`projects/README.md`](projects/README.md).
+
+### ForgeOS desktop (Tauri + Rust)
+
+| Etapa | Situação |
+| --- | --- |
+| Design Omarchy: translúcido, monoespaçado, temas Tokyo Night, Catppuccin, Gruvbox, Everforest e Matte Black | Feito |
+| Navegação em 4 abas (Hoje, Trilha, Praticar, Projetos) com atalhos `1`–`4`, `I`, `J`/`K`, `?` e `Ctrl K` | Feito |
+| Tela Hoje com um único foco; painel de sessão escondido por padrão; explorador só no nível atual | Feito |
+| Verificação visual no app (modo claro, foco, janela estreita, acrylic vs mica) | Bloqueada: falta `msvcrt.lib` no Build Tools |
+| Tema único oficial como base | Próximo |
+| Robustez do Rust: Node órfão, porta dinâmica, queda do sidecar, logs, instância única | Planejado ([auditoria](docs/architecture/forgeos-desktop-audit.md)) |
+| Atualizador e assinatura de release | Planejado |
+
+### Planejamento pendente
+
+- Avaliações por estação: debugging, code review, system design de LLM, mock de entrevista.
+- Recorte de operação de produção (incidente, runbook, postmortem) nas Estações 2 e 3.
+- Marco para começar a aplicar a vagas na Estação 2.
+
+Índice completo em [`BACKEND_ENGINEERING_FORGE.md`](BACKEND_ENGINEERING_FORGE.md);
+tabela legada fase a fase em [`ROADMAP.md`](ROADMAP.md). C#/.NET e Go podem ser
+ativados a qualquer momento ([trilha poliglota](docs/tracks/POLYGLOT_BACKEND_TRACK.md)).
 
 ## Arquitetura do painel
 
