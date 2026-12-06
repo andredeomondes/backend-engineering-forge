@@ -1,5 +1,8 @@
 # TRILHA PARALELA OPCIONAL — Polyglot Backend Engineering
 
+> Referência de conteúdo/histórico. A ordem vigente e o escopo consolidado estão na [matriz completa](../curriculum/formation-map.md) e no roteiro de 540 sessões. Números antigos, prazos e gates obrigatórios neste texto não substituem as regras atuais de progressão aberta.
+
+
 > Desde 2026-11-13 (ADR 0002) Java + Spring é a trilha **principal** e saiu desta
 > lista. Restam .NET e Go como opcionais. Onde este texto fala em "formação
 > principal em TypeScript", leia "formação principal Java-first".

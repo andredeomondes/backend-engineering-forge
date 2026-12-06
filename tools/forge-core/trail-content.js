@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 import { TRAIL_PATH } from "./paths.js";
 
-const LEVEL_IDS = ["lv1", "lv2", "lv3", "lv4", "lv5"];
+const LEVEL_ID = /^lv\d+$/;
 const NODE_KINDS = ["phase", "dsa"];
 const MIN_ITEMS = 5;
 const MAX_ITEMS = 10;
@@ -22,6 +22,9 @@ export function validateTrailContent(raw) {
   if (!raw || !Array.isArray(raw.levels) || !Array.isArray(raw.nodes)) {
     fail("esperado { levels: [], nodes: [] }");
   }
+  const compactPhases = new Set(
+    raw.levels.filter((level) => level?.compact === true).flatMap((level) => level.phases ?? []),
+  );
 
   const nodeIds = new Set();
   const itemIds = new Set();
@@ -54,8 +57,9 @@ export function validateTrailContent(raw) {
         fail(`${node.id}.optionalUnits deve ser lista`);
     }
 
-    // Fases com unidades podem ter tópicos extras (0–10); as demais, 5–10 tópicos.
-    const min = node.units || node.phase === 0 ? 0 : MIN_ITEMS;
+    // Fases com unidades podem ter tópicos extras (0–10); fases de nível compacto
+    // (horizonte e opcionais) ficam enxutas, 2–10; as demais, 5–10 tópicos.
+    const min = node.units || node.phase === 0 ? 0 : compactPhases.has(node.phase) ? 2 : MIN_ITEMS;
     if (node.items.length < min || node.items.length > MAX_ITEMS) {
       fail(`${node.id}: precisa de ${min}–${MAX_ITEMS} itens (tem ${node.items.length})`);
     }
@@ -75,10 +79,14 @@ export function validateTrailContent(raw) {
 
   const seenLevels = new Set();
   for (const level of raw.levels) {
-    if (!LEVEL_IDS.includes(level?.id)) fail(`nível desconhecido: ${level?.id}`);
+    if (!LEVEL_ID.test(level?.id ?? "")) fail(`nível desconhecido: ${level?.id}`);
     if (seenLevels.has(level.id)) fail(`nível duplicado: ${level.id}`);
     seenLevels.add(level.id);
     requireString(level.name, `${level.id}.name`);
+    if (level.compact !== undefined && typeof level.compact !== "boolean")
+      fail(`${level.id}.compact deve ser booleano`);
+    if (level.hidden !== undefined && typeof level.hidden !== "boolean")
+      fail(`${level.id}.hidden deve ser booleano`);
     if (!Array.isArray(level.phases)) fail(`${level.id}.phases deve ser lista`);
     for (const phase of level.phases) {
       if (!phases.has(phase)) fail(`${level.id} referencia fase desconhecida: ${phase}`);

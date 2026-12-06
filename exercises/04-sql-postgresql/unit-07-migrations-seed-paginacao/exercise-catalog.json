@@ -1,0 +1,30 @@
+[
+  {
+    "index": 1,
+    "id": "sql-ex-1",
+    "name": "-- crie orders(id identity PK, reference unique, status, created_at) e registre",
+    "group": "Exercícios",
+    "summary": "-- crie orders(id identity PK, reference unique, status, created_at) e registre"
+  },
+  {
+    "index": 2,
+    "id": "sql-ex-2",
+    "name": "-- adicione public_id text, preencha registros existentes quando houver, aplique",
+    "group": "Exercícios",
+    "summary": "-- adicione public_id text, preencha registros existentes quando houver, aplique"
+  },
+  {
+    "index": 3,
+    "id": "sql-ex-3",
+    "name": "-- insira seis pedidos determinísticos com datas, incluindo empate de created_at.",
+    "group": "Exercícios",
+    "summary": "-- insira seis pedidos determinísticos com datas, incluindo empate de created_at."
+  },
+  {
+    "index": 4,
+    "id": "sql-ex-4",
+    "name": "-- crie page_after_cursor com no máximo três pedidos posteriores ao cursor",
+    "group": "Exercícios",
+    "summary": "-- crie page_after_cursor com no máximo três pedidos posteriores ao cursor"
+  }
+]

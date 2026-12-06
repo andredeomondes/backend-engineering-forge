@@ -1,11 +1,10 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { runCompose } from "./compose.js";
 
 const workspaceRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const sqlRoot = path.join(workspaceRoot, "exercises", "04-sql-postgresql");
-const composePath = path.join(sqlRoot, "compose.yaml");
 
 export function normalizeSqlUnit(input) {
   const text = String(input || "").trim().toLowerCase();
@@ -21,12 +20,6 @@ export function findUnitDirectory(unitId, entries = readdirSync(sqlRoot)) {
   return directory;
 }
 
-function runDocker(args) {
-  const result = spawnSync("docker", args, { cwd: workspaceRoot, encoding: "utf8", stdio: "inherit" });
-  if (result.error) throw new Error(`Docker indisponível: ${result.error.message}`);
-  if (result.status !== 0) throw new Error(`Comando Docker terminou com código ${result.status}.`);
-}
-
 export function runSqlUnit(input) {
   const unitId = normalizeSqlUnit(input);
   const directory = findUnitDirectory(unitId);
@@ -36,10 +29,10 @@ export function runSqlUnit(input) {
     throw new Error(`Arquivos incompletos para ${unitId}.`);
   }
 
-  runDocker(["compose", "-f", composePath, "up", "-d", "--wait"]);
+  runCompose(["up", "-d", "--wait"]);
   for (const filename of ["exercises.sql", "checks.sql"]) {
-    runDocker([
-      "compose", "-f", composePath, "exec", "-T", "postgres",
+    runCompose([
+      "exec", "-T", "postgres",
       "psql", "-v", "ON_ERROR_STOP=1", "-U", "forge", "-d", "forge_sql",
       "-f", `/workspace/${directory}/${filename}`,
     ]);

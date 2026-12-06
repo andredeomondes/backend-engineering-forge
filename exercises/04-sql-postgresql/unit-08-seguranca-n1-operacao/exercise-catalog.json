@@ -1,0 +1,30 @@
+[
+  {
+    "index": 1,
+    "id": "sql-ex-1",
+    "name": "crie customer_order_totals retornando todos os clientes, quantidade",
+    "group": "Exercícios",
+    "summary": "crie customer_order_totals retornando todos os clientes, quantidade"
+  },
+  {
+    "index": 2,
+    "id": "sql-ex-2",
+    "name": "crie find_product_by_sku(input text) como função SQL parametrizada",
+    "group": "Exercícios",
+    "summary": "crie find_product_by_sku(input text) como função SQL parametrizada"
+  },
+  {
+    "index": 3,
+    "id": "sql-ex-3",
+    "name": "crie a role forge_report_reader (se ainda não existir), conceda o",
+    "group": "Exercícios",
+    "summary": "crie a role forge_report_reader (se ainda não existir), conceda o"
+  },
+  {
+    "index": 4,
+    "id": "sql-ex-4",
+    "name": "(manual): faça pg_dump deste schema, restaure em forge_sql_restore e",
+    "group": "Exercícios",
+    "summary": "(manual): faça pg_dump deste schema, restaure em forge_sql_restore e"
+  }
+]

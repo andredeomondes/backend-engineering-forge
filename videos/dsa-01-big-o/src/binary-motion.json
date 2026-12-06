@@ -1,0 +1,24 @@
+{
+  "guesses": [
+    {"left": 1, "right": 100, "guess": 50, "hint": "é maior", "at": 0, "answerAt": 5.26},
+    {"left": 51, "right": 100, "guess": 75, "hint": "é menor", "at": 10.87, "answerAt": 13.42},
+    {"left": 51, "right": 74, "guess": 62, "hint": "é maior", "at": 26.5, "answerAt": 26.96},
+    {"left": 63, "right": 74, "guess": 68, "hint": "é maior", "at": 28.61, "answerAt": 28.91},
+    {"left": 69, "right": 74, "guess": 71, "hint": "é maior", "at": 29.06, "answerAt": 29.31},
+    {"left": 72, "right": 74, "guess": 73, "hint": "acertou", "at": 31.1, "answerAt": 31.6}
+  ],
+  "openingGuess": 4.65,
+  "openingAnswer": 10.77,
+  "openingQuestion": 14.8,
+  "accents": {
+    "binary-small": 2.4,
+    "binary-orders": 3.2,
+    "binary-code": 2.8,
+    "binary-scale": 4.5,
+    "binary-big-o": 3.6,
+    "binary-halving": 3.5,
+    "binary-merge": 4,
+    "binary-quadratic": 3.2,
+    "binary-recap": 2.8
+  }
+}

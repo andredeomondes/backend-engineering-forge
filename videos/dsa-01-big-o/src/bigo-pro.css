@@ -1,0 +1,71 @@
+.p-film { background: #090b0a; color: #f4f1e8; font-family: "JetBrains Mono Variable", monospace; overflow: hidden; }
+.p-film * { box-sizing: border-box; }
+.p-shot { background: radial-gradient(ellipse at 75% 70%, #3a280c66, transparent 55%), radial-gradient(ellipse at 15% 20%, #12332244, transparent 55%), radial-gradient(circle, #ffffff17 1px, transparent 1.4px) 0 0 / 30px 30px, #090b0a; }
+.p-camera { position: absolute; inset: 0; }
+.p-film svg text { font-family: "JetBrains Mono Variable", monospace; font-size: 21px; fill: #f4f1e8; }
+.p-film svg .p-hand { font: 700 32px "Caveat Variable", cursive; fill: #b9b4a1; }
+.p-film svg .p-num { font: 800 34px "Geist Variable", sans-serif; }
+.p-film svg .p-mid { font-size: 26px; font-weight: 750; }
+.p-film svg .p-big { font-size: 40px; font-weight: 750; }
+.p-film svg .p-huge { font: 850 76px "Geist Variable", sans-serif; }
+.p-film svg .p-giant { font: 880 170px "Geist Variable", sans-serif; }
+.p-film svg .p-label { font-size: 21px; font-weight: 650; letter-spacing: .08em; fill: #b9b4a1; }
+.p-title { position: absolute; left: 72px; top: 58px; right: 72px; }
+.p-title h2 { margin: 0; font: 820 56px/1.05 "Geist Variable", sans-serif; letter-spacing: -.045em; }
+.p-title span { display: block; margin-top: 6px; font: 650 30px "Caveat Variable", cursive; color: #b9b4a1; }
+.p-film em { font-style: normal; color: #ffd43b; }
+.p-stage { position: absolute; left: 0; top: 172px; width: 1280px; height: 430px; }
+.p-banner { position: absolute; left: 72px; right: 72px; top: 570px; text-align: center; font: 760 31px "Geist Variable", sans-serif; text-shadow: 0 2px 12px #000, 0 0 4px #000; }
+.p-banner.top { top: 132px; left: auto; right: 72px; font-size: 25px; }
+.p-array { position: absolute; left: 72px; right: 72px; top: 215px; display: flex; gap: 14px; justify-content: center; }
+.p-cell { width: 122px; height: 140px; flex: none; border-radius: 14px; border: 2px solid #ffffff2e; background: #181a18; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 56px; font-weight: 800; }
+.p-cell small { font-size: 19px; opacity: .65; font-weight: 500; }
+.p-cell.hot { background: #ffd43b; color: #1b1605; border-color: #ffd43b; box-shadow: 0 0 55px #ffd43b66; }
+.p-cell.seen { background: #4a3c0d; border-color: #ffd43b66; }
+.p-more { position: absolute; right: -50px; top: 40px; font-size: 54px; }
+.p-stats { position: absolute; left: 100px; right: 100px; top: 420px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; text-align: center; }
+.p-stat span { display: block; font-size: 19px; letter-spacing: .1em; color: #b9b4a1; text-transform: uppercase; }
+.p-stat strong { display: block; font: 860 82px/1.15 "Geist Variable", sans-serif; }
+.p-split { position: absolute; left: 72px; right: 72px; top: 186px; display: grid; grid-template-columns: 1.45fr 1fr; gap: 46px; align-items: center; }
+.p-editor { height: 390px; border-radius: 16px; border: 1px solid #ffffff2b; background: #101210; overflow: hidden; box-shadow: 0 25px 60px #0009; }
+.p-editor header { display: flex; align-items: center; gap: 8px; padding: 13px 18px; background: #181b18; font-size: 16px; color: #9b988c; }
+.p-editor header i { width: 11px; height: 11px; border-radius: 9px; background: #ffffff30; }
+.p-editor header span { margin-left: auto; }
+.p-editor > div { padding: 18px 0; }
+.p-editor pre { margin: 0; height: 44px; padding: 0 16px; font: 500 24px/44px "JetBrains Mono Variable", monospace; border-left: 4px solid transparent; }
+.p-editor pre b { display: inline-block; width: 38px; color: #67655c; font-weight: 500; }
+.p-editor pre.on { background: #ffd43b1c; border-left-color: #ffd43b; }
+.p-side { display: grid; gap: 14px; text-align: center; justify-items: center; }
+.p-side > span { font-size: 19px; letter-spacing: .1em; color: #b9b4a1; }
+.p-side > strong { font: 850 52px "Geist Variable", sans-serif; }
+.p-side p { margin: 0; font: 700 34px "Geist Variable", sans-serif; }
+.p-mini { display: flex; gap: 9px; }
+.p-mini .p-cell { width: 70px; height: 80px; font-size: 32px; }
+.p-pause { border: 2px solid #ffd43b; color: #ffd43b; border-radius: 12px; padding: 9px 22px; font-size: 26px; font-weight: 750; }
+.p-url { position: absolute; left: 72px; top: 590px; font-size: 18px; color: #b9b4a1; }
+.p-table { position: absolute; left: 90px; right: 90px; top: 200px; font: 800 52px "Geist Variable", sans-serif; }
+.p-table > div { display: grid; grid-template-columns: 150px 220px 300px 1fr; align-items: center; min-height: 104px; border-bottom: 1px solid #ffffff22; }
+.p-table > div.head { min-height: 52px; font: 650 20px "JetBrains Mono Variable", monospace; color: #b9b4a1; text-transform: uppercase; }
+.p-table span i { display: block; height: 10px; border-radius: 6px; margin-top: 4px; }
+.p-cards { position: absolute; left: 72px; right: 72px; top: 205px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.p-cards > div { height: 320px; padding: 30px 28px; border-radius: 18px; background: #131512; border: 1px solid #ffffff22; border-top: 8px solid; box-shadow: 0 25px 55px #0008; }
+.p-cards span { font-size: 20px; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; }
+.p-cards strong { display: block; margin: 36px 0 20px; font: 830 40px/1.05 "Geist Variable", sans-serif; letter-spacing: -.04em; }
+.p-cards p { margin: 0; font: 500 24px/1.4 "Geist Variable", sans-serif; color: #cbc6b6; }
+.p-ident { position: absolute; inset: 90px 0 auto; height: 460px; display: grid; place-items: center; text-align: center; }
+.p-ident svg { position: absolute; inset: 0; }
+.p-ident strong { display: block; font: 900 210px/.85 "Geist Variable", sans-serif; letter-spacing: -.08em; }
+.p-ident span { display: block; font: 700 82px "Caveat Variable", cursive; color: #ffd43b; }
+.p-chapter { position: absolute; inset: 0; padding: 190px 100px; }
+.p-chapter b { position: absolute; right: 50px; top: 80px; font: 900 440px/1 "Geist Variable", sans-serif; color: #ffd43b; }
+.p-chapter span { display: block; color: #ffd43b; font-size: 22px; font-weight: 750; letter-spacing: .2em; }
+.p-chapter h2 { position: relative; max-width: 850px; margin: 20px 0 30px; font: 850 105px/.98 "Geist Variable", sans-serif; letter-spacing: -.065em; }
+.p-chapter i { display: block; height: 9px; border-radius: 9px; background: #ffd43b; }
+.p-hud { position: absolute; right: 42px; top: 24px; display: flex; gap: 12px; font-size: 15px; letter-spacing: .12em; color: #b9b4a1; }
+.p-hud b { color: #ffd43b; }
+.p-mark { position: absolute; right: 36px; bottom: 18px; font: 560 15px "Geist Variable", sans-serif; color: #f4f1e866; }
+.p-caption { position: absolute; left: 90px; right: 90px; bottom: 40px; text-align: center; }
+.p-caption span { display: inline-flex; gap: .25em; padding: 8px 16px; border-radius: 10px; background: #000c; font: 780 32px/1.2 "Geist Variable", sans-serif; }
+.p-caption i { font-style: normal; border-radius: 5px; padding: 0 3px; }
+.p-caption i.on { background: #ffd43b; color: #191300; }
+.p-progress { position: absolute; left: 0; bottom: 0; height: 6px; background: #ffd43b; }

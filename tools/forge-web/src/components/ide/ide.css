@@ -1,0 +1,106 @@
+/* Layout IDE do ForgeOS: uma janela, um tema escuro, foco no conteúdo. */
+.ide {
+  --line: #1f1f1f;
+  --panel: #0d0d0d;
+  --amber: #f2c14e;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100dvh;
+  background: var(--terminal);
+  color: var(--foreground);
+  font-size: 13px;
+  overflow: hidden;
+}
+.ide button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.ide button:focus-visible, .ide input:focus-visible { outline: 1px solid var(--cyan); outline-offset: -1px; }
+.ide-muted { color: var(--muted); padding: 8px 12px; }
+
+.ide-osbar {
+  display: flex; align-items: center; gap: 14px;
+  height: 30px; padding: 0 10px;
+  background: #050505; border-bottom: 1px solid var(--line);
+  font-size: 12px; white-space: nowrap;
+}
+.ide-osbar-brand { color: var(--green); font-weight: 650; max-width: 38%; overflow: hidden; text-overflow: ellipsis; }
+.ide-osbar nav { display: flex; gap: 2px; flex: 1; min-width: 0; overflow: hidden; }
+.ide-osbar nav button { padding: 4px 8px; color: #b5b5b5; border-radius: 3px; }
+.ide-osbar nav button:hover { background: #161616; color: var(--foreground); }
+.ide-osbar-status { color: var(--muted); font-variant-numeric: tabular-nums; }
+.ide-osbar-drawer { display: none; }
+
+.ide-body { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 0; }
+
+.ide-explorer { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--panel); }
+.ide-explorer header { display: flex; justify-content: space-between; padding: 8px 12px; color: var(--muted); font-size: 11px; letter-spacing: .08em; }
+.ide-explorer-close { display: none; }
+.ide-tree, .ide-tree ul { list-style: none; margin: 0; padding: 0; }
+.ide-tree { overflow: auto; flex: 1; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: #333 var(--panel); }
+.ide-tree button { display: flex; gap: 6px; width: 100%; padding: 3px 8px; text-align: left; line-height: 1.45; }
+.ide-tree button:hover { background: #151515; }
+.ide-tree-caret { width: 10px; color: var(--muted); flex: none; }
+.ide-tree-glyph { width: 12px; flex: none; color: #555; }
+.ide-tree-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ide-tree-level > button { margin-top: 6px; font-weight: 650; }
+.ide-tree-level.is-dashed > button { border-top: 1px dashed #2c2c2c; color: #9a9a9a; }
+.is-done > button .ide-tree-glyph { color: var(--green); }
+.is-current > button .ide-tree-glyph { color: var(--amber); }
+.ide-tree-item.is-current > button { background: #17140a; color: var(--amber); }
+.ide-tree-item.is-done > button .ide-tree-label { color: #8a8a8a; }
+
+.ide-main { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; min-height: 0; }
+.ide-tabs { display: flex; overflow-x: auto; background: var(--panel); border-bottom: 1px solid var(--line); scrollbar-width: none; }
+.ide-tab { display: flex; align-items: center; border-right: 1px solid var(--line); color: var(--muted); }
+.ide-tab.is-active { background: var(--terminal); color: var(--foreground); box-shadow: inset 0 -1px 0 var(--amber); }
+.ide-tab button { padding: 6px 10px; white-space: nowrap; }
+.ide-tab-close { padding: 6px 8px 6px 0 !important; opacity: .5; }
+.ide-tab-close:hover { opacity: 1; }
+
+.ide-editor { min-height: 0; overflow: auto; padding: 16px clamp(14px, 3vw, 32px); scrollbar-width: thin; scrollbar-color: #333 var(--terminal); }
+.ide-editor .os-output-title { margin-top: 0; }
+
+.ide-panel { display: flex; flex-direction: column; min-height: 120px; border-top: 1px solid var(--line); background: var(--panel); position: relative; }
+.ide-panel-grip { position: absolute; inset: -3px 0 auto; height: 6px; cursor: ns-resize; touch-action: none; }
+.ide-panel-tabs { display: flex; gap: 4px; padding: 0 8px; border-bottom: 1px solid var(--line); flex: none; }
+.ide-panel-tabs button { padding: 6px 8px; color: var(--muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.ide-panel-tabs button.is-active { color: var(--foreground); box-shadow: inset 0 -1px 0 var(--foreground); }
+.ide-panel-body { flex: 1; min-height: 0; overflow: auto; }
+.ide-panel-body[hidden] { display: none; }
+.ide-panel-body > pre { margin: 0; padding: 10px 14px; white-space: pre-wrap; }
+.ide-panel-body .forge-terminal { border: 0; }
+.ide-panel-body:has(.forge-command) { overflow: visible; --text-inset: 14px; }
+.ide-panel-body .forge-command, .ide-panel-body .forge-command-emulator { height: 100%; }
+
+.ide-palette-backdrop { position: fixed; inset: 0; z-index: 30; display: grid; justify-items: center; align-items: start; padding-top: 12vh; background: rgb(0 0 0 / .45); }
+.ide-palette { width: min(560px, 92vw); background: #111; border: 1px solid #2a2a2a; border-radius: 6px; overflow: hidden; }
+.ide-palette input { width: 100%; padding: 10px 12px; border: 0; border-bottom: 1px solid #2a2a2a; background: transparent; color: var(--foreground); font: inherit; }
+.ide-palette ul { list-style: none; margin: 0; padding: 4px 0; max-height: 50vh; overflow: auto; }
+.ide-palette li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 12px; cursor: pointer; }
+.ide-palette li.is-selected { background: #1d1a10; color: var(--amber); }
+.ide-palette code { color: var(--muted); }
+
+.ide-boot { position: fixed; inset: 0; z-index: 40; display: grid; place-content: center; gap: 4px; background: #030303; color: var(--muted); cursor: pointer; }
+.ide-boot pre { color: var(--green); margin: 0 0 14px; }
+.ide-boot p { margin: 0; }
+.ide-boot p::before { content: "[ ok ] "; color: var(--green); }
+
+@media (max-width: 767px) {
+  .ide-osbar nav { display: none; }
+  .ide-osbar-drawer { display: block; }
+  .ide-osbar-brand { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+  .ide-body { grid-template-columns: 1fr; }
+  .ide-explorer { position: fixed; inset: 30px auto 0 0; z-index: 20; width: min(300px, 86vw); transform: translateX(-100%); transition: transform .18s; }
+  .ide-explorer.is-open { transform: none; box-shadow: 0 0 0 100vmax rgb(0 0 0 / .5); }
+  .ide-explorer-close { display: block; }
+  .ide-panel { height: 40dvh !important; }
+  .ide-panel-grip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ide-explorer { transition: none; } }
+
+/* Terminal de algoritmos dentro do painel */
+.ide-panel-body .forge-terminal { padding: 8px 14px; }
+.ide-panel-body .forge-terminal h2, .ide-panel-body .forge-terminal header { font-size: 12px; margin: 0 0 6px; color: var(--muted); }
+.ide-panel-body .forge-terminal header svg, .ide-panel-body .forge-terminal header img { display: none; }
+.ide-panel-body .forge-terminal-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.ide-panel-body .unit-btn { padding: 3px 10px; border: 1px solid #333; border-radius: 3px; }
+.ide-panel-body .unit-btn.is-primary { border-color: var(--amber); color: var(--amber); }
+.ide-panel-body .terminal-keys { margin: 0; color: var(--muted); font-size: 11px; }

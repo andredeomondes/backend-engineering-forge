@@ -1,0 +1,599 @@
+1
+00:00:01,177 --> 00:00:03,484
+Imagina que você cuida dos pedidos
+
+2
+00:00:03,484 --> 00:00:04,442
+de uma padaria.
+
+3
+00:00:04,721 --> 00:00:06,143
+Hoje chegaram quatro.
+
+4
+00:00:06,422 --> 00:00:08,630
+Amanhã podem chegar quatro mil.
+
+5
+00:00:09,427 --> 00:00:11,592
+O programa que funciona com quatro
+
+6
+00:00:11,592 --> 00:00:14,006
+vai continuar rápido com quatro mil?
+
+7
+00:00:14,810 --> 00:00:16,820
+Dá pra responder isso antes de
+
+8
+00:00:16,820 --> 00:00:17,379
+rodar.
+
+9
+00:00:17,645 --> 00:00:19,608
+A ferramenta se chama Big O.
+
+10
+00:00:19,888 --> 00:00:21,550
+E no final você vai testar
+
+11
+00:00:21,550 --> 00:00:22,430
+se entendeu.
+
+12
+00:00:25,241 --> 00:00:27,397
+Primeiro, duas palavras.
+
+13
+00:00:27,690 --> 00:00:29,172
+A letra n é o tamanho
+
+14
+00:00:29,172 --> 00:00:29,974
+da entrada.
+
+15
+00:00:30,254 --> 00:00:32,694
+Aqui, a quantidade de pedidos.
+
+16
+00:00:33,489 --> 00:00:35,229
+E operação é cada passinho que
+
+17
+00:00:35,229 --> 00:00:37,707
+o programa faz: ler um pedido,
+
+18
+00:00:38,025 --> 00:00:39,602
+somar, comparar.
+
+19
+00:00:40,382 --> 00:00:42,203
+Big O não mede segundos.
+
+20
+00:00:42,483 --> 00:00:44,738
+Ele responde uma pergunta: quando o
+
+21
+00:00:44,738 --> 00:00:47,702
+n cresce, quantas operações a mais
+
+22
+00:00:47,702 --> 00:00:48,518
+eu faço?
+
+23
+00:00:51,306 --> 00:00:51,980
+Caso um.
+
+24
+00:00:52,273 --> 00:00:54,167
+Você quer só o primeiro pedido
+
+25
+00:00:54,167 --> 00:00:54,867
+da lista.
+
+26
+00:00:55,631 --> 00:00:58,380
+Você vai direto na posição zero.
+
+27
+00:00:58,660 --> 00:00:59,385
+Um passo.
+
+28
+00:01:00,185 --> 00:01:03,252
+A lista pode ter quatro, quatrocentos
+
+29
+00:01:03,252 --> 00:01:05,022
+ou quatro mil pedidos.
+
+30
+00:01:05,314 --> 00:01:06,865
+Continua sendo um passo.
+
+31
+00:01:07,618 --> 00:01:09,336
+O trabalho não cresce.
+
+32
+00:01:09,615 --> 00:01:11,368
+Chamamos de O de um, ou
+
+33
+00:01:11,368 --> 00:01:12,570
+tempo constante.
+
+34
+00:01:15,386 --> 00:01:16,279
+Caso dois.
+
+35
+00:01:16,559 --> 00:01:18,492
+Agora você quer o valor total
+
+36
+00:01:18,492 --> 00:01:19,102
+do dia.
+
+37
+00:01:19,903 --> 00:01:22,558
+Não tem atalho: precisa olhar pedido
+
+38
+00:01:22,558 --> 00:01:24,340
+por pedido, somando.
+
+39
+00:01:24,620 --> 00:01:27,781
+Dois, seis, sete, dez.
+
+40
+00:01:28,587 --> 00:01:31,091
+Quatro pedidos, quatro visitas.
+
+41
+00:01:31,358 --> 00:01:33,797
+Oito pedidos, oito visitas.
+
+42
+00:01:34,566 --> 00:01:37,070
+Dobrou a entrada, dobrou o trabalho.
+
+43
+00:01:37,350 --> 00:01:39,579
+Isso é O de n, crescimento
+
+44
+00:01:39,579 --> 00:01:40,215
+linear.
+
+45
+00:01:43,018 --> 00:01:43,963
+Caso três.
+
+46
+00:01:44,242 --> 00:01:46,549
+Você quer comparar cada pedido com
+
+47
+00:01:46,549 --> 00:01:47,739
+todos os outros.
+
+48
+00:01:48,532 --> 00:01:50,542
+Com quatro pedidos, o primeiro
+
+49
+00:01:50,542 --> 00:01:52,862
+compara com três, o segundo com
+
+50
+00:01:52,862 --> 00:01:54,735
+dois, o terceiro com um.
+
+51
+00:01:55,027 --> 00:01:56,307
+Seis comparações.
+
+52
+00:01:57,094 --> 00:01:59,688
+Com oito pedidos, não vira doze.
+
+53
+00:01:59,968 --> 00:02:01,248
+Vira vinte e oito.
+
+54
+00:02:02,019 --> 00:02:04,042
+Em código, isso costuma ser um
+
+55
+00:02:04,042 --> 00:02:06,405
+laço dentro de outro laço.
+
+56
+00:02:06,684 --> 00:02:08,312
+É O de n ao quadrado.
+
+57
+00:02:11,080 --> 00:02:12,769
+Agora coloca os três lado a
+
+58
+00:02:12,769 --> 00:02:13,301
+lado.
+
+59
+00:02:14,100 --> 00:02:16,781
+Com dez pedidos, a diferença parece
+
+60
+00:02:16,781 --> 00:02:19,787
+pequena: um, dez e cem passos.
+
+61
+00:02:20,611 --> 00:02:23,485
+Com mil pedidos: um passo, mil
+
+62
+00:02:23,485 --> 00:02:25,860
+passos, ou um milhão de passos.
+
+63
+00:02:26,651 --> 00:02:27,901
+É por isso que o formato
+
+64
+00:02:27,901 --> 00:02:29,937
+da curva importa mais do que
+
+65
+00:02:29,937 --> 00:02:30,856
+o computador.
+
+66
+00:02:33,674 --> 00:02:35,418
+Como ler isso no código?
+
+67
+00:02:35,710 --> 00:02:36,719
+Três regras.
+
+68
+00:02:37,545 --> 00:02:39,530
+Regra um: um laço que passa
+
+69
+00:02:39,530 --> 00:02:41,334
+por todos os itens costuma ser
+
+70
+00:02:41,334 --> 00:02:41,943
+O de n.
+
+71
+00:02:42,747 --> 00:02:45,054
+Regra dois: um laço dentro do
+
+72
+00:02:45,054 --> 00:02:47,657
+outro, sobre a mesma lista, costuma
+
+73
+00:02:47,657 --> 00:02:49,246
+ser O de n ao quadrado.
+
+74
+00:02:50,061 --> 00:02:52,630
+Regra três: constantes saem da conta.
+
+75
+00:02:52,896 --> 00:02:55,396
+Dois n mais três continua sendo
+
+76
+00:02:55,396 --> 00:02:56,736
+O de n, porque o que
+
+77
+00:02:56,736 --> 00:02:58,622
+importa é o jeito de crescer.
+
+78
+00:03:01,364 --> 00:03:02,205
+Sua vez.
+
+79
+00:03:02,510 --> 00:03:04,998
+Pergunta um: este código tem dois
+
+80
+00:03:04,998 --> 00:03:07,115
+laços, um depois do outro.
+
+81
+00:03:07,394 --> 00:03:08,765
+Não um dentro do outro.
+
+82
+00:03:09,070 --> 00:03:10,066
+Qual é o Big O?
+
+83
+00:03:20,863 --> 00:03:23,222
+A resposta é B, O de
+
+84
+00:03:23,222 --> 00:03:23,651
+n.
+
+85
+00:03:24,446 --> 00:03:27,075
+São duas passadas pela lista: dois
+
+86
+00:03:27,075 --> 00:03:28,432
+n operações.
+
+87
+00:03:28,712 --> 00:03:31,074
+A constante dois sai, e sobra
+
+88
+00:03:31,199 --> 00:03:31,924
+O de n.
+
+89
+00:03:34,733 --> 00:03:36,975
+Pergunta dois: um algoritmo O de
+
+90
+00:03:36,975 --> 00:03:39,153
+n ao quadrado leva um segundo
+
+91
+00:03:39,153 --> 00:03:40,240
+com mil itens.
+
+92
+00:03:40,519 --> 00:03:42,671
+Com dois mil itens, quanto você
+
+93
+00:03:42,671 --> 00:03:43,332
+espera?
+
+94
+00:03:54,133 --> 00:03:56,221
+A resposta é C, perto de
+
+95
+00:03:56,221 --> 00:03:57,462
+quatro segundos.
+
+96
+00:03:58,242 --> 00:04:00,407
+A entrada dobrou, e dois ao
+
+97
+00:04:00,407 --> 00:04:01,906
+quadrado é quatro.
+
+98
+00:04:02,186 --> 00:04:04,531
+É uma estimativa: a máquina e
+
+99
+00:04:04,531 --> 00:04:06,687
+o ambiente ainda influenciam.
+
+100
+00:04:09,491 --> 00:04:12,317
+Pergunta três, verdadeiro ou falso:
+
+101
+00:04:12,713 --> 00:04:13,950
+um algoritmo O de n é
+
+102
+00:04:13,950 --> 00:04:15,754
+sempre mais rápido que um O
+
+103
+00:04:15,754 --> 00:04:17,008
+de n ao quadrado.
+
+104
+00:04:27,852 --> 00:04:28,410
+Falso.
+
+105
+00:04:30,096 --> 00:04:31,879
+Big O fala de crescimento.
+
+106
+00:04:32,145 --> 00:04:34,542
+Numa entrada pequena, o quadrático
+
+107
+00:04:34,542 --> 00:04:35,513
+pode ganhar.
+
+108
+00:04:35,818 --> 00:04:37,562
+Quando o n cresce o bastante,
+
+109
+00:04:37,828 --> 00:04:39,521
+o linear passa na frente.
+
+110
+00:04:42,303 --> 00:04:44,189
+Agora um exercício de código.
+
+111
+00:04:44,468 --> 00:04:46,221
+Escreva uma função que devolve o
+
+112
+00:04:46,221 --> 00:04:48,321
+maior valor de uma lista com
+
+113
+00:04:48,321 --> 00:04:49,653
+pelo menos um número.
+
+114
+00:04:50,459 --> 00:04:52,444
+Pensa em três coisas: o que
+
+115
+00:04:52,444 --> 00:04:55,111
+guardar, quando trocar, e qual o
+
+116
+00:04:55,111 --> 00:04:55,811
+Big O.
+
+117
+00:04:56,103 --> 00:04:58,797
+Você tem dez segundos, ou pause
+
+118
+00:04:58,797 --> 00:04:59,394
+o vídeo.
+
+119
+00:05:10,195 --> 00:05:11,295
+Vamos corrigir.
+
+120
+00:05:11,574 --> 00:05:13,662
+Eu começo guardando o primeiro item
+
+121
+00:05:13,662 --> 00:05:14,516
+como o maior.
+
+122
+00:05:15,301 --> 00:05:17,393
+Depois visito os outros.
+
+123
+00:05:17,672 --> 00:05:19,760
+Se aparecer um número maior, eu
+
+124
+00:05:19,760 --> 00:05:20,357
+troco.
+
+125
+00:05:21,164 --> 00:05:23,037
+No final, devolvo o maior.
+
+126
+00:05:23,822 --> 00:05:27,628
+Segue comigo: três, nove, nove, onze,
+
+127
+00:05:27,817 --> 00:05:28,324
+onze.
+
+128
+00:05:28,642 --> 00:05:30,386
+Resposta: onze.
+
+129
+00:05:31,158 --> 00:05:33,066
+Uma visita por item: O de
+
+130
+00:05:33,066 --> 00:05:33,933
+n no tempo.
+
+131
+00:05:34,213 --> 00:05:36,094
+E uma variável só: O de
+
+132
+00:05:36,094 --> 00:05:37,309
+um de memória extra.
+
+133
+00:05:38,127 --> 00:05:40,640
+Cuidado com um erro comum: começar
+
+134
+00:05:40,640 --> 00:05:41,366
+com zero.
+
+135
+00:05:41,658 --> 00:05:43,879
+Se a lista só tiver negativos,
+
+136
+00:05:44,119 --> 00:05:46,284
+a função devolve zero, que nem
+
+137
+00:05:46,284 --> 00:05:47,203
+está na lista.
+
+138
+00:05:50,061 --> 00:05:50,786
+Fechando.
+
+139
+00:05:51,053 --> 00:05:53,269
+Antes de rodar um código, faça
+
+140
+00:05:53,269 --> 00:05:54,382
+três perguntas.
+
+141
+00:05:55,161 --> 00:05:56,183
+O que é o n?
+
+142
+00:05:56,489 --> 00:05:59,143
+Quantas operações a mais ele causa
+
+143
+00:05:59,143 --> 00:06:00,075
+quando cresce?
+
+144
+00:06:00,355 --> 00:06:02,253
+E quanta memória extra eu uso?
+
+145
+00:06:03,064 --> 00:06:05,294
+Se você acertou as três perguntas
+
+146
+00:06:05,294 --> 00:06:07,523
+e o exercício, já sabe ler
+
+147
+00:06:07,523 --> 00:06:08,558
+Big O básico.
+
+148
+00:06:08,850 --> 00:06:11,273
+Se errou alguma, volta no trecho
+
+149
+00:06:11,273 --> 00:06:11,805
+dela.
+
+150
+00:06:12,072 --> 00:06:13,120
+Até o próximo.

@@ -1,0 +1,37 @@
+[
+  {
+    "index": 1,
+    "id": "sql-ex-1",
+    "name": "crie a view active_products com produtos ativos ordenados por",
+    "group": "Exercícios",
+    "summary": "crie a view active_products com produtos ativos ordenados por"
+  },
+  {
+    "index": 2,
+    "id": "sql-ex-2",
+    "name": "crie a view paid_orders_over_1000 com pedidos pagos cujo total seja",
+    "group": "Exercícios",
+    "summary": "crie a view paid_orders_over_1000 com pedidos pagos cujo total seja"
+  },
+  {
+    "index": 3,
+    "id": "sql-ex-3",
+    "name": "altere ORD-005 de pending para cancelled e use um filtro seguro.",
+    "group": "Exercícios",
+    "summary": "altere ORD-005 de pending para cancelled e use um filtro seguro."
+  },
+  {
+    "index": 4,
+    "id": "sql-ex-4",
+    "name": "exclua apenas o produto inativo OLD-01.",
+    "group": "Exercícios",
+    "summary": "exclua apenas o produto inativo OLD-01."
+  },
+  {
+    "index": 5,
+    "id": "sql-ex-5",
+    "name": "insira NOTE-01, Notebook, 850 centavos, ativo. Faça o comando poder",
+    "group": "Exercícios",
+    "summary": "insira NOTE-01, Notebook, 850 centavos, ativo. Faça o comando poder"
+  }
+]

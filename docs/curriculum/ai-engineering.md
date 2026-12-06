@@ -9,7 +9,8 @@ com ela.
 
 | Tema | Decisão | Por quê |
 |---|---|---|
-| Linguagem | TypeScript no TicketAtlas, Java (Spring AI) no LedgerFlow. Python só em um laboratório no nível A8 | Mantém as duas stacks atuais. O trabalho de engenharia de IA (integração, RAG, agentes, evals, segurança) é igual em qualquer linguagem; Python pesa mais em treino e fine-tuning |
+| Linguagem | **TS no produto** (API, regras, MCP server, React) e **Python no cérebro de IA** (agente, RAG, memória, evals). Chamar LLM a partir do TS para integração simples é permitido. Java/Spring AI é opcional | É o desenho mais comum em produto com IA e o que as vagas de AI Engineer e FDE pedem; o ecossistema de agentes e evals nasce em Python ([ADR 0007](../adr/0007-ai-engineer-ts-python.md)) |
+| Cloud | AWS (ECS/Fargate, RDS, S3, CloudWatch, Bedrock), Terraform | Substitui GCP; mais presente nas vagas-alvo |
 | Profundidade | IA **aplicada**: LLMs, RAG, agentes, MCP, evals, segurança, LLMOps. ML clássico e deep learning só em nível conceitual | Engenheiro de IA constrói sistemas em cima de modelos prontos. Treinar modelos é outra carreira (cientista/ML engineer) |
 | Ordem | API crua primeiro, framework depois | Quem só conhece LangChain não sabe depurar quando ele falha. Bibliotecas finas e o SDK do provedor vêm antes de LangGraph e Spring AI |
 | Medir sempre | **Evals** a partir do nível A1, não no fim | Sem teste de qualidade, "funcionou no meu exemplo" não prova nada |
@@ -18,28 +19,37 @@ com ela.
 Fora do núcleo: n8n e vibe coding são ferramentas de apoio, não conteúdo.
 Fine-tuning é raro na prática e fica no último nível.
 
-## Como encaixar no roteiro de 60 min/dia
+## Como encaixar na trilha
 
-Comece depois do **dia 60**, quando existirem o primeiro fluxo web do
-TicketAtlas e o primeiro fluxo Java. Use **2 das 7 sessões da semana**, sempre
-dentro do projeto da semana, sem criar projeto novo. Horas estimadas: ~150 h no
-total.
+A ementa segue as estações da trilha AI Engineer, não o roteiro por dias:
 
-| Quando (roteiro de 180 dias) | Nível | Projeto de encaixe |
+| Nível | Onde entra | Fase do painel |
 |---|---|---|
-| Dias 62–71 | A0 e A1 | TicketAtlas: resumo de chamado |
-| Dias 72–81 | A2 | TicketAtlas: RAG sobre guias (já previsto nos dias 79–81) |
-| Dias 92–110 | A3 | TicketAtlas e LedgerFlow: evals e observabilidade |
-| Dias 121–150 | A4 e A5 | TicketAtlas: MCP e agente de triagem |
-| Dias 151–180 | A6 e A7 | LedgerFlow: agente com aprovação e guardrails |
-| Depois dos 180 | A8 | Laboratório Python e arquitetura enterprise |
+| A0–A1 + LLM por dentro | Checkpoint CLI (Fundamentos com propósito) | `f08` |
+| A2 (RAG), A3 (evals e observabilidade), A6 (segurança) | Estação 2 · Cérebro de IA do TicketAtlas | `f35` |
+| A4 (tools e MCP), A5 (agentes), A7 (produção e LLMOps) | Estações 2 e 3 | `f35`, `f36` |
+| A8 | Horizonte 2, sem prazo | `lv6` |
 
-Os dias exatos podem deslizar. Vale a evidência registrada, não a data.
+### As 9 camadas do agente
+
+Cada camada é estudada na estação em que o sistema precisa dela:
+
+| Camada | Estação |
+|---|---|
+| 1. Canais (web, chat, webhooks) | 1 — chat em React com streaming |
+| 2. API Gateway + guardrail de entrada | 1 (auth, rate limit) e 2 (prompt injection, PII) |
+| 3. Runtime (estado e loop) | 2 — ReAct manual → LangGraph; 3 — agentes longos |
+| 4. Memória curta e longa | 3 — Redis e Mem0 |
+| 5. Roteador de skills | 3 |
+| 6. Tools e MCP | 2 (tools) e 3 (MCP server) |
+| 7. AI Gateway | 3 — fallback, cache semântico, roteamento, orçamento |
+| 8. Guardrail de saída | 2 |
+| 9. Observabilidade | 2 — Langfuse e OpenTelemetry |
+| + Evals | desde A1; no CI a partir da Estação 2 |
 
 ## Níveis
 
-No painel, a Fase 8 (`f08`) lista um tópico por nível A0–A7. O A8 fica
-fora do painel porque vem depois dos 180 dias.
+No painel, `f08` cobre A0–A1; `f35` e `f36` cobrem A2–A7. O A8 fica no Horizonte 2.
 
 Cada nível tem: conteúdo, entrega no projeto, evidência e gate. Gate segue a regra
 do Forge: recomendado, nunca obrigatório.
@@ -137,7 +147,7 @@ do Forge: recomendado, nunca obrigatório.
 - **Gate:** queda do provedor degrada a funcionalidade, não o sistema; relatório
   de custo por 1.000 requisições.
 
-### A8 — Avançado e especialização (≈30 h, depois dos 180 dias)
+### A8 — Avançado e especialização (≈30 h, ciclo avançado)
 
 - **Conteúdo:** preparação de dados e dataset; fine-tuning via API e LoRA/PEFT
   (laboratório em **Python**); avaliar se fine-tuning compensa frente a RAG e

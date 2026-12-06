@@ -1,4 +1,19 @@
+import { invoke, isTauri } from "@tauri-apps/api/core";
+import type { DesktopAppearance } from "./types";
+
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
+  if (isTauri()) {
+    try {
+      return await invoke<T>("desktop_api", {
+        path,
+        method: options?.method ?? "GET",
+        body: options?.body ?? null,
+      });
+    } catch (error) {
+      throw error instanceof Error ? error : new Error(String(error));
+    }
+  }
+
   const response = await fetch(path, {
     ...options,
     headers: { "Content-Type": "application/json", ...options?.headers },
@@ -8,8 +23,32 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   return data;
 }
 
+function missionCode(unitId: string, exerciseId: string) {
+  return `/api/units/${unitId}/missions/${encodeURIComponent(exerciseId)}/code`;
+}
+
 export const api = {
+  algorithms: () => request<import("./types").AlgorithmsData>("/api/algorithms"),
+  algorithmAttempt: (input: Record<string, unknown>) =>
+    request<import("./types").AlgorithmsData>("/api/algorithms/attempts", {
+      method: "POST", body: JSON.stringify(input),
+    }),
+  algorithmDay: (day: number, done: boolean) =>
+    request<import("./types").AlgorithmsData>("/api/algorithms/days", {
+      method: "POST", body: JSON.stringify({ day, done }),
+    }),
+  runAlgorithm: (practiceId: string, code: string, language: import("./lib/dsa-practice").PracticeLanguage = "python") =>
+    request<import("./types").AlgorithmRun>(`/api/algorithms/${practiceId}/run`, {
+      method: "POST", body: JSON.stringify({ code, language }),
+    }),
   dashboard: () => request<import("./types").DashboardData>("/api/dashboard"),
+  desktopAppearance: () => request<DesktopAppearance | null>("/api/desktop-appearance"),
+  saveDesktopAppearance: (appearance: DesktopAppearance) =>
+    request<DesktopAppearance>("/api/desktop-appearance", { method: "PUT", body: JSON.stringify(appearance) }),
+  studySessions: () => request<import("./types").Session[]>("/api/study-sessions"),
+  studyTimer: () => request<import("./types").StudyTimer>("/api/study-timer"),
+  updateStudyTimer: (action: import("./types").StudyTimerAction, unitId: string) =>
+    request<import("./types").StudyTimer>("/api/study-timer", { method: "POST", body: JSON.stringify({ action, unitId }) }),
   unit: (unitId: string) => request<import("./types").UnitDetail>(`/api/units/${unitId}`),
   focus: (unitId: string) =>
     request<import("./types").UnitDetail>("/api/focus", {
@@ -31,6 +70,16 @@ export const api = {
     request<import("./types").TestResponse>(`/api/units/${unitId}/tests`, {
       method: "POST",
       body: JSON.stringify({ exerciseId }),
+    }),
+  exerciseSource: (unitId: string, exerciseId: string) =>
+    request<import("./types").ExerciseSource>(missionCode(unitId, exerciseId)),
+  saveExerciseSource: (unitId: string, exerciseId: string, edit: import("./types").ExerciseEdit) =>
+    request<import("./types").ExerciseSource>(missionCode(unitId, exerciseId), {
+      method: "PUT", body: JSON.stringify(edit),
+    }),
+  testExerciseSource: (unitId: string, exerciseId: string, edit: import("./types").ExerciseEdit) =>
+    request<import("./types").CodeTestResponse>(`${missionCode(unitId, exerciseId)}/tests`, {
+      method: "POST", body: JSON.stringify(edit),
     }),
   markMission: (unitId: string, exerciseId: string, done: boolean) =>
     request<import("./types").UnitDetail>(

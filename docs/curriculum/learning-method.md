@@ -1,31 +1,27 @@
 # 11. Rotina de estudo eficiente
 
-Use como padrão para 12 a 15 horas semanais:
+Padrão para 10 horas semanais ([ADR 0007](../adr/0007-ai-engineer-ts-python.md)):
 
 ```text
-3 sessões de projeto backend
-1 sessão de fundamentos/exercícios
-1 sessão de banco ou segurança
-1 sessão curta de algoritmos
-1 revisão semanal
+Sessão de 2 h:
+  10 min  revisão espaçada do que já viu
+  80 min  construir o checkpoint (tentativa → dica → revisão com IA)
+  20 min  registrar no STUDY_LOG e explicar de volta em voz alta
+  10 min  definir o próximo passo em PROGRESS.md
 ```
 
 Em toda semana:
 
-- produzir código;
-- escrever pelo menos um teste;
-- abrir pelo menos um PR;
-- registrar dúvidas;
-- revisar um código antigo;
-- explicar um conceito em voz alta;
-- fazer uma pequena leitura em inglês.
+- 1 h de system design (um caso desenhado no papel);
+- 1 h de conteúdo (roteiro do episódio da semana);
+- revisão semanal de 30 min: o que entreguei, onde travei, o que corto,
+  o que entra na próxima semana;
+- fora das 10 h: DSA 2 exercícios/dia no terminal de algoritmos e inglês
+  20 min/dia.
 
-A cada quatro semanas:
-
-- realizar avaliação;
-- revisar a matriz de habilidades;
-- eliminar lacunas;
-- não adicionar uma tecnologia nova sem necessidade.
+A cada quatro semanas: avaliação curta, revisão da matriz de habilidades e
+ajuste da trilha (planejamento rolante: só as próximas 2–4 semanas
+detalhadas). Progresso é evidência entregue, não percentual de dias.
 
 ---
 

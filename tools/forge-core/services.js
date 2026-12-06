@@ -40,6 +40,7 @@ import { PROGRESS_PATH, WORKSPACE_ROOT } from "./paths.js";
 import { runUnitTests } from "./test-runner.js";
 import { buildNodeItems, computeTrail } from "./trail.js";
 import { loadTrailContent } from "./trail-content.js";
+import { listAlgorithmAttempts, listAlgorithmDays } from "./algorithms.js";
 
 function computeStreak(dates, today = localDateString()) {
   if (!dates.length) return 0;
@@ -70,6 +71,15 @@ function unitSummary(unit, progress) {
   };
 }
 
+function completedProjects() {
+  try {
+    const text = readFileSync(PROGRESS_PATH, "utf8");
+    return new Set([...text.matchAll(/^\s*- \[x\] Project (\d+)\b/gmi)].map((entry) => Number(entry[1])));
+  } catch {
+    return new Set();
+  }
+}
+
 export function getDashboard() {
   runMigrations();
   const units = listUnits();
@@ -87,10 +97,24 @@ export function getDashboard() {
       )
     : null;
 
-  const unitSummaries = units.map((unit) => unitSummary(unit, progress.get(unit.id)));
+  const activeExercises = new Map();
+  for (const exercise of listExerciseProgress()) {
+    const timestamp = [exercise.lastRunAt, exercise.manualAt].filter(Boolean).sort().at(-1);
+    const latest = activeExercises.get(exercise.unitId);
+    if (timestamp && (!latest || timestamp > latest.timestamp)) {
+      activeExercises.set(exercise.unitId, { id: exercise.exerciseId, timestamp });
+    }
+  }
+  const unitSummaries = units.map((unit) => {
+    const summary = unitSummary(unit, progress.get(unit.id));
+    const active = activeExercises.get(unit.id);
+    return active ? { ...summary, activeExerciseId: active.id } : summary;
+  });
+  const delivered = completedProjects();
   const projectSummaries = listProjects().map((project) => ({
     ...project,
     status: "available",
+    completed: delivered.has(Number(/^project-(\d+)-/.exec(project.id)?.[1])),
   }));
   const phasePercents = trailPhasePercents(unitSummaries, currentUnit?.id);
   const phaseSummaries = listPhases().map((phase) => {
@@ -319,7 +343,7 @@ export async function testUnit(unitId, exerciseId, runTests = runUnitTests) {
   return {
     result,
     unit: getUnitDetail(unitId),
-    noTests: Boolean(exerciseId) && result.total === 0,
+    noTests: Boolean(exerciseId) && result.total === 0 && !result.executionError,
   };
 }
 
@@ -349,6 +373,8 @@ export function exportData() {
     reviews: listReviews(),
     exerciseProgress: listExerciseProgress(),
     topicChecks: listTopicChecks(),
+    algorithmAttempts: listAlgorithmAttempts(),
+    algorithmDays: listAlgorithmDays(),
   };
 }
 

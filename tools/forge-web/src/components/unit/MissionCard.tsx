@@ -21,6 +21,7 @@ type Props = {
   busy: boolean;
   running: boolean;
   run: MissionRun | null;
+  hasEditor?: boolean;
   onRun: () => void;
   onToggleDone: (done: boolean) => void;
   onRevealHint: (level: number) => void;
@@ -126,7 +127,7 @@ function RunSummary({ run }: { run: MissionRun }) {
 }
 
 /** Result line (announced) + collapsible raw output. Shared with CloseUnit. */
-export function RunOutput({ result }: { result: TestResult }) {
+export function RunOutput({ result, expandFailure = false }: { result: TestResult; expandFailure?: boolean }) {
   return (
     <div className={`unit-output ${result.success ? "is-pass" : "is-fail"}`}>
       <p className="unit-output-line" role="status">
@@ -137,7 +138,7 @@ export function RunOutput({ result }: { result: TestResult }) {
             : `✕ ${result.failed} de ${result.total} teste(s) falharam`}
         <small> · {(result.durationMs / 1000).toFixed(1)}s</small>
       </p>
-      <details>
+      <details open={expandFailure && !result.success ? true : undefined}>
         <summary>ver saída</summary>
         <pre>{result.output}</pre>
       </details>
@@ -152,6 +153,7 @@ export function MissionCard({
   busy,
   running,
   run,
+  hasEditor = false,
   onRun,
   onToggleDone,
   onRevealHint,
@@ -226,7 +228,7 @@ export function MissionCard({
 
       <div className="mission-sec">
         <span className="unit-k">Validar</span>
-        {unit.missionTestable ? (
+        {hasEditor ? <p className="mission-note">Use o laboratório para executar o teste desta missão.</p> : unit.missionTestable ? (
           <>
             <div className="unit-actions">
               <button
@@ -247,7 +249,7 @@ export function MissionCard({
             "Fechar unidade".
           </p>
         )}
-        {run && <RunSummary run={run} />}
+        {!hasEditor && run && <RunSummary run={run} />}
         <label className="unit-check">
           <input
             id={missionDoneId(exercise.id)}

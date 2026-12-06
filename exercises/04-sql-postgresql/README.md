@@ -31,6 +31,12 @@ não deve competir com a Unidade 5 atual.
 
 Requer Docker com Compose:
 
+No Windows (PowerShell ou CMD), os comandos abaixo usam automaticamente o Docker
+do Debian no WSL2, sem depender do Docker Desktop. O serviço Docker precisa estar
+ativo no Debian. Para outra distribuição, defina `FORGE_WSL_DISTRO` (por exemplo,
+`$env:FORGE_WSL_DISTRO = "Ubuntu"` no PowerShell). No Linux e macOS, usam o Docker
+local. O Node.js pode continuar instalado apenas no Windows.
+
 ```bash
 npm run sql:up
 npm run sql:test -- sql-01

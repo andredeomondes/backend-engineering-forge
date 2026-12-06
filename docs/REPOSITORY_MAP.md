@@ -6,8 +6,13 @@
 |---|---|
 | Estado atual | `PROGRESS.md` |
 | Ordem e referências por fase | `ROADMAP.md` |
-| Sequência diária | [Roteiro de 180 dias](curriculum/study-sessions.md) |
+| Fundamentos de interface | [Ponte de navegador](curriculum/browser-foundations.md) |
+| Sequência diária | [Roteiro de 540 dias](curriculum/study-sessions.md) |
+| Prática paralela | [Algoritmos](curriculum/algorithm-practice.md) |
+| Matriz completa e sessões por módulo | [Formação completa](curriculum/formation-map.md) |
+| Cobertura dos exercícios | [Auditoria de módulos](curriculum/module-audit.md) |
 | Competência demonstrada | `SKILLS_MATRIX.md` |
+| Progressão de Linux, HTTP, C e DevOps | [Matriz gradual](curriculum/foundations-and-operations.md) |
 | Regras de estudo | `LEARNING_CONTRACT.md` |
 | Currículo | [Níveis de competência](curriculum/competency-levels.md) |
 | Projetos e portfólio | [Catálogo](../projects/README.md) |

@@ -1,9 +1,61 @@
 # Skills Matrix
 
+> Desde a [ADR 0007](docs/adr/0007-ai-engineer-ts-python.md) as linhas de Java/Spring e LedgerFlow abaixo são **opcionais**. A matriz da trilha AI Engineer vem primeiro.
+
+## Trilha AI Engineer (ADR 0007)
+
+| Competência | Estação | Evidência |
+|---|---|---|
+| TS no produto: API, auth, PostgreSQL, Redis | 1 | Teste de acesso negado, `EXPLAIN` antes/depois, rate limit |
+| React suficiente para o front: componentes, estado, efeitos, TanStack Query, formulário com Zod | 1 | Lista, detalhe e formulário do TicketAtlas; estados de erro e carregamento; 1 e2e |
+| Chat com streaming no front | 1 e 3 | Resposta em streaming com cancelar |
+| Next.js (App Router) no front do App de treino | 3 | Login, chat do agente e painel no ar |
+| Desenvolvimento com IA guiado por spec; contexto para agentes (AGENTS.md, skills, MCP, grafo do repo) | Fundamentos em diante | Feature com spec, plano e teste antes do código; repo com AGENTS.md útil |
+| GraphRAG: grafo de conhecimento junto da busca vetorial | 2 | Pergunta multi-salto que o vetor erra e o grafo acerta, medida no eval |
+| Python, pytest, Pydantic, FastAPI | Python | API pequena testada |
+| RAG: ingestão, pgvector, busca híbrida, citação | 2 | Pergunta coberta, não coberta e sem permissão |
+| Agentes: ReAct manual → LangGraph, tools, limite de passos | 2 | Trace de execução e teste do limite |
+| Guardrails e OWASP LLM Top 10 | 2 | Casos adversariais nos evals |
+| Evals no CI e observabilidade de IA (Langfuse, OTel) | 2 | PR que piora qualidade falha no CI |
+| MCP server, memória (Redis + Mem0), roteador de skills | 3 | Cliente MCP de teste; memória entre sessões |
+| AI Gateway: fallback, cache, roteamento, orçamento | 3 | Teste de fallback; painel de custo |
+| AWS e Terraform | 2–3 | Deploy reproduzível e alarme de gasto |
+| System design de sistemas com LLM | contínuo | Doc com ADRs do App de treino |
+| **FDE:** discovery, escopo, demo, integração com sistemas do cliente | contínuo (freelas) | Doc de problema/métrica/custo por estação; demo gravada |
+| DSA em Python | paralelo | ~15 problemas por padrão sem consulta |
+
+
+> Formação atual: [60 módulos](docs/curriculum/formation-map.md), [540 dias](docs/curriculum/study-sessions.md) e [auditoria dos exercícios](docs/curriculum/module-audit.md). Núcleo: 498 sessões / 1.067 h; aprofundamento: 42 / 90 h; inglês: 20 min/dia. Novos laboratórios são planejados; unidades existentes e progresso foram preservados.
+
+
 Estados possíveis: `NÃO INICIADO`, `EM ESTUDO`, `COM AJUDA`, `AUTÔNOMO`,
 `AUTÔNOMO EM PROJETO`, `CAPAZ DE REVISAR`.
 
 Nenhuma habilidade é permanente — revisitar periodicamente.
+
+## Progressão de fundamentos e operação
+
+Sequência, pré-requisitos e projetos na
+[matriz gradual](docs/curriculum/foundations-and-operations.md). As linhas abaixo
+catalogam novas evidências; não atribuem domínio nem indicam exercícios prontos.
+
+| Competência | Estado | Evidência a produzir |
+|---|---|---|
+| Linux e terminal I | NÃO INICIADO | Filtrar um log com pipes, explicar redirecionamento e exit code |
+| Git e depuração aplicada | NÃO INICIADO | Resolver conflito e reproduzir bug em teste |
+| Cliente HTTP | NÃO INICIADO | Consumir API, validar payload e distinguir falha HTTP/rede |
+| Servidor sem framework | NÃO INICIADO | CRUD com node:http, validação e testes de erro |
+| C e memória | NÃO INICIADO | CRUD de terminal/arquivo, explicar ponteiros e liberar memória |
+| TCP e HTTP em C | NÃO INICIADO | Servidor didático com limites e tratamento de leitura parcial |
+| Linux e operação II | NÃO INICIADO | Diagnosticar processo, porta, permissões e serviço em Linux |
+| Containers | NÃO INICIADO | Recriar API/banco e demonstrar persistência em volume |
+| CI/CD progressivo | NÃO INICIADO | Pipeline em Actions e Jenkins; teste falho impede entrega |
+| Observabilidade e recuperação | NÃO INICIADO | Correlacionar requisição/falha e comprovar restore |
+| Cloud e IaC | NÃO INICIADO | Deploy em GCP e reprodução de parte da infraestrutura com Terraform |
+
+Kubernetes é extensão mediante necessidade. Java, TS, SQL, React, algoritmos,
+Python, IA e integrações continuam nos eixos existentes. Novos laboratórios
+já têm briefs e carga por sessão no roteiro; material completo será preparado conforme avanço.
 
 ## Fase 0 — Fundamentos da Web
 
@@ -112,3 +164,22 @@ e vincule a evidência na revisão semanal.
 
 Depois do semestre, use entregas reais, revisão e operação repetida para
 aprofundar as competências rumo a pleno.
+
+## Evidências adicionais do núcleo anual
+
+| Eixo | Evidência |
+|---|---|
+| Identidade e autorização | Comparar sessão local, Better Auth e Keycloak; provar isolamento por recurso, tenant e serviço |
+| Serviços distribuídos | ADR, contrato versionado, trace e teste de falha, reentrega e recuperação |
+| Produção | CI, deploy em sandbox GCP, smoke, rollback, restore e postmortem |
+| Python | Script com fixtures, integração HTTP e timeout |
+| IA | Evals de regressão, recuperação autorizada, ferramenta restrita, aprovação e auditoria |
+| Engenharia assistida | Especificação, teste independente, review e variação explicada sem IA |
+
+## Fundamentos de interface web
+
+| Competência | Estado | Evidência a produzir |
+|---|---|---|
+| HTML semântico e CSS | NÃO INICIADO | Página com botões e resultado, box model e layout em duas larguras |
+| DOM e eventos | NÃO INICIADO | Rodada, placar e reinício com estado separado da tela |
+| Formulário e fetch | NÃO INICIADO | Validar entrada, mostrar lista e tratar erro HTTP antes de React |

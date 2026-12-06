@@ -28,10 +28,11 @@ O [catálogo](../../projects/README.md) indica as demais entregas.
 - **Comparação em Java:** no laboratório Spring AI, reutilize os guias e as
   perguntas do TicketAtlas para comparar fontes e abstenção. No LedgerFlow,
   calcule a reconciliação em Java e valide o resumo gerado e o fallback.
-- **Entregas planejadas:** TicketAtlas e laboratório Spring AI nos dias 126–140.
+- **Entregas planejadas:** TicketAtlas e laboratório Spring AI nos dias 252–266.
 
-Python fica como extensão futura para processamento de documentos, dados ou
-treinamento de modelos quando houver uma necessidade concreta.
+Python entra nos dias 154–163 com automação de arquivos e volta no quarto
+trimestre para scripts operacionais e preparação de guias. Fine-tuning fica
+no ciclo avançado.
 
 ## Fase 9 — Node.js e NestJS
 
@@ -50,7 +51,7 @@ treinamento de modelos quando houver uma necessidade concreta.
 - **Conteúdo:** GitHub Actions (build, testes, imagem); IAM e rede básica; Cloud Run, Cloud SQL e Artifact Registry; gestão de segredos; logs estruturados com correlation id;
   métricas e traces (Spring Actuator, OpenTelemetry); health checks e alertas.
 - **Nível-alvo:** faz deploy por merge e rastreia um erro do log ao trace.
-- **Entrega:** LedgerFlow M6. Nos dias 111–120, use Jenkins para build, testes,
+- **Entrega:** LedgerFlow M6. Nos dias 237–246, use Jenkins para build, testes,
   imagem por commit, homologação e rollback local.
 - **Gate:** deploy automático funcionando e um incidente simulado investigado.
 

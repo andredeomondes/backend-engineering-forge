@@ -1,10 +1,13 @@
 # Backend Engineering Forge
 
-Formação orientada a projetos com dois backends. A sequência de estudo começa
-com TypeScript, Node, Express e React no TicketAtlas, evolui com NestJS e inclui
-Java/Spring no LedgerFlow. O roteiro inclui inglês falado e uma extensão
-opcional de integração com MuleSoft e Salesforce.
-Siga o [Roteiro de 180 dias](docs/curriculum/study-sessions.md) no painel.
+> **Trilha AI Engineer** ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)): TS no produto, Python na IA, trilhas paralelas que se encaixam em checkpoints e estações. Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e [`PROGRESS.md`](PROGRESS.md). O roteiro de 540 dias e as partes abaixo que citam Java como principal são históricos.
+
+Formação orientada a projetos para AI Engineer e FDE. A sequência começa
+com JS, SQL, TS e IA A0–A1, segue para o TicketAtlas (produto em TS e cérebro
+de IA em Python) e fecha no App de treino (TS + Python). Java/Spring no
+LedgerFlow e a extensão MuleSoft/Salesforce são opcionais.
+O [plano profissional](docs/curriculum/professional-year.md) tem 1.157 h técnicas.
+O Horizonte 2 (rumo a Senior) segue sem prazo. O [roteiro de 540 dias](docs/curriculum/study-sessions.md) é legado.
 
 Este arquivo é o índice canônico da formação. O conteúdo foi dividido por
 responsabilidade para que pessoas, ferramentas e agentes de IA carreguem apenas
@@ -29,6 +32,12 @@ Ordem e numeração atuais: [`ROADMAP.md`](ROADMAP.md) (ADR
 | Referência | conteúdo detalhado na numeração anterior | [`professional-backend.md`](docs/curriculum/professional-backend.md), [`production-backend.md`](docs/curriculum/production-backend.md) |
 | Método | sessões, gates, anotações e mentoria | [`docs/curriculum/learning-method.md`](docs/curriculum/learning-method.md) |
 | Entrevistas | DSA, System Design e behavioral | [`docs/curriculum/interview-preparation.md`](docs/curriculum/interview-preparation.md) |
+
+## Ponte para interface web
+
+A [Fase 28](docs/curriculum/browser-foundations.md) aparece antes de React.
+As 14 sessões da ponte foram preservadas na ampliação para 540 dias. Os primeiros três
+enunciados estão preparados e as demais sessões estão catalogadas.
 
 ## Sequência principal
 

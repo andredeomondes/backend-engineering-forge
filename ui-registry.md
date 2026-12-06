@@ -190,3 +190,73 @@ column). Status squares inherit `currentColor` so they stay legible on selected
 rows in both themes. The legend repeats the four squares in `7px` text. Every
 mission stays selectable; no row is disabled. Empty state uses `--font-read`
 `13px`.
+
+### Prática paralela de algoritmos
+
+Arquivo: tools/forge-web/src/components/AlgorithmsView.tsx.
+Use o cabeçalho texturizado do Roteiro, painéis RPGUI e a fonte de leitura
+para enunciado, orientação e histórico. No desktop, problema/formulário ocupam
+duas partes e sequência/histórico uma parte. Abaixo de 800 px, use uma coluna.
+Formulários têm rótulos explícitos, feedback de gravação e bloqueio durante
+o envio. O progresso vem da API/SQLite e é independente da formação.
+
+### Matriz completa e sessões detalhadas
+
+Arquivo: tools/forge-web/src/components/FormationView.tsx.
+Reutiliza roadmap-heading, panel, roadmap-blocks e Button 8-bit. Três colunas
+no desktop conforme o Roteiro existente; uma coluna em tela estreita. Conteúdo
+extenso usa font-read e line-height 1.65. Inputs/selects ocupam largura disponível,
+com borda de 2 px e tokens background/foreground; foco visível com outline e
+labels explícitos. Cards details/summary permitem consulta por tópico; busca e
+filtro têm estado textual. Disponibilidade preparado/planejado aparece em texto.
+Matriz e Dia atual compartilham assuntos sem inventar aulas futuras prontas.
+
+O Dashboard exibe um resumo da mesma fonte de versão e carga.
+
+### Hoje, plano da semana, competências e projetos
+
+Arquivos: `RoadmapView.tsx`, `WeeklyMissionView.tsx`, `FormationView.tsx` e
+`ProjectsView.tsx` em `tools/forge-web/src/components`.
+Atualizado em 2026-12-03.
+
+| Propriedade | Padrão |
+|---|---|
+| Hierarquia | Cabeçalho texturizado com `roadmap-heading` e painéis `panel study-section` |
+| Seleção | Filtros de domínio com borda neutra e preenchimento de alto contraste em `aria-pressed` |
+| Conteúdo | Fonte de leitura em descrições, evidências e listas com divisores |
+| Ações | Botões 8-bit e controles nativos em formulários e marcos |
+| Progresso | Barras nativas com contagem textual e marcação explícita |
+
+O plano semanal mantém uma linha por frente com meta, tempo e marcação. No
+celular, a linha empilha meta e confirmação e mantém o tempo ao lado da frente.
+Os quatro atalhos principais aparecem primeiro na navegação horizontal.
+Metas, evidências da semana e marcações de projeto ficam no navegador.
+Competências mostram sessões e unidades do progresso existente. O selo da
+unidade continua na avaliação da própria unidade.
+
+### Laboratório de código
+
+Arquivos: `UnitView.tsx`, `unit/ExerciseWorkbench.tsx`, `unit/CodePad.tsx` e
+`AlgorithmWorkbench.tsx` em `tools/forge-web/src/components`.
+Atualizado em 2026-12-03.
+
+Use o painel de missão como enunciado e o terminal escuro como área de
+tentativa. Use preto, branco e tons de cinza no laboratório. O cabeçalho
+reutiliza o personagem 8-bit escolhido em monocromia. Código usa fonte
+monoespaçada de 14 px, quebra de linha, linha ativa e cursor contrastante.
+Em telas estreitas, enunciado e editor ficam empilhados. O console Ink Web
+aceita R para rodar e C para limpar. O resumo e o detalhe dos testes também
+estão disponíveis em conteúdo HTML.
+
+### Sessão ForgeOS
+
+Arquivos: `App.tsx`, `components/CommandBar.tsx` e
+`styles/terminal-shell.css` em `tools/forge-web/src`.
+Atualizado em 2026-12-04.
+
+Use uma janela central de fundo preto com moldura fina. A saída, o editor e
+o prompt xterm.js compartilham a mesma janela. A abertura tem um logotipo
+ASCII. As demais telas começam com um título curto na própria saída.
+Use JetBrains Mono, ciano para caminhos e verde para o prompt e confirmações.
+O menu de pastas em Ink Web abre junto ao prompt. As abas são acessíveis
+pelos comandos `tabs` e `tab`. O editor mostra somente a declaração da missão.

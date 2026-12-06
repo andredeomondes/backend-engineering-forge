@@ -1,5 +1,8 @@
 # 7. Plano completo por fases
 
+> Referência de conteúdo/histórico. A ordem vigente e o escopo consolidado estão na [matriz completa](formation-map.md) e no roteiro de 540 sessões. Números antigos, prazos e gates obrigatórios neste texto não substituem as regras atuais de progressão aberta.
+
+
 > **Renumeração Java-first (2026-11-13, ADR 0002).** Este documento usa a
 > numeração anterior e continua valendo como referência de conteúdo. A ordem e as
 > fases atuais estão em [`ROADMAP.md`](../../ROADMAP.md), que traz a tabela de

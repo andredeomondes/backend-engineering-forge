@@ -1,0 +1,483 @@
+import {
+  BookOpen,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Code2,
+  FolderKanban,
+  GitFork,
+  Layers,
+} from "lucide-react";
+import type { ReactNode } from "react";
+import Markdown from "react-markdown";
+
+import { dsaSelection } from "../../lib/dsa-practice";
+import {
+  directoryAt,
+  listDirectory,
+  milestoneStorageKey,
+  projectSlug,
+  readLocal,
+  unitTracks,
+} from "../../lib/forge-directories";
+import { resolveForgePath } from "../../lib/forge-commands";
+import { screenMap } from "../../lib/forge-help";
+import type { Details } from "../../lib/forge-screen";
+import { formatStudyDuration } from "../../lib/ide-status";
+import { projectProgression } from "../../lib/project-progression";
+import type { DashboardData } from "../../types";
+import { ExerciseTabs } from "./ExerciseTabs";
+import { AlgorithmWorkbench } from "../AlgorithmWorkbench";
+import { projects } from "../ProjectsView";
+
+type LinkRow = {
+  id: string;
+  title: string;
+  description?: string;
+  path: string;
+  done?: boolean;
+};
+
+function StudyList({
+  rows,
+  onOpen,
+}: {
+  rows: LinkRow[];
+  onOpen: (path: string) => void;
+}) {
+  if (!rows.length) return null;
+  return (
+    <ul className="desktop-study-list">
+      {rows.map(({ id, title, description, path, done }) => (
+        <li key={id}>
+          <button type="button" onClick={() => onOpen(path)}>
+            {done ? (
+              <Check size={17} className="desktop-complete" />
+            ) : (
+              <BookOpen size={17} />
+            )}
+            <span>
+              <strong>{title}</strong>
+              {description && <small>{description}</small>}
+              {done && <small className="sr-only">Concluído</small>}
+            </span>
+            <ChevronRight size={16} />
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+type Props = {
+  path: string;
+  title: string;
+  body: string[];
+  data: DashboardData;
+  details?: Details;
+  onOpen: (path: string) => void;
+  onSolved: (id: string) => void;
+  onCheck: (done: boolean) => void;
+};
+
+export function DesktopPages({
+  path,
+  title,
+  body,
+  data,
+  details,
+  onOpen,
+  onSolved,
+  onCheck,
+}: Props) {
+  const route = directoryAt(path);
+  const parent = path.split("/").slice(0, -1).join("/") || "/";
+  const go = (child: string) => `${path === "/" ? "" : path}/${child}`;
+  const project =
+    route.item && data.projects.find((entry) => projectSlug(entry.id) === route.item);
+  let content: ReactNode;
+  if (path === "/") {
+    title = "Hoje";
+    content = (
+      <>
+        <button
+          type="button"
+          className="desktop-today"
+          onClick={() => onOpen(`/unidade/${data.currentUnit.id}`)}
+        >
+          <small>Próxima missão</small>
+          <strong>{data.currentUnit.title}</strong>
+          <span>
+            <BookOpen size={16} /> Continuar
+          </span>
+        </button>
+        <p className="desktop-page-meta">
+          {data.stats.days} dias de estudo · {data.stats.completedUnits} unidades
+          concluídas
+        </p>
+        <StudyList
+          onOpen={onOpen}
+          rows={[
+            {
+              id: "algoritmos",
+              title: "DSA do dia",
+              description: "2 exercícios em Python",
+              path: "/algoritmos",
+            },
+            { id: "semana", title: "Plano da semana", path: "/semana" },
+          ]}
+        />
+      </>
+    );
+  } else if (route.section === "mapa") {
+    title = "Recursos";
+    content = (
+      <StudyList
+        onOpen={onOpen}
+        rows={Object.values(screenMap)
+          .filter(
+            ([target]) => target !== "/" && target !== "/mapa" && target !== "/linux",
+          )
+          .map(([path, title, description]) => ({ id: path, title, description, path }))}
+      />
+    );
+  } else if (route.section === "progresso") {
+    title = "Histórico de estudo";
+    const sessions = details?.sessions ?? data.recentSessions;
+    content = (
+      <>
+        <p className="desktop-page-meta">
+          {data.stats.days} dias de estudo · {data.stats.completedUnits} unidades
+          concluídas
+        </p>
+        {sessions.length ? (
+          <ol className="desktop-session-history desktop-history-list">
+            {sessions.map((session) => (
+              <li key={session.id}>
+                <span>
+                  {session.summary}
+                  <small>
+                    <time dateTime={session.date}>
+                      {session.date.split("-").reverse().join("/")}
+                    </time>
+                    {session.unitId
+                      ? " · " +
+                        (data.units.find((unit) => unit.id === session.unitId)?.title ??
+                          session.unitId)
+                      : ""}
+                  </small>
+                </span>
+                <strong>
+                  {formatStudyDuration(session.durationSeconds ?? session.minutes * 60)}
+                </strong>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p>As sessões encerradas aparecem aqui.</p>
+        )}
+      </>
+    );
+  } else if (route.section === "projetos" && !route.item) {
+    const ladder = [...projectProgression]
+      .sort((a, b) => a.size - b.size || a.from - b.from)
+      .flatMap((stage) => {
+        const item = data.projects.find((entry) => projectSlug(entry.id) === stage.id);
+        return item
+          ? [
+              {
+                id: stage.id,
+                title: item.title,
+                description: `${stage.scope} · ${stage.result}`,
+                path: go(stage.id),
+                done: item.completed,
+              },
+            ]
+          : [];
+      });
+    const other = data.projects.filter(
+      (entry) => !ladder.some((stage) => stage.id === projectSlug(entry.id)),
+    );
+    content = (
+      <>
+        <p className="desktop-page-meta">
+          {ladder.filter((entry) => entry.done).length} de {ladder.length} entregas
+          concluídas
+        </p>
+        <StudyList rows={ladder} onOpen={onOpen} />
+        {other.length > 0 && (
+          <section>
+            <h2>Outros projetos e laboratórios</h2>
+            <StudyList
+              onOpen={onOpen}
+              rows={other.map((entry) => ({
+                id: entry.id,
+                title: entry.title,
+                path: go(projectSlug(entry.id)),
+                done: entry.completed,
+              }))}
+            />
+          </section>
+        )}
+      </>
+    );
+  } else if (route.section === "projetos" && project) {
+    const projectDetails = projects.find((entry) => projectSlug(entry.id) === route.item);
+    const milestone = projectDetails?.milestones.find(
+      (entry) => entry.id === route.exercise,
+    );
+    const marks = readLocal<string[]>(milestoneStorageKey, []);
+    if (milestone && projectDetails) {
+      const done = marks.includes(`${projectDetails.id}/${milestone.id}`);
+      content = (
+        <>
+          <p>{milestone.evidence}</p>
+          <button
+            type="button"
+            className="desktop-primary"
+            onClick={() => onCheck(!done)}
+          >
+            <Check size={16} />
+            {done ? "Retirar marcação" : "Marcar entrega concluída"}
+          </button>
+        </>
+      );
+    } else {
+      content = (
+        <>
+          {projectDetails && (
+            <StudyList
+              onOpen={onOpen}
+              rows={projectDetails.milestones.map((entry) => ({
+                id: entry.id,
+                title: entry.title,
+                description: entry.evidence,
+                path: go(entry.id),
+                done: marks.includes(`${projectDetails.id}/${entry.id}`),
+              }))}
+            />
+          )}
+          <div className="desktop-lesson-content">
+            <Markdown>{project.markdown.replace(/^# .*\r?\n+/, "")}</Markdown>
+          </div>
+        </>
+      );
+    }
+  } else if (route.section === "unidade" && !route.item) {
+    title = route.track ? (unitTracks[route.track] ?? "Exercícios") : "Exercícios";
+    content = (
+      <StudyList
+        onOpen={onOpen}
+        rows={
+          route.track
+            ? data.units
+                .filter((entry) => entry.track === route.track)
+                .map((entry) => ({
+                  id: entry.id,
+                  title: entry.title,
+                  description: `${entry.exerciseCount} exercícios`,
+                  path: go(entry.id),
+                  done: entry.status === "completed",
+                }))
+            : Object.entries(unitTracks).map(([id, label]) => ({
+                id,
+                title: label,
+                path: go(id),
+              }))
+        }
+      />
+    );
+  } else if (route.section === "trilha" && details?.trail && !route.exercise) {
+    const node = details.trail.nodes.find((entry) => entry.id === route.item);
+    content = (
+      <StudyList
+        onOpen={onOpen}
+        rows={
+          node
+            ? node.items.map((entry) => ({
+                id: entry.id,
+                title: entry.label,
+                path: entry.unitId ? "/unidade/" + entry.unitId : go(entry.id),
+                done: entry.done,
+              }))
+            : details.trail.nodes.map((entry) => ({
+                id: entry.id,
+                title: entry.title,
+                path: go(entry.id),
+                done: entry.state === "done",
+              }))
+        }
+      />
+    );
+  } else if (route.section === "trilha" && details?.trail) {
+    const node = details.trail.nodes.find((entry) => entry.id === route.item);
+    const topic = node?.items.find((entry) => entry.id === route.exercise);
+    if (topic) title = topic.label;
+    content = topic && (
+      <div className="desktop-topic">
+        <p className="desktop-page-meta">{node?.title}</p>
+        <button
+          type="button"
+          className="desktop-primary"
+          onClick={() => onCheck(!topic.done)}
+        >
+          <Check size={16} />
+          {topic.done ? "Retirar marcação" : "Marcar como concluído"}
+        </button>
+      </div>
+    );
+  } else if (route.section === "algoritmos" && details?.algorithms) {
+    const day = Number(route.item ?? details.algorithms.currentDay ?? 60);
+    const { practice } = dsaSelection(details.algorithms, day, route.exercise);
+    if (!route.item || !route.exercise || !practice) {
+      content = (
+        <StudyList
+          onOpen={onOpen}
+          rows={
+            route.item
+              ? ["1", "2"].flatMap((slot) => {
+                  const entry = dsaSelection(details.algorithms!, day, slot).practice;
+                  return entry
+                    ? [
+                        {
+                          id: slot,
+                          title: entry.title,
+                          description: entry.topic,
+                          path: go(slot),
+                        },
+                      ]
+                    : [];
+                })
+              : details.algorithms.calendar.map((entry) => ({
+                  id: String(entry.day),
+                  title: entry.concept,
+                  description: `Sessão ${entry.day}`,
+                  path: go(String(entry.day)),
+                }))
+          }
+        />
+      );
+    } else {
+      title = practice.title;
+      content = (
+        <>
+          <div className="desktop-dsa-layout">
+            <div className="desktop-dsa-statement">
+              <div className="desktop-lesson-content">
+                <Markdown>{practice.statement}</Markdown>
+              </div>
+              {practice.sampleInput !== undefined && (
+                <dl className="desktop-exercise-example">
+                  <div>
+                    <dt>Entrada</dt>
+                    <dd>
+                      <pre>{practice.sampleInput}</pre>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Saída esperada</dt>
+                    <dd>
+                      <pre>{practice.sampleOutput}</pre>
+                    </dd>
+                  </div>
+                </dl>
+              )}
+              {practice.guidance && (
+                <details className="desktop-exercise-hint">
+                  <summary>Ver dica</summary>
+                  <p>{practice.guidance}</p>
+                </details>
+              )}
+            </div>
+            {practice.url ? (
+              <a href={practice.url} target="_blank" rel="noreferrer">
+                Abrir exercício na plataforma
+              </a>
+            ) : (
+              practice.sampleInput !== undefined && (
+                <ExerciseTabs key={practice.id} exercise={"dsa/" + practice.id}>
+                  <AlgorithmWorkbench
+                    practiceId={practice.id}
+                    appearance="study"
+                    onSolved={onSolved}
+                  />
+                </ExerciseTabs>
+              )
+            )}
+          </div>
+        </>
+      );
+    }
+  } else {
+    const entries = listDirectory(path, data, details ?? {}).filter(
+      (entry) => entry.endsWith("/") && entry !== "../",
+    );
+    const links = new Map(
+      entries.map((entry) => {
+        const id = entry.slice(0, -1);
+        const path = go(id);
+        return [path, { id, title: id.replaceAll("-", " "), path }];
+      }),
+    );
+    for (const line of body) {
+      const link = line.match(/\$ cd\s+([\w./-]+)(?:\s{2,}([^$]+))?/);
+      if (!link || link[1] === "..") continue;
+      const target = resolveForgePath(path, link[1]);
+      links.set(target, {
+        id: target,
+        path: target,
+        title:
+          link[2]?.trim() ||
+          link[1].split("/").filter(Boolean).at(-1)?.replaceAll("-", " ") ||
+          "Início",
+      });
+    }
+    const text = body
+      .flatMap((line) => {
+        const content = line.split(/\s*\$\s+/)[0].trimEnd();
+        if (!content || /^(?:cd |help |map$)/.test(content.trimStart())) return [];
+        return [
+          content
+            .replace(/^>>\s*/, "## ")
+            .replace(/^\[(x| )\]\s*/i, (_match, mark) => (mark === "x" ? "✓ " : "")),
+        ];
+      })
+      .join("\n\n");
+    content = (
+      <>
+        {text && (
+          <div className="desktop-lesson-content">
+            <Markdown>{text}</Markdown>
+          </div>
+        )}
+        <StudyList onOpen={onOpen} rows={[...links.values()]} />
+      </>
+    );
+  }
+  const Icon =
+    route.section === "projetos"
+      ? FolderKanban
+      : route.section === "algoritmos"
+        ? GitFork
+        : route.section === "unidade"
+          ? Code2
+          : Layers;
+  return (
+    <article className="desktop-page">
+      {path !== "/" && (
+        <button
+          type="button"
+          className="desktop-page-back"
+          onClick={() => onOpen(parent)}
+        >
+          <ChevronLeft size={16} /> Voltar
+        </button>
+      )}
+      <h1>
+        <Icon size={25} />
+        {title}
+      </h1>
+      {content}
+    </article>
+  );
+}

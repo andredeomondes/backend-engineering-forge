@@ -145,7 +145,7 @@ export function TrailTree({ levels, nodes, selectedId, onSelect }: Props) {
                 <NodeStack
                   nodes={levelNodes}
                   selectedId={selectedId}
-                  compact={level.id === "lv4"}
+                  compact={Boolean(level.compact)}
                   onSelect={onSelect}
                 />
               </section>

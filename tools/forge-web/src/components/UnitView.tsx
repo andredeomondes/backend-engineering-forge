@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 import { api } from "../api";
-import type { TestResult, UnitDetail } from "../types";
+import type { TestResponse, TestResult, UnitDetail } from "../types";
 import { CloseUnit } from "./unit/CloseUnit";
 import {
   HINT_LIST_ID,
@@ -17,6 +17,9 @@ import { QuestLog } from "./unit/QuestLog";
 import { UnitBriefing } from "./unit/UnitBriefing";
 
 type Props = { unitId: string; onChanged: () => Promise<void> };
+const ExerciseWorkbench = lazy(async () => ({
+  default: (await import("./unit/ExerciseWorkbench")).ExerciseWorkbench,
+}));
 
 type Tab = "briefing" | "before" | "missions" | "close";
 const TABS: Tab[] = ["briefing", "before", "missions", "close"];
@@ -123,6 +126,8 @@ function UnitScreen({ unitId, onChanged }: Props) {
   const exercise = mission
     ? current.exercises.find((item) => item.id === mission.id)
     : undefined;
+  const hasEditor = current.track !== "sql";
+  const missionIndex = current.missions.findIndex((item) => item.id === mission?.id);
 
   const labels: Record<Tab, string> = {
     briefing: "1 · Briefing",
@@ -179,6 +184,17 @@ function UnitScreen({ unitId, onChanged }: Props) {
     );
   }
 
+  function selectMission(id: string) {
+    setSelectedId(id);
+    setActionError("");
+  }
+
+  function receiveEditorResult(response: TestResponse, id: string) {
+    setUnit(response.unit);
+    setMissionRuns((runs) => ({ ...runs, [id]: { result: response.result, noTests: response.noTests } }));
+    void onChanged();
+  }
+
   return (
     <div className="page-stack unit-page">
       <header className="unit-header">
@@ -189,7 +205,9 @@ function UnitScreen({ unitId, onChanged }: Props) {
           <h2>{current.title}</h2>
         </div>
         <span className={`unit-badge ${current.gate.completed ? "is-inv" : ""}`}>
-          {current.gate.completed ? "Concluída" : "Em andamento"}
+          {current.gate.completed
+            ? current.gate.tests ? "Concluída · suíte verde" : "Concluída · sem suíte verde"
+            : "Em andamento"}
           {current.gate.badge ? " · ★" : ""}
         </span>
       </header>
@@ -232,15 +250,21 @@ function UnitScreen({ unitId, onChanged }: Props) {
           )}
           {tab === "missions" &&
             (mission && exercise ? (
-              <div className="unit-missions">
-                <QuestLog
-                  missions={current.missions}
-                  selectedId={mission.id}
-                  onSelect={(id) => {
-                    setSelectedId(id);
-                    setActionError("");
-                  }}
-                />
+              <div className={hasEditor ? "unit-coding" : "unit-missions"}>
+                {hasEditor ? (
+                  <div className="coding-mission-nav">
+                    <details className="coding-quest">
+                      <summary>Missões da unidade · {doneCount}/{current.missions.length} concluídas</summary>
+                      <QuestLog missions={current.missions} selectedId={mission.id} onSelect={selectMission} />
+                    </details>
+                    <div className="unit-actions">
+                      <button type="button" className="unit-btn" disabled={missionIndex <= 0}
+                        onClick={() => selectMission(current.missions[missionIndex - 1].id)}>Missão anterior</button>
+                      <button type="button" className="unit-btn" disabled={missionIndex >= current.missions.length - 1}
+                        onClick={() => selectMission(current.missions[missionIndex + 1].id)}>Próxima missão</button>
+                    </div>
+                  </div>
+                ) : <QuestLog missions={current.missions} selectedId={mission.id} onSelect={selectMission} />}
                 <MissionCard
                   key={mission.id}
                   unit={current}
@@ -249,6 +273,7 @@ function UnitScreen({ unitId, onChanged }: Props) {
                   busy={busy}
                   running={running === mission.id}
                   run={missionRuns[mission.id] ?? null}
+                  hasEditor={hasEditor}
                   onRun={() => runMission(mission.id)}
                   onToggleDone={(done) => {
                     setSelectedId(mission.id);
@@ -267,6 +292,11 @@ function UnitScreen({ unitId, onChanged }: Props) {
                     );
                   }}
                 />
+                {hasEditor ? (
+                  <Suspense fallback={<p role="status">Carregando laboratório…</p>}>
+                    <ExerciseWorkbench key={mission.id} unitId={current.id} exerciseId={mission.id} onTest={receiveEditorResult} />
+                  </Suspense>
+                ) : null}
               </div>
             ) : (
               <article className="unit-panel">
@@ -281,6 +311,7 @@ function UnitScreen({ unitId, onChanged }: Props) {
               runningAll={running === "all"}
               lastRun={lastFullRun}
               onRunAll={runAll}
+              onShowMissions={() => selectTab("missions")}
               onSaveReflection={(reflection, confidence) =>
                 mutate(
                   () => api.saveReflection(current.id, reflection, confidence),

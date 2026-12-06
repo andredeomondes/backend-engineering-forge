@@ -77,8 +77,8 @@ function buildGear(sheet: TrailData["sheet"], nodes: TrailNode[]): Gear[] {
     },
     {
       slot: "magic",
-      skill: "Java",
-      percent: sheet.java.percent,
+      skill: "Python",
+      percent: phasePercent(nodes, 34),
       item: { src: "/sprites/weapon_green_magic_staff.png", w: 8, h: 30 },
     },
   ];

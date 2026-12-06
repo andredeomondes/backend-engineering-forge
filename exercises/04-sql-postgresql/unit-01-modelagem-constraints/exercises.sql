@@ -4,22 +4,31 @@ DROP SCHEMA IF EXISTS sql_01 CASCADE;
 CREATE SCHEMA sql_01;
 SET search_path TO sql_01;
 
--- Implemente as tabelas abaixo. Não remova as verificações do banco para fazer
--- os testes passarem: o objetivo é expressar as regras com constraints.
+CREATE TABLE customers (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE
+);
 
--- TODO 1: customers
--- id bigint gerado pelo banco, name e email obrigatórios, email único.
+CREATE TABLE products (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  sku TEXT UNIQUE,
+  name TEXT NOT NULL,
+  price_cents INT NOT NULL CHECK (price_cents >= 0)
+);
 
--- TODO 2: products
--- id, sku único, name e price_cents inteiro não negativo.
 
--- TODO 3: orders
--- id, customer_id, status limitado a pending/paid/cancelled e created_at.
+CREATE TABLE sql_01.orders (
+  id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  customer_id BIGINT NOT NULL REFERENCES sql_01.customers(id),
+  status TEXT NOT NULL CHECK (status IN ('pending', 'paid', 'cancelled')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 
--- TODO 4: order_items
--- order_id, product_id, quantity positiva e unit_price_cents não negativo.
--- O mesmo produto não pode aparecer duas vezes no mesmo pedido.
-
--- Depois de criar o schema, tente manualmente três INSERTs inválidos e registre
--- as mensagens no seu diário de erros.
-
+CREATE TABLE sql_01.order_items (
+  order_id BIGINT NOT NULL REFERENCES sql_01.orders(id),
+  product_id BIGINT NOT NULL REFERENCES sql_01.products(id),
+  quantity INT NOT NULL CHECK (quantity > 0),
+  unit_price_cents INT NOT NULL CHECK (unit_price_cents >= 0),
+  PRIMARY KEY (order_id, product_id)
+);

@@ -15,3 +15,15 @@ ADRs registram decisões duráveis e seus trade-offs. Use
 
 A organização por competências, os novos projetos e a mudança de cloud
 estão no [ADR 0003](0003-competency-levels-and-gcp.md).
+
+- [ADR 0004](0004-professional-year.md) — núcleo de 365 dias e ciclo avançado.
+
+- [ADR 0005](0005-browser-foundations.md) — ponte de navegador e preservação das marcações diárias.
+
+- [ADR 0006](0006-complete-formation.md) — matriz de 60 módulos, roteiro de 540 sessões e migração preservando atividades.
+- [`0007-ai-engineer-ts-python.md`](0007-ai-engineer-ts-python.md)
+  — trilha AI Engineer: TS no produto, Python na IA, trilhas paralelas em
+  estações e Java opcional. Substitui a 0002 e ajusta a 0003 (AWS).
+- [`0008-niveis-por-evidencia-era-ia.md`](0008-niveis-por-evidencia-era-ia.md)
+  — três níveis (Júnior, Pleno, Sênior) por evidência em 11 eixos, código à
+  mão como instrumento de julgamento. Ajusta a 0003.

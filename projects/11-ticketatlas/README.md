@@ -1,50 +1,49 @@
 ---
 id: project-11-ticketatlas
-title: TicketAtlas — gestão de chamados
+title: TicketAtlas — gestão de chamados com agente de suporte
 status: planned
-estimatedHours: 80
+estimatedHours: 130
 unlockAfter: null
 ---
 
 # TicketAtlas
 
-Primeiro projeto full-stack da sequência de estudo. Um time precisa abrir,
-listar e acompanhar chamados e saber por que uma mudança de status foi recusada.
+Projeto das **Estações 1 e 2** da trilha AI Engineer ([ADR 0007](../../docs/adr/0007-ai-engineer-ts-python.md)).
+Um time precisa abrir, listar e acompanhar chamados, saber por que uma mudança
+de status foi recusada e, depois, receber respostas sobre os guias internos
+com fonte citada.
+
+Regra de linguagem: **TS no produto** (API, regras, React) e **Python no
+cérebro de IA** (agente, RAG, evals). O código vive num repositório público
+próprio (`ticketatlas`), criado no início da Estação 1; este README é o brief.
+
+## Estação 1 · O produto (TypeScript)
 
 | Marco | Entrega | Evidência |
 |---|---|---|
-| 1 · TypeScript e Express | Abertura, listagem e mudança de status em memória | Teste de entrada inválida e transição recusada |
-| 2 · PostgreSQL | Schema versionado, persistência e filtros | Ambiente limpo reproduz migration e teste |
-| 3 · React | Lista e formulário conectados à API | Erros e carregamento visíveis na interface |
-| 4 · NestJS | Evolução de um módulo e autorização por recurso | Teste de contrato e comparação com Express |
-| 5 · Automação em TypeScript | Job de chamados atrasados com PostgreSQL | Reexecução sem duplicar notificações |
-| 6 · RAG em TypeScript | Perguntas sobre guias internos de exemplo | Resposta cita a fonte e admite ausência de evidência |
-| 7 · Qualidade React web | Detalhe, estados de tela e recuperação | Demonstração com falha simulada e teste |
+| 1 · Checkpoint CRUD | Express, abertura, listagem e mudança de status com PostgreSQL, migrations e Drizzle | Entrada inválida e transição recusada testadas contra Postgres real |
+| 2 · Autenticação e autorização | JWT, senha com bcrypt, autorização por recurso, CORS, rate limit com Redis | Testes de acesso negado e de limite atingido (OWASP Top 10) |
+| 3 · Desempenho e consistência | Índices com `EXPLAIN`, transações, N+1 eliminado, cache em Redis | Antes/depois do `EXPLAIN` e teste de concorrência |
+| 4 · Interface | React + TS + Vite + Tailwind: lista, formulário e chat com streaming | Estados de erro e carregamento visíveis; 1 teste de ponta a ponta com Playwright |
+| 5 · IA integrada | Chamada ao LLM para resumo e prioridade, com saída validada por Zod | Provedor simulado nos testes; falha do provedor nunca derruba a abertura do chamado |
+| 6 · Empacotamento | Docker Compose, logs estruturados (pino), health check | Ambiente limpo sobe tudo com um comando |
 
-Prática guiada pelo [roteiro por dias](../../docs/curriculum/study-sessions.md).
-Depois do primeiro fluxo web, comece Java Core em paralelo. A aplicação
-de Java/Spring fica no [LedgerFlow](../02-ledgerflow/README.md).
+## Estação 2 · O cérebro de IA (Python)
 
-## Integração opcional MuleSoft e Salesforce
+| Marco | Entrega | Evidência |
+|---|---|---|
+| 1 · Ingestão | Parsing de PDF/Markdown, OCR, chunking, pipeline idempotente | Reprocessar o mesmo documento não duplica trechos |
+| 2 · RAG | Embeddings, pgvector, busca híbrida, citação de fonte, "não tenho evidência" | Pergunta coberta, não coberta e de guia sem permissão |
+| 3 · Agente | ReAct feito à mão, depois LangGraph, com tools e limite de passos | Trace de uma execução e teste do limite |
+| 4 · Guardrails | Entrada e saída: prompt injection direta e escondida em documento, PII | Casos adversariais nos evals |
+| 5 · Medição | Langfuse, OpenTelemetry atravessando TS → Python, evals com pytest e DeepEval no CI | PR que piora a qualidade falha no CI |
+| 6 · Produção | Contrato TS↔Python, deploy na AWS (ECS, RDS, S3), alarme de gasto | Dois serviços no ar; respostas com fonte e medidas |
 
-**Objetivo:** enviar um chamado do TicketAtlas para a equipe de atendimento,
-que acompanha o caso no Salesforce. Comece depois de ter o fluxo web funcional.
-Pode fazer esta extensão em paralelo com Java.
+Cada estação abre com um doc curto de produto: problema, métrica de sucesso,
+custo e "quando não usar LLM".
 
-1. Defina o contrato e use dados sintéticos. No MuleSoft, transforme o payload
-   com DataWeave e crie um Case no ambiente de prática do Salesforce.
-2. Mostre no React o estado da sincronização e o ID externo. Simule uma falha,
-   mantenha o chamado pendente e demonstre a recuperação com nova tentativa.
-3. Use o ID do chamado como identidade externa e teste que o reenvio gera
-   um único Case. Use um substituto local da API externa nos testes repetíveis.
-4. Publique um diagrama e instruções de reprodução no README. Para o LinkedIn,
-   grave uma demo curta mostrando criação, falha e recuperação. Treine em
-   inglês a explicação de como evitou duplicatas.
+## Extensões opcionais
 
-Angular, React Native e SAP ficam para oportunidades ou projetos específicos.
-
-## Entregas no semestre
-
-Fluxo web nos dias 11–22, qualidade e segurança nos dias 62–90, automação e
-RAG nos dias 126–133. Use 141–155 para a integração opcional ou um CRM simulado.
-As referências de React, NestJS, Apex e MuleSoft estão na [matriz](../../docs/curriculum/course-matrix.md).
+- **NestJS:** evolução de um módulo e comparação com Express (entra na Estação 3).
+- **MuleSoft e Salesforce:** enviar um chamado como Case, com reenvio idempotente
+  e substituto local da API externa nos testes.

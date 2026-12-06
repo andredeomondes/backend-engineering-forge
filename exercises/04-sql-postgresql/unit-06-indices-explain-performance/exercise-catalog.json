@@ -1,0 +1,23 @@
+[
+  {
+    "index": 1,
+    "id": "sql-ex-1",
+    "name": "idx_orders_customer_created em (customer_id, created_at DESC).",
+    "group": "Exercícios",
+    "summary": "idx_orders_customer_created em (customer_id, created_at DESC)."
+  },
+  {
+    "index": 2,
+    "id": "sql-ex-2",
+    "name": "idx_orders_pending_created, parcial por status pending, em created_at DESC.",
+    "group": "Exercícios",
+    "summary": "idx_orders_pending_created, parcial por status pending, em created_at DESC."
+  },
+  {
+    "index": 3,
+    "id": "sql-ex-3",
+    "name": "índice único idx_orders_external_id em external_id.",
+    "group": "Exercícios",
+    "summary": "índice único idx_orders_external_id em external_id."
+  }
+]

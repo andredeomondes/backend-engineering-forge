@@ -10,6 +10,7 @@ export type UnitSummary = {
   attempts: number;
   testsPassed: number;
   testsFailed: number;
+  activeExerciseId?: string;
   completedAt: string | null;
 };
 
@@ -17,11 +18,18 @@ export type Session = {
   id: number;
   date: string;
   minutes: number;
+  durationSeconds?: number | null;
   summary: string;
   difficulty: string;
   nextStep: string;
   unitId: string;
 };
+
+export type DesktopAccent = "neutral" | "emerald" | "glacier" | "amethyst" | "amber";
+export type DesktopAppearance = { accent: DesktopAccent; light: boolean };
+
+export type StudyTimer = { unitId: string | null; startedAt: number | null; elapsedMs: number };
+export type StudyTimerAction = "start" | "pause" | "finish";
 
 export type DashboardData = {
   currentUnit: UnitSummary;
@@ -42,6 +50,7 @@ export type DashboardData = {
     title: string;
     unlockAfter: string | null;
     status: string;
+    completed?: boolean;
     markdown: string;
   }>;
   phases: Array<{
@@ -117,8 +126,15 @@ export type TestResult = {
 };
 
 export type TestResponse = { result: TestResult; unit: UnitDetail; noTests: boolean };
+export type ExerciseEdit = { content: string; revision: string };
+export type ExerciseSource = ExerciseEdit & { filename: string };
+export type CodeTestResponse = TestResponse & { source: ExerciseSource };
+export type AlgorithmRun = {
+  compileError: string;
+  cases: Array<{ input: string; expected: string; actual: string; passed: boolean; error: string }>;
+};
 
-export type TrailLevelId = "lv1" | "lv2" | "lv3" | "lv4" | "lv5";
+export type TrailLevelId = `lv${number}`;
 
 export type TrailItem = {
   id: string;
@@ -160,6 +176,27 @@ export type TrailData = {
     java: { percent: number };
     dsa: { percent: number };
   };
-  levels: Array<{ id: TrailLevelId; name: string; phases: number[] }>;
+  levels: Array<{ id: TrailLevelId; name: string; phases: number[]; compact?: boolean }>;
   nodes: TrailNode[];
+};
+
+export type AlgorithmResult = "attempted" | "helped" | "autonomous";
+export type AlgorithmsData = {
+  practices: Array<{
+    id: string; title: string; topic: string; statement: string;
+    sampleInput?: string; sampleOutput?: string; guidance?: string;
+    source?: string; url?: string; difficulty?: string; contract?: string;
+    access?: string; verifiedOn?: string;
+    result: AlgorithmResult | "new"; reviewOn: string | null;
+  }>;
+  attempts: Array<{
+    requestId: string; practiceId: string; minutes: number; result: AlgorithmResult;
+    difficulty: string; notes: string; reviewOn: string | null; createdAt: string;
+  }>;
+  currentId: string;
+  today: string;
+  calendar: Array<{ day: number; block: string; practiceId: string; concept: string; objective: string }>;
+  completedDays: number[];
+  currentDay: number | null;
+  dueIds: string[];
 };

@@ -1,0 +1,4614 @@
+{
+  "scenes": [
+    {
+      "start": 0,
+      "frames": 479
+    },
+    {
+      "start": 479,
+      "frames": 82
+    },
+    {
+      "start": 561,
+      "frames": 91
+    },
+    {
+      "start": 652,
+      "frames": 463
+    },
+    {
+      "start": 1115,
+      "frames": 427
+    },
+    {
+      "start": 1542,
+      "frames": 486
+    },
+    {
+      "start": 2028,
+      "frames": 550
+    },
+    {
+      "start": 2578,
+      "frames": 475
+    },
+    {
+      "start": 3053,
+      "frames": 96
+    },
+    {
+      "start": 3149,
+      "frames": 615
+    },
+    {
+      "start": 3764,
+      "frames": 539
+    },
+    {
+      "start": 4303,
+      "frames": 412
+    },
+    {
+      "start": 4715,
+      "frames": 470
+    },
+    {
+      "start": 5185,
+      "frames": 497
+    },
+    {
+      "start": 5682,
+      "frames": 476
+    },
+    {
+      "start": 6158,
+      "frames": 112
+    },
+    {
+      "start": 6270,
+      "frames": 518
+    },
+    {
+      "start": 6788,
+      "frames": 501
+    },
+    {
+      "start": 7289,
+      "frames": 520
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.3862916666666667,
+      "end": 2.0827496666666665,
+      "text": "Imagina uma padaria que anota cada",
+      "words": [
+        {
+          "start": 0.3862916666666667,
+          "text": "Imagina"
+        },
+        {
+          "start": 0.8997076666666668,
+          "text": "uma"
+        },
+        {
+          "start": 1.0336246666666666,
+          "text": "padaria"
+        },
+        {
+          "start": 1.4354166666666668,
+          "text": "que"
+        },
+        {
+          "start": 1.5247076666666668,
+          "text": "anota"
+        },
+        {
+          "start": 1.8595416666666666,
+          "text": "cada"
+        }
+      ]
+    },
+    {
+      "start": 2.0827496666666665,
+      "end": 3.2072076666666667,
+      "text": "encomenda num papel.",
+      "words": [
+        {
+          "start": 2.0827496666666665,
+          "text": "encomenda"
+        },
+        {
+          "start": 2.5626666666666664,
+          "text": "num"
+        },
+        {
+          "start": 2.7077496666666665,
+          "text": "papel."
+        }
+      ]
+    },
+    {
+      "start": 3.8519166666666664,
+      "end": 5.313999666666667,
+      "text": "Num dia tem quatro pedidos no",
+      "words": [
+        {
+          "start": 3.8519166666666664,
+          "text": "Num"
+        },
+        {
+          "start": 4.063999666666667,
+          "text": "dia"
+        },
+        {
+          "start": 4.320666666666667,
+          "text": "tem"
+        },
+        {
+          "start": 4.476916666666667,
+          "text": "quatro"
+        },
+        {
+          "start": 4.822916666666667,
+          "text": "pedidos"
+        },
+        {
+          "start": 5.224707666666667,
+          "text": "no"
+        }
+      ]
+    },
+    {
+      "start": 5.313999666666667,
+      "end": 5.858124666666667,
+      "text": "balcão.",
+      "words": [
+        {
+          "start": 5.313999666666667,
+          "text": "balcão."
+        }
+      ]
+    },
+    {
+      "start": 6.508166666666667,
+      "end": 7.733124666666667,
+      "text": "No outro, oito.",
+      "words": [
+        {
+          "start": 6.508166666666667,
+          "text": "No"
+        },
+        {
+          "start": 6.697916666666667,
+          "text": "outro,"
+        },
+        {
+          "start": 7.278291666666667,
+          "text": "oito."
+        }
+      ]
+    },
+    {
+      "start": 8.383166666666666,
+      "end": 9.409957666666665,
+      "text": "Se eu te pedir o primeiro",
+      "words": [
+        {
+          "start": 8.383166666666666,
+          "text": "Se"
+        },
+        {
+          "start": 8.561749666666666,
+          "text": "eu"
+        },
+        {
+          "start": 8.673374666666666,
+          "text": "te"
+        },
+        {
+          "start": 8.762666666666666,
+          "text": "pedir"
+        },
+        {
+          "start": 9.052832666666665,
+          "text": "o"
+        },
+        {
+          "start": 9.097457666666665,
+          "text": "primeiro"
+        }
+      ]
+    },
+    {
+      "start": 9.409957666666665,
+      "end": 11.003166666666665,
+      "text": "papel, muda alguma coisa?",
+      "words": [
+        {
+          "start": 9.409957666666665,
+          "text": "papel,"
+        },
+        {
+          "start": 10.001499666666666,
+          "text": "muda"
+        },
+        {
+          "start": 10.224707666666665,
+          "text": "alguma"
+        },
+        {
+          "start": 10.526041666666666,
+          "text": "coisa?"
+        }
+      ]
+    },
+    {
+      "start": 11.653291666666666,
+      "end": 12.813999666666666,
+      "text": "E se eu pedir pra comparar",
+      "words": [
+        {
+          "start": 11.653291666666666,
+          "text": "E"
+        },
+        {
+          "start": 11.776041666666666,
+          "text": "se"
+        },
+        {
+          "start": 11.876499666666666,
+          "text": "eu"
+        },
+        {
+          "start": 11.976916666666666,
+          "text": "pedir"
+        },
+        {
+          "start": 12.244791666666666,
+          "text": "pra"
+        },
+        {
+          "start": 12.389874666666666,
+          "text": "comparar"
+        }
+      ]
+    },
+    {
+      "start": 12.813999666666666,
+      "end": 14.574624666666665,
+      "text": "cada pedido com todos os outros?",
+      "words": [
+        {
+          "start": 12.813999666666666,
+          "text": "cada"
+        },
+        {
+          "start": 13.037207666666665,
+          "text": "pedido"
+        },
+        {
+          "start": 13.360874666666666,
+          "text": "com"
+        },
+        {
+          "start": 13.550582666666665,
+          "text": "todos"
+        },
+        {
+          "start": 13.863082666666665,
+          "text": "os"
+        },
+        {
+          "start": 13.963541666666666,
+          "text": "outros?"
+        }
+      ]
+    },
+    {
+      "start": 15.224707666666665,
+      "end": 16.385416666666668,
+      "text": "Hoje a gente vai aprender a",
+      "words": [
+        {
+          "start": 15.224707666666665,
+          "text": "Hoje"
+        },
+        {
+          "start": 15.492541666666666,
+          "text": "a"
+        },
+        {
+          "start": 15.537207666666665,
+          "text": "gente"
+        },
+        {
+          "start": 15.816207666666665,
+          "text": "vai"
+        },
+        {
+          "start": 15.927832666666665,
+          "text": "aprender"
+        },
+        {
+          "start": 16.318457666666667,
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "start": 16.385416666666668,
+      "end": 17.970249666666668,
+      "text": "prever esse trabalho antes de rodar",
+      "words": [
+        {
+          "start": 16.385416666666668,
+          "text": "prever"
+        },
+        {
+          "start": 16.675582666666667,
+          "text": "esse"
+        },
+        {
+          "start": 16.831832666666667,
+          "text": "trabalho"
+        },
+        {
+          "start": 17.289416666666668,
+          "text": "antes"
+        },
+        {
+          "start": 17.590791666666668,
+          "text": "de"
+        },
+        {
+          "start": 17.668916666666668,
+          "text": "rodar"
+        }
+      ]
+    },
+    {
+      "start": 17.970249666666668,
+      "end": 18.558998666666668,
+      "text": "o código.",
+      "words": [
+        {
+          "start": 17.970249666666668,
+          "text": "o"
+        },
+        {
+          "start": 18.037207666666667,
+          "text": "código."
+        }
+      ]
+    },
+    {
+      "start": 20.76129166666667,
+      "end": 22.00854066666667,
+      "text": "DSA no quadro.",
+      "words": [
+        {
+          "start": 20.76129166666667,
+          "text": "DSA"
+        },
+        {
+          "start": 21.38629166666667,
+          "text": "no"
+        },
+        {
+          "start": 21.509082666666668,
+          "text": "quadro."
+        }
+      ]
+    },
+    {
+      "start": 24.177958333333333,
+      "end": 25.327541333333333,
+      "text": "O que muda quando a lista",
+      "words": [
+        {
+          "start": 24.177958333333333,
+          "text": "O"
+        },
+        {
+          "start": 24.300749333333332,
+          "text": "que"
+        },
+        {
+          "start": 24.445833333333333,
+          "text": "muda"
+        },
+        {
+          "start": 24.780666333333333,
+          "text": "quando"
+        },
+        {
+          "start": 24.970374333333332,
+          "text": "a"
+        },
+        {
+          "start": 25.015041333333333,
+          "text": "lista"
+        }
+      ]
+    },
+    {
+      "start": 25.327541333333333,
+      "end": 25.860499333333333,
+      "text": "cresce?",
+      "words": [
+        {
+          "start": 25.327541333333333,
+          "text": "cresce?"
+        }
+      ]
+    },
+    {
+      "start": 27.552958333333333,
+      "end": 28.978791333333334,
+      "text": "Volta comigo pro balcão.",
+      "words": [
+        {
+          "start": 27.552958333333333,
+          "text": "Volta"
+        },
+        {
+          "start": 27.932458333333333,
+          "text": "comigo"
+        },
+        {
+          "start": 28.300749333333332,
+          "text": "pro"
+        },
+        {
+          "start": 28.445833333333333,
+          "text": "balcão."
+        }
+      ]
+    },
+    {
+      "start": 29.62349933333333,
+      "end": 30.895833333333332,
+      "text": "Cada papel é um item do",
+      "words": [
+        {
+          "start": 29.62349933333333,
+          "text": "Cada"
+        },
+        {
+          "start": 29.902541333333332,
+          "text": "papel"
+        },
+        {
+          "start": 30.315458333333332,
+          "text": "é"
+        },
+        {
+          "start": 30.393583333333332,
+          "text": "um"
+        },
+        {
+          "start": 30.572166333333332,
+          "text": "item"
+        },
+        {
+          "start": 30.79537433333333,
+          "text": "do"
+        }
+      ]
+    },
+    {
+      "start": 30.895833333333332,
+      "end": 31.55154033333333,
+      "text": "nosso array.",
+      "words": [
+        {
+          "start": 30.895833333333332,
+          "text": "nosso"
+        },
+        {
+          "start": 31.18599933333333,
+          "text": "array."
+        }
+      ]
+    },
+    {
+      "start": 32.201624333333335,
+      "end": 33.35120833333333,
+      "text": "O n que eu escrevi ali",
+      "words": [
+        {
+          "start": 32.201624333333335,
+          "text": "O"
+        },
+        {
+          "start": 32.34670833333333,
+          "text": "n"
+        },
+        {
+          "start": 32.55879133333333,
+          "text": "que"
+        },
+        {
+          "start": 32.63691633333333,
+          "text": "eu"
+        },
+        {
+          "start": 32.72620833333333,
+          "text": "escrevi"
+        },
+        {
+          "start": 33.10566633333333,
+          "text": "ali"
+        }
+      ]
+    },
+    {
+      "start": 33.35120833333333,
+      "end": 35.03366533333333,
+      "text": "é só a quantidade de papéis.",
+      "words": [
+        {
+          "start": 33.35120833333333,
+          "text": "é"
+        },
+        {
+          "start": 33.42933333333333,
+          "text": "só"
+        },
+        {
+          "start": 33.64137433333333,
+          "text": "a"
+        },
+        {
+          "start": 33.685999333333335,
+          "text": "quantidade"
+        },
+        {
+          "start": 34.28870833333333,
+          "text": "de"
+        },
+        {
+          "start": 34.389124333333335,
+          "text": "papéis."
+        }
+      ]
+    },
+    {
+      "start": 35.68379133333333,
+      "end": 37.35787433333333,
+      "text": "Big O descreve um limite superior",
+      "words": [
+        {
+          "start": 35.68379133333333,
+          "text": "Big"
+        },
+        {
+          "start": 35.97395833333333,
+          "text": "O"
+        },
+        {
+          "start": 36.01858333333333,
+          "text": "descreve"
+        },
+        {
+          "start": 36.44270833333333,
+          "text": "um"
+        },
+        {
+          "start": 36.50966633333333,
+          "text": "limite"
+        },
+        {
+          "start": 36.85566633333333,
+          "text": "superior"
+        }
+      ]
+    },
+    {
+      "start": 37.35787433333333,
+      "end": 38.65254133333333,
+      "text": "de como o trabalho cresce quando",
+      "words": [
+        {
+          "start": 37.35787433333333,
+          "text": "de"
+        },
+        {
+          "start": 37.45833333333333,
+          "text": "como"
+        },
+        {
+          "start": 37.63691633333333,
+          "text": "o"
+        },
+        {
+          "start": 37.67037433333333,
+          "text": "trabalho"
+        },
+        {
+          "start": 38.08333333333333,
+          "text": "cresce"
+        },
+        {
+          "start": 38.42933333333333,
+          "text": "quando"
+        }
+      ]
+    },
+    {
+      "start": 38.65254133333333,
+      "end": 39.676541333333326,
+      "text": "esse número aumenta.",
+      "words": [
+        {
+          "start": 38.65254133333333,
+          "text": "esse"
+        },
+        {
+          "start": 38.88691633333333,
+          "text": "número"
+        },
+        {
+          "start": 39.17708333333333,
+          "text": "aumenta."
+        }
+      ]
+    },
+    {
+      "start": 40.32662433333333,
+      "end": 42.321624333333325,
+      "text": "Hoje a gente vai contar operações.",
+      "words": [
+        {
+          "start": 40.32662433333333,
+          "text": "Hoje"
+        },
+        {
+          "start": 40.61683333333333,
+          "text": "a"
+        },
+        {
+          "start": 40.67262433333333,
+          "text": "gente"
+        },
+        {
+          "start": 41.00745833333333,
+          "text": "vai"
+        },
+        {
+          "start": 41.15254133333333,
+          "text": "contar"
+        },
+        {
+          "start": 41.50966633333333,
+          "text": "operações."
+        }
+      ]
+    },
+    {
+      "start": 42.97170833333333,
+      "end": 44.65699933333333,
+      "text": "Começa pelo pedido mais fácil de",
+      "words": [
+        {
+          "start": 42.97170833333333,
+          "text": "Começa"
+        },
+        {
+          "start": 43.45162433333333,
+          "text": "pelo"
+        },
+        {
+          "start": 43.65254133333333,
+          "text": "pedido"
+        },
+        {
+          "start": 44.00966633333333,
+          "text": "mais"
+        },
+        {
+          "start": 44.22170833333333,
+          "text": "fácil"
+        },
+        {
+          "start": 44.57887433333333,
+          "text": "de"
+        }
+      ]
+    },
+    {
+      "start": 44.65699933333333,
+      "end": 45.08949933333333,
+      "text": "achar.",
+      "words": [
+        {
+          "start": 44.65699933333333,
+          "text": "achar."
+        }
+      ]
+    },
+    {
+      "start": 46.844625,
+      "end": 48.697333,
+      "text": "Primeiro, imagine que a lista já",
+      "words": [
+        {
+          "start": 46.844625,
+          "text": "Primeiro,"
+        },
+        {
+          "start": 47.558915999999996,
+          "text": "imagine"
+        },
+        {
+          "start": 48.094625,
+          "text": "que"
+        },
+        {
+          "start": 48.183915999999996,
+          "text": "a"
+        },
+        {
+          "start": 48.228583,
+          "text": "lista"
+        },
+        {
+          "start": 48.563375,
+          "text": "já"
+        }
+      ]
+    },
+    {
+      "start": 48.697333,
+      "end": 49.858041,
+      "text": "está em memória e você só",
+      "words": [
+        {
+          "start": 48.697333,
+          "text": "está"
+        },
+        {
+          "start": 48.920541,
+          "text": "em"
+        },
+        {
+          "start": 48.976333,
+          "text": "memória"
+        },
+        {
+          "start": 49.400458,
+          "text": "e"
+        },
+        {
+          "start": 49.467416,
+          "text": "você"
+        },
+        {
+          "start": 49.712958,
+          "text": "só"
+        }
+      ]
+    },
+    {
+      "start": 49.858041,
+      "end": 51.384291,
+      "text": "precisa ler o primeiro pedido.",
+      "words": [
+        {
+          "start": 49.858041,
+          "text": "precisa"
+        },
+        {
+          "start": 50.271,
+          "text": "ler"
+        },
+        {
+          "start": 50.483041,
+          "text": "o"
+        },
+        {
+          "start": 50.527665999999996,
+          "text": "primeiro"
+        },
+        {
+          "start": 50.851333,
+          "text": "pedido."
+        }
+      ]
+    },
+    {
+      "start": 52.028999999999996,
+      "end": 53.756166,
+      "text": "Com quatro pedidos ou quatro mil,",
+      "words": [
+        {
+          "start": 52.028999999999996,
+          "text": "Com"
+        },
+        {
+          "start": 52.241083,
+          "text": "quatro"
+        },
+        {
+          "start": 52.575874999999996,
+          "text": "pedidos"
+        },
+        {
+          "start": 52.933041,
+          "text": "ou"
+        },
+        {
+          "start": 53.100458,
+          "text": "quatro"
+        },
+        {
+          "start": 53.401791,
+          "text": "mil,"
+        }
+      ]
+    },
+    {
+      "start": 53.892875000000004,
+      "end": 55.555791,
+      "text": "o acesso ao índice zero continua",
+      "words": [
+        {
+          "start": 53.892875000000004,
+          "text": "o"
+        },
+        {
+          "start": 53.982124999999996,
+          "text": "acesso"
+        },
+        {
+          "start": 54.417416,
+          "text": "ao"
+        },
+        {
+          "start": 54.551333,
+          "text": "índice"
+        },
+        {
+          "start": 54.830375000000004,
+          "text": "zero"
+        },
+        {
+          "start": 55.098208,
+          "text": "continua"
+        }
+      ]
+    },
+    {
+      "start": 55.555791,
+      "end": 56.568666,
+      "text": "sendo um acesso.",
+      "words": [
+        {
+          "start": 55.555791,
+          "text": "sendo"
+        },
+        {
+          "start": 55.868291,
+          "text": "um"
+        },
+        {
+          "start": 55.979916,
+          "text": "acesso."
+        }
+      ]
+    },
+    {
+      "start": 57.21875,
+      "end": 58.390625,
+      "text": "Esse é o nosso exemplo de",
+      "words": [
+        {
+          "start": 57.21875,
+          "text": "Esse"
+        },
+        {
+          "start": 57.508916,
+          "text": "é"
+        },
+        {
+          "start": 57.553583,
+          "text": "o"
+        },
+        {
+          "start": 57.598208,
+          "text": "nosso"
+        },
+        {
+          "start": 57.877250000000004,
+          "text": "exemplo"
+        },
+        {
+          "start": 58.267875000000004,
+          "text": "de"
+        }
+      ]
+    },
+    {
+      "start": 58.390625,
+      "end": 59.994999,
+      "text": "custo constante, O de um.",
+      "words": [
+        {
+          "start": 58.390625,
+          "text": "custo"
+        },
+        {
+          "start": 58.714291,
+          "text": "constante,"
+        },
+        {
+          "start": 59.473208,
+          "text": "O"
+        },
+        {
+          "start": 59.551333,
+          "text": "de"
+        },
+        {
+          "start": 59.696416,
+          "text": "um."
+        }
+      ]
+    },
+    {
+      "start": 60.645083,
+      "end": 62.129458,
+      "text": "A criação da lista está fora",
+      "words": [
+        {
+          "start": 60.645083,
+          "text": "A"
+        },
+        {
+          "start": 60.756708,
+          "text": "criação"
+        },
+        {
+          "start": 61.203125,
+          "text": "da"
+        },
+        {
+          "start": 61.303583,
+          "text": "lista"
+        },
+        {
+          "start": 61.616083,
+          "text": "está"
+        },
+        {
+          "start": 61.805791,
+          "text": "fora"
+        }
+      ]
+    },
+    {
+      "start": 62.129458,
+      "end": 62.863291,
+      "text": "dessa conta.",
+      "words": [
+        {
+          "start": 62.129458,
+          "text": "dessa"
+        },
+        {
+          "start": 62.386166,
+          "text": "conta."
+        }
+      ]
+    },
+    {
+      "start": 64.63629166666666,
+      "end": 66.41087466666667,
+      "text": "Agora você precisa somar o valor",
+      "words": [
+        {
+          "start": 64.63629166666666,
+          "text": "Agora"
+        },
+        {
+          "start": 65.02691666666666,
+          "text": "você"
+        },
+        {
+          "start": 65.26129166666666,
+          "text": "precisa"
+        },
+        {
+          "start": 65.68541666666667,
+          "text": "somar"
+        },
+        {
+          "start": 66.00908266666667,
+          "text": "o"
+        },
+        {
+          "start": 66.05370766666667,
+          "text": "valor"
+        }
+      ]
+    },
+    {
+      "start": 66.41087466666667,
+      "end": 67.64691566666667,
+      "text": "de todos os pedidos.",
+      "words": [
+        {
+          "start": 66.41087466666667,
+          "text": "de"
+        },
+        {
+          "start": 66.56712466666667,
+          "text": "todos"
+        },
+        {
+          "start": 66.85729166666667,
+          "text": "os"
+        },
+        {
+          "start": 67.00237466666667,
+          "text": "pedidos."
+        }
+      ]
+    },
+    {
+      "start": 68.29166666666667,
+      "end": 69.56120766666668,
+      "text": "Olhe o cursor andando.",
+      "words": [
+        {
+          "start": 68.29166666666667,
+          "text": "Olhe"
+        },
+        {
+          "start": 68.53720766666667,
+          "text": "o"
+        },
+        {
+          "start": 68.59299966666667,
+          "text": "cursor"
+        },
+        {
+          "start": 69.00595766666667,
+          "text": "andando."
+        }
+      ]
+    },
+    {
+      "start": 70.21129166666667,
+      "end": 71.90774966666667,
+      "text": "A cada pedido, lemos o valor",
+      "words": [
+        {
+          "start": 70.21129166666667,
+          "text": "A"
+        },
+        {
+          "start": 70.33408266666667,
+          "text": "cada"
+        },
+        {
+          "start": 70.60191666666667,
+          "text": "pedido,"
+        },
+        {
+          "start": 71.21579166666668,
+          "text": "lemos"
+        },
+        {
+          "start": 71.47245766666667,
+          "text": "o"
+        },
+        {
+          "start": 71.57291666666667,
+          "text": "valor"
+        }
+      ]
+    },
+    {
+      "start": 71.90774966666667,
+      "end": 73.18845766666668,
+      "text": "e atualizamos o total.",
+      "words": [
+        {
+          "start": 71.90774966666667,
+          "text": "e"
+        },
+        {
+          "start": 71.97470766666667,
+          "text": "atualizamos"
+        },
+        {
+          "start": 72.56620766666667,
+          "text": "o"
+        },
+        {
+          "start": 72.67783266666667,
+          "text": "total."
+        }
+      ]
+    },
+    {
+      "start": 73.83854166666667,
+      "end": 75.71079066666668,
+      "text": "Se colocarmos o dobro de pedidos,",
+      "words": [
+        {
+          "start": 73.83854166666667,
+          "text": "Se"
+        },
+        {
+          "start": 74.05058266666667,
+          "text": "colocarmos"
+        },
+        {
+          "start": 74.59745766666667,
+          "text": "o"
+        },
+        {
+          "start": 74.73141666666668,
+          "text": "dobro"
+        },
+        {
+          "start": 75.02158266666667,
+          "text": "de"
+        },
+        {
+          "start": 75.11087466666667,
+          "text": "pedidos,"
+        }
+      ]
+    },
+    {
+      "start": 75.82516666666668,
+      "end": 77.48533266666668,
+      "text": "fazemos o dobro de visitas.",
+      "words": [
+        {
+          "start": 75.82516666666668,
+          "text": "fazemos"
+        },
+        {
+          "start": 76.27158266666667,
+          "text": "o"
+        },
+        {
+          "start": 76.39433266666667,
+          "text": "dobro"
+        },
+        {
+          "start": 76.70683266666667,
+          "text": "de"
+        },
+        {
+          "start": 76.79612466666667,
+          "text": "visitas."
+        }
+      ]
+    },
+    {
+      "start": 78.13541666666667,
+      "end": 79.80954166666668,
+      "text": "Esse é o crescimento linear, O",
+      "words": [
+        {
+          "start": 78.13541666666667,
+          "text": "Esse"
+        },
+        {
+          "start": 78.42558266666667,
+          "text": "é"
+        },
+        {
+          "start": 78.47024966666667,
+          "text": "o"
+        },
+        {
+          "start": 78.52604166666667,
+          "text": "crescimento"
+        },
+        {
+          "start": 79.06174966666667,
+          "text": "linear,"
+        },
+        {
+          "start": 79.75370766666667,
+          "text": "O"
+        }
+      ]
+    },
+    {
+      "start": 79.80954166666668,
+      "end": 80.15549966666667,
+      "text": "de N.",
+      "words": [
+        {
+          "start": 79.80954166666668,
+          "text": "de"
+        },
+        {
+          "start": 79.97691666666667,
+          "text": "N."
+        }
+      ]
+    },
+    {
+      "start": 80.15549966666667,
+      "end": 81.50595766666667,
+      "text": "A variável que acumula a soma",
+      "words": [
+        {
+          "start": 80.15549966666667,
+          "text": "A"
+        },
+        {
+          "start": 80.21129166666667,
+          "text": "variável"
+        },
+        {
+          "start": 80.73587466666667,
+          "text": "que"
+        },
+        {
+          "start": 80.81399966666667,
+          "text": "acumula"
+        },
+        {
+          "start": 81.21579166666668,
+          "text": "a"
+        },
+        {
+          "start": 81.24924966666667,
+          "text": "soma"
+        }
+      ]
+    },
+    {
+      "start": 81.50595766666667,
+      "end": 83.12149966666668,
+      "text": "ocupa espaço extra constante.",
+      "words": [
+        {
+          "start": 81.50595766666667,
+          "text": "ocupa"
+        },
+        {
+          "start": 81.77379166666667,
+          "text": "espaço"
+        },
+        {
+          "start": 82.17558266666667,
+          "text": "extra"
+        },
+        {
+          "start": 82.42112466666667,
+          "text": "constante."
+        }
+      ]
+    },
+    {
+      "start": 84.88629166666666,
+      "end": 85.88799966666667,
+      "text": "Mude a pergunta.",
+      "words": [
+        {
+          "start": 84.88629166666666,
+          "text": "Mude"
+        },
+        {
+          "start": 85.19879166666666,
+          "text": "a"
+        },
+        {
+          "start": 85.25462466666667,
+          "text": "pergunta."
+        }
+      ]
+    },
+    {
+      "start": 86.53274966666667,
+      "end": 88.26266666666668,
+      "text": "Você quer inspecionar cada dupla de",
+      "words": [
+        {
+          "start": 86.53274966666667,
+          "text": "Você"
+        },
+        {
+          "start": 86.81174966666667,
+          "text": "quer"
+        },
+        {
+          "start": 86.99033266666667,
+          "text": "inspecionar"
+        },
+        {
+          "start": 87.57066666666667,
+          "text": "cada"
+        },
+        {
+          "start": 87.82737466666667,
+          "text": "dupla"
+        },
+        {
+          "start": 88.16220766666667,
+          "text": "de"
+        }
+      ]
+    },
+    {
+      "start": 88.26266666666668,
+      "end": 89.75541566666668,
+      "text": "pedidos uma única vez.",
+      "words": [
+        {
+          "start": 88.26266666666668,
+          "text": "pedidos"
+        },
+        {
+          "start": 88.63095766666667,
+          "text": "uma"
+        },
+        {
+          "start": 88.87649966666667,
+          "text": "única"
+        },
+        {
+          "start": 89.25595766666667,
+          "text": "vez."
+        }
+      ]
+    },
+    {
+      "start": 90.40549966666667,
+      "end": 92.65716666666668,
+      "text": "Com quatro pedidos, há seis duplas.",
+      "words": [
+        {
+          "start": 90.40549966666667,
+          "text": "Com"
+        },
+        {
+          "start": 90.61754166666667,
+          "text": "quatro"
+        },
+        {
+          "start": 90.98587466666667,
+          "text": "pedidos,"
+        },
+        {
+          "start": 91.62204166666668,
+          "text": "há"
+        },
+        {
+          "start": 91.68899966666667,
+          "text": "seis"
+        },
+        {
+          "start": 92.02379166666667,
+          "text": "duplas."
+        }
+      ]
+    },
+    {
+      "start": 93.30729166666667,
+      "end": 95.14879166666667,
+      "text": "Na tela, cada célula acesa é",
+      "words": [
+        {
+          "start": 93.30729166666667,
+          "text": "Na"
+        },
+        {
+          "start": 93.51933266666667,
+          "text": "tela,"
+        },
+        {
+          "start": 94.02158266666667,
+          "text": "cada"
+        },
+        {
+          "start": 94.26712466666667,
+          "text": "célula"
+        },
+        {
+          "start": 94.66891666666668,
+          "text": "acesa"
+        },
+        {
+          "start": 95.07066666666667,
+          "text": "é"
+        }
+      ]
+    },
+    {
+      "start": 95.14879166666667,
+      "end": 95.90495766666668,
+      "text": "uma delas.",
+      "words": [
+        {
+          "start": 95.14879166666667,
+          "text": "uma"
+        },
+        {
+          "start": 95.31620766666667,
+          "text": "delas."
+        }
+      ]
+    },
+    {
+      "start": 96.55504166666667,
+      "end": 98.26266666666668,
+      "text": "A diagonal seria comparar um pedido",
+      "words": [
+        {
+          "start": 96.55504166666667,
+          "text": "A"
+        },
+        {
+          "start": 96.67783266666667,
+          "text": "diagonal"
+        },
+        {
+          "start": 97.20237466666667,
+          "text": "seria"
+        },
+        {
+          "start": 97.47024966666667,
+          "text": "comparar"
+        },
+        {
+          "start": 97.84970766666667,
+          "text": "um"
+        },
+        {
+          "start": 97.92783266666667,
+          "text": "pedido"
+        }
+      ]
+    },
+    {
+      "start": 98.26266666666668,
+      "end": 99.08574866666667,
+      "text": "com ele mesmo.",
+      "words": [
+        {
+          "start": 98.26266666666668,
+          "text": "com"
+        },
+        {
+          "start": 98.45237466666667,
+          "text": "ele"
+        },
+        {
+          "start": 98.59745766666667,
+          "text": "mesmo."
+        }
+      ]
+    },
+    {
+      "start": 99.73587466666667,
+      "end": 101.71970766666668,
+      "text": "O outro lado repetiria as duplas.",
+      "words": [
+        {
+          "start": 99.73587466666667,
+          "text": "O"
+        },
+        {
+          "start": 99.85862466666667,
+          "text": "outro"
+        },
+        {
+          "start": 100.18229166666667,
+          "text": "lado"
+        },
+        {
+          "start": 100.47245766666667,
+          "text": "repetiria"
+        },
+        {
+          "start": 101.03049966666667,
+          "text": "as"
+        },
+        {
+          "start": 101.13095766666667,
+          "text": "duplas."
+        }
+      ]
+    },
+    {
+      "start": 102.36979166666667,
+      "end": 104.21129166666667,
+      "text": "Mesmo pulando esses dois pedaços, o",
+      "words": [
+        {
+          "start": 102.36979166666667,
+          "text": "Mesmo"
+        },
+        {
+          "start": 102.72691666666667,
+          "text": "pulando"
+        },
+        {
+          "start": 103.05058266666667,
+          "text": "esses"
+        },
+        {
+          "start": 103.22916666666667,
+          "text": "dois"
+        },
+        {
+          "start": 103.44120766666667,
+          "text": "pedaços,"
+        },
+        {
+          "start": 104.14433266666667,
+          "text": "o"
+        }
+      ]
+    },
+    {
+      "start": 104.21129166666667,
+      "end": 106.05004166666667,
+      "text": "trabalho cresce de forma quadrática.",
+      "words": [
+        {
+          "start": 104.21129166666667,
+          "text": "trabalho"
+        },
+        {
+          "start": 104.63541666666667,
+          "text": "cresce"
+        },
+        {
+          "start": 104.92558266666667,
+          "text": "de"
+        },
+        {
+          "start": 105.01487466666667,
+          "text": "forma"
+        },
+        {
+          "start": 105.33854166666667,
+          "text": "quadrática."
+        }
+      ]
+    },
+    {
+      "start": 107.80295833333332,
+      "end": 109.58870833333333,
+      "text": "Dez pedidos formam quarenta e cinco",
+      "words": [
+        {
+          "start": 107.80295833333332,
+          "text": "Dez"
+        },
+        {
+          "start": 108.08199933333333,
+          "text": "pedidos"
+        },
+        {
+          "start": 108.48379133333333,
+          "text": "formam"
+        },
+        {
+          "start": 108.81858333333332,
+          "text": "quarenta"
+        },
+        {
+          "start": 109.24270833333333,
+          "text": "e"
+        },
+        {
+          "start": 109.28733333333332,
+          "text": "cinco"
+        }
+      ]
+    },
+    {
+      "start": 109.58870833333333,
+      "end": 110.16629133333333,
+      "text": "duplas.",
+      "words": [
+        {
+          "start": 109.58870833333333,
+          "text": "duplas."
+        }
+      ]
+    },
+    {
+      "start": 110.81099933333333,
+      "end": 112.65254133333333,
+      "text": "Cem formam quatro mil novecentas e",
+      "words": [
+        {
+          "start": 110.81099933333333,
+          "text": "Cem"
+        },
+        {
+          "start": 111.09004133333333,
+          "text": "formam"
+        },
+        {
+          "start": 111.52529133333333,
+          "text": "quatro"
+        },
+        {
+          "start": 111.86012433333333,
+          "text": "mil"
+        },
+        {
+          "start": 112.00520833333333,
+          "text": "novecentas"
+        },
+        {
+          "start": 112.55208333333333,
+          "text": "e"
+        }
+      ]
+    },
+    {
+      "start": 112.65254133333333,
+      "end": 113.28591633333333,
+      "text": "cinquenta.",
+      "words": [
+        {
+          "start": 112.65254133333333,
+          "text": "cinquenta."
+        }
+      ]
+    },
+    {
+      "start": 113.93599933333333,
+      "end": 115.49849933333333,
+      "text": "Essa diferença não é um número",
+      "words": [
+        {
+          "start": 113.93599933333333,
+          "text": "Essa"
+        },
+        {
+          "start": 114.21504133333333,
+          "text": "diferença"
+        },
+        {
+          "start": 114.76191633333333,
+          "text": "não"
+        },
+        {
+          "start": 114.97395833333333,
+          "text": "é"
+        },
+        {
+          "start": 115.05208333333333,
+          "text": "um"
+        },
+        {
+          "start": 115.19716633333333,
+          "text": "número"
+        }
+      ]
+    },
+    {
+      "start": 115.49849933333333,
+      "end": 116.44441633333334,
+      "text": "de milissegundos.",
+      "words": [
+        {
+          "start": 115.49849933333333,
+          "text": "de"
+        },
+        {
+          "start": 115.58779133333333,
+          "text": "milissegundos."
+        }
+      ]
+    },
+    {
+      "start": 117.09449933333333,
+      "end": 118.56491533333333,
+      "text": "É uma contagem de trabalho.",
+      "words": [
+        {
+          "start": 117.09449933333333,
+          "text": "É"
+        },
+        {
+          "start": 117.20608333333332,
+          "text": "uma"
+        },
+        {
+          "start": 117.36233333333332,
+          "text": "contagem"
+        },
+        {
+          "start": 117.88691633333333,
+          "text": "de"
+        },
+        {
+          "start": 117.99849933333333,
+          "text": "trabalho."
+        }
+      ]
+    },
+    {
+      "start": 119.21504133333333,
+      "end": 120.19716633333333,
+      "text": "É por isso que Big O",
+      "words": [
+        {
+          "start": 119.21504133333333,
+          "text": "É"
+        },
+        {
+          "start": 119.33779133333333,
+          "text": "por"
+        },
+        {
+          "start": 119.53870833333333,
+          "text": "isso"
+        },
+        {
+          "start": 119.80654133333333,
+          "text": "que"
+        },
+        {
+          "start": 119.90699933333333,
+          "text": "Big"
+        },
+        {
+          "start": 120.15254133333333,
+          "text": "O"
+        }
+      ]
+    },
+    {
+      "start": 120.19716633333333,
+      "end": 121.96058333333333,
+      "text": "ajuda a prever quais trechos merecem",
+      "words": [
+        {
+          "start": 120.19716633333333,
+          "text": "ajuda"
+        },
+        {
+          "start": 120.50966633333333,
+          "text": "a"
+        },
+        {
+          "start": 120.54316633333333,
+          "text": "prever"
+        },
+        {
+          "start": 120.87795833333332,
+          "text": "quais"
+        },
+        {
+          "start": 121.15699933333333,
+          "text": "trechos"
+        },
+        {
+          "start": 121.53645833333333,
+          "text": "merecem"
+        }
+      ]
+    },
+    {
+      "start": 121.96058333333333,
+      "end": 123.93599933333333,
+      "text": "investigação, embora uma medição no",
+      "words": [
+        {
+          "start": 121.96058333333333,
+          "text": "investigação,"
+        },
+        {
+          "start": 122.92037433333333,
+          "text": "embora"
+        },
+        {
+          "start": 123.26637433333333,
+          "text": "uma"
+        },
+        {
+          "start": 123.36683333333333,
+          "text": "medição"
+        },
+        {
+          "start": 123.82441633333333,
+          "text": "no"
+        }
+      ]
+    },
+    {
+      "start": 123.93599933333333,
+      "end": 125.80824933333334,
+      "text": "seu ambiente ainda faça diferença.",
+      "words": [
+        {
+          "start": 123.93599933333333,
+          "text": "seu"
+        },
+        {
+          "start": 124.11458333333333,
+          "text": "ambiente"
+        },
+        {
+          "start": 124.51637433333333,
+          "text": "ainda"
+        },
+        {
+          "start": 124.77308333333333,
+          "text": "faça"
+        },
+        {
+          "start": 125.10787433333333,
+          "text": "diferença."
+        }
+      ]
+    },
+    {
+      "start": 128.01129166666666,
+      "end": 130.30766566666668,
+      "text": "Agora, bora colocar isso pra rodar.",
+      "words": [
+        {
+          "start": 128.01129166666666,
+          "text": "Agora,"
+        },
+        {
+          "start": 128.75908266666667,
+          "text": "bora"
+        },
+        {
+          "start": 129.03808266666667,
+          "text": "colocar"
+        },
+        {
+          "start": 129.45104166666667,
+          "text": "isso"
+        },
+        {
+          "start": 129.73004166666666,
+          "text": "pra"
+        },
+        {
+          "start": 129.85283266666667,
+          "text": "rodar."
+        }
+      ]
+    },
+    {
+      "start": 131.594625,
+      "end": 133.190625,
+      "text": "Agora eu vou transformar os papéis",
+      "words": [
+        {
+          "start": 131.594625,
+          "text": "Agora"
+        },
+        {
+          "start": 131.98525,
+          "text": "eu"
+        },
+        {
+          "start": 132.05225,
+          "text": "vou"
+        },
+        {
+          "start": 132.2085,
+          "text": "transformar"
+        },
+        {
+          "start": 132.721875,
+          "text": "os"
+        },
+        {
+          "start": 132.822333,
+          "text": "papéis"
+        }
+      ]
+    },
+    {
+      "start": 133.190625,
+      "end": 135.364208,
+      "text": "da padaria numa função em JavaScript.",
+      "words": [
+        {
+          "start": 133.190625,
+          "text": "da"
+        },
+        {
+          "start": 133.291083,
+          "text": "padaria"
+        },
+        {
+          "start": 133.692875,
+          "text": "numa"
+        },
+        {
+          "start": 133.89375,
+          "text": "função"
+        },
+        {
+          "start": 134.351333,
+          "text": "em"
+        },
+        {
+          "start": 134.429458,
+          "text": "JavaScript."
+        }
+      ]
+    },
+    {
+      "start": 136.008916,
+      "end": 137.892333,
+      "text": "Primeiro, guardo um total zerado.",
+      "words": [
+        {
+          "start": 136.008916,
+          "text": "Primeiro,"
+        },
+        {
+          "start": 136.62275,
+          "text": "guardo"
+        },
+        {
+          "start": 136.957583,
+          "text": "um"
+        },
+        {
+          "start": 137.046875,
+          "text": "total"
+        },
+        {
+          "start": 137.348208,
+          "text": "zerado."
+        }
+      ]
+    },
+    {
+      "start": 138.542416,
+      "end": 140.674125,
+      "text": "Depois, escrevo um laço pra visitar",
+      "words": [
+        {
+          "start": 138.542416,
+          "text": "Depois,"
+        },
+        {
+          "start": 139.267875,
+          "text": "escrevo"
+        },
+        {
+          "start": 139.691958,
+          "text": "um"
+        },
+        {
+          "start": 139.792416,
+          "text": "laço"
+        },
+        {
+          "start": 140.104916,
+          "text": "pra"
+        },
+        {
+          "start": 140.238833,
+          "text": "visitar"
+        }
+      ]
+    },
+    {
+      "start": 140.674125,
+      "end": 141.452582,
+      "text": "cada pedido.",
+      "words": [
+        {
+          "start": 140.674125,
+          "text": "cada"
+        },
+        {
+          "start": 140.930791,
+          "text": "pedido."
+        }
+      ]
+    },
+    {
+      "start": 142.102666,
+      "end": 143.818666,
+      "text": "Dentro dele, somo o valor.",
+      "words": [
+        {
+          "start": 142.102666,
+          "text": "Dentro"
+        },
+        {
+          "start": 142.471,
+          "text": "dele,"
+        },
+        {
+          "start": 142.973208,
+          "text": "somo"
+        },
+        {
+          "start": 143.319208,
+          "text": "o"
+        },
+        {
+          "start": 143.352666,
+          "text": "valor."
+        }
+      ]
+    },
+    {
+      "start": 144.46875,
+      "end": 146.474916,
+      "text": "Última linha, devolvo o total.",
+      "words": [
+        {
+          "start": 144.46875,
+          "text": "Última"
+        },
+        {
+          "start": 144.870541,
+          "text": "linha,"
+        },
+        {
+          "start": 145.417416,
+          "text": "devolvo"
+        },
+        {
+          "start": 145.897333,
+          "text": "o"
+        },
+        {
+          "start": 145.941958,
+          "text": "total."
+        }
+      ]
+    },
+    {
+      "start": 147.125,
+      "end": 148.921875,
+      "text": "Antes de executar, olha pra essa",
+      "words": [
+        {
+          "start": 147.125,
+          "text": "Antes"
+        },
+        {
+          "start": 147.4375,
+          "text": "de"
+        },
+        {
+          "start": 147.515625,
+          "text": "executar,"
+        },
+        {
+          "start": 148.229916,
+          "text": "olha"
+        },
+        {
+          "start": 148.475458,
+          "text": "pra"
+        },
+        {
+          "start": 148.642875,
+          "text": "essa"
+        }
+      ]
+    },
+    {
+      "start": 148.921875,
+      "end": 151.541874,
+      "text": "lista: dois, quatro, um e três.",
+      "words": [
+        {
+          "start": 148.921875,
+          "text": "lista:"
+        },
+        {
+          "start": 149.524541,
+          "text": "dois,"
+        },
+        {
+          "start": 150.138375,
+          "text": "quatro,"
+        },
+        {
+          "start": 150.75225,
+          "text": "um"
+        },
+        {
+          "start": 150.930791,
+          "text": "e"
+        },
+        {
+          "start": 151.008916,
+          "text": "três."
+        }
+      ]
+    },
+    {
+      "start": 152.191958,
+      "end": 152.858832,
+      "text": "Quanto dá?",
+      "words": [
+        {
+          "start": 152.191958,
+          "text": "Quanto"
+        },
+        {
+          "start": 152.493291,
+          "text": "dá?"
+        }
+      ]
+    },
+    {
+      "start": 153.508916,
+      "end": 155.436958,
+      "text": "E quantas visitas a gente faz?",
+      "words": [
+        {
+          "start": 153.508916,
+          "text": "E"
+        },
+        {
+          "start": 153.631708,
+          "text": "quantas"
+        },
+        {
+          "start": 154.078125,
+          "text": "visitas"
+        },
+        {
+          "start": 154.491083,
+          "text": "a"
+        },
+        {
+          "start": 154.613833,
+          "text": "gente"
+        },
+        {
+          "start": 154.904,
+          "text": "faz?"
+        }
+      ]
+    },
+    {
+      "start": 157.219625,
+      "end": 158.93562400000002,
+      "text": "O acumulador começa em zero.",
+      "words": [
+        {
+          "start": 157.219625,
+          "text": "O"
+        },
+        {
+          "start": 157.320083,
+          "text": "acumulador"
+        },
+        {
+          "start": 157.945083,
+          "text": "começa"
+        },
+        {
+          "start": 158.380375,
+          "text": "em"
+        },
+        {
+          "start": 158.480791,
+          "text": "zero."
+        }
+      ]
+    },
+    {
+      "start": 159.580375,
+      "end": 162.013375,
+      "text": "Depois vira dois, seis, sete e",
+      "words": [
+        {
+          "start": 159.580375,
+          "text": "Depois"
+        },
+        {
+          "start": 160.049125,
+          "text": "vira"
+        },
+        {
+          "start": 160.305791,
+          "text": "dois,"
+        },
+        {
+          "start": 160.886166,
+          "text": "seis,"
+        },
+        {
+          "start": 161.589291,
+          "text": "sete"
+        },
+        {
+          "start": 161.96875,
+          "text": "e"
+        }
+      ]
+    },
+    {
+      "start": 162.013375,
+      "end": 162.535166,
+      "text": "dez.",
+      "words": [
+        {
+          "start": 162.013375,
+          "text": "dez."
+        }
+      ]
+    },
+    {
+      "start": 163.18525,
+      "end": 164.320875,
+      "text": "A saída é dez.",
+      "words": [
+        {
+          "start": 163.18525,
+          "text": "A"
+        },
+        {
+          "start": 163.296875,
+          "text": "saída"
+        },
+        {
+          "start": 163.754458,
+          "text": "é"
+        },
+        {
+          "start": 163.81025,
+          "text": "dez."
+        }
+      ]
+    },
+    {
+      "start": 164.971,
+      "end": 166.566958,
+      "text": "O corpo do laço rodou quatro",
+      "words": [
+        {
+          "start": 164.971,
+          "text": "O"
+        },
+        {
+          "start": 165.104916,
+          "text": "corpo"
+        },
+        {
+          "start": 165.473208,
+          "text": "do"
+        },
+        {
+          "start": 165.5625,
+          "text": "laço"
+        },
+        {
+          "start": 165.919625,
+          "text": "rodou"
+        },
+        {
+          "start": 166.198666,
+          "text": "quatro"
+        }
+      ]
+    },
+    {
+      "start": 166.566958,
+      "end": 167.144541,
+      "text": "vezes.",
+      "words": [
+        {
+          "start": 166.566958,
+          "text": "vezes."
+        }
+      ]
+    },
+    {
+      "start": 167.794625,
+      "end": 169.089291,
+      "text": "Se eu dobrar cada valor da",
+      "words": [
+        {
+          "start": 167.794625,
+          "text": "Se"
+        },
+        {
+          "start": 167.973208,
+          "text": "eu"
+        },
+        {
+          "start": 168.084833,
+          "text": "dobrar"
+        },
+        {
+          "start": 168.441958,
+          "text": "cada"
+        },
+        {
+          "start": 168.676333,
+          "text": "valor"
+        },
+        {
+          "start": 169.0,
+          "text": "da"
+        }
+      ]
+    },
+    {
+      "start": 169.089291,
+      "end": 170.986625,
+      "text": "lista, a resposta dobra, mas",
+      "words": [
+        {
+          "start": 169.089291,
+          "text": "lista,"
+        },
+        {
+          "start": 169.680791,
+          "text": "a"
+        },
+        {
+          "start": 169.74775,
+          "text": "resposta"
+        },
+        {
+          "start": 170.238833,
+          "text": "dobra,"
+        },
+        {
+          "start": 170.819208,
+          "text": "mas"
+        }
+      ]
+    },
+    {
+      "start": 170.986625,
+      "end": 172.858875,
+      "text": "continuam sendo quatro visitas.",
+      "words": [
+        {
+          "start": 170.986625,
+          "text": "continuam"
+        },
+        {
+          "start": 171.511166,
+          "text": "sendo"
+        },
+        {
+          "start": 171.801333,
+          "text": "quatro"
+        },
+        {
+          "start": 172.1585,
+          "text": "visitas."
+        }
+      ]
+    },
+    {
+      "start": 173.508916,
+      "end": 174.636166,
+      "text": "O tamanho da entrada é a",
+      "words": [
+        {
+          "start": 173.508916,
+          "text": "O"
+        },
+        {
+          "start": 173.631708,
+          "text": "tamanho"
+        },
+        {
+          "start": 174.022333,
+          "text": "da"
+        },
+        {
+          "start": 174.100458,
+          "text": "entrada"
+        },
+        {
+          "start": 174.524541,
+          "text": "é"
+        },
+        {
+          "start": 174.580375,
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "start": 174.636166,
+      "end": 176.5,
+      "text": "quantidade de itens, não o valor",
+      "words": [
+        {
+          "start": 174.636166,
+          "text": "quantidade"
+        },
+        {
+          "start": 175.171875,
+          "text": "de"
+        },
+        {
+          "start": 175.2835,
+          "text": "itens,"
+        },
+        {
+          "start": 175.8415,
+          "text": "não"
+        },
+        {
+          "start": 176.120541,
+          "text": "o"
+        },
+        {
+          "start": 176.154,
+          "text": "valor"
+        }
+      ]
+    },
+    {
+      "start": 176.5,
+      "end": 177.903457,
+      "text": "que está dentro de cada item.",
+      "words": [
+        {
+          "start": 176.5,
+          "text": "que"
+        },
+        {
+          "start": 176.589291,
+          "text": "está"
+        },
+        {
+          "start": 176.767875,
+          "text": "dentro"
+        },
+        {
+          "start": 177.0915,
+          "text": "de"
+        },
+        {
+          "start": 177.203125,
+          "text": "cada"
+        },
+        {
+          "start": 177.493291,
+          "text": "item."
+        }
+      ]
+    },
+    {
+      "start": 179.67795833333335,
+      "end": 181.21537433333336,
+      "text": "Veja a medição no terminal.",
+      "words": [
+        {
+          "start": 179.67795833333335,
+          "text": "Veja"
+        },
+        {
+          "start": 180.01279133333335,
+          "text": "a"
+        },
+        {
+          "start": 180.04629133333333,
+          "text": "medição"
+        },
+        {
+          "start": 180.51504133333333,
+          "text": "no"
+        },
+        {
+          "start": 180.61545833333335,
+          "text": "terminal."
+        }
+      ]
+    },
+    {
+      "start": 181.86012433333335,
+      "end": 183.84670833333334,
+      "text": "Para quatro itens, o acesso direto",
+      "words": [
+        {
+          "start": 181.86012433333335,
+          "text": "Para"
+        },
+        {
+          "start": 182.07216633333334,
+          "text": "quatro"
+        },
+        {
+          "start": 182.46279133333334,
+          "text": "itens,"
+        },
+        {
+          "start": 182.99849933333334,
+          "text": "o"
+        },
+        {
+          "start": 183.07662433333334,
+          "text": "acesso"
+        },
+        {
+          "start": 183.47841633333334,
+          "text": "direto"
+        }
+      ]
+    },
+    {
+      "start": 183.84670833333334,
+      "end": 185.52083333333334,
+      "text": "faz um acesso, a soma faz",
+      "words": [
+        {
+          "start": 183.84670833333334,
+          "text": "faz"
+        },
+        {
+          "start": 184.01412433333334,
+          "text": "um"
+        },
+        {
+          "start": 184.20387433333335,
+          "text": "acesso,"
+        },
+        {
+          "start": 184.89583333333334,
+          "text": "a"
+        },
+        {
+          "start": 184.95162433333334,
+          "text": "soma"
+        },
+        {
+          "start": 185.27529133333334,
+          "text": "faz"
+        }
+      ]
+    },
+    {
+      "start": 185.52083333333334,
+      "end": 187.31770833333334,
+      "text": "quatro visitas e as duplas exigem",
+      "words": [
+        {
+          "start": 185.52083333333334,
+          "text": "quatro"
+        },
+        {
+          "start": 185.83333333333334,
+          "text": "visitas"
+        },
+        {
+          "start": 186.23512433333335,
+          "text": "e"
+        },
+        {
+          "start": 186.34670833333334,
+          "text": "as"
+        },
+        {
+          "start": 186.46949933333335,
+          "text": "duplas"
+        },
+        {
+          "start": 186.80433333333335,
+          "text": "exigem"
+        }
+      ]
+    },
+    {
+      "start": 187.31770833333334,
+      "end": 188.52029033333335,
+      "text": "seis comparações.",
+      "words": [
+        {
+          "start": 187.31770833333334,
+          "text": "seis"
+        },
+        {
+          "start": 187.64137433333335,
+          "text": "comparações."
+        }
+      ]
+    },
+    {
+      "start": 189.17037433333334,
+      "end": 190.57662433333334,
+      "text": "Se eu passar para oito, o",
+      "words": [
+        {
+          "start": 189.17037433333334,
+          "text": "Se"
+        },
+        {
+          "start": 189.33779133333334,
+          "text": "eu"
+        },
+        {
+          "start": 189.42708333333334,
+          "text": "passar"
+        },
+        {
+          "start": 189.78420833333334,
+          "text": "para"
+        },
+        {
+          "start": 189.98512433333335,
+          "text": "oito,"
+        },
+        {
+          "start": 190.48733333333334,
+          "text": "o"
+        }
+      ]
+    },
+    {
+      "start": 190.57662433333334,
+      "end": 192.31770833333334,
+      "text": "acesso direto continua em um, a",
+      "words": [
+        {
+          "start": 190.57662433333334,
+          "text": "acesso"
+        },
+        {
+          "start": 191.01191633333335,
+          "text": "direto"
+        },
+        {
+          "start": 191.38020833333334,
+          "text": "continua"
+        },
+        {
+          "start": 191.80433333333335,
+          "text": "em"
+        },
+        {
+          "start": 191.89358333333334,
+          "text": "um,"
+        },
+        {
+          "start": 192.26191633333335,
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "start": 192.31770833333334,
+      "end": 193.65699933333335,
+      "text": "soma sobe para oito e as",
+      "words": [
+        {
+          "start": 192.31770833333334,
+          "text": "soma"
+        },
+        {
+          "start": 192.64137433333335,
+          "text": "sobe"
+        },
+        {
+          "start": 192.97620833333335,
+          "text": "para"
+        },
+        {
+          "start": 193.17708333333334,
+          "text": "oito"
+        },
+        {
+          "start": 193.47841633333334,
+          "text": "e"
+        },
+        {
+          "start": 193.53420833333334,
+          "text": "as"
+        }
+      ]
+    },
+    {
+      "start": 193.65699933333335,
+      "end": 195.08283333333335,
+      "text": "duplas vão para vinte e oito.",
+      "words": [
+        {
+          "start": 193.65699933333335,
+          "text": "duplas"
+        },
+        {
+          "start": 194.02529133333334,
+          "text": "vão"
+        },
+        {
+          "start": 194.20387433333335,
+          "text": "para"
+        },
+        {
+          "start": 194.38245833333335,
+          "text": "vinte"
+        },
+        {
+          "start": 194.66145833333334,
+          "text": "e"
+        },
+        {
+          "start": 194.69495833333335,
+          "text": "oito."
+        }
+      ]
+    },
+    {
+      "start": 196.844625,
+      "end": 198.6415,
+      "text": "No backend, pense em um relatório",
+      "words": [
+        {
+          "start": 196.844625,
+          "text": "No"
+        },
+        {
+          "start": 197.034375,
+          "text": "backend,"
+        },
+        {
+          "start": 197.67054100000001,
+          "text": "pense"
+        },
+        {
+          "start": 198.005375,
+          "text": "em"
+        },
+        {
+          "start": 198.072333,
+          "text": "um"
+        },
+        {
+          "start": 198.161625,
+          "text": "relatório"
+        }
+      ]
+    },
+    {
+      "start": 198.6415,
+      "end": 199.40883200000002,
+      "text": "de pedidos.",
+      "words": [
+        {
+          "start": 198.6415,
+          "text": "de"
+        },
+        {
+          "start": 198.730791,
+          "text": "pedidos."
+        }
+      ]
+    },
+    {
+      "start": 200.053583,
+      "end": 201.724916,
+      "text": "Se o trabalho é agregar valores,",
+      "words": [
+        {
+          "start": 200.053583,
+          "text": "Se"
+        },
+        {
+          "start": 200.232125,
+          "text": "o"
+        },
+        {
+          "start": 200.276791,
+          "text": "trabalho"
+        },
+        {
+          "start": 200.712041,
+          "text": "é"
+        },
+        {
+          "start": 200.779,
+          "text": "agregar"
+        },
+        {
+          "start": 201.113833,
+          "text": "valores,"
+        }
+      ]
+    },
+    {
+      "start": 201.839291,
+      "end": 203.7115,
+      "text": "percorrer cada pedido faz sentido.",
+      "words": [
+        {
+          "start": 201.839291,
+          "text": "percorrer"
+        },
+        {
+          "start": 202.330375,
+          "text": "cada"
+        },
+        {
+          "start": 202.56475,
+          "text": "pedido"
+        },
+        {
+          "start": 202.888375,
+          "text": "faz"
+        },
+        {
+          "start": 203.12275,
+          "text": "sentido."
+        }
+      ]
+    },
+    {
+      "start": 204.361625,
+      "end": 205.745541,
+      "text": "Se o trabalho é auditar cada",
+      "words": [
+        {
+          "start": 204.361625,
+          "text": "Se"
+        },
+        {
+          "start": 204.529,
+          "text": "o"
+        },
+        {
+          "start": 204.573666,
+          "text": "trabalho"
+        },
+        {
+          "start": 205.020083,
+          "text": "é"
+        },
+        {
+          "start": 205.053583,
+          "text": "auditar"
+        },
+        {
+          "start": 205.5,
+          "text": "cada"
+        }
+      ]
+    },
+    {
+      "start": 205.745541,
+      "end": 207.542416,
+      "text": "combinação, há um motivo para olhar",
+      "words": [
+        {
+          "start": 205.745541,
+          "text": "combinação,"
+        },
+        {
+          "start": 206.56025,
+          "text": "há"
+        },
+        {
+          "start": 206.62725,
+          "text": "um"
+        },
+        {
+          "start": 206.727666,
+          "text": "motivo"
+        },
+        {
+          "start": 207.129458,
+          "text": "para"
+        },
+        {
+          "start": 207.296875,
+          "text": "olhar"
+        }
+      ]
+    },
+    {
+      "start": 207.542416,
+      "end": 208.186957,
+      "text": "os pares.",
+      "words": [
+        {
+          "start": 207.542416,
+          "text": "os"
+        },
+        {
+          "start": 207.665166,
+          "text": "pares."
+        }
+      ]
+    },
+    {
+      "start": 208.837041,
+      "end": 209.953125,
+      "text": "E se a pergunta mudou para",
+      "words": [
+        {
+          "start": 208.837041,
+          "text": "E"
+        },
+        {
+          "start": 208.959833,
+          "text": "se"
+        },
+        {
+          "start": 209.049125,
+          "text": "a"
+        },
+        {
+          "start": 209.116083,
+          "text": "pergunta"
+        },
+        {
+          "start": 209.529,
+          "text": "mudou"
+        },
+        {
+          "start": 209.796875,
+          "text": "para"
+        }
+      ]
+    },
+    {
+      "start": 209.953125,
+      "end": 211.758375,
+      "text": "detectar um identificador repetido,",
+      "words": [
+        {
+          "start": 209.953125,
+          "text": "detectar"
+        },
+        {
+          "start": 210.421875,
+          "text": "um"
+        },
+        {
+          "start": 210.522333,
+          "text": "identificador"
+        },
+        {
+          "start": 211.125,
+          "text": "repetido,"
+        }
+      ]
+    },
+    {
+      "start": 211.928583,
+      "end": 213.546875,
+      "text": "vale investigar se comparar cada par",
+      "words": [
+        {
+          "start": 211.928583,
+          "text": "vale"
+        },
+        {
+          "start": 212.129458,
+          "text": "investigar"
+        },
+        {
+          "start": 212.631708,
+          "text": "se"
+        },
+        {
+          "start": 212.754458,
+          "text": "comparar"
+        },
+        {
+          "start": 213.15625,
+          "text": "cada"
+        },
+        {
+          "start": 213.412958,
+          "text": "par"
+        }
+      ]
+    },
+    {
+      "start": 213.546875,
+      "end": 214.660166,
+      "text": "ainda faz sentido.",
+      "words": [
+        {
+          "start": 213.546875,
+          "text": "ainda"
+        },
+        {
+          "start": 213.848208,
+          "text": "faz"
+        },
+        {
+          "start": 214.06025,
+          "text": "sentido."
+        }
+      ]
+    },
+    {
+      "start": 216.42795833333335,
+      "end": 217.95699933333333,
+      "text": "A sua implementação também pode",
+      "words": [
+        {
+          "start": 216.42795833333335,
+          "text": "A"
+        },
+        {
+          "start": 216.52841633333335,
+          "text": "sua"
+        },
+        {
+          "start": 216.71816633333333,
+          "text": "implementação"
+        },
+        {
+          "start": 217.44358333333335,
+          "text": "também"
+        },
+        {
+          "start": 217.75608333333335,
+          "text": "pode"
+        }
+      ]
+    },
+    {
+      "start": 217.95699933333333,
+      "end": 218.86941633333333,
+      "text": "gastar memória.",
+      "words": [
+        {
+          "start": 217.95699933333333,
+          "text": "gastar"
+        },
+        {
+          "start": 218.32529133333335,
+          "text": "memória."
+        }
+      ]
+    },
+    {
+      "start": 219.51412433333334,
+      "end": 220.96504133333335,
+      "text": "O acumulador da soma mantém um",
+      "words": [
+        {
+          "start": 219.51412433333334,
+          "text": "O"
+        },
+        {
+          "start": 219.62574933333335,
+          "text": "acumulador"
+        },
+        {
+          "start": 220.18379133333335,
+          "text": "da"
+        },
+        {
+          "start": 220.28420833333334,
+          "text": "soma"
+        },
+        {
+          "start": 220.52974933333334,
+          "text": "mantém"
+        },
+        {
+          "start": 220.86458333333334,
+          "text": "um"
+        }
+      ]
+    },
+    {
+      "start": 220.96504133333335,
+      "end": 222.75074933333335,
+      "text": "único total, mesmo quando a lista",
+      "words": [
+        {
+          "start": 220.96504133333335,
+          "text": "único"
+        },
+        {
+          "start": 221.23287433333334,
+          "text": "total,"
+        },
+        {
+          "start": 221.84670833333334,
+          "text": "mesmo"
+        },
+        {
+          "start": 222.20387433333335,
+          "text": "quando"
+        },
+        {
+          "start": 222.37129133333335,
+          "text": "a"
+        },
+        {
+          "start": 222.41591633333334,
+          "text": "lista"
+        }
+      ]
+    },
+    {
+      "start": 222.75074933333335,
+      "end": 223.26137433333335,
+      "text": "cresce.",
+      "words": [
+        {
+          "start": 222.75074933333335,
+          "text": "cresce."
+        }
+      ]
+    },
+    {
+      "start": 223.91145833333334,
+      "end": 225.09449933333335,
+      "text": "Já uma rotina que cria e",
+      "words": [
+        {
+          "start": 223.91145833333334,
+          "text": "Já"
+        },
+        {
+          "start": 224.13466633333334,
+          "text": "uma"
+        },
+        {
+          "start": 224.25745833333335,
+          "text": "rotina"
+        },
+        {
+          "start": 224.67037433333334,
+          "text": "que"
+        },
+        {
+          "start": 224.80433333333335,
+          "text": "cria"
+        },
+        {
+          "start": 225.04983333333334,
+          "text": "e"
+        }
+      ]
+    },
+    {
+      "start": 225.09449933333335,
+      "end": 226.77974933333334,
+      "text": "devolve uma cópia da lista precisa",
+      "words": [
+        {
+          "start": 225.09449933333335,
+          "text": "devolve"
+        },
+        {
+          "start": 225.50745833333335,
+          "text": "uma"
+        },
+        {
+          "start": 225.65254133333335,
+          "text": "cópia"
+        },
+        {
+          "start": 225.96504133333335,
+          "text": "da"
+        },
+        {
+          "start": 226.05433333333335,
+          "text": "lista"
+        },
+        {
+          "start": 226.38912433333334,
+          "text": "precisa"
+        }
+      ]
+    },
+    {
+      "start": 226.77974933333334,
+      "end": 228.83058233333335,
+      "text": "reservar espaço para os novos itens.",
+      "words": [
+        {
+          "start": 226.77974933333334,
+          "text": "reservar"
+        },
+        {
+          "start": 227.20387433333335,
+          "text": "espaço"
+        },
+        {
+          "start": 227.66145833333334,
+          "text": "para"
+        },
+        {
+          "start": 227.82887433333335,
+          "text": "os"
+        },
+        {
+          "start": 227.91816633333335,
+          "text": "novos"
+        },
+        {
+          "start": 228.21949933333335,
+          "text": "itens."
+        }
+      ]
+    },
+    {
+      "start": 229.48066633333335,
+      "end": 231.19662433333335,
+      "text": "Declare o que você está contando.",
+      "words": [
+        {
+          "start": 229.48066633333335,
+          "text": "Declare"
+        },
+        {
+          "start": 229.96058333333335,
+          "text": "o"
+        },
+        {
+          "start": 230.00520833333334,
+          "text": "que"
+        },
+        {
+          "start": 230.10566633333335,
+          "text": "você"
+        },
+        {
+          "start": 230.35120833333335,
+          "text": "está"
+        },
+        {
+          "start": 230.55208333333334,
+          "text": "contando."
+        }
+      ]
+    },
+    {
+      "start": 231.84670833333334,
+      "end": 234.03420833333334,
+      "text": "Aqui, espaço extra significa o espaço",
+      "words": [
+        {
+          "start": 231.84670833333334,
+          "text": "Aqui,"
+        },
+        {
+          "start": 232.41591633333334,
+          "text": "espaço"
+        },
+        {
+          "start": 232.81770833333334,
+          "text": "extra"
+        },
+        {
+          "start": 233.04091633333334,
+          "text": "significa"
+        },
+        {
+          "start": 233.58779133333334,
+          "text": "o"
+        },
+        {
+          "start": 233.63245833333335,
+          "text": "espaço"
+        }
+      ]
+    },
+    {
+      "start": 234.03420833333334,
+      "end": 235.37074933333335,
+      "text": "além da entrada original.",
+      "words": [
+        {
+          "start": 234.03420833333334,
+          "text": "além"
+        },
+        {
+          "start": 234.21279133333334,
+          "text": "da"
+        },
+        {
+          "start": 234.31324933333335,
+          "text": "entrada"
+        },
+        {
+          "start": 234.71504133333335,
+          "text": "original."
+        }
+      ]
+    },
+    {
+      "start": 237.13629166666666,
+      "end": 239.15641666666664,
+      "text": "Máquina, versão do runtime e tamanho",
+      "words": [
+        {
+          "start": 237.13629166666666,
+          "text": "Máquina,"
+        },
+        {
+          "start": 237.78362466666667,
+          "text": "versão"
+        },
+        {
+          "start": 238.20774966666664,
+          "text": "do"
+        },
+        {
+          "start": 238.28587466666664,
+          "text": "runtime"
+        },
+        {
+          "start": 238.75462466666664,
+          "text": "e"
+        },
+        {
+          "start": 238.81041666666667,
+          "text": "tamanho"
+        }
+      ]
+    },
+    {
+      "start": 239.15641666666664,
+      "end": 240.98399966666665,
+      "text": "dos dados afetam o tempo medido.",
+      "words": [
+        {
+          "start": 239.15641666666664,
+          "text": "dos"
+        },
+        {
+          "start": 239.30149966666664,
+          "text": "dados"
+        },
+        {
+          "start": 239.59166666666667,
+          "text": "afetam"
+        },
+        {
+          "start": 240.08274966666664,
+          "text": "o"
+        },
+        {
+          "start": 240.13854166666667,
+          "text": "tempo"
+        },
+        {
+          "start": 240.45104166666667,
+          "text": "medido."
+        }
+      ]
+    },
+    {
+      "start": 241.62870766666666,
+      "end": 243.11308266666666,
+      "text": "Uma opção com crescimento melhor",
+      "words": [
+        {
+          "start": 241.62870766666666,
+          "text": "Uma"
+        },
+        {
+          "start": 241.79612466666666,
+          "text": "opção"
+        },
+        {
+          "start": 242.19791666666666,
+          "text": "com"
+        },
+        {
+          "start": 242.34299966666666,
+          "text": "crescimento"
+        },
+        {
+          "start": 242.84524966666666,
+          "text": "melhor"
+        }
+      ]
+    },
+    {
+      "start": 243.11308266666666,
+      "end": 244.37424966666666,
+      "text": "ainda pode perder numa entrada",
+      "words": [
+        {
+          "start": 243.11308266666666,
+          "text": "ainda"
+        },
+        {
+          "start": 243.35862466666666,
+          "text": "pode"
+        },
+        {
+          "start": 243.57066666666665,
+          "text": "perder"
+        },
+        {
+          "start": 243.88316666666665,
+          "text": "numa"
+        },
+        {
+          "start": 244.02829166666666,
+          "text": "entrada"
+        }
+      ]
+    },
+    {
+      "start": 244.37424966666666,
+      "end": 244.91837466666667,
+      "text": "pequena.",
+      "words": [
+        {
+          "start": 244.37424966666666,
+          "text": "pequena."
+        }
+      ]
+    },
+    {
+      "start": 245.56845766666666,
+      "end": 247.53274966666666,
+      "text": "Se for comparar em milissegundos, use",
+      "words": [
+        {
+          "start": 245.56845766666666,
+          "text": "Se"
+        },
+        {
+          "start": 245.79166666666666,
+          "text": "for"
+        },
+        {
+          "start": 245.98141666666666,
+          "text": "comparar"
+        },
+        {
+          "start": 246.38316666666665,
+          "text": "em"
+        },
+        {
+          "start": 246.45016666666666,
+          "text": "milissegundos,"
+        },
+        {
+          "start": 247.30954166666666,
+          "text": "use"
+        }
+      ]
+    },
+    {
+      "start": 247.53274966666666,
+      "end": 249.39658266666666,
+      "text": "os mesmos dados, repita o teste",
+      "words": [
+        {
+          "start": 247.53274966666666,
+          "text": "os"
+        },
+        {
+          "start": 247.64433266666666,
+          "text": "mesmos"
+        },
+        {
+          "start": 247.96799966666666,
+          "text": "dados,"
+        },
+        {
+          "start": 248.60416666666666,
+          "text": "repita"
+        },
+        {
+          "start": 249.00595766666666,
+          "text": "o"
+        },
+        {
+          "start": 249.06174966666666,
+          "text": "teste"
+        }
+      ]
+    },
+    {
+      "start": 249.39658266666666,
+      "end": 250.55454066666667,
+      "text": "e informe o ambiente.",
+      "words": [
+        {
+          "start": 249.39658266666666,
+          "text": "e"
+        },
+        {
+          "start": 249.41891666666666,
+          "text": "informe"
+        },
+        {
+          "start": 249.87649966666666,
+          "text": "o"
+        },
+        {
+          "start": 249.94345766666666,
+          "text": "ambiente."
+        }
+      ]
+    },
+    {
+      "start": 251.20462466666666,
+      "end": 252.49924966666666,
+      "text": "A análise de crescimento e a",
+      "words": [
+        {
+          "start": 251.20462466666666,
+          "text": "A"
+        },
+        {
+          "start": 251.33854166666666,
+          "text": "análise"
+        },
+        {
+          "start": 251.72916666666666,
+          "text": "de"
+        },
+        {
+          "start": 251.81845766666666,
+          "text": "crescimento"
+        },
+        {
+          "start": 252.39879166666665,
+          "text": "e"
+        },
+        {
+          "start": 252.44345766666666,
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "start": 252.49924966666666,
+      "end": 254.39658266666666,
+      "text": "medição são duas peças do mesmo",
+      "words": [
+        {
+          "start": 252.49924966666666,
+          "text": "medição"
+        },
+        {
+          "start": 252.95683266666666,
+          "text": "são"
+        },
+        {
+          "start": 253.15774966666666,
+          "text": "duas"
+        },
+        {
+          "start": 253.51487466666666,
+          "text": "peças"
+        },
+        {
+          "start": 253.90549966666666,
+          "text": "do"
+        },
+        {
+          "start": 254.02829166666666,
+          "text": "mesmo"
+        }
+      ]
+    },
+    {
+      "start": 254.39658266666666,
+      "end": 255.18620766666666,
+      "text": "diagnóstico.",
+      "words": [
+        {
+          "start": 254.39658266666666,
+          "text": "diagnóstico."
+        }
+      ]
+    },
+    {
+      "start": 257.3862916666667,
+      "end": 258.2317496666667,
+      "text": "Sua vez.",
+      "words": [
+        {
+          "start": 257.3862916666667,
+          "text": "Sua"
+        },
+        {
+          "start": 257.7211246666667,
+          "text": "vez."
+        }
+      ]
+    },
+    {
+      "start": 258.8764996666667,
+      "end": 260.3581246666667,
+      "text": "Qual valor você guardaria?",
+      "words": [
+        {
+          "start": 258.8764996666667,
+          "text": "Qual"
+        },
+        {
+          "start": 259.0885416666667,
+          "text": "valor"
+        },
+        {
+          "start": 259.4122076666667,
+          "text": "você"
+        },
+        {
+          "start": 259.6689166666667,
+          "text": "guardaria?"
+        }
+      ]
+    },
+    {
+      "start": 261.6362916666667,
+      "end": 263.2099576666667,
+      "text": "Agora pega o exercício de maior",
+      "words": [
+        {
+          "start": 261.6362916666667,
+          "text": "Agora"
+        },
+        {
+          "start": 262.0492496666667,
+          "text": "pega"
+        },
+        {
+          "start": 262.2724576666667,
+          "text": "o"
+        },
+        {
+          "start": 262.3171246666667,
+          "text": "exercício"
+        },
+        {
+          "start": 262.8193326666667,
+          "text": "de"
+        },
+        {
+          "start": 262.9086246666667,
+          "text": "maior"
+        }
+      ]
+    },
+    {
+      "start": 263.2099576666667,
+      "end": 264.8143746666667,
+      "text": "valor que deixei no GitHub.",
+      "words": [
+        {
+          "start": 263.2099576666667,
+          "text": "valor"
+        },
+        {
+          "start": 263.5447916666667,
+          "text": "que"
+        },
+        {
+          "start": 263.6564166666667,
+          "text": "deixei"
+        },
+        {
+          "start": 264.0135416666667,
+          "text": "no"
+        },
+        {
+          "start": 264.1139996666667,
+          "text": "GitHub."
+        }
+      ]
+    },
+    {
+      "start": 265.4590826666667,
+      "end": 266.9853326666667,
+      "text": "A lógica muda um pouquinho.",
+      "words": [
+        {
+          "start": 265.4590826666667,
+          "text": "A"
+        },
+        {
+          "start": 265.5595416666667,
+          "text": "lógica"
+        },
+        {
+          "start": 266.0059576666667,
+          "text": "muda"
+        },
+        {
+          "start": 266.2626666666667,
+          "text": "um"
+        },
+        {
+          "start": 266.3742496666667,
+          "text": "pouquinho."
+        }
+      ]
+    },
+    {
+      "start": 267.6354166666667,
+      "end": 269.2425416666667,
+      "text": "Na soma, o que você guarda",
+      "words": [
+        {
+          "start": 267.6354166666667,
+          "text": "Na"
+        },
+        {
+          "start": 267.8251666666667,
+          "text": "soma,"
+        },
+        {
+          "start": 268.4166666666667,
+          "text": "o"
+        },
+        {
+          "start": 268.4947916666667,
+          "text": "que"
+        },
+        {
+          "start": 268.6287076666667,
+          "text": "você"
+        },
+        {
+          "start": 268.8854166666667,
+          "text": "guarda"
+        }
+      ]
+    },
+    {
+      "start": 269.2425416666667,
+      "end": 269.9540826666667,
+      "text": "é um total.",
+      "words": [
+        {
+          "start": 269.2425416666667,
+          "text": "é"
+        },
+        {
+          "start": 269.2872076666667,
+          "text": "um"
+        },
+        {
+          "start": 269.4099576666667,
+          "text": "total."
+        }
+      ]
+    },
+    {
+      "start": 270.6041666666667,
+      "end": 272.5907916666667,
+      "text": "Aqui, precisa guardar o maior valor",
+      "words": [
+        {
+          "start": 270.6041666666667,
+          "text": "Aqui,"
+        },
+        {
+          "start": 271.1398746666667,
+          "text": "precisa"
+        },
+        {
+          "start": 271.5528326666667,
+          "text": "guardar"
+        },
+        {
+          "start": 271.9322916666667,
+          "text": "o"
+        },
+        {
+          "start": 271.9769166666667,
+          "text": "maior"
+        },
+        {
+          "start": 272.2559576666667,
+          "text": "valor"
+        }
+      ]
+    },
+    {
+      "start": 272.5907916666667,
+      "end": 273.6594156666667,
+      "text": "que viu até agora.",
+      "words": [
+        {
+          "start": 272.5907916666667,
+          "text": "que"
+        },
+        {
+          "start": 272.7247076666667,
+          "text": "viu"
+        },
+        {
+          "start": 272.9479166666667,
+          "text": "até"
+        },
+        {
+          "start": 273.1711246666667,
+          "text": "agora."
+        }
+      ]
+    },
+    {
+      "start": 274.3095416666667,
+      "end": 276.3965826666667,
+      "text": "Desenha a lista no papel, acompanha",
+      "words": [
+        {
+          "start": 274.3095416666667,
+          "text": "Desenha"
+        },
+        {
+          "start": 274.8340826666667,
+          "text": "a"
+        },
+        {
+          "start": 274.8675416666667,
+          "text": "lista"
+        },
+        {
+          "start": 275.1912076666667,
+          "text": "no"
+        },
+        {
+          "start": 275.2916666666667,
+          "text": "papel,"
+        },
+        {
+          "start": 275.8720416666667,
+          "text": "acompanha"
+        }
+      ]
+    },
+    {
+      "start": 276.3965826666667,
+      "end": 277.5237916666667,
+      "text": "esse valor a cada visita e",
+      "words": [
+        {
+          "start": 276.3965826666667,
+          "text": "esse"
+        },
+        {
+          "start": 276.5528326666667,
+          "text": "valor"
+        },
+        {
+          "start": 276.8429996666667,
+          "text": "a"
+        },
+        {
+          "start": 276.9211246666667,
+          "text": "cada"
+        },
+        {
+          "start": 277.1443326666667,
+          "text": "visita"
+        },
+        {
+          "start": 277.4903326666667,
+          "text": "e"
+        }
+      ]
+    },
+    {
+      "start": 277.5237916666667,
+      "end": 279.2425416666667,
+      "text": "só depois traduz o raciocínio pro",
+      "words": [
+        {
+          "start": 277.5237916666667,
+          "text": "só"
+        },
+        {
+          "start": 277.6689166666667,
+          "text": "depois"
+        },
+        {
+          "start": 278.0260416666667,
+          "text": "traduz"
+        },
+        {
+          "start": 278.3720416666667,
+          "text": "o"
+        },
+        {
+          "start": 278.4836246666667,
+          "text": "raciocínio"
+        },
+        {
+          "start": 279.0639996666667,
+          "text": "pro"
+        }
+      ]
+    },
+    {
+      "start": 279.2425416666667,
+      "end": 279.7419996666667,
+      "text": "editor.",
+      "words": [
+        {
+          "start": 279.2425416666667,
+          "text": "editor."
+        }
+      ]
+    },
+    {
+      "start": 280.3921246666667,
+      "end": 281.4384576666667,
+      "text": "Pode pausar aqui.",
+      "words": [
+        {
+          "start": 280.3921246666667,
+          "text": "Pode"
+        },
+        {
+          "start": 280.6711246666667,
+          "text": "pausar"
+        },
+        {
+          "start": 281.0059576666667,
+          "text": "aqui."
+        }
+      ]
+    },
+    {
+      "start": 283.219625,
+      "end": 283.875333,
+      "text": "Voltou?",
+      "words": [
+        {
+          "start": 283.219625,
+          "text": "Voltou?"
+        }
+      ]
+    },
+    {
+      "start": 284.520083,
+      "end": 285.825875,
+      "text": "Roda um teste com um único",
+      "words": [
+        {
+          "start": 284.520083,
+          "text": "Roda"
+        },
+        {
+          "start": 284.81025,
+          "text": "um"
+        },
+        {
+          "start": 284.944208,
+          "text": "teste"
+        },
+        {
+          "start": 285.323666,
+          "text": "com"
+        },
+        {
+          "start": 285.46875,
+          "text": "um"
+        },
+        {
+          "start": 285.546875,
+          "text": "único"
+        }
+      ]
+    },
+    {
+      "start": 285.825875,
+      "end": 287.321416,
+      "text": "número e outro só com números",
+      "words": [
+        {
+          "start": 285.825875,
+          "text": "número"
+        },
+        {
+          "start": 286.205375,
+          "text": "e"
+        },
+        {
+          "start": 286.294625,
+          "text": "outro"
+        },
+        {
+          "start": 286.584833,
+          "text": "só"
+        },
+        {
+          "start": 286.819208,
+          "text": "com"
+        },
+        {
+          "start": 286.99775,
+          "text": "números"
+        }
+      ]
+    },
+    {
+      "start": 287.321416,
+      "end": 288.099916,
+      "text": "negativos.",
+      "words": [
+        {
+          "start": 287.321416,
+          "text": "negativos."
+        }
+      ]
+    },
+    {
+      "start": 288.75,
+      "end": 290.457583,
+      "text": "Se você começou com zero, esse",
+      "words": [
+        {
+          "start": 288.75,
+          "text": "Se"
+        },
+        {
+          "start": 288.950875,
+          "text": "você"
+        },
+        {
+          "start": 289.207583,
+          "text": "começou"
+        },
+        {
+          "start": 289.598208,
+          "text": "com"
+        },
+        {
+          "start": 289.765625,
+          "text": "zero,"
+        },
+        {
+          "start": 290.279,
+          "text": "esse"
+        }
+      ]
+    },
+    {
+      "start": 290.457583,
+      "end": 292.274041,
+      "text": "segundo teste pode revelar um erro.",
+      "words": [
+        {
+          "start": 290.457583,
+          "text": "segundo"
+        },
+        {
+          "start": 290.859375,
+          "text": "teste"
+        },
+        {
+          "start": 291.138375,
+          "text": "pode"
+        },
+        {
+          "start": 291.37275,
+          "text": "revelar"
+        },
+        {
+          "start": 291.763375,
+          "text": "um"
+        },
+        {
+          "start": 291.9085,
+          "text": "erro."
+        }
+      ]
+    },
+    {
+      "start": 292.924125,
+      "end": 294.56475,
+      "text": "Por último, abre o enunciado e",
+      "words": [
+        {
+          "start": 292.924125,
+          "text": "Por"
+        },
+        {
+          "start": 293.102666,
+          "text": "último,"
+        },
+        {
+          "start": 293.683041,
+          "text": "abre"
+        },
+        {
+          "start": 293.917416,
+          "text": "o"
+        },
+        {
+          "start": 293.950875,
+          "text": "enunciado"
+        },
+        {
+          "start": 294.53125,
+          "text": "e"
+        }
+      ]
+    },
+    {
+      "start": 294.56475,
+      "end": 295.926333,
+      "text": "confere o que a função promete",
+      "words": [
+        {
+          "start": 294.56475,
+          "text": "confere"
+        },
+        {
+          "start": 294.977666,
+          "text": "o"
+        },
+        {
+          "start": 295.011166,
+          "text": "que"
+        },
+        {
+          "start": 295.078125,
+          "text": "a"
+        },
+        {
+          "start": 295.133916,
+          "text": "função"
+        },
+        {
+          "start": 295.491083,
+          "text": "promete"
+        }
+      ]
+    },
+    {
+      "start": 295.926333,
+      "end": 297.095416,
+      "text": "pra uma lista vazia.",
+      "words": [
+        {
+          "start": 295.926333,
+          "text": "pra"
+        },
+        {
+          "start": 296.049125,
+          "text": "uma"
+        },
+        {
+          "start": 296.171875,
+          "text": "lista"
+        },
+        {
+          "start": 296.529,
+          "text": "vazia."
+        }
+      ]
+    },
+    {
+      "start": 297.745541,
+      "end": 299.854916,
+      "text": "Quando estiver verde, me diz: se",
+      "words": [
+        {
+          "start": 297.745541,
+          "text": "Quando"
+        },
+        {
+          "start": 297.991083,
+          "text": "estiver"
+        },
+        {
+          "start": 298.381708,
+          "text": "verde,"
+        },
+        {
+          "start": 298.973208,
+          "text": "me"
+        },
+        {
+          "start": 299.084833,
+          "text": "diz:"
+        },
+        {
+          "start": 299.732125,
+          "text": "se"
+        }
+      ]
+    },
+    {
+      "start": 299.854916,
+      "end": 301.584833,
+      "text": "a lista dobrar, o que acontece",
+      "words": [
+        {
+          "start": 299.854916,
+          "text": "a"
+        },
+        {
+          "start": 299.910708,
+          "text": "lista"
+        },
+        {
+          "start": 300.18975,
+          "text": "dobrar,"
+        },
+        {
+          "start": 300.837041,
+          "text": "o"
+        },
+        {
+          "start": 300.892875,
+          "text": "que"
+        },
+        {
+          "start": 301.004458,
+          "text": "acontece"
+        }
+      ]
+    },
+    {
+      "start": 301.584833,
+      "end": 302.307499,
+      "text": "com o trabalho?",
+      "words": [
+        {
+          "start": 301.584833,
+          "text": "com"
+        },
+        {
+          "start": 301.71875,
+          "text": "o"
+        },
+        {
+          "start": 301.774541,
+          "text": "trabalho?"
+        }
+      ]
+    },
+    {
+      "start": 304.094625,
+      "end": 305.724125,
+      "text": "No balcão da padaria, pegar um",
+      "words": [
+        {
+          "start": 304.094625,
+          "text": "No"
+        },
+        {
+          "start": 304.262041,
+          "text": "balcão"
+        },
+        {
+          "start": 304.619208,
+          "text": "da"
+        },
+        {
+          "start": 304.730791,
+          "text": "padaria,"
+        },
+        {
+          "start": 305.366958,
+          "text": "pegar"
+        },
+        {
+          "start": 305.634833,
+          "text": "um"
+        }
+      ]
+    },
+    {
+      "start": 305.724125,
+      "end": 307.788833,
+      "text": "pedido, somar todos e comparar cada",
+      "words": [
+        {
+          "start": 305.724125,
+          "text": "pedido,"
+        },
+        {
+          "start": 306.36025,
+          "text": "somar"
+        },
+        {
+          "start": 306.683916,
+          "text": "todos"
+        },
+        {
+          "start": 307.007583,
+          "text": "e"
+        },
+        {
+          "start": 307.119208,
+          "text": "comparar"
+        },
+        {
+          "start": 307.543291,
+          "text": "cada"
+        }
+      ]
+    },
+    {
+      "start": 307.788833,
+      "end": 309.538291,
+      "text": "dupla eram tarefas diferentes.",
+      "words": [
+        {
+          "start": 307.788833,
+          "text": "dupla"
+        },
+        {
+          "start": 308.146,
+          "text": "eram"
+        },
+        {
+          "start": 308.335708,
+          "text": "tarefas"
+        },
+        {
+          "start": 308.748666,
+          "text": "diferentes."
+        }
+      ]
+    },
+    {
+      "start": 310.183041,
+      "end": 311.296332,
+      "text": "No código também.",
+      "words": [
+        {
+          "start": 310.183041,
+          "text": "No"
+        },
+        {
+          "start": 310.350458,
+          "text": "código"
+        },
+        {
+          "start": 310.774541,
+          "text": "também."
+        }
+      ]
+    },
+    {
+      "start": 311.946416,
+      "end": 313.37225,
+      "text": "Quando olhar pra um algoritmo,",
+      "words": [
+        {
+          "start": 311.946416,
+          "text": "Quando"
+        },
+        {
+          "start": 312.203125,
+          "text": "olhar"
+        },
+        {
+          "start": 312.493291,
+          "text": "pra"
+        },
+        {
+          "start": 312.638375,
+          "text": "um"
+        },
+        {
+          "start": 312.75,
+          "text": "algoritmo,"
+        }
+      ]
+    },
+    {
+      "start": 313.49775,
+      "end": 314.691958,
+      "text": "pergunta qual é o tamanho da",
+      "words": [
+        {
+          "start": 313.49775,
+          "text": "pergunta"
+        },
+        {
+          "start": 313.933041,
+          "text": "qual"
+        },
+        {
+          "start": 314.167416,
+          "text": "é"
+        },
+        {
+          "start": 314.223208,
+          "text": "o"
+        },
+        {
+          "start": 314.279,
+          "text": "tamanho"
+        },
+        {
+          "start": 314.613833,
+          "text": "da"
+        }
+      ]
+    },
+    {
+      "start": 314.691958,
+      "end": 316.299125,
+      "text": "entrada, que trabalho aumenta e o",
+      "words": [
+        {
+          "start": 314.691958,
+          "text": "entrada,"
+        },
+        {
+          "start": 315.305791,
+          "text": "que"
+        },
+        {
+          "start": 315.428583,
+          "text": "trabalho"
+        },
+        {
+          "start": 315.819208,
+          "text": "aumenta"
+        },
+        {
+          "start": 316.1875,
+          "text": "e"
+        },
+        {
+          "start": 316.232125,
+          "text": "o"
+        }
+      ]
+    },
+    {
+      "start": 316.299125,
+      "end": 317.323124,
+      "text": "que fica na memória.",
+      "words": [
+        {
+          "start": 316.299125,
+          "text": "que"
+        },
+        {
+          "start": 316.444208,
+          "text": "fica"
+        },
+        {
+          "start": 316.712041,
+          "text": "na"
+        },
+        {
+          "start": 316.790166,
+          "text": "memória."
+        }
+      ]
+    },
+    {
+      "start": 317.973208,
+      "end": 319.725458,
+      "text": "No próximo episódio, a gente pega",
+      "words": [
+        {
+          "start": 317.973208,
+          "text": "No"
+        },
+        {
+          "start": 318.140625,
+          "text": "próximo"
+        },
+        {
+          "start": 318.542416,
+          "text": "episódio,"
+        },
+        {
+          "start": 319.167416,
+          "text": "a"
+        },
+        {
+          "start": 319.234375,
+          "text": "gente"
+        },
+        {
+          "start": 319.50225,
+          "text": "pega"
+        }
+      ]
+    },
+    {
+      "start": 319.725458,
+      "end": 321.421875,
+      "text": "esses mesmos pedidos pra entender por",
+      "words": [
+        {
+          "start": 319.725458,
+          "text": "esses"
+        },
+        {
+          "start": 319.948666,
+          "text": "mesmos"
+        },
+        {
+          "start": 320.2835,
+          "text": "pedidos"
+        },
+        {
+          "start": 320.707583,
+          "text": "pra"
+        },
+        {
+          "start": 320.819208,
+          "text": "entender"
+        },
+        {
+          "start": 321.232125,
+          "text": "por"
+        }
+      ]
+    },
+    {
+      "start": 321.421875,
+      "end": 322.738833,
+      "text": "que a estrutura escolhida muda o",
+      "words": [
+        {
+          "start": 321.421875,
+          "text": "que"
+        },
+        {
+          "start": 321.5335,
+          "text": "a"
+        },
+        {
+          "start": 321.566958,
+          "text": "estrutura"
+        },
+        {
+          "start": 321.93525,
+          "text": "escolhida"
+        },
+        {
+          "start": 322.381708,
+          "text": "muda"
+        },
+        {
+          "start": 322.694208,
+          "text": "o"
+        }
+      ]
+    },
+    {
+      "start": 322.738833,
+      "end": 323.974916,
+      "text": "que dá pra fazer rápido.",
+      "words": [
+        {
+          "start": 322.738833,
+          "text": "que"
+        },
+        {
+          "start": 322.850458,
+          "text": "dá"
+        },
+        {
+          "start": 322.962041,
+          "text": "pra"
+        },
+        {
+          "start": 323.096,
+          "text": "fazer"
+        },
+        {
+          "start": 323.397333,
+          "text": "rápido."
+        }
+      ]
+    }
+  ],
+  "frames": 7809
+}

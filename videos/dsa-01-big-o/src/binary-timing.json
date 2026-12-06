@@ -1,0 +1,6006 @@
+{
+  "scenes": [
+    {
+      "start": 0,
+      "frames": 592
+    },
+    {
+      "start": 592,
+      "frames": 91
+    },
+    {
+      "start": 683,
+      "frames": 95
+    },
+    {
+      "start": 778,
+      "frames": 859
+    },
+    {
+      "start": 1637,
+      "frames": 547
+    },
+    {
+      "start": 2184,
+      "frames": 97
+    },
+    {
+      "start": 2281,
+      "frames": 710
+    },
+    {
+      "start": 2991,
+      "frames": 691
+    },
+    {
+      "start": 3682,
+      "frames": 465
+    },
+    {
+      "start": 4147,
+      "frames": 498
+    },
+    {
+      "start": 4645,
+      "frames": 120
+    },
+    {
+      "start": 4765,
+      "frames": 407
+    },
+    {
+      "start": 5172,
+      "frames": 320
+    },
+    {
+      "start": 5492,
+      "frames": 331
+    },
+    {
+      "start": 5823,
+      "frames": 381
+    },
+    {
+      "start": 6204,
+      "frames": 520
+    },
+    {
+      "start": 6724,
+      "frames": 883
+    },
+    {
+      "start": 7607,
+      "frames": 472
+    },
+    {
+      "start": 8079,
+      "frames": 134
+    },
+    {
+      "start": 8213,
+      "frames": 749
+    },
+    {
+      "start": 8962,
+      "frames": 606
+    },
+    {
+      "start": 9568,
+      "frames": 702
+    },
+    {
+      "start": 10270,
+      "frames": 530
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.3862916666666667,
+      "end": 1.9125406666666667,
+      "text": "Pensa num número de 1 a 100",
+      "words": [
+        {
+          "start": 0.3862916666666667,
+          "text": "Pensa"
+        },
+        {
+          "start": 0.7434576666666667,
+          "text": "num"
+        },
+        {
+          "start": 0.8885416666666668,
+          "text": "número"
+        },
+        {
+          "start": 1.2010416666666668,
+          "text": "de"
+        },
+        {
+          "start": 1.3126666666666666,
+          "text": "1 a"
+        },
+        {
+          "start": 1.4912076666666667,
+          "text": "100"
+        }
+      ]
+    },
+    {
+      "start": 2.5572916666666665,
+      "end": 5.322374666666667,
+      "text": "Guarda aí Eu vou chutar 50",
+      "words": [
+        {
+          "start": 2.5572916666666665,
+          "text": "Guarda"
+        },
+        {
+          "start": 2.9367496666666666,
+          "text": "aí"
+        },
+        {
+          "start": 3.9635416666666665,
+          "text": "Eu"
+        },
+        {
+          "start": 4.142124666666667,
+          "text": "vou"
+        },
+        {
+          "start": 4.320666666666667,
+          "text": "chutar"
+        },
+        {
+          "start": 4.633166666666667,
+          "text": "50"
+        }
+      ]
+    },
+    {
+      "start": 5.972457666666667,
+      "end": 7.177832666666667,
+      "text": "Você só pode me dizer se",
+      "words": [
+        {
+          "start": 5.972457666666667,
+          "text": "Você"
+        },
+        {
+          "start": 6.262666666666667,
+          "text": "só"
+        },
+        {
+          "start": 6.418916666666667,
+          "text": "pode"
+        },
+        {
+          "start": 6.686749666666667,
+          "text": "me"
+        },
+        {
+          "start": 6.764874666666667,
+          "text": "dizer"
+        },
+        {
+          "start": 7.077374666666667,
+          "text": "se"
+        }
+      ]
+    },
+    {
+      "start": 7.177832666666667,
+      "end": 8.729166666666666,
+      "text": "o seu número é maior menor",
+      "words": [
+        {
+          "start": 7.177832666666667,
+          "text": "o"
+        },
+        {
+          "start": 7.222457666666667,
+          "text": "seu"
+        },
+        {
+          "start": 7.412207666666667,
+          "text": "número"
+        },
+        {
+          "start": 7.713541666666667,
+          "text": "é"
+        },
+        {
+          "start": 7.758166666666667,
+          "text": "maior"
+        },
+        {
+          "start": 8.338541666666666,
+          "text": "menor"
+        }
+      ]
+    },
+    {
+      "start": 8.729166666666666,
+      "end": 10.760416666666666,
+      "text": "ou se eu acertei Se for",
+      "words": [
+        {
+          "start": 8.729166666666666,
+          "text": "ou"
+        },
+        {
+          "start": 8.807291666666666,
+          "text": "se"
+        },
+        {
+          "start": 8.963541666666666,
+          "text": "eu"
+        },
+        {
+          "start": 9.086291666666666,
+          "text": "acertei"
+        },
+        {
+          "start": 10.336291666666666,
+          "text": "Se"
+        },
+        {
+          "start": 10.548374666666666,
+          "text": "for"
+        }
+      ]
+    },
+    {
+      "start": 10.760416666666666,
+      "end": 13.092999666666666,
+      "text": "maior posso riscar do 1 ao 50 de",
+      "words": [
+        {
+          "start": 10.760416666666666,
+          "text": "maior"
+        },
+        {
+          "start": 11.363082666666665,
+          "text": "posso"
+        },
+        {
+          "start": 11.675582666666665,
+          "text": "riscar"
+        },
+        {
+          "start": 12.122041666666666,
+          "text": "do"
+        },
+        {
+          "start": 12.244791666666666,
+          "text": "1 ao"
+        },
+        {
+          "start": 12.501499666666666,
+          "text": "50 de"
+        }
+      ]
+    },
+    {
+      "start": 13.092999666666666,
+      "end": 15.090791666666666,
+      "text": "uma vez Será que dá pra",
+      "words": [
+        {
+          "start": 13.092999666666666,
+          "text": "uma"
+        },
+        {
+          "start": 13.260416666666666,
+          "text": "vez"
+        },
+        {
+          "start": 14.387666666666666,
+          "text": "Será"
+        },
+        {
+          "start": 14.744791666666666,
+          "text": "que"
+        },
+        {
+          "start": 14.845249666666666,
+          "text": "dá"
+        },
+        {
+          "start": 14.956832666666665,
+          "text": "pra"
+        }
+      ]
+    },
+    {
+      "start": 15.090791666666666,
+      "end": 16.876499666666668,
+      "text": "acertar qualquer número em até sete",
+      "words": [
+        {
+          "start": 15.090791666666666,
+          "text": "acertar"
+        },
+        {
+          "start": 15.481416666666666,
+          "text": "qualquer"
+        },
+        {
+          "start": 15.838541666666666,
+          "text": "número"
+        },
+        {
+          "start": 16.206832666666667,
+          "text": "em"
+        },
+        {
+          "start": 16.296124666666667,
+          "text": "até"
+        },
+        {
+          "start": 16.541666666666668,
+          "text": "sete"
+        }
+      ]
+    },
+    {
+      "start": 16.876499666666668,
+      "end": 18.985874666666668,
+      "text": "palpites E o que isso tem",
+      "words": [
+        {
+          "start": 16.876499666666668,
+          "text": "palpites"
+        },
+        {
+          "start": 18.215791666666668,
+          "text": "E"
+        },
+        {
+          "start": 18.338541666666668,
+          "text": "o"
+        },
+        {
+          "start": 18.405499666666667,
+          "text": "que"
+        },
+        {
+          "start": 18.595249666666668,
+          "text": "isso"
+        },
+        {
+          "start": 18.851916666666668,
+          "text": "tem"
+        }
+      ]
+    },
+    {
+      "start": 18.985874666666668,
+      "end": 20.235874666666668,
+      "text": "a ver com encontrar um pedido",
+      "words": [
+        {
+          "start": 18.985874666666668,
+          "text": "a"
+        },
+        {
+          "start": 19.075166666666668,
+          "text": "ver"
+        },
+        {
+          "start": 19.276041666666668,
+          "text": "com"
+        },
+        {
+          "start": 19.432291666666668,
+          "text": "encontrar"
+        },
+        {
+          "start": 19.834082666666667,
+          "text": "um"
+        },
+        {
+          "start": 19.912207666666667,
+          "text": "pedido"
+        }
+      ]
+    },
+    {
+      "start": 20.235874666666668,
+      "end": 23.11254166666667,
+      "text": "num sistema Vamos jogar pra descobrir",
+      "words": [
+        {
+          "start": 20.235874666666668,
+          "text": "num"
+        },
+        {
+          "start": 20.358624666666667,
+          "text": "sistema"
+        },
+        {
+          "start": 21.642124666666668,
+          "text": "Vamos"
+        },
+        {
+          "start": 21.954624666666668,
+          "text": "jogar"
+        },
+        {
+          "start": 22.322916666666668,
+          "text": "pra"
+        },
+        {
+          "start": 22.479166666666668,
+          "text": "descobrir"
+        }
+      ]
+    },
+    {
+      "start": 25.469625,
+      "end": 26.716874,
+      "text": "DSA no quadro.",
+      "words": [
+        {
+          "start": 25.469625,
+          "text": "DSA"
+        },
+        {
+          "start": 26.094625,
+          "text": "no"
+        },
+        {
+          "start": 26.217416,
+          "text": "quadro."
+        }
+      ]
+    },
+    {
+      "start": 29.26129166666667,
+      "end": 31.024707666666668,
+      "text": "Um palpite pode eliminar metade da",
+      "words": [
+        {
+          "start": 29.26129166666667,
+          "text": "Um"
+        },
+        {
+          "start": 29.40641666666667,
+          "text": "palpite"
+        },
+        {
+          "start": 29.87516666666667,
+          "text": "pode"
+        },
+        {
+          "start": 30.053707666666668,
+          "text": "eliminar"
+        },
+        {
+          "start": 30.455499666666668,
+          "text": "metade"
+        },
+        {
+          "start": 30.924249666666668,
+          "text": "da"
+        }
+      ]
+    },
+    {
+      "start": 31.024707666666668,
+      "end": 31.52416566666667,
+      "text": "lista.",
+      "words": [
+        {
+          "start": 31.024707666666668,
+          "text": "lista."
+        }
+      ]
+    },
+    {
+      "start": 32.802958333333336,
+      "end": 34.800749333333336,
+      "text": "Vou usar 73 pra gente conseguir",
+      "words": [
+        {
+          "start": 32.802958333333336,
+          "text": "Vou"
+        },
+        {
+          "start": 33.05966633333333,
+          "text": "usar"
+        },
+        {
+          "start": 33.33870833333334,
+          "text": "73 pra"
+        },
+        {
+          "start": 34.16458333333333,
+          "text": "gente"
+        },
+        {
+          "start": 34.410124333333336,
+          "text": "conseguir"
+        }
+      ]
+    },
+    {
+      "start": 34.800749333333336,
+      "end": 37.67483333333334,
+      "text": "acompanhar junto Chutei 50 e ouvi é",
+      "words": [
+        {
+          "start": 34.800749333333336,
+          "text": "acompanhar"
+        },
+        {
+          "start": 35.302958333333336,
+          "text": "junto"
+        },
+        {
+          "start": 36.435999333333335,
+          "text": "Chutei"
+        },
+        {
+          "start": 36.87129133333333,
+          "text": "50 e"
+        },
+        {
+          "start": 37.32887433333334,
+          "text": "ouvi"
+        },
+        {
+          "start": 37.607874333333335,
+          "text": "é"
+        }
+      ]
+    },
+    {
+      "start": 37.67483333333334,
+      "end": 40.07441633333333,
+      "text": "maior Agora só pode estar entre",
+      "words": [
+        {
+          "start": 37.67483333333334,
+          "text": "maior"
+        },
+        {
+          "start": 38.779749333333335,
+          "text": "Agora"
+        },
+        {
+          "start": 39.192708333333336,
+          "text": "só"
+        },
+        {
+          "start": 39.348958333333336,
+          "text": "pode"
+        },
+        {
+          "start": 39.583333333333336,
+          "text": "estar"
+        },
+        {
+          "start": 39.86233333333334,
+          "text": "entre"
+        }
+      ]
+    },
+    {
+      "start": 40.07441633333333,
+      "end": 42.697166333333335,
+      "text": "51 e 100 Chuto no meio de",
+      "words": [
+        {
+          "start": 40.07441633333333,
+          "text": "51 e"
+        },
+        {
+          "start": 40.76637433333333,
+          "text": "100"
+        },
+        {
+          "start": 41.837791333333335,
+          "text": "Chuto"
+        },
+        {
+          "start": 42.25074933333333,
+          "text": "no"
+        },
+        {
+          "start": 42.35120833333333,
+          "text": "meio"
+        },
+        {
+          "start": 42.59670833333334,
+          "text": "de"
+        }
+      ]
+    },
+    {
+      "start": 42.697166333333335,
+      "end": 46.29933333333333,
+      "text": "novo 75 Dessa vez é menor",
+      "words": [
+        {
+          "start": 42.697166333333335,
+          "text": "novo"
+        },
+        {
+          "start": 43.28870833333333,
+          "text": "75"
+        },
+        {
+          "start": 44.873499333333335,
+          "text": "Dessa"
+        },
+        {
+          "start": 45.286458333333336,
+          "text": "vez"
+        },
+        {
+          "start": 45.744041333333335,
+          "text": "é"
+        },
+        {
+          "start": 45.833333333333336,
+          "text": "menor"
+        }
+      ]
+    },
+    {
+      "start": 46.94941633333333,
+      "end": 49.025291333333335,
+      "text": "Então o jogo ficou entre 51 e",
+      "words": [
+        {
+          "start": 46.94941633333333,
+          "text": "Então"
+        },
+        {
+          "start": 47.41816633333333,
+          "text": "o"
+        },
+        {
+          "start": 47.462791333333335,
+          "text": "jogo"
+        },
+        {
+          "start": 47.786458333333336,
+          "text": "ficou"
+        },
+        {
+          "start": 48.11012433333333,
+          "text": "entre"
+        },
+        {
+          "start": 48.322166333333335,
+          "text": "51 e"
+        }
+      ]
+    },
+    {
+      "start": 49.025291333333335,
+      "end": 51.86012433333333,
+      "text": "74 Repara na única regra que",
+      "words": [
+        {
+          "start": 49.025291333333335,
+          "text": "74"
+        },
+        {
+          "start": 50.56545833333334,
+          "text": "Repara"
+        },
+        {
+          "start": 50.95608333333334,
+          "text": "na"
+        },
+        {
+          "start": 51.09004133333333,
+          "text": "única"
+        },
+        {
+          "start": 51.42483333333334,
+          "text": "regra"
+        },
+        {
+          "start": 51.759666333333335,
+          "text": "que"
+        }
+      ]
+    },
+    {
+      "start": 51.86012433333333,
+      "end": 53.958333333333336,
+      "text": "eu repeti Olho pro meio do",
+      "words": [
+        {
+          "start": 51.86012433333333,
+          "text": "eu"
+        },
+        {
+          "start": 51.93824933333333,
+          "text": "repeti"
+        },
+        {
+          "start": 53.21058333333333,
+          "text": "Olho"
+        },
+        {
+          "start": 53.478416333333335,
+          "text": "pro"
+        },
+        {
+          "start": 53.623499333333335,
+          "text": "meio"
+        },
+        {
+          "start": 53.869041333333335,
+          "text": "do"
+        }
+      ]
+    },
+    {
+      "start": 53.958333333333336,
+      "end": 55.33108333333334,
+      "text": "intervalo que sobrou e uso a",
+      "words": [
+        {
+          "start": 53.958333333333336,
+          "text": "intervalo"
+        },
+        {
+          "start": 54.51637433333333,
+          "text": "que"
+        },
+        {
+          "start": 54.62795833333334,
+          "text": "sobrou"
+        },
+        {
+          "start": 54.98512433333333,
+          "text": "e"
+        },
+        {
+          "start": 55.08558333333333,
+          "text": "uso"
+        },
+        {
+          "start": 55.29762433333333,
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "start": 55.33108333333334,
+      "end": 56.982874333333335,
+      "text": "resposta pra decidir qual lado",
+      "words": [
+        {
+          "start": 55.33108333333334,
+          "text": "resposta"
+        },
+        {
+          "start": 55.85566633333333,
+          "text": "pra"
+        },
+        {
+          "start": 55.989583333333336,
+          "text": "decidir"
+        },
+        {
+          "start": 56.40254133333333,
+          "text": "qual"
+        },
+        {
+          "start": 56.65920833333334,
+          "text": "lado"
+        }
+      ]
+    },
+    {
+      "start": 56.982874333333335,
+      "end": 61.02308333333333,
+      "text": "continua O próximo é 62 Depois",
+      "words": [
+        {
+          "start": 56.982874333333335,
+          "text": "continua"
+        },
+        {
+          "start": 58.29983333333334,
+          "text": "O"
+        },
+        {
+          "start": 58.43379133333333,
+          "text": "próximo"
+        },
+        {
+          "start": 58.869041333333335,
+          "text": "é"
+        },
+        {
+          "start": 58.91370833333333,
+          "text": "62"
+        },
+        {
+          "start": 60.509666333333335,
+          "text": "Depois"
+        }
+      ]
+    },
+    {
+      "start": 61.02308333333333,
+      "end": 65.93379133333335,
+      "text": "68 71 e enfim 73 Seis palpites",
+      "words": [
+        {
+          "start": 61.02308333333333,
+          "text": "68"
+        },
+        {
+          "start": 61.96058333333333,
+          "text": "71 e"
+        },
+        {
+          "start": 62.864583333333336,
+          "text": "enfim"
+        },
+        {
+          "start": 63.51191633333333,
+          "text": "73"
+        },
+        {
+          "start": 65.10787433333334,
+          "text": "Seis"
+        },
+        {
+          "start": 65.45387433333335,
+          "text": "palpites"
+        }
+      ]
+    },
+    {
+      "start": 65.93379133333335,
+      "end": 66.64533333333334,
+      "text": "nesse jogo",
+      "words": [
+        {
+          "start": 65.93379133333335,
+          "text": "nesse"
+        },
+        {
+          "start": 66.17933333333333,
+          "text": "jogo"
+        }
+      ]
+    },
+    {
+      "start": 68.594625,
+      "end": 69.998124,
+      "text": "E se eu tivesse chutado 1",
+      "words": [
+        {
+          "start": 68.594625,
+          "text": "E"
+        },
+        {
+          "start": 68.717416,
+          "text": "se"
+        },
+        {
+          "start": 68.829,
+          "text": "eu"
+        },
+        {
+          "start": 68.929458,
+          "text": "tivesse"
+        },
+        {
+          "start": 69.286625,
+          "text": "chutado"
+        },
+        {
+          "start": 69.710708,
+          "text": "1"
+        }
+      ]
+    },
+    {
+      "start": 70.067875,
+      "end": 73.120541,
+      "text": "2 3 até chegar lá Seriam",
+      "words": [
+        {
+          "start": 70.067875,
+          "text": "2"
+        },
+        {
+          "start": 70.592416,
+          "text": "3"
+        },
+        {
+          "start": 71.161625,
+          "text": "até"
+        },
+        {
+          "start": 71.351333,
+          "text": "chegar"
+        },
+        {
+          "start": 71.686166,
+          "text": "lá"
+        },
+        {
+          "start": 72.696416,
+          "text": "Seriam"
+        }
+      ]
+    },
+    {
+      "start": 73.120541,
+      "end": 75.87725,
+      "text": "73 O número escolhido muda o",
+      "words": [
+        {
+          "start": 73.120541,
+          "text": "73"
+        },
+        {
+          "start": 74.772333,
+          "text": "O"
+        },
+        {
+          "start": 74.883916,
+          "text": "número"
+        },
+        {
+          "start": 75.18525,
+          "text": "escolhido"
+        },
+        {
+          "start": 75.609375,
+          "text": "muda"
+        },
+        {
+          "start": 75.84375,
+          "text": "o"
+        }
+      ]
+    },
+    {
+      "start": 75.87725,
+      "end": 77.5625,
+      "text": "resultado da partida então vamos",
+      "words": [
+        {
+          "start": 75.87725,
+          "text": "resultado"
+        },
+        {
+          "start": 76.357125,
+          "text": "da"
+        },
+        {
+          "start": 76.457583,
+          "text": "partida"
+        },
+        {
+          "start": 77.082583,
+          "text": "então"
+        },
+        {
+          "start": 77.361625,
+          "text": "vamos"
+        }
+      ]
+    },
+    {
+      "start": 77.5625,
+      "end": 80.096,
+      "text": "olhar também pro pior caso Entre",
+      "words": [
+        {
+          "start": 77.5625,
+          "text": "olhar"
+        },
+        {
+          "start": 77.863833,
+          "text": "também"
+        },
+        {
+          "start": 78.198666,
+          "text": "pro"
+        },
+        {
+          "start": 78.34375,
+          "text": "pior"
+        },
+        {
+          "start": 78.633916,
+          "text": "caso"
+        },
+        {
+          "start": 79.772333,
+          "text": "Entre"
+        }
+      ]
+    },
+    {
+      "start": 80.096,
+      "end": 81.792416,
+      "text": "1 e 100 chutar em ordem pode",
+      "words": [
+        {
+          "start": 80.096,
+          "text": "1 e"
+        },
+        {
+          "start": 80.296875,
+          "text": "100"
+        },
+        {
+          "start": 80.832583,
+          "text": "chutar"
+        },
+        {
+          "start": 81.178583,
+          "text": "em"
+        },
+        {
+          "start": 81.290166,
+          "text": "ordem"
+        },
+        {
+          "start": 81.5915,
+          "text": "pode"
+        }
+      ]
+    },
+    {
+      "start": 81.792416,
+      "end": 84.392875,
+      "text": "custar 100 tentativas Cortar o",
+      "words": [
+        {
+          "start": 81.792416,
+          "text": "custar"
+        },
+        {
+          "start": 82.149541,
+          "text": "100 tentativas"
+        },
+        {
+          "start": 83.890625,
+          "text": "Cortar"
+        },
+        {
+          "start": 84.359375,
+          "text": "o"
+        }
+      ]
+    },
+    {
+      "start": 84.392875,
+      "end": 86.245541,
+      "text": "intervalo ao meio precisa de no",
+      "words": [
+        {
+          "start": 84.392875,
+          "text": "intervalo"
+        },
+        {
+          "start": 84.962041,
+          "text": "ao"
+        },
+        {
+          "start": 85.051333,
+          "text": "meio"
+        },
+        {
+          "start": 85.274541,
+          "text": "precisa"
+        },
+        {
+          "start": 85.698666,
+          "text": "de"
+        },
+        {
+          "start": 86.12275,
+          "text": "no"
+        }
+      ]
+    },
+    {
+      "start": 86.245541,
+      "end": 88.879458,
+      "text": "máximo sete Essa é a busca",
+      "words": [
+        {
+          "start": 86.245541,
+          "text": "máximo"
+        },
+        {
+          "start": 86.892875,
+          "text": "sete"
+        },
+        {
+          "start": 88.109375,
+          "text": "Essa"
+        },
+        {
+          "start": 88.410708,
+          "text": "é"
+        },
+        {
+          "start": 88.4665,
+          "text": "a"
+        },
+        {
+          "start": 88.522333,
+          "text": "busca"
+        }
+      ]
+    },
+    {
+      "start": 88.879458,
+      "end": 89.434708,
+      "text": "binária",
+      "words": [
+        {
+          "start": 88.879458,
+          "text": "binária"
+        }
+      ]
+    },
+    {
+      "start": 91.80295833333332,
+      "end": 93.51058333333333,
+      "text": "Agora troca o número secreto por",
+      "words": [
+        {
+          "start": 91.80295833333332,
+          "text": "Agora"
+        },
+        {
+          "start": 92.22708333333333,
+          "text": "troca"
+        },
+        {
+          "start": 92.52841633333333,
+          "text": "o"
+        },
+        {
+          "start": 92.56191633333333,
+          "text": "número"
+        },
+        {
+          "start": 92.86324933333333,
+          "text": "secreto"
+        },
+        {
+          "start": 93.36545833333332,
+          "text": "por"
+        }
+      ]
+    },
+    {
+      "start": 93.51058333333333,
+      "end": 94.14395733333333,
+      "text": "um pedido.",
+      "words": [
+        {
+          "start": 93.51058333333333,
+          "text": "um"
+        },
+        {
+          "start": 93.61099933333333,
+          "text": "pedido."
+        }
+      ]
+    },
+    {
+      "start": 95.42795833333332,
+      "end": 97.23599933333333,
+      "text": "Imagina que um serviço exportou os",
+      "words": [
+        {
+          "start": 95.42795833333332,
+          "text": "Imagina"
+        },
+        {
+          "start": 95.99716633333333,
+          "text": "que"
+        },
+        {
+          "start": 96.11995833333333,
+          "text": "um"
+        },
+        {
+          "start": 96.20920833333332,
+          "text": "serviço"
+        },
+        {
+          "start": 96.67795833333332,
+          "text": "exportou"
+        },
+        {
+          "start": 97.09091633333333,
+          "text": "os"
+        }
+      ]
+    },
+    {
+      "start": 97.23599933333333,
+      "end": 98.92129133333333,
+      "text": "pedidos do dia já ordenados pelo",
+      "words": [
+        {
+          "start": 97.23599933333333,
+          "text": "pedidos"
+        },
+        {
+          "start": 97.64895833333333,
+          "text": "do"
+        },
+        {
+          "start": 97.77170833333332,
+          "text": "dia"
+        },
+        {
+          "start": 98.01724933333333,
+          "text": "já"
+        },
+        {
+          "start": 98.19583333333333,
+          "text": "ordenados"
+        },
+        {
+          "start": 98.73154133333333,
+          "text": "pelo"
+        }
+      ]
+    },
+    {
+      "start": 98.92129133333333,
+      "end": 101.20387433333333,
+      "text": "ID Você carregou essa lista em",
+      "words": [
+        {
+          "start": 98.92129133333333,
+          "text": "ID"
+        },
+        {
+          "start": 99.96504133333333,
+          "text": "Você"
+        },
+        {
+          "start": 100.25520833333333,
+          "text": "carregou"
+        },
+        {
+          "start": 100.65699933333333,
+          "text": "essa"
+        },
+        {
+          "start": 100.85787433333333,
+          "text": "lista"
+        },
+        {
+          "start": 101.15920833333332,
+          "text": "em"
+        }
+      ]
+    },
+    {
+      "start": 101.20387433333333,
+      "end": 103.43599933333333,
+      "text": "memória e precisa conferir muitos IDs",
+      "words": [
+        {
+          "start": 101.20387433333333,
+          "text": "memória"
+        },
+        {
+          "start": 101.60566633333333,
+          "text": "e"
+        },
+        {
+          "start": 101.66145833333333,
+          "text": "precisa"
+        },
+        {
+          "start": 102.05208333333333,
+          "text": "conferir"
+        },
+        {
+          "start": 102.47620833333333,
+          "text": "muitos"
+        },
+        {
+          "start": 102.84449933333333,
+          "text": "IDs"
+        }
+      ]
+    },
+    {
+      "start": 103.43599933333333,
+      "end": 106.65029133333333,
+      "text": "nela Pra achar o pedido 73 dá pra",
+      "words": [
+        {
+          "start": 103.43599933333333,
+          "text": "nela"
+        },
+        {
+          "start": 104.50745833333333,
+          "text": "Pra achar o pedido 73"
+        },
+        {
+          "start": 106.32662433333333,
+          "text": "dá"
+        },
+        {
+          "start": 106.49404133333333,
+          "text": "pra"
+        }
+      ]
+    },
+    {
+      "start": 106.65029133333333,
+      "end": 109.21724933333333,
+      "text": "repetir nosso jogo Abro o pedido",
+      "words": [
+        {
+          "start": 106.65029133333333,
+          "text": "repetir"
+        },
+        {
+          "start": 107.07441633333333,
+          "text": "nosso"
+        },
+        {
+          "start": 107.40920833333332,
+          "text": "jogo"
+        },
+        {
+          "start": 108.50295833333332,
+          "text": "Abro"
+        },
+        {
+          "start": 108.79316633333333,
+          "text": "o"
+        },
+        {
+          "start": 108.82662433333333,
+          "text": "pedido"
+        }
+      ]
+    },
+    {
+      "start": 109.21724933333333,
+      "end": 111.03645833333333,
+      "text": "do meio Se o ID dele",
+      "words": [
+        {
+          "start": 109.21724933333333,
+          "text": "do"
+        },
+        {
+          "start": 109.32887433333333,
+          "text": "meio"
+        },
+        {
+          "start": 110.42262433333333,
+          "text": "Se"
+        },
+        {
+          "start": 110.59004133333333,
+          "text": "o"
+        },
+        {
+          "start": 110.65699933333333,
+          "text": "ID"
+        },
+        {
+          "start": 110.83558333333333,
+          "text": "dele"
+        }
+      ]
+    },
+    {
+      "start": 111.03645833333333,
+      "end": 113.15699933333333,
+      "text": "for menor que 73 o alvo",
+      "words": [
+        {
+          "start": 111.03645833333333,
+          "text": "for"
+        },
+        {
+          "start": 111.22620833333333,
+          "text": "menor"
+        },
+        {
+          "start": 111.58333333333333,
+          "text": "que"
+        },
+        {
+          "start": 111.71724933333333,
+          "text": "73"
+        },
+        {
+          "start": 112.75520833333333,
+          "text": "o"
+        },
+        {
+          "start": 112.85566633333333,
+          "text": "alvo"
+        }
+      ]
+    },
+    {
+      "start": 113.15699933333333,
+      "end": 115.21058333333333,
+      "text": "só pode estar à direita Por",
+      "words": [
+        {
+          "start": 113.15699933333333,
+          "text": "só"
+        },
+        {
+          "start": 113.30208333333333,
+          "text": "pode"
+        },
+        {
+          "start": 113.54762433333333,
+          "text": "estar"
+        },
+        {
+          "start": 113.80433333333333,
+          "text": "à"
+        },
+        {
+          "start": 113.84895833333333,
+          "text": "direita"
+        },
+        {
+          "start": 115.04316633333333,
+          "text": "Por"
+        }
+      ]
+    },
+    {
+      "start": 115.21058333333333,
+      "end": 117.50966633333333,
+      "text": "quê Porque todos os IDs à",
+      "words": [
+        {
+          "start": 115.21058333333333,
+          "text": "quê"
+        },
+        {
+          "start": 116.20387433333333,
+          "text": "Porque"
+        },
+        {
+          "start": 116.52754133333333,
+          "text": "todos"
+        },
+        {
+          "start": 116.85120833333333,
+          "text": "os"
+        },
+        {
+          "start": 116.94045833333332,
+          "text": "IDs"
+        },
+        {
+          "start": 117.47620833333333,
+          "text": "à"
+        }
+      ]
+    },
+    {
+      "start": 117.50966633333333,
+      "end": 119.92037433333333,
+      "text": "esquerda são menores ainda Se os",
+      "words": [
+        {
+          "start": 117.50966633333333,
+          "text": "esquerda"
+        },
+        {
+          "start": 117.91145833333333,
+          "text": "são"
+        },
+        {
+          "start": 118.06770833333333,
+          "text": "menores"
+        },
+        {
+          "start": 118.43599933333333,
+          "text": "ainda"
+        },
+        {
+          "start": 119.63020833333333,
+          "text": "Se"
+        },
+        {
+          "start": 119.80879133333333,
+          "text": "os"
+        }
+      ]
+    },
+    {
+      "start": 119.92037433333333,
+      "end": 121.87349933333333,
+      "text": "pedidos estiverem fora de ordem eu",
+      "words": [
+        {
+          "start": 119.92037433333333,
+          "text": "pedidos"
+        },
+        {
+          "start": 120.26637433333333,
+          "text": "estiverem"
+        },
+        {
+          "start": 120.73512433333333,
+          "text": "fora"
+        },
+        {
+          "start": 121.02529133333333,
+          "text": "de"
+        },
+        {
+          "start": 121.15920833333332,
+          "text": "ordem"
+        },
+        {
+          "start": 121.72841633333333,
+          "text": "eu"
+        }
+      ]
+    },
+    {
+      "start": 121.87349933333333,
+      "end": 123.08729133333333,
+      "text": "perco essa garantia",
+      "words": [
+        {
+          "start": 121.87349933333333,
+          "text": "perco"
+        },
+        {
+          "start": 122.20833333333333,
+          "text": "essa"
+        },
+        {
+          "start": 122.38691633333333,
+          "text": "garantia"
+        }
+      ]
+    },
+    {
+      "start": 125.01129166666666,
+      "end": 126.95329166666667,
+      "text": "No JavaScript, eu guardo o primeiro",
+      "words": [
+        {
+          "start": 125.01129166666666,
+          "text": "No"
+        },
+        {
+          "start": 125.17870766666667,
+          "text": "JavaScript,"
+        },
+        {
+          "start": 126.14970766666667,
+          "text": "eu"
+        },
+        {
+          "start": 126.25016666666667,
+          "text": "guardo"
+        },
+        {
+          "start": 126.56266666666667,
+          "text": "o"
+        },
+        {
+          "start": 126.59612466666667,
+          "text": "primeiro"
+        }
+      ]
+    },
+    {
+      "start": 126.95329166666667,
+      "end": 128.15862466666667,
+      "text": "e o último índice em duas",
+      "words": [
+        {
+          "start": 126.95329166666667,
+          "text": "e"
+        },
+        {
+          "start": 127.02024966666667,
+          "text": "o"
+        },
+        {
+          "start": 127.09837466666667,
+          "text": "último"
+        },
+        {
+          "start": 127.44433266666667,
+          "text": "índice"
+        },
+        {
+          "start": 127.75683266666667,
+          "text": "em"
+        },
+        {
+          "start": 127.85729166666667,
+          "text": "duas"
+        }
+      ]
+    },
+    {
+      "start": 128.15862466666667,
+      "end": 128.92595766666668,
+      "text": "variáveis.",
+      "words": [
+        {
+          "start": 128.15862466666667,
+          "text": "variáveis."
+        }
+      ]
+    },
+    {
+      "start": 129.57066666666668,
+      "end": 131.47916666666669,
+      "text": "A cada passagem, calculo o índice",
+      "words": [
+        {
+          "start": 129.57066666666668,
+          "text": "A"
+        },
+        {
+          "start": 129.69345766666666,
+          "text": "cada"
+        },
+        {
+          "start": 129.97245766666668,
+          "text": "passagem,"
+        },
+        {
+          "start": 130.66441666666668,
+          "text": "calculo"
+        },
+        {
+          "start": 131.13316666666668,
+          "text": "o"
+        },
+        {
+          "start": 131.18899966666666,
+          "text": "índice"
+        }
+      ]
+    },
+    {
+      "start": 131.47916666666669,
+      "end": 132.56174966666669,
+      "text": "do meio e leio o ID",
+      "words": [
+        {
+          "start": 131.47916666666669,
+          "text": "do"
+        },
+        {
+          "start": 131.59079166666666,
+          "text": "meio"
+        },
+        {
+          "start": 131.90329166666666,
+          "text": "e"
+        },
+        {
+          "start": 131.98141666666666,
+          "text": "leio"
+        },
+        {
+          "start": 132.26041666666669,
+          "text": "o"
+        },
+        {
+          "start": 132.33854166666669,
+          "text": "ID"
+        }
+      ]
+    },
+    {
+      "start": 132.56174966666669,
+      "end": 133.5857496666667,
+      "text": "naquela posição.",
+      "words": [
+        {
+          "start": 132.56174966666669,
+          "text": "naquela"
+        },
+        {
+          "start": 132.95237466666669,
+          "text": "posição."
+        }
+      ]
+    },
+    {
+      "start": 134.23587466666666,
+      "end": 136.2531666666667,
+      "text": "Se encontrou, retorna o índice.",
+      "words": [
+        {
+          "start": 134.23587466666666,
+          "text": "Se"
+        },
+        {
+          "start": 134.41441666666668,
+          "text": "encontrou,"
+        },
+        {
+          "start": 135.10641666666666,
+          "text": "retorna"
+        },
+        {
+          "start": 135.63095766666666,
+          "text": "o"
+        },
+        {
+          "start": 135.69791666666669,
+          "text": "índice."
+        }
+      ]
+    },
+    {
+      "start": 136.90329166666666,
+      "end": 137.81845766666666,
+      "text": "Se o ID do meio é",
+      "words": [
+        {
+          "start": 136.90329166666666,
+          "text": "Se"
+        },
+        {
+          "start": 137.09299966666669,
+          "text": "o"
+        },
+        {
+          "start": 137.19345766666666,
+          "text": "ID"
+        },
+        {
+          "start": 137.39433266666668,
+          "text": "do"
+        },
+        {
+          "start": 137.49479166666669,
+          "text": "meio"
+        },
+        {
+          "start": 137.76266666666666,
+          "text": "é"
+        }
+      ]
+    },
+    {
+      "start": 137.81845766666666,
+      "end": 140.0143326666667,
+      "text": "menor, a busca começa depois dele.",
+      "words": [
+        {
+          "start": 137.81845766666666,
+          "text": "menor,"
+        },
+        {
+          "start": 138.42112466666669,
+          "text": "a"
+        },
+        {
+          "start": 138.48808266666668,
+          "text": "busca"
+        },
+        {
+          "start": 138.84524966666666,
+          "text": "começa"
+        },
+        {
+          "start": 139.26933266666668,
+          "text": "depois"
+        },
+        {
+          "start": 139.60416666666669,
+          "text": "dele."
+        }
+      ]
+    },
+    {
+      "start": 140.66441666666668,
+      "end": 142.37204166666666,
+      "text": "Se é maior, a busca termina",
+      "words": [
+        {
+          "start": 140.66441666666668,
+          "text": "Se"
+        },
+        {
+          "start": 140.84299966666669,
+          "text": "é"
+        },
+        {
+          "start": 140.89879166666668,
+          "text": "maior,"
+        },
+        {
+          "start": 141.50149966666666,
+          "text": "a"
+        },
+        {
+          "start": 141.56845766666666,
+          "text": "busca"
+        },
+        {
+          "start": 141.97024966666666,
+          "text": "termina"
+        }
+      ]
+    },
+    {
+      "start": 142.37204166666666,
+      "end": 143.10587466666667,
+      "text": "antes dele.",
+      "words": [
+        {
+          "start": 142.37204166666666,
+          "text": "antes"
+        },
+        {
+          "start": 142.67337466666666,
+          "text": "dele."
+        }
+      ]
+    },
+    {
+      "start": 143.75595766666666,
+      "end": 145.13712366666667,
+      "text": "Quando o início passa do fim,",
+      "words": [
+        {
+          "start": 143.75595766666666,
+          "text": "Quando"
+        },
+        {
+          "start": 144.02379166666668,
+          "text": "o"
+        },
+        {
+          "start": 144.05729166666669,
+          "text": "início"
+        },
+        {
+          "start": 144.36979166666669,
+          "text": "passa"
+        },
+        {
+          "start": 144.68229166666669,
+          "text": "do"
+        },
+        {
+          "start": 144.77158266666666,
+          "text": "fim,"
+        }
+      ]
+    },
+    {
+      "start": 145.28495766666668,
+      "end": 146.73312466666667,
+      "text": "o intervalo ficou vazio.",
+      "words": [
+        {
+          "start": 145.28495766666668,
+          "text": "o"
+        },
+        {
+          "start": 145.35191666666668,
+          "text": "intervalo"
+        },
+        {
+          "start": 145.90995766666668,
+          "text": "ficou"
+        },
+        {
+          "start": 146.20016666666666,
+          "text": "vazio."
+        }
+      ]
+    },
+    {
+      "start": 147.38316666666668,
+      "end": 149.05454066666667,
+      "text": "A função devolve menos um.",
+      "words": [
+        {
+          "start": 147.38316666666668,
+          "text": "A"
+        },
+        {
+          "start": 147.51712466666666,
+          "text": "função"
+        },
+        {
+          "start": 147.96354166666669,
+          "text": "devolve"
+        },
+        {
+          "start": 148.42112466666669,
+          "text": "menos"
+        },
+        {
+          "start": 148.67783266666666,
+          "text": "um."
+        }
+      ]
+    },
+    {
+      "start": 149.70462466666666,
+      "end": 151.06620766666668,
+      "text": "O quadro que a gente desenhou",
+      "words": [
+        {
+          "start": 149.70462466666666,
+          "text": "O"
+        },
+        {
+          "start": 149.83854166666669,
+          "text": "quadro"
+        },
+        {
+          "start": 150.22916666666669,
+          "text": "que"
+        },
+        {
+          "start": 150.31845766666666,
+          "text": "a"
+        },
+        {
+          "start": 150.38541666666669,
+          "text": "gente"
+        },
+        {
+          "start": 150.65329166666666,
+          "text": "desenhou"
+        }
+      ]
+    },
+    {
+      "start": 151.06620766666668,
+      "end": 151.85587466666667,
+      "text": "virou código.",
+      "words": [
+        {
+          "start": 151.06620766666668,
+          "text": "virou"
+        },
+        {
+          "start": 151.31174966666669,
+          "text": "código."
+        }
+      ]
+    },
+    {
+      "start": 153.80295833333335,
+      "end": 155.57754133333333,
+      "text": "Agora imagina um milhão de IDs",
+      "words": [
+        {
+          "start": 153.80295833333335,
+          "text": "Agora"
+        },
+        {
+          "start": 154.13779133333335,
+          "text": "imagina"
+        },
+        {
+          "start": 154.55074933333333,
+          "text": "um"
+        },
+        {
+          "start": 154.62887433333333,
+          "text": "milhão"
+        },
+        {
+          "start": 154.94137433333333,
+          "text": "de"
+        },
+        {
+          "start": 155.08645833333335,
+          "text": "IDs"
+        }
+      ]
+    },
+    {
+      "start": 155.57754133333333,
+      "end": 156.52345833333334,
+      "text": "já ordenados.",
+      "words": [
+        {
+          "start": 155.57754133333333,
+          "text": "já"
+        },
+        {
+          "start": 155.74495833333333,
+          "text": "ordenados."
+        }
+      ]
+    },
+    {
+      "start": 157.16816633333335,
+      "end": 158.54091633333334,
+      "text": "A busca em ordem pode olhar",
+      "words": [
+        {
+          "start": 157.16816633333335,
+          "text": "A"
+        },
+        {
+          "start": 157.27974933333334,
+          "text": "busca"
+        },
+        {
+          "start": 157.65920833333334,
+          "text": "em"
+        },
+        {
+          "start": 157.75966633333334,
+          "text": "ordem"
+        },
+        {
+          "start": 158.08333333333334,
+          "text": "pode"
+        },
+        {
+          "start": 158.29537433333334,
+          "text": "olhar"
+        }
+      ]
+    },
+    {
+      "start": 158.54091633333334,
+      "end": 159.91091533333335,
+      "text": "um milhão de posições.",
+      "words": [
+        {
+          "start": 158.54091633333334,
+          "text": "um"
+        },
+        {
+          "start": 158.63020833333334,
+          "text": "milhão"
+        },
+        {
+          "start": 158.96504133333335,
+          "text": "de"
+        },
+        {
+          "start": 159.07662433333334,
+          "text": "posições."
+        }
+      ]
+    },
+    {
+      "start": 160.56099933333334,
+      "end": 162.26583333333335,
+      "text": "A binária olha no máximo vinte.",
+      "words": [
+        {
+          "start": 160.56099933333334,
+          "text": "A"
+        },
+        {
+          "start": 160.65029133333334,
+          "text": "binária"
+        },
+        {
+          "start": 161.05208333333334,
+          "text": "olha"
+        },
+        {
+          "start": 161.27529133333334,
+          "text": "no"
+        },
+        {
+          "start": 161.37574933333335,
+          "text": "máximo"
+        },
+        {
+          "start": 161.78870833333335,
+          "text": "vinte."
+        }
+      ]
+    },
+    {
+      "start": 162.91591633333334,
+      "end": 164.47841633333334,
+      "text": "Esses números contam posições",
+      "words": [
+        {
+          "start": 162.91591633333334,
+          "text": "Esses"
+        },
+        {
+          "start": 163.26191633333335,
+          "text": "números"
+        },
+        {
+          "start": 163.63020833333334,
+          "text": "contam"
+        },
+        {
+          "start": 163.95387433333335,
+          "text": "posições"
+        }
+      ]
+    },
+    {
+      "start": 164.47841633333334,
+      "end": 165.33504133333335,
+      "text": "consultadas.",
+      "words": [
+        {
+          "start": 164.47841633333334,
+          "text": "consultadas."
+        }
+      ]
+    },
+    {
+      "start": 165.98512433333335,
+      "end": 167.62574933333335,
+      "text": "O tempo em milissegundos depende de",
+      "words": [
+        {
+          "start": 165.98512433333335,
+          "text": "O"
+        },
+        {
+          "start": 166.15254133333335,
+          "text": "tempo"
+        },
+        {
+          "start": 166.45387433333335,
+          "text": "em"
+        },
+        {
+          "start": 166.52083333333334,
+          "text": "milissegundos"
+        },
+        {
+          "start": 167.10120833333335,
+          "text": "depende"
+        },
+        {
+          "start": 167.51412433333334,
+          "text": "de"
+        }
+      ]
+    },
+    {
+      "start": 167.62574933333335,
+      "end": 169.34449933333335,
+      "text": "onde os dados estão, da máquina",
+      "words": [
+        {
+          "start": 167.62574933333335,
+          "text": "onde"
+        },
+        {
+          "start": 167.81545833333334,
+          "text": "os"
+        },
+        {
+          "start": 167.89358333333334,
+          "text": "dados"
+        },
+        {
+          "start": 168.16145833333334,
+          "text": "estão,"
+        },
+        {
+          "start": 168.84224933333334,
+          "text": "da"
+        },
+        {
+          "start": 168.96504133333335,
+          "text": "máquina"
+        }
+      ]
+    },
+    {
+      "start": 169.34449933333335,
+      "end": 170.59449933333335,
+      "text": "e de quanto custa ler cada",
+      "words": [
+        {
+          "start": 169.34449933333335,
+          "text": "e"
+        },
+        {
+          "start": 169.41145833333334,
+          "text": "de"
+        },
+        {
+          "start": 169.52308333333335,
+          "text": "quanto"
+        },
+        {
+          "start": 169.80208333333334,
+          "text": "custa"
+        },
+        {
+          "start": 170.12574933333335,
+          "text": "ler"
+        },
+        {
+          "start": 170.29316633333335,
+          "text": "cada"
+        }
+      ]
+    },
+    {
+      "start": 170.59449933333335,
+      "end": 171.23904033333335,
+      "text": "posição.",
+      "words": [
+        {
+          "start": 170.59449933333335,
+          "text": "posição."
+        }
+      ]
+    },
+    {
+      "start": 173.17795833333335,
+      "end": 174.58420833333335,
+      "text": "E tem uma escolha de engenharia",
+      "words": [
+        {
+          "start": 173.17795833333335,
+          "text": "E"
+        },
+        {
+          "start": 173.30074933333333,
+          "text": "tem"
+        },
+        {
+          "start": 173.46816633333333,
+          "text": "uma"
+        },
+        {
+          "start": 173.57974933333335,
+          "text": "escolha"
+        },
+        {
+          "start": 173.98154133333335,
+          "text": "de"
+        },
+        {
+          "start": 174.08199933333333,
+          "text": "engenharia"
+        }
+      ]
+    },
+    {
+      "start": 174.58420833333335,
+      "end": 174.99437433333335,
+      "text": "aqui.",
+      "words": [
+        {
+          "start": 174.58420833333335,
+          "text": "aqui."
+        }
+      ]
+    },
+    {
+      "start": 175.63912433333334,
+      "end": 177.06770833333334,
+      "text": "Se a lista já chega ordenada",
+      "words": [
+        {
+          "start": 175.63912433333334,
+          "text": "Se"
+        },
+        {
+          "start": 175.85120833333335,
+          "text": "a"
+        },
+        {
+          "start": 175.90699933333335,
+          "text": "lista"
+        },
+        {
+          "start": 176.25295833333334,
+          "text": "já"
+        },
+        {
+          "start": 176.37574933333335,
+          "text": "chega"
+        },
+        {
+          "start": 176.59895833333334,
+          "text": "ordenada"
+        }
+      ]
+    },
+    {
+      "start": 177.06770833333334,
+      "end": 178.78645833333334,
+      "text": "e você faz muitas buscas, dá",
+      "words": [
+        {
+          "start": 177.06770833333334,
+          "text": "e"
+        },
+        {
+          "start": 177.12349933333334,
+          "text": "você"
+        },
+        {
+          "start": 177.35787433333334,
+          "text": "faz"
+        },
+        {
+          "start": 177.58108333333334,
+          "text": "muitas"
+        },
+        {
+          "start": 177.98287433333334,
+          "text": "buscas,"
+        },
+        {
+          "start": 178.65254133333335,
+          "text": "dá"
+        }
+      ]
+    },
+    {
+      "start": 178.78645833333334,
+      "end": 180.08945833333334,
+      "text": "pra aproveitar essa ordem.",
+      "words": [
+        {
+          "start": 178.78645833333334,
+          "text": "pra"
+        },
+        {
+          "start": 178.93154133333334,
+          "text": "aproveitar"
+        },
+        {
+          "start": 179.41145833333334,
+          "text": "essa"
+        },
+        {
+          "start": 179.61233333333334,
+          "text": "ordem."
+        }
+      ]
+    },
+    {
+      "start": 180.73958333333334,
+      "end": 182.19045833333334,
+      "text": "Se chega bagunçada e você só",
+      "words": [
+        {
+          "start": 180.73958333333334,
+          "text": "Se"
+        },
+        {
+          "start": 180.92933333333335,
+          "text": "chega"
+        },
+        {
+          "start": 181.18599933333334,
+          "text": "bagunçada"
+        },
+        {
+          "start": 181.75520833333334,
+          "text": "e"
+        },
+        {
+          "start": 181.81099933333334,
+          "text": "você"
+        },
+        {
+          "start": 182.05654133333334,
+          "text": "só"
+        }
+      ]
+    },
+    {
+      "start": 182.19045833333334,
+      "end": 184.14358333333334,
+      "text": "precisa procurar uma vez, percorrer a",
+      "words": [
+        {
+          "start": 182.19045833333334,
+          "text": "precisa"
+        },
+        {
+          "start": 182.56995833333335,
+          "text": "procurar"
+        },
+        {
+          "start": 182.92708333333334,
+          "text": "uma"
+        },
+        {
+          "start": 183.09449933333335,
+          "text": "vez,"
+        },
+        {
+          "start": 183.64137433333335,
+          "text": "percorrer"
+        },
+        {
+          "start": 184.08779133333334,
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "start": 184.14358333333334,
+      "end": 185.72841633333334,
+      "text": "lista pode sair mais barato do",
+      "words": [
+        {
+          "start": 184.14358333333334,
+          "text": "lista"
+        },
+        {
+          "start": 184.48958333333334,
+          "text": "pode"
+        },
+        {
+          "start": 184.71279133333334,
+          "text": "sair"
+        },
+        {
+          "start": 185.00295833333334,
+          "text": "mais"
+        },
+        {
+          "start": 185.20387433333335,
+          "text": "barato"
+        },
+        {
+          "start": 185.63912433333334,
+          "text": "do"
+        }
+      ]
+    },
+    {
+      "start": 185.72841633333334,
+      "end": 187.17654133333335,
+      "text": "que ordenar tudo antes.",
+      "words": [
+        {
+          "start": 185.72841633333334,
+          "text": "que"
+        },
+        {
+          "start": 185.85120833333335,
+          "text": "ordenar"
+        },
+        {
+          "start": 186.26412433333334,
+          "text": "tudo"
+        },
+        {
+          "start": 186.62129133333335,
+          "text": "antes."
+        }
+      ]
+    },
+    {
+      "start": 187.82662433333334,
+      "end": 189.30824933333335,
+      "text": "Se os pedidos estão no banco,",
+      "words": [
+        {
+          "start": 187.82662433333334,
+          "text": "Se"
+        },
+        {
+          "start": 187.97170833333334,
+          "text": "os"
+        },
+        {
+          "start": 188.08333333333334,
+          "text": "pedidos"
+        },
+        {
+          "start": 188.44045833333334,
+          "text": "estão"
+        },
+        {
+          "start": 188.73066633333335,
+          "text": "no"
+        },
+        {
+          "start": 188.84224933333334,
+          "text": "banco,"
+        }
+      ]
+    },
+    {
+      "start": 189.43379133333335,
+      "end": 191.01858333333334,
+      "text": "comece pedindo ao próprio banco o",
+      "words": [
+        {
+          "start": 189.43379133333335,
+          "text": "comece"
+        },
+        {
+          "start": 189.84670833333334,
+          "text": "pedindo"
+        },
+        {
+          "start": 190.15920833333334,
+          "text": "ao"
+        },
+        {
+          "start": 190.25966633333334,
+          "text": "próprio"
+        },
+        {
+          "start": 190.61683333333335,
+          "text": "banco"
+        },
+        {
+          "start": 190.96279133333334,
+          "text": "o"
+        }
+      ]
+    },
+    {
+      "start": 191.01858333333334,
+      "end": 191.98683233333335,
+      "text": "ID que você quer.",
+      "words": [
+        {
+          "start": 191.01858333333334,
+          "text": "ID"
+        },
+        {
+          "start": 191.25295833333334,
+          "text": "que"
+        },
+        {
+          "start": 191.35341633333334,
+          "text": "você"
+        },
+        {
+          "start": 191.61012433333335,
+          "text": "quer."
+        }
+      ]
+    },
+    {
+      "start": 194.344625,
+      "end": 195.32399900000001,
+      "text": "A lista dobrou.",
+      "words": [
+        {
+          "start": 194.344625,
+          "text": "A"
+        },
+        {
+          "start": 194.45625,
+          "text": "lista"
+        },
+        {
+          "start": 194.824541,
+          "text": "dobrou."
+        }
+      ]
+    },
+    {
+      "start": 195.96875,
+      "end": 197.096,
+      "text": "Olha o que acontece com o",
+      "words": [
+        {
+          "start": 195.96875,
+          "text": "Olha"
+        },
+        {
+          "start": 196.236625,
+          "text": "o"
+        },
+        {
+          "start": 196.270083,
+          "text": "que"
+        },
+        {
+          "start": 196.348208,
+          "text": "acontece"
+        },
+        {
+          "start": 196.90625,
+          "text": "com"
+        },
+        {
+          "start": 197.040166,
+          "text": "o"
+        }
+      ]
+    },
+    {
+      "start": 197.096,
+      "end": 197.640125,
+      "text": "trabalho.",
+      "words": [
+        {
+          "start": 197.096,
+          "text": "trabalho."
+        }
+      ]
+    },
+    {
+      "start": 198.92795833333335,
+      "end": 199.80966633333335,
+      "text": "Big O dá um nome pro",
+      "words": [
+        {
+          "start": 198.92795833333335,
+          "text": "Big"
+        },
+        {
+          "start": 199.21816633333333,
+          "text": "O"
+        },
+        {
+          "start": 199.27395833333335,
+          "text": "dá"
+        },
+        {
+          "start": 199.37441633333333,
+          "text": "um"
+        },
+        {
+          "start": 199.46370833333333,
+          "text": "nome"
+        },
+        {
+          "start": 199.67574933333333,
+          "text": "pro"
+        }
+      ]
+    },
+    {
+      "start": 199.80966633333335,
+      "end": 201.18245833333333,
+      "text": "limite de como o custo cresce",
+      "words": [
+        {
+          "start": 199.80966633333335,
+          "text": "limite"
+        },
+        {
+          "start": 200.21145833333335,
+          "text": "de"
+        },
+        {
+          "start": 200.28958333333335,
+          "text": "como"
+        },
+        {
+          "start": 200.49045833333335,
+          "text": "o"
+        },
+        {
+          "start": 200.53512433333333,
+          "text": "custo"
+        },
+        {
+          "start": 200.88108333333335,
+          "text": "cresce"
+        }
+      ]
+    },
+    {
+      "start": 201.18245833333333,
+      "end": 202.59708333333336,
+      "text": "à medida que a entrada aumenta.",
+      "words": [
+        {
+          "start": 201.18245833333333,
+          "text": "à"
+        },
+        {
+          "start": 201.22708333333335,
+          "text": "medida"
+        },
+        {
+          "start": 201.61770833333335,
+          "text": "que"
+        },
+        {
+          "start": 201.71816633333333,
+          "text": "a"
+        },
+        {
+          "start": 201.75162433333335,
+          "text": "entrada"
+        },
+        {
+          "start": 202.08645833333335,
+          "text": "aumenta."
+        }
+      ]
+    },
+    {
+      "start": 203.24183333333335,
+      "end": 204.96058333333335,
+      "text": "Aqui, o n é a quantidade",
+      "words": [
+        {
+          "start": 203.24183333333335,
+          "text": "Aqui,"
+        },
+        {
+          "start": 203.90029133333334,
+          "text": "o"
+        },
+        {
+          "start": 204.04537433333334,
+          "text": "n"
+        },
+        {
+          "start": 204.22395833333334,
+          "text": "é"
+        },
+        {
+          "start": 204.32441633333335,
+          "text": "a"
+        },
+        {
+          "start": 204.38020833333334,
+          "text": "quantidade"
+        }
+      ]
+    },
+    {
+      "start": 204.96058333333335,
+      "end": 205.73904033333335,
+      "text": "de pedidos.",
+      "words": [
+        {
+          "start": 204.96058333333335,
+          "text": "de"
+        },
+        {
+          "start": 205.06099933333334,
+          "text": "pedidos."
+        }
+      ]
+    },
+    {
+      "start": 206.38912433333334,
+      "end": 207.71724933333334,
+      "text": "No jogo, a gente olhou pro",
+      "words": [
+        {
+          "start": 206.38912433333334,
+          "text": "No"
+        },
+        {
+          "start": 206.55654133333334,
+          "text": "jogo,"
+        },
+        {
+          "start": 207.06995833333335,
+          "text": "a"
+        },
+        {
+          "start": 207.14808333333335,
+          "text": "gente"
+        },
+        {
+          "start": 207.40474933333334,
+          "text": "olhou"
+        },
+        {
+          "start": 207.59449933333335,
+          "text": "pro"
+        }
+      ]
+    },
+    {
+      "start": 207.71724933333334,
+      "end": 209.48904033333335,
+      "text": "pior caso e contou palpites.",
+      "words": [
+        {
+          "start": 207.71724933333334,
+          "text": "pior"
+        },
+        {
+          "start": 208.02974933333334,
+          "text": "caso"
+        },
+        {
+          "start": 208.37574933333335,
+          "text": "e"
+        },
+        {
+          "start": 208.40920833333334,
+          "text": "contou"
+        },
+        {
+          "start": 208.76637433333335,
+          "text": "palpites."
+        }
+      ]
+    },
+    {
+      "start": 210.13912433333334,
+      "end": 212.15920833333334,
+      "text": "Em outro exemplo, pode contar acessos",
+      "words": [
+        {
+          "start": 210.13912433333334,
+          "text": "Em"
+        },
+        {
+          "start": 210.32887433333335,
+          "text": "outro"
+        },
+        {
+          "start": 210.57441633333335,
+          "text": "exemplo,"
+        },
+        {
+          "start": 211.17708333333334,
+          "text": "pode"
+        },
+        {
+          "start": 211.41145833333334,
+          "text": "contar"
+        },
+        {
+          "start": 211.72395833333334,
+          "text": "acessos"
+        }
+      ]
+    },
+    {
+      "start": 212.15920833333334,
+      "end": 213.94220833333335,
+      "text": "à memória ou visitas aos itens.",
+      "words": [
+        {
+          "start": 212.15920833333334,
+          "text": "à"
+        },
+        {
+          "start": 212.27083333333334,
+          "text": "memória"
+        },
+        {
+          "start": 212.68379133333335,
+          "text": "ou"
+        },
+        {
+          "start": 212.75074933333335,
+          "text": "visitas"
+        },
+        {
+          "start": 213.16370833333335,
+          "text": "aos"
+        },
+        {
+          "start": 213.31995833333335,
+          "text": "itens."
+        }
+      ]
+    },
+    {
+      "start": 215.88629166666666,
+      "end": 218.21612366666668,
+      "text": "Primeiro, custo constante, O de um.",
+      "words": [
+        {
+          "start": 215.88629166666666,
+          "text": "Primeiro,"
+        },
+        {
+          "start": 216.63408266666664,
+          "text": "custo"
+        },
+        {
+          "start": 216.93541666666667,
+          "text": "constante,"
+        },
+        {
+          "start": 217.63854166666667,
+          "text": "O"
+        },
+        {
+          "start": 217.72783266666664,
+          "text": "de"
+        },
+        {
+          "start": 217.88408266666664,
+          "text": "um."
+        }
+      ]
+    },
+    {
+      "start": 218.86087466666666,
+      "end": 220.02158266666666,
+      "text": "Se os pedidos já estão num",
+      "words": [
+        {
+          "start": 218.86087466666666,
+          "text": "Se"
+        },
+        {
+          "start": 219.02829166666666,
+          "text": "os"
+        },
+        {
+          "start": 219.13987466666666,
+          "text": "pedidos"
+        },
+        {
+          "start": 219.55283266666666,
+          "text": "já"
+        },
+        {
+          "start": 219.65329166666666,
+          "text": "estão"
+        },
+        {
+          "start": 219.88766666666666,
+          "text": "num"
+        }
+      ]
+    },
+    {
+      "start": 220.02158266666666,
+      "end": 221.03720766666666,
+      "text": "array em memória e eu quero",
+      "words": [
+        {
+          "start": 220.02158266666666,
+          "text": "array"
+        },
+        {
+          "start": 220.18899966666666,
+          "text": "em"
+        },
+        {
+          "start": 220.25595766666666,
+          "text": "memória"
+        },
+        {
+          "start": 220.69120766666666,
+          "text": "e"
+        },
+        {
+          "start": 220.73587466666666,
+          "text": "eu"
+        },
+        {
+          "start": 220.83629166666665,
+          "text": "quero"
+        }
+      ]
+    },
+    {
+      "start": 221.03720766666666,
+      "end": 222.76712466666666,
+      "text": "o item da posição zero, faço",
+      "words": [
+        {
+          "start": 221.03720766666666,
+          "text": "o"
+        },
+        {
+          "start": 221.09299966666666,
+          "text": "item"
+        },
+        {
+          "start": 221.29391666666666,
+          "text": "da"
+        },
+        {
+          "start": 221.39433266666666,
+          "text": "posição"
+        },
+        {
+          "start": 221.85191666666665,
+          "text": "zero,"
+        },
+        {
+          "start": 222.43229166666666,
+          "text": "faço"
+        }
+      ]
+    },
+    {
+      "start": 222.76712466666666,
+      "end": 223.48979066666666,
+      "text": "um acesso.",
+      "words": [
+        {
+          "start": 222.76712466666666,
+          "text": "um"
+        },
+        {
+          "start": 222.87870766666666,
+          "text": "acesso."
+        }
+      ]
+    },
+    {
+      "start": 224.13987466666666,
+      "end": 225.91166566666666,
+      "text": "Com quatro ou quatro mil pedidos,",
+      "words": [
+        {
+          "start": 224.13987466666666,
+          "text": "Com"
+        },
+        {
+          "start": 224.37424966666666,
+          "text": "quatro"
+        },
+        {
+          "start": 224.73141666666666,
+          "text": "ou"
+        },
+        {
+          "start": 224.82066666666665,
+          "text": "quatro"
+        },
+        {
+          "start": 225.13316666666665,
+          "text": "mil"
+        },
+        {
+          "start": 225.30058266666666,
+          "text": "pedidos,"
+        }
+      ]
+    },
+    {
+      "start": 226.01487466666666,
+      "end": 227.27329166666667,
+      "text": "continua um acesso.",
+      "words": [
+        {
+          "start": 226.01487466666666,
+          "text": "continua"
+        },
+        {
+          "start": 226.51712466666666,
+          "text": "um"
+        },
+        {
+          "start": 226.68454166666666,
+          "text": "acesso."
+        }
+      ]
+    },
+    {
+      "start": 229.219625,
+      "end": 231.675,
+      "text": "Agora custo logarítmico O de log",
+      "words": [
+        {
+          "start": 229.219625,
+          "text": "Agora"
+        },
+        {
+          "start": 229.911625,
+          "text": "custo"
+        },
+        {
+          "start": 230.224125,
+          "text": "logarítmico"
+        },
+        {
+          "start": 231.128125,
+          "text": "O"
+        },
+        {
+          "start": 231.20625,
+          "text": "de"
+        },
+        {
+          "start": 231.306708,
+          "text": "log"
+        }
+      ]
+    },
+    {
+      "start": 231.675,
+      "end": 231.875875,
+      "text": "n.",
+      "words": [
+        {
+          "start": 231.675,
+          "text": "n."
+        }
+      ]
+    },
+    {
+      "start": 231.875875,
+      "end": 233.8125,
+      "text": "É o nosso jogo A cada",
+      "words": [
+        {
+          "start": 231.875875,
+          "text": "É"
+        },
+        {
+          "start": 231.931708,
+          "text": "o"
+        },
+        {
+          "start": 231.9875,
+          "text": "nosso"
+        },
+        {
+          "start": 232.3,
+          "text": "jogo"
+        },
+        {
+          "start": 233.433041,
+          "text": "A"
+        },
+        {
+          "start": 233.555791,
+          "text": "cada"
+        }
+      ]
+    },
+    {
+      "start": 233.8125,
+      "end": 236.119999,
+      "text": "palpite risca mais ou menos metade",
+      "words": [
+        {
+          "start": 233.8125,
+          "text": "palpite"
+        },
+        {
+          "start": 234.493291,
+          "text": "risca"
+        },
+        {
+          "start": 234.850458,
+          "text": "mais"
+        },
+        {
+          "start": 235.0625,
+          "text": "ou"
+        },
+        {
+          "start": 235.207583,
+          "text": "menos"
+        },
+        {
+          "start": 235.508916,
+          "text": "metade"
+        }
+      ]
+    },
+    {
+      "start": 236.770083,
+      "end": 239.348208,
+      "text": "De 100 pra 200 candidatos o pior caso",
+      "words": [
+        {
+          "start": 236.770083,
+          "text": "De"
+        },
+        {
+          "start": 236.982125,
+          "text": "100 pra"
+        },
+        {
+          "start": 237.40625,
+          "text": "200 candidatos"
+        },
+        {
+          "start": 238.633916,
+          "text": "o"
+        },
+        {
+          "start": 238.723208,
+          "text": "pior"
+        },
+        {
+          "start": 239.013375,
+          "text": "caso"
+        }
+      ]
+    },
+    {
+      "start": 239.348208,
+      "end": 241.075374,
+      "text": "vai de sete pra oito palpites",
+      "words": [
+        {
+          "start": 239.348208,
+          "text": "vai"
+        },
+        {
+          "start": 239.471,
+          "text": "de"
+        },
+        {
+          "start": 239.571416,
+          "text": "sete"
+        },
+        {
+          "start": 239.93975,
+          "text": "pra"
+        },
+        {
+          "start": 240.118291,
+          "text": "oito"
+        },
+        {
+          "start": 240.386166,
+          "text": "palpites"
+        }
+      ]
+    },
+    {
+      "start": 243.01129166666666,
+      "end": 244.07995766666667,
+      "text": "O de n é linear.",
+      "words": [
+        {
+          "start": 243.01129166666666,
+          "text": "O"
+        },
+        {
+          "start": 243.13408266666664,
+          "text": "de"
+        },
+        {
+          "start": 243.30149966666664,
+          "text": "n"
+        },
+        {
+          "start": 243.51354166666667,
+          "text": "é"
+        },
+        {
+          "start": 243.55816666666666,
+          "text": "linear."
+        }
+      ]
+    },
+    {
+      "start": 244.72470766666666,
+      "end": 246.00816666666665,
+      "text": "Pra somar o valor de todos",
+      "words": [
+        {
+          "start": 244.72470766666666,
+          "text": "Pra"
+        },
+        {
+          "start": 244.89212466666666,
+          "text": "somar"
+        },
+        {
+          "start": 245.21579166666666,
+          "text": "o"
+        },
+        {
+          "start": 245.26041666666666,
+          "text": "valor"
+        },
+        {
+          "start": 245.60641666666666,
+          "text": "de"
+        },
+        {
+          "start": 245.75149966666666,
+          "text": "todos"
+        }
+      ]
+    },
+    {
+      "start": 246.00816666666665,
+      "end": 247.74924966666666,
+      "text": "os pedidos, eu tenho que visitar",
+      "words": [
+        {
+          "start": 246.00816666666665,
+          "text": "os"
+        },
+        {
+          "start": 246.16441666666665,
+          "text": "pedidos,"
+        },
+        {
+          "start": 246.90104166666666,
+          "text": "eu"
+        },
+        {
+          "start": 247.02379166666665,
+          "text": "tenho"
+        },
+        {
+          "start": 247.23587466666666,
+          "text": "que"
+        },
+        {
+          "start": 247.33629166666665,
+          "text": "visitar"
+        }
+      ]
+    },
+    {
+      "start": 247.74924966666666,
+      "end": 248.32687466666667,
+      "text": "cada um.",
+      "words": [
+        {
+          "start": 247.74924966666666,
+          "text": "cada"
+        },
+        {
+          "start": 248.01712466666666,
+          "text": "um."
+        }
+      ]
+    },
+    {
+      "start": 248.97691666666665,
+      "end": 251.10587466666667,
+      "text": "Quatro pedidos, quatro visitas.",
+      "words": [
+        {
+          "start": 248.97691666666665,
+          "text": "Quatro"
+        },
+        {
+          "start": 249.36754166666665,
+          "text": "pedidos,"
+        },
+        {
+          "start": 250.07066666666665,
+          "text": "quatro"
+        },
+        {
+          "start": 250.41666666666666,
+          "text": "visitas."
+        }
+      ]
+    },
+    {
+      "start": 251.75595766666666,
+      "end": 253.27104066666666,
+      "text": "Oito pedidos, oito.",
+      "words": [
+        {
+          "start": 251.75595766666666,
+          "text": "Oito"
+        },
+        {
+          "start": 252.07962466666666,
+          "text": "pedidos,"
+        },
+        {
+          "start": 252.82737466666666,
+          "text": "oito."
+        }
+      ]
+    },
+    {
+      "start": 253.92112466666666,
+      "end": 255.36087466666666,
+      "text": "Se a tarefa exige ler todos",
+      "words": [
+        {
+          "start": 253.92112466666666,
+          "text": "Se"
+        },
+        {
+          "start": 254.11087466666666,
+          "text": "a"
+        },
+        {
+          "start": 254.17783266666666,
+          "text": "tarefa"
+        },
+        {
+          "start": 254.55729166666666,
+          "text": "exige"
+        },
+        {
+          "start": 254.85862466666666,
+          "text": "ler"
+        },
+        {
+          "start": 255.03720766666666,
+          "text": "todos"
+        }
+      ]
+    },
+    {
+      "start": 255.36087466666666,
+      "end": 256.94291566666664,
+      "text": "os itens, isso é normal.",
+      "words": [
+        {
+          "start": 255.36087466666666,
+          "text": "os"
+        },
+        {
+          "start": 255.46129166666665,
+          "text": "itens,"
+        },
+        {
+          "start": 256.1086246666666,
+          "text": "isso"
+        },
+        {
+          "start": 256.3318326666666,
+          "text": "é"
+        },
+        {
+          "start": 256.37649966666663,
+          "text": "normal."
+        }
+      ]
+    },
+    {
+      "start": 258.8862916666667,
+      "end": 260.5353326666667,
+      "text": "O de n log n aparece,",
+      "words": [
+        {
+          "start": 258.8862916666667,
+          "text": "O"
+        },
+        {
+          "start": 258.9979166666667,
+          "text": "de"
+        },
+        {
+          "start": 259.1653326666667,
+          "text": "n"
+        },
+        {
+          "start": 259.3997076666667,
+          "text": "log"
+        },
+        {
+          "start": 259.7233746666667,
+          "text": "n"
+        },
+        {
+          "start": 259.8684576666667,
+          "text": "aparece,"
+        }
+      ]
+    },
+    {
+      "start": 260.6385416666667,
+      "end": 262.3322076666667,
+      "text": "por exemplo, no merge sort.",
+      "words": [
+        {
+          "start": 260.6385416666667,
+          "text": "por"
+        },
+        {
+          "start": 260.7724576666667,
+          "text": "exemplo,"
+        },
+        {
+          "start": 261.3639996666667,
+          "text": "no"
+        },
+        {
+          "start": 261.4644166666667,
+          "text": "merge"
+        },
+        {
+          "start": 261.8215826666667,
+          "text": "sort."
+        }
+      ]
+    },
+    {
+      "start": 262.9769166666667,
+      "end": 264.6956666666667,
+      "text": "Imagine que você precisa ordenar os",
+      "words": [
+        {
+          "start": 262.9769166666667,
+          "text": "Imagine"
+        },
+        {
+          "start": 263.5237916666667,
+          "text": "que"
+        },
+        {
+          "start": 263.6130826666667,
+          "text": "você"
+        },
+        {
+          "start": 263.8474576666667,
+          "text": "precisa"
+        },
+        {
+          "start": 264.2269166666667,
+          "text": "ordenar"
+        },
+        {
+          "start": 264.5840826666667,
+          "text": "os"
+        }
+      ]
+    },
+    {
+      "start": 264.6956666666667,
+      "end": 265.3513746666667,
+      "text": "pedidos.",
+      "words": [
+        {
+          "start": 264.6956666666667,
+          "text": "pedidos."
+        }
+      ]
+    },
+    {
+      "start": 266.0014996666667,
+      "end": 267.3519166666667,
+      "text": "Você separa a pilha em metades",
+      "words": [
+        {
+          "start": 266.0014996666667,
+          "text": "Você"
+        },
+        {
+          "start": 266.2916666666667,
+          "text": "separa"
+        },
+        {
+          "start": 266.6153326666667,
+          "text": "a"
+        },
+        {
+          "start": 266.6599576666667,
+          "text": "pilha"
+        },
+        {
+          "start": 266.8831666666667,
+          "text": "em"
+        },
+        {
+          "start": 266.9389996666667,
+          "text": "metades"
+        }
+      ]
+    },
+    {
+      "start": 267.3519166666667,
+      "end": 269.5394166666667,
+      "text": "até ficar fácil, depois vai juntando",
+      "words": [
+        {
+          "start": 267.3519166666667,
+          "text": "até"
+        },
+        {
+          "start": 267.6309576666667,
+          "text": "ficar"
+        },
+        {
+          "start": 267.9434576666667,
+          "text": "fácil,"
+        },
+        {
+          "start": 268.6465826666667,
+          "text": "depois"
+        },
+        {
+          "start": 269.0037076666667,
+          "text": "vai"
+        },
+        {
+          "start": 269.1376666666667,
+          "text": "juntando"
+        }
+      ]
+    },
+    {
+      "start": 269.5394166666667,
+      "end": 270.5411236666667,
+      "text": "as pilhas em ordem.",
+      "words": [
+        {
+          "start": 269.5394166666667,
+          "text": "as"
+        },
+        {
+          "start": 269.6845416666667,
+          "text": "pilhas"
+        },
+        {
+          "start": 269.9412076666667,
+          "text": "em"
+        },
+        {
+          "start": 270.0974576666667,
+          "text": "ordem."
+        }
+      ]
+    },
+    {
+      "start": 271.1912076666667,
+      "end": 272.6170416666667,
+      "text": "A divisão cria níveis.",
+      "words": [
+        {
+          "start": 271.1912076666667,
+          "text": "A"
+        },
+        {
+          "start": 271.3028326666667,
+          "text": "divisão"
+        },
+        {
+          "start": 271.7380826666667,
+          "text": "cria"
+        },
+        {
+          "start": 271.9947916666667,
+          "text": "níveis."
+        }
+      ]
+    },
+    {
+      "start": 273.2671246666667,
+      "end": 275.2983746666667,
+      "text": "Em cada nível da junção, somando",
+      "words": [
+        {
+          "start": 273.2671246666667,
+          "text": "Em"
+        },
+        {
+          "start": 273.4456666666667,
+          "text": "cada"
+        },
+        {
+          "start": 273.7135416666667,
+          "text": "nível"
+        },
+        {
+          "start": 274.0260416666667,
+          "text": "da"
+        },
+        {
+          "start": 274.1264996666667,
+          "text": "junção,"
+        },
+        {
+          "start": 274.8407916666667,
+          "text": "somando"
+        }
+      ]
+    },
+    {
+      "start": 275.2983746666667,
+      "end": 276.8720416666667,
+      "text": "todas as pilhas, o trabalho é",
+      "words": [
+        {
+          "start": 275.2983746666667,
+          "text": "todas"
+        },
+        {
+          "start": 275.5550416666667,
+          "text": "as"
+        },
+        {
+          "start": 275.7559576666667,
+          "text": "pilhas,"
+        },
+        {
+          "start": 276.3697916666667,
+          "text": "o"
+        },
+        {
+          "start": 276.4367496666667,
+          "text": "trabalho"
+        },
+        {
+          "start": 276.8273746666667,
+          "text": "é"
+        }
+      ]
+    },
+    {
+      "start": 276.8720416666667,
+      "end": 278.6326236666667,
+      "text": "proporcional ao total de pedidos.",
+      "words": [
+        {
+          "start": 276.8720416666667,
+          "text": "proporcional"
+        },
+        {
+          "start": 277.4412076666667,
+          "text": "ao"
+        },
+        {
+          "start": 277.5416666666667,
+          "text": "total"
+        },
+        {
+          "start": 277.8987916666667,
+          "text": "de"
+        },
+        {
+          "start": 277.9880826666667,
+          "text": "pedidos."
+        }
+      ]
+    },
+    {
+      "start": 280.5529583333333,
+      "end": 281.84762433333333,
+      "text": "Por fim, O de n ao",
+      "words": [
+        {
+          "start": 280.5529583333333,
+          "text": "Por"
+        },
+        {
+          "start": 280.7315413333333,
+          "text": "fim,"
+        },
+        {
+          "start": 281.2672493333333,
+          "text": "O"
+        },
+        {
+          "start": 281.3342083333333,
+          "text": "de"
+        },
+        {
+          "start": 281.5127913333333,
+          "text": "n"
+        },
+        {
+          "start": 281.7248333333333,
+          "text": "ao"
+        }
+      ]
+    },
+    {
+      "start": 281.84762433333333,
+      "end": 282.48099933333333,
+      "text": "quadrado.",
+      "words": [
+        {
+          "start": 281.84762433333333,
+          "text": "quadrado."
+        }
+      ]
+    },
+    {
+      "start": 283.1257493333333,
+      "end": 285.3355833333333,
+      "text": "Imagine quatro pessoas, e cada dupla",
+      "words": [
+        {
+          "start": 283.1257493333333,
+          "text": "Imagine"
+        },
+        {
+          "start": 283.6614583333333,
+          "text": "quatro"
+        },
+        {
+          "start": 283.9962913333333,
+          "text": "pessoas,"
+        },
+        {
+          "start": 284.6882493333333,
+          "text": "e"
+        },
+        {
+          "start": 284.7663743333333,
+          "text": "cada"
+        },
+        {
+          "start": 285.0119163333333,
+          "text": "dupla"
+        }
+      ]
+    },
+    {
+      "start": 285.3355833333333,
+      "end": 286.4377073333333,
+      "text": "dá um aperto de mão.",
+      "words": [
+        {
+          "start": 285.3355833333333,
+          "text": "dá"
+        },
+        {
+          "start": 285.4471663333333,
+          "text": "um"
+        },
+        {
+          "start": 285.5699583333333,
+          "text": "aperto"
+        },
+        {
+          "start": 285.9717083333333,
+          "text": "de"
+        },
+        {
+          "start": 286.0721663333333,
+          "text": "mão."
+        }
+      ]
+    },
+    {
+      "start": 287.0877913333333,
+      "end": 289.1497493333333,
+      "text": "A primeira cumprimenta três pessoas.",
+      "words": [
+        {
+          "start": 287.0877913333333,
+          "text": "A"
+        },
+        {
+          "start": 287.1994163333333,
+          "text": "primeira"
+        },
+        {
+          "start": 287.5565413333333,
+          "text": "cumprimenta"
+        },
+        {
+          "start": 288.1480833333333,
+          "text": "três"
+        },
+        {
+          "start": 288.4159163333333,
+          "text": "pessoas."
+        }
+      ]
+    },
+    {
+      "start": 289.7998333333333,
+      "end": 291.8841243333333,
+      "text": "A segunda, duas que ainda faltam.",
+      "words": [
+        {
+          "start": 289.7998333333333,
+          "text": "A"
+        },
+        {
+          "start": 289.9114583333333,
+          "text": "segunda,"
+        },
+        {
+          "start": 290.6145833333333,
+          "text": "duas"
+        },
+        {
+          "start": 290.9717083333333,
+          "text": "que"
+        },
+        {
+          "start": 291.0721663333333,
+          "text": "ainda"
+        },
+        {
+          "start": 291.3623333333333,
+          "text": "faltam."
+        }
+      ]
+    },
+    {
+      "start": 292.5342083333333,
+      "end": 293.7591243333333,
+      "text": "A terceira, uma.",
+      "words": [
+        {
+          "start": 292.5342083333333,
+          "text": "A"
+        },
+        {
+          "start": 292.6569993333333,
+          "text": "terceira,"
+        },
+        {
+          "start": 293.3489583333333,
+          "text": "uma."
+        }
+      ]
+    },
+    {
+      "start": 294.4092083333333,
+      "end": 295.6564583333333,
+      "text": "São seis apertos.",
+      "words": [
+        {
+          "start": 294.4092083333333,
+          "text": "São"
+        },
+        {
+          "start": 294.6882493333333,
+          "text": "seis"
+        },
+        {
+          "start": 294.9114583333333,
+          "text": "apertos."
+        }
+      ]
+    },
+    {
+      "start": 296.3065413333333,
+      "end": 298.1703743333333,
+      "text": "Com oito pessoas, já são vinte",
+      "words": [
+        {
+          "start": 296.3065413333333,
+          "text": "Com"
+        },
+        {
+          "start": 296.5409163333333,
+          "text": "oito"
+        },
+        {
+          "start": 296.7752913333333,
+          "text": "pessoas,"
+        },
+        {
+          "start": 297.5119163333333,
+          "text": "já"
+        },
+        {
+          "start": 297.6904583333333,
+          "text": "são"
+        },
+        {
+          "start": 297.9248333333333,
+          "text": "vinte"
+        }
+      ]
+    },
+    {
+      "start": 298.1703743333333,
+      "end": 298.6028743333333,
+      "text": "e oito.",
+      "words": [
+        {
+          "start": 298.1703743333333,
+          "text": "e"
+        },
+        {
+          "start": 298.2038743333333,
+          "text": "oito."
+        }
+      ]
+    },
+    {
+      "start": 299.2529583333333,
+      "end": 301.3512083333333,
+      "text": "No software, a mesma conta aparece",
+      "words": [
+        {
+          "start": 299.2529583333333,
+          "text": "No"
+        },
+        {
+          "start": 299.4315413333333,
+          "text": "software,"
+        },
+        {
+          "start": 300.2574583333333,
+          "text": "a"
+        },
+        {
+          "start": 300.3244163333333,
+          "text": "mesma"
+        },
+        {
+          "start": 300.6703743333333,
+          "text": "conta"
+        },
+        {
+          "start": 300.9159163333333,
+          "text": "aparece"
+        }
+      ]
+    },
+    {
+      "start": 301.3512083333333,
+      "end": 303.1592083333333,
+      "text": "quando você precisa conferir cada par",
+      "words": [
+        {
+          "start": 301.3512083333333,
+          "text": "quando"
+        },
+        {
+          "start": 301.5297493333333,
+          "text": "você"
+        },
+        {
+          "start": 301.7752913333333,
+          "text": "precisa"
+        },
+        {
+          "start": 302.1659163333333,
+          "text": "conferir"
+        },
+        {
+          "start": 302.6346663333333,
+          "text": "cada"
+        },
+        {
+          "start": 302.9471663333333,
+          "text": "par"
+        }
+      ]
+    },
+    {
+      "start": 303.1592083333333,
+      "end": 303.9377073333333,
+      "text": "de pedidos.",
+      "words": [
+        {
+          "start": 303.1592083333333,
+          "text": "de"
+        },
+        {
+          "start": 303.2596663333333,
+          "text": "pedidos."
+        }
+      ]
+    },
+    {
+      "start": 304.5877913333333,
+      "end": 306.3065413333333,
+      "text": "A diagonal do quadro fica vazia",
+      "words": [
+        {
+          "start": 304.5877913333333,
+          "text": "A"
+        },
+        {
+          "start": 304.7217083333333,
+          "text": "diagonal"
+        },
+        {
+          "start": 305.2016243333333,
+          "text": "do"
+        },
+        {
+          "start": 305.3020833333333,
+          "text": "quadro"
+        },
+        {
+          "start": 305.6480833333333,
+          "text": "fica"
+        },
+        {
+          "start": 305.8712913333333,
+          "text": "vazia"
+        }
+      ]
+    },
+    {
+      "start": 306.3065413333333,
+      "end": 308.0448743333333,
+      "text": "porque ninguém aperta a própria mão.",
+      "words": [
+        {
+          "start": 306.3065413333333,
+          "text": "porque"
+        },
+        {
+          "start": 306.5632493333333,
+          "text": "ninguém"
+        },
+        {
+          "start": 306.9092083333333,
+          "text": "aperta"
+        },
+        {
+          "start": 307.2887083333333,
+          "text": "a"
+        },
+        {
+          "start": 307.3221663333333,
+          "text": "própria"
+        },
+        {
+          "start": 307.6793333333333,
+          "text": "mão."
+        }
+      ]
+    },
+    {
+      "start": 308.6949583333333,
+      "end": 310.7345833333333,
+      "text": "A outra metade repetiria os pares.",
+      "words": [
+        {
+          "start": 308.6949583333333,
+          "text": "A"
+        },
+        {
+          "start": 308.8512083333333,
+          "text": "outra"
+        },
+        {
+          "start": 309.1190413333333,
+          "text": "metade"
+        },
+        {
+          "start": 309.5431663333333,
+          "text": "repetiria"
+        },
+        {
+          "start": 310.0565413333333,
+          "text": "os"
+        },
+        {
+          "start": 310.1793333333333,
+          "text": "pares."
+        }
+      ]
+    },
+    {
+      "start": 311.3846663333333,
+      "end": 313.1145833333333,
+      "text": "Mesmo contando cada dupla uma única",
+      "words": [
+        {
+          "start": 311.3846663333333,
+          "text": "Mesmo"
+        },
+        {
+          "start": 311.7418333333333,
+          "text": "contando"
+        },
+        {
+          "start": 312.1212913333333,
+          "text": "cada"
+        },
+        {
+          "start": 312.3333333333333,
+          "text": "dupla"
+        },
+        {
+          "start": 312.6569993333333,
+          "text": "uma"
+        },
+        {
+          "start": 312.8020833333333,
+          "text": "única"
+        }
+      ]
+    },
+    {
+      "start": 313.1145833333333,
+      "end": 314.7775413333333,
+      "text": "vez, o total cresce como n",
+      "words": [
+        {
+          "start": 313.1145833333333,
+          "text": "vez,"
+        },
+        {
+          "start": 313.6614583333333,
+          "text": "o"
+        },
+        {
+          "start": 313.7284163333333,
+          "text": "total"
+        },
+        {
+          "start": 314.0632493333333,
+          "text": "cresce"
+        },
+        {
+          "start": 314.3869163333333,
+          "text": "como"
+        },
+        {
+          "start": 314.6101243333333,
+          "text": "n"
+        }
+      ]
+    },
+    {
+      "start": 314.7775413333333,
+      "end": 315.4667493333333,
+      "text": "ao quadrado.",
+      "words": [
+        {
+          "start": 314.7775413333333,
+          "text": "ao"
+        },
+        {
+          "start": 314.8668333333333,
+          "text": "quadrado."
+        }
+      ]
+    },
+    {
+      "start": 317.344625,
+      "end": 318.840166,
+      "text": "Na prática, a pergunta é se",
+      "words": [
+        {
+          "start": 317.344625,
+          "text": "Na"
+        },
+        {
+          "start": 317.523208,
+          "text": "prática,"
+        },
+        {
+          "start": 318.170541,
+          "text": "a"
+        },
+        {
+          "start": 318.248666,
+          "text": "pergunta"
+        },
+        {
+          "start": 318.683916,
+          "text": "é"
+        },
+        {
+          "start": 318.717416,
+          "text": "se"
+        }
+      ]
+    },
+    {
+      "start": 318.840166,
+      "end": 320.659375,
+      "text": "você realmente precisa visitar todos",
+      "words": [
+        {
+          "start": 318.840166,
+          "text": "você"
+        },
+        {
+          "start": 319.074541,
+          "text": "realmente"
+        },
+        {
+          "start": 319.576791,
+          "text": "precisa"
+        },
+        {
+          "start": 319.945083,
+          "text": "visitar"
+        },
+        {
+          "start": 320.358041,
+          "text": "todos"
+        }
+      ]
+    },
+    {
+      "start": 320.659375,
+      "end": 321.538333,
+      "text": "esses pares.",
+      "words": [
+        {
+          "start": 320.659375,
+          "text": "esses"
+        },
+        {
+          "start": 320.994208,
+          "text": "pares."
+        }
+      ]
+    },
+    {
+      "start": 322.183041,
+      "end": 323.597666,
+      "text": "E tempo é só uma parte.",
+      "words": [
+        {
+          "start": 322.183041,
+          "text": "E"
+        },
+        {
+          "start": 322.328125,
+          "text": "tempo"
+        },
+        {
+          "start": 322.651791,
+          "text": "é"
+        },
+        {
+          "start": 322.696416,
+          "text": "só"
+        },
+        {
+          "start": 322.886166,
+          "text": "uma"
+        },
+        {
+          "start": 323.087041,
+          "text": "parte."
+        }
+      ]
+    },
+    {
+      "start": 324.24775,
+      "end": 325.520083,
+      "text": "A busca binária que a gente",
+      "words": [
+        {
+          "start": 324.24775,
+          "text": "A"
+        },
+        {
+          "start": 324.370541,
+          "text": "busca"
+        },
+        {
+          "start": 324.75,
+          "text": "binária"
+        },
+        {
+          "start": 325.140625,
+          "text": "que"
+        },
+        {
+          "start": 325.241083,
+          "text": "a"
+        },
+        {
+          "start": 325.296875,
+          "text": "gente"
+        }
+      ]
+    },
+    {
+      "start": 325.520083,
+      "end": 327.529,
+      "text": "escreveu guarda poucos índices, então",
+      "words": [
+        {
+          "start": 325.520083,
+          "text": "escreveu"
+        },
+        {
+          "start": 325.866083,
+          "text": "guarda"
+        },
+        {
+          "start": 326.200875,
+          "text": "poucos"
+        },
+        {
+          "start": 326.50225,
+          "text": "índices,"
+        },
+        {
+          "start": 327.227666,
+          "text": "então"
+        }
+      ]
+    },
+    {
+      "start": 327.529,
+      "end": 328.977166,
+      "text": "o espaço extra é constante.",
+      "words": [
+        {
+          "start": 327.529,
+          "text": "o"
+        },
+        {
+          "start": 327.573666,
+          "text": "espaço"
+        },
+        {
+          "start": 328.008916,
+          "text": "extra"
+        },
+        {
+          "start": 328.232125,
+          "text": "é"
+        },
+        {
+          "start": 328.276791,
+          "text": "constante."
+        }
+      ]
+    },
+    {
+      "start": 329.62725,
+      "end": 331.290166,
+      "text": "Se você montar um índice auxiliar",
+      "words": [
+        {
+          "start": 329.62725,
+          "text": "Se"
+        },
+        {
+          "start": 329.828125,
+          "text": "você"
+        },
+        {
+          "start": 330.084833,
+          "text": "montar"
+        },
+        {
+          "start": 330.464291,
+          "text": "um"
+        },
+        {
+          "start": 330.56475,
+          "text": "índice"
+        },
+        {
+          "start": 330.821416,
+          "text": "auxiliar"
+        }
+      ]
+    },
+    {
+      "start": 331.290166,
+      "end": 332.861083,
+      "text": "pra acelerar outras consultas,",
+      "words": [
+        {
+          "start": 331.290166,
+          "text": "pra"
+        },
+        {
+          "start": 331.446416,
+          "text": "acelerar"
+        },
+        {
+          "start": 331.848208,
+          "text": "outras"
+        },
+        {
+          "start": 332.12725,
+          "text": "consultas,"
+        }
+      ]
+    },
+    {
+      "start": 332.975458,
+      "end": 334.604916,
+      "text": "registre quanto de memória ele usa",
+      "words": [
+        {
+          "start": 332.975458,
+          "text": "registre"
+        },
+        {
+          "start": 333.488833,
+          "text": "quanto"
+        },
+        {
+          "start": 333.756708,
+          "text": "de"
+        },
+        {
+          "start": 333.834833,
+          "text": "memória"
+        },
+        {
+          "start": 334.191958,
+          "text": "ele"
+        },
+        {
+          "start": 334.348208,
+          "text": "usa"
+        }
+      ]
+    },
+    {
+      "start": 334.604916,
+      "end": 335.104374,
+      "text": "também.",
+      "words": [
+        {
+          "start": 334.604916,
+          "text": "também."
+        }
+      ]
+    },
+    {
+      "start": 337.4279583333333,
+      "end": 338.65287433333333,
+      "text": "Agora é sua vez.",
+      "words": [
+        {
+          "start": 337.4279583333333,
+          "text": "Agora"
+        },
+        {
+          "start": 337.8185833333333,
+          "text": "é"
+        },
+        {
+          "start": 337.86324933333333,
+          "text": "sua"
+        },
+        {
+          "start": 338.1422493333333,
+          "text": "vez."
+        }
+      ]
+    },
+    {
+      "start": 339.2976243333333,
+      "end": 340.7373333333333,
+      "text": "O placar está nos testes do",
+      "words": [
+        {
+          "start": 339.2976243333333,
+          "text": "O"
+        },
+        {
+          "start": 339.4203743333333,
+          "text": "placar"
+        },
+        {
+          "start": 339.8333333333333,
+          "text": "está"
+        },
+        {
+          "start": 340.0677083333333,
+          "text": "nos"
+        },
+        {
+          "start": 340.2462913333333,
+          "text": "testes"
+        },
+        {
+          "start": 340.6257493333333,
+          "text": "do"
+        }
+      ]
+    },
+    {
+      "start": 340.7373333333333,
+      "end": 341.3149163333333,
+      "text": "Forge.",
+      "words": [
+        {
+          "start": 340.7373333333333,
+          "text": "Forge."
+        }
+      ]
+    },
+    {
+      "start": 342.594625,
+      "end": 344.659375,
+      "text": "No exercício da unidade 27, a",
+      "words": [
+        {
+          "start": 342.594625,
+          "text": "No"
+        },
+        {
+          "start": 342.717416,
+          "text": "exercício"
+        },
+        {
+          "start": 343.230791,
+          "text": "da"
+        },
+        {
+          "start": 343.320083,
+          "text": "unidade"
+        },
+        {
+          "start": 343.755375,
+          "text": "27,"
+        },
+        {
+          "start": 344.592416,
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "start": 344.659375,
+      "end": 346.598583,
+      "text": "função recebe um inteiro positivo.",
+      "words": [
+        {
+          "start": 344.659375,
+          "text": "função"
+        },
+        {
+          "start": 345.061166,
+          "text": "recebe"
+        },
+        {
+          "start": 345.462958,
+          "text": "um"
+        },
+        {
+          "start": 345.55225,
+          "text": "inteiro"
+        },
+        {
+          "start": 345.898208,
+          "text": "positivo."
+        }
+      ]
+    },
+    {
+      "start": 347.243291,
+      "end": 348.727666,
+      "text": "Ela conta quantas vezes dá pra",
+      "words": [
+        {
+          "start": 347.243291,
+          "text": "Ela"
+        },
+        {
+          "start": 347.488833,
+          "text": "conta"
+        },
+        {
+          "start": 347.801333,
+          "text": "quantas"
+        },
+        {
+          "start": 348.1585,
+          "text": "vezes"
+        },
+        {
+          "start": 348.482125,
+          "text": "dá"
+        },
+        {
+          "start": 348.59375,
+          "text": "pra"
+        }
+      ]
+    },
+    {
+      "start": 348.727666,
+      "end": 350.680791,
+      "text": "dividir por dois, arredondando pra",
+      "words": [
+        {
+          "start": 348.727666,
+          "text": "dividir"
+        },
+        {
+          "start": 349.084833,
+          "text": "por"
+        },
+        {
+          "start": 349.285708,
+          "text": "dois,"
+        },
+        {
+          "start": 349.921875,
+          "text": "arredondando"
+        },
+        {
+          "start": 350.524541,
+          "text": "pra"
+        }
+      ]
+    },
+    {
+      "start": 350.680791,
+      "end": 352.073125,
+      "text": "baixo, até sobrar um.",
+      "words": [
+        {
+          "start": 350.680791,
+          "text": "baixo,"
+        },
+        {
+          "start": 351.2165,
+          "text": "até"
+        },
+        {
+          "start": 351.43975,
+          "text": "sobrar"
+        },
+        {
+          "start": 351.796875,
+          "text": "um."
+        }
+      ]
+    },
+    {
+      "start": 352.723208,
+      "end": 354.71825,
+      "text": "Com oito, faz três cortes.",
+      "words": [
+        {
+          "start": 352.723208,
+          "text": "Com"
+        },
+        {
+          "start": 352.96875,
+          "text": "oito,"
+        },
+        {
+          "start": 353.549125,
+          "text": "faz"
+        },
+        {
+          "start": 353.828125,
+          "text": "três"
+        },
+        {
+          "start": 354.096,
+          "text": "cortes."
+        }
+      ]
+    },
+    {
+      "start": 355.368291,
+      "end": 357.299125,
+      "text": "Pausa, desenha os cortes e escreve",
+      "words": [
+        {
+          "start": 355.368291,
+          "text": "Pausa,"
+        },
+        {
+          "start": 355.926333,
+          "text": "desenha"
+        },
+        {
+          "start": 356.339291,
+          "text": "os"
+        },
+        {
+          "start": 356.462041,
+          "text": "cortes"
+        },
+        {
+          "start": 356.8415,
+          "text": "e"
+        },
+        {
+          "start": 356.919625,
+          "text": "escreve"
+        }
+      ]
+    },
+    {
+      "start": 357.299125,
+      "end": 357.932499,
+      "text": "a função.",
+      "words": [
+        {
+          "start": 357.299125,
+          "text": "a"
+        },
+        {
+          "start": 357.354916,
+          "text": "função."
+        }
+      ]
+    },
+    {
+      "start": 358.582583,
+      "end": 360.733832,
+      "text": "Depois confere os casos da descrição.",
+      "words": [
+        {
+          "start": 358.582583,
+          "text": "Depois"
+        },
+        {
+          "start": 359.017875,
+          "text": "confere"
+        },
+        {
+          "start": 359.430791,
+          "text": "os"
+        },
+        {
+          "start": 359.53125,
+          "text": "casos"
+        },
+        {
+          "start": 359.899541,
+          "text": "da"
+        },
+        {
+          "start": 360.011166,
+          "text": "descrição."
+        }
+      ]
+    },
+    {
+      "start": 361.383916,
+      "end": 363.032958,
+      "text": "Repara numa coisa quando voltar.",
+      "words": [
+        {
+          "start": 361.383916,
+          "text": "Repara"
+        },
+        {
+          "start": 361.763375,
+          "text": "numa"
+        },
+        {
+          "start": 361.964291,
+          "text": "coisa"
+        },
+        {
+          "start": 362.31025,
+          "text": "quando"
+        },
+        {
+          "start": 362.5335,
+          "text": "voltar."
+        }
+      ]
+    },
+    {
+      "start": 363.683041,
+      "end": 365.267875,
+      "text": "Cortar até restar um candidato e",
+      "words": [
+        {
+          "start": 363.683041,
+          "text": "Cortar"
+        },
+        {
+          "start": 364.096,
+          "text": "até"
+        },
+        {
+          "start": 364.274541,
+          "text": "restar"
+        },
+        {
+          "start": 364.620541,
+          "text": "um"
+        },
+        {
+          "start": 364.698666,
+          "text": "candidato"
+        },
+        {
+          "start": 365.223208,
+          "text": "e"
+        }
+      ]
+    },
+    {
+      "start": 365.267875,
+      "end": 367.131708,
+      "text": "fazer o último palpite são contagens",
+      "words": [
+        {
+          "start": 365.267875,
+          "text": "fazer"
+        },
+        {
+          "start": 365.569208,
+          "text": "o"
+        },
+        {
+          "start": 365.6585,
+          "text": "último"
+        },
+        {
+          "start": 365.993291,
+          "text": "palpite"
+        },
+        {
+          "start": 366.40625,
+          "text": "são"
+        },
+        {
+          "start": 366.584833,
+          "text": "contagens"
+        }
+      ]
+    },
+    {
+      "start": 367.131708,
+      "end": 367.899041,
+      "text": "diferentes.",
+      "words": [
+        {
+          "start": 367.131708,
+          "text": "diferentes."
+        }
+      ]
+    },
+    {
+      "start": 373.8029583333333,
+      "end": 375.26504133333333,
+      "text": "Esse vem da primeira unidade de",
+      "words": [
+        {
+          "start": 373.8029583333333,
+          "text": "Esse"
+        },
+        {
+          "start": 374.09316633333333,
+          "text": "vem"
+        },
+        {
+          "start": 374.3052083333333,
+          "text": "da"
+        },
+        {
+          "start": 374.41683333333333,
+          "text": "primeira"
+        },
+        {
+          "start": 374.71816633333333,
+          "text": "unidade"
+        },
+        {
+          "start": 375.1534163333333,
+          "text": "de"
+        }
+      ]
+    },
+    {
+      "start": 375.26504133333333,
+      "end": 376.51224933333333,
+      "text": "DSA do Forge.",
+      "words": [
+        {
+          "start": 375.26504133333333,
+          "text": "DSA"
+        },
+        {
+          "start": 375.80074933333333,
+          "text": "do"
+        },
+        {
+          "start": 375.9234993333333,
+          "text": "Forge."
+        }
+      ]
+    },
+    {
+      "start": 377.1569993333333,
+      "end": 378.7194993333333,
+      "text": "Você recebe um array com valores",
+      "words": [
+        {
+          "start": 377.1569993333333,
+          "text": "Você"
+        },
+        {
+          "start": 377.4583333333333,
+          "text": "recebe"
+        },
+        {
+          "start": 377.8824583333333,
+          "text": "um"
+        },
+        {
+          "start": 377.9828743333333,
+          "text": "array"
+        },
+        {
+          "start": 378.1726243333333,
+          "text": "com"
+        },
+        {
+          "start": 378.3065413333333,
+          "text": "valores"
+        }
+      ]
+    },
+    {
+      "start": 378.7194993333333,
+      "end": 380.2345833333333,
+      "text": "de pedidos e devolve o total.",
+      "words": [
+        {
+          "start": 378.7194993333333,
+          "text": "de"
+        },
+        {
+          "start": 378.8087913333333,
+          "text": "pedidos"
+        },
+        {
+          "start": 379.1882493333333,
+          "text": "e"
+        },
+        {
+          "start": 379.2887083333333,
+          "text": "devolve"
+        },
+        {
+          "start": 379.6793333333333,
+          "text": "o"
+        },
+        {
+          "start": 379.7239583333333,
+          "text": "total."
+        }
+      ]
+    },
+    {
+      "start": 380.8846663333333,
+      "end": 382.5252913333333,
+      "text": "Se a lista estiver vazia, o",
+      "words": [
+        {
+          "start": 380.8846663333333,
+          "text": "Se"
+        },
+        {
+          "start": 381.0967083333333,
+          "text": "a"
+        },
+        {
+          "start": 381.1525413333333,
+          "text": "lista"
+        },
+        {
+          "start": 381.4538743333333,
+          "text": "estiver"
+        },
+        {
+          "start": 381.7887083333333,
+          "text": "vazia,"
+        },
+        {
+          "start": 382.4583333333333,
+          "text": "o"
+        }
+      ]
+    },
+    {
+      "start": 382.5252913333333,
+      "end": 383.5827913333333,
+      "text": "resultado é zero.",
+      "words": [
+        {
+          "start": 382.5252913333333,
+          "text": "resultado"
+        },
+        {
+          "start": 383.0609993333333,
+          "text": "é"
+        },
+        {
+          "start": 383.1279583333333,
+          "text": "zero."
+        }
+      ]
+    },
+    {
+      "start": 384.2328743333333,
+      "end": 385.3015413333333,
+      "text": "Pausa e resolve.",
+      "words": [
+        {
+          "start": 384.2328743333333,
+          "text": "Pausa"
+        },
+        {
+          "start": 384.5788743333333,
+          "text": "e"
+        },
+        {
+          "start": 384.6123333333333,
+          "text": "resolve."
+        }
+      ]
+    },
+    {
+      "start": 385.9516243333333,
+      "end": 387.5587913333333,
+      "text": "Depois explica em uma frase por",
+      "words": [
+        {
+          "start": 385.9516243333333,
+          "text": "Depois"
+        },
+        {
+          "start": 386.3534163333333,
+          "text": "explica"
+        },
+        {
+          "start": 386.7887083333333,
+          "text": "em"
+        },
+        {
+          "start": 386.8668333333333,
+          "text": "uma"
+        },
+        {
+          "start": 387.0342083333333,
+          "text": "frase"
+        },
+        {
+          "start": 387.3913743333333,
+          "text": "por"
+        }
+      ]
+    },
+    {
+      "start": 387.5587913333333,
+      "end": 389.3529163333333,
+      "text": "que, se o último valor mudar,",
+      "words": [
+        {
+          "start": 387.5587913333333,
+          "text": "que,"
+        },
+        {
+          "start": 387.9717083333333,
+          "text": "se"
+        },
+        {
+          "start": 388.1056663333333,
+          "text": "o"
+        },
+        {
+          "start": 388.2284163333333,
+          "text": "último"
+        },
+        {
+          "start": 388.5967083333333,
+          "text": "valor"
+        },
+        {
+          "start": 388.8980833333333,
+          "text": "mudar,"
+        }
+      ]
+    },
+    {
+      "start": 389.4449583333333,
+      "end": 390.6363743333333,
+      "text": "ele pode mudar a soma.",
+      "words": [
+        {
+          "start": 389.4449583333333,
+          "text": "ele"
+        },
+        {
+          "start": 389.5677083333333,
+          "text": "pode"
+        },
+        {
+          "start": 389.8355833333333,
+          "text": "mudar"
+        },
+        {
+          "start": 390.0922493333333,
+          "text": "a"
+        },
+        {
+          "start": 390.1480833333333,
+          "text": "soma."
+        }
+      ]
+    },
+    {
+      "start": 391.2864583333333,
+      "end": 392.5810833333333,
+      "text": "É isso que faz cada item",
+      "words": [
+        {
+          "start": 391.2864583333333,
+          "text": "É"
+        },
+        {
+          "start": 391.4315413333333,
+          "text": "isso"
+        },
+        {
+          "start": 391.7440413333333,
+          "text": "que"
+        },
+        {
+          "start": 391.8444993333333,
+          "text": "faz"
+        },
+        {
+          "start": 392.0677083333333,
+          "text": "cada"
+        },
+        {
+          "start": 392.3467083333333,
+          "text": "item"
+        }
+      ]
+    },
+    {
+      "start": 392.5810833333333,
+      "end": 393.1698333333333,
+      "text": "importar.",
+      "words": [
+        {
+          "start": 392.5810833333333,
+          "text": "importar."
+        }
+      ]
+    },
+    {
+      "start": 399.0529583333333,
+      "end": 400.7159163333333,
+      "text": "Voltou pro quadro dos apertos de",
+      "words": [
+        {
+          "start": 399.0529583333333,
+          "text": "Voltou"
+        },
+        {
+          "start": 399.4770833333333,
+          "text": "pro"
+        },
+        {
+          "start": 399.64449933333333,
+          "text": "quadro"
+        },
+        {
+          "start": 399.9904583333333,
+          "text": "dos"
+        },
+        {
+          "start": 400.0685833333333,
+          "text": "apertos"
+        },
+        {
+          "start": 400.6154583333333,
+          "text": "de"
+        }
+      ]
+    },
+    {
+      "start": 400.7159163333333,
+      "end": 401.1149163333333,
+      "text": "mão?",
+      "words": [
+        {
+          "start": 400.7159163333333,
+          "text": "mão?"
+        }
+      ]
+    },
+    {
+      "start": 401.7596663333333,
+      "end": 403.1994163333333,
+      "text": "Seu desafio agora é contar as",
+      "words": [
+        {
+          "start": 401.7596663333333,
+          "text": "Seu"
+        },
+        {
+          "start": 402.0163743333333,
+          "text": "desafio"
+        },
+        {
+          "start": 402.4181663333333,
+          "text": "agora"
+        },
+        {
+          "start": 402.7418333333333,
+          "text": "é"
+        },
+        {
+          "start": 402.7752913333333,
+          "text": "contar"
+        },
+        {
+          "start": 403.0989583333333,
+          "text": "as"
+        }
+      ]
+    },
+    {
+      "start": 403.1994163333333,
+      "end": 404.7619163333333,
+      "text": "duplas sem contar ninguém com si",
+      "words": [
+        {
+          "start": 403.1994163333333,
+          "text": "duplas"
+        },
+        {
+          "start": 403.5677083333333,
+          "text": "sem"
+        },
+        {
+          "start": 403.7127913333333,
+          "text": "contar"
+        },
+        {
+          "start": 404.0587913333333,
+          "text": "ninguém"
+        },
+        {
+          "start": 404.4047493333333,
+          "text": "com"
+        },
+        {
+          "start": 404.5833333333333,
+          "text": "si"
+        }
+      ]
+    },
+    {
+      "start": 404.7619163333333,
+      "end": 406.3774163333333,
+      "text": "mesmo e sem repetir a ordem.",
+      "words": [
+        {
+          "start": 404.7619163333333,
+          "text": "mesmo"
+        },
+        {
+          "start": 405.1637083333333,
+          "text": "e"
+        },
+        {
+          "start": 405.2194993333333,
+          "text": "sem"
+        },
+        {
+          "start": 405.3980833333333,
+          "text": "repetir"
+        },
+        {
+          "start": 405.7887083333333,
+          "text": "a"
+        },
+        {
+          "start": 405.8779583333333,
+          "text": "ordem."
+        }
+      ]
+    },
+    {
+      "start": 407.0275413333333,
+      "end": 408.8020833333333,
+      "text": "Com quatro itens, o resultado é",
+      "words": [
+        {
+          "start": 407.0275413333333,
+          "text": "Com"
+        },
+        {
+          "start": 407.2395833333333,
+          "text": "quatro"
+        },
+        {
+          "start": 407.5967083333333,
+          "text": "itens,"
+        },
+        {
+          "start": 408.1770833333333,
+          "text": "o"
+        },
+        {
+          "start": 408.2328743333333,
+          "text": "resultado"
+        },
+        {
+          "start": 408.7574583333333,
+          "text": "é"
+        }
+      ]
+    },
+    {
+      "start": 408.8020833333333,
+      "end": 409.3908333333333,
+      "text": "seis.",
+      "words": [
+        {
+          "start": 408.8020833333333,
+          "text": "seis."
+        }
+      ]
+    },
+    {
+      "start": 410.0409163333333,
+      "end": 412.5520833333333,
+      "text": "Neste exercício da unidade 27, use",
+      "words": [
+        {
+          "start": 410.0409163333333,
+          "text": "Neste"
+        },
+        {
+          "start": 410.3757493333333,
+          "text": "exercício"
+        },
+        {
+          "start": 410.8779583333333,
+          "text": "da"
+        },
+        {
+          "start": 410.9672493333333,
+          "text": "unidade"
+        },
+        {
+          "start": 411.4025413333333,
+          "text": "27,"
+        },
+        {
+          "start": 412.3288743333333,
+          "text": "use"
+        }
+      ]
+    },
+    {
+      "start": 412.5520833333333,
+      "end": 413.9555403333333,
+      "text": "dois laços de verdade.",
+      "words": [
+        {
+          "start": 412.5520833333333,
+          "text": "dois"
+        },
+        {
+          "start": 412.8422493333333,
+          "text": "laços"
+        },
+        {
+          "start": 413.2328743333333,
+          "text": "de"
+        },
+        {
+          "start": 413.3109993333333,
+          "text": "verdade."
+        }
+      ]
+    },
+    {
+      "start": 414.6056663333333,
+      "end": 416.5699583333333,
+      "text": "Pausa, lista as duplas no papel",
+      "words": [
+        {
+          "start": 414.6056663333333,
+          "text": "Pausa,"
+        },
+        {
+          "start": 415.2976243333333,
+          "text": "lista"
+        },
+        {
+          "start": 415.6101243333333,
+          "text": "as"
+        },
+        {
+          "start": 415.7105833333333,
+          "text": "duplas"
+        },
+        {
+          "start": 416.0677083333333,
+          "text": "no"
+        },
+        {
+          "start": 416.1681663333333,
+          "text": "papel"
+        }
+      ]
+    },
+    {
+      "start": 416.5699583333333,
+      "end": 417.8394993333333,
+      "text": "e só depois tenta codar.",
+      "words": [
+        {
+          "start": 416.5699583333333,
+          "text": "e"
+        },
+        {
+          "start": 416.6145833333333,
+          "text": "só"
+        },
+        {
+          "start": 416.7819993333333,
+          "text": "depois"
+        },
+        {
+          "start": 417.1279583333333,
+          "text": "tenta"
+        },
+        {
+          "start": 417.3846663333333,
+          "text": "codar."
+        }
+      ]
+    },
+    {
+      "start": 418.4895833333333,
+      "end": 420.0520833333333,
+      "text": "No final, dobra a entrada e",
+      "words": [
+        {
+          "start": 418.4895833333333,
+          "text": "No"
+        },
+        {
+          "start": 418.6569993333333,
+          "text": "final,"
+        },
+        {
+          "start": 419.2708333333333,
+          "text": "dobra"
+        },
+        {
+          "start": 419.5721663333333,
+          "text": "a"
+        },
+        {
+          "start": 419.6056663333333,
+          "text": "entrada"
+        },
+        {
+          "start": 420.0074583333333,
+          "text": "e"
+        }
+      ]
+    },
+    {
+      "start": 420.0520833333333,
+      "end": 421.2685833333333,
+      "text": "compara a contagem com a do",
+      "words": [
+        {
+          "start": 420.0520833333333,
+          "text": "compara"
+        },
+        {
+          "start": 420.3310833333333,
+          "text": "a"
+        },
+        {
+          "start": 420.3645833333333,
+          "text": "contagem"
+        },
+        {
+          "start": 420.8891243333333,
+          "text": "com"
+        },
+        {
+          "start": 421.0677083333333,
+          "text": "a"
+        },
+        {
+          "start": 421.1234993333333,
+          "text": "do"
+        }
+      ]
+    },
+    {
+      "start": 421.2685833333333,
+      "end": 422.4042083333333,
+      "text": "exercício anterior.",
+      "words": [
+        {
+          "start": 421.2685833333333,
+          "text": "exercício"
+        },
+        {
+          "start": 421.8154583333333,
+          "text": "anterior."
+        }
+      ]
+    },
+    {
+      "start": 428.3029583333333,
+      "end": 429.3520833333333,
+      "text": "A ideia que eu quero que",
+      "words": [
+        {
+          "start": 428.3029583333333,
+          "text": "A"
+        },
+        {
+          "start": 428.42574933333333,
+          "text": "ideia"
+        },
+        {
+          "start": 428.74941633333333,
+          "text": "que"
+        },
+        {
+          "start": 428.8609993333333,
+          "text": "eu"
+        },
+        {
+          "start": 428.97262433333333,
+          "text": "quero"
+        },
+        {
+          "start": 429.2627913333333,
+          "text": "que"
+        }
+      ]
+    },
+    {
+      "start": 429.3520833333333,
+      "end": 430.48770833333333,
+      "text": "você leve é essa.",
+      "words": [
+        {
+          "start": 429.3520833333333,
+          "text": "você"
+        },
+        {
+          "start": 429.60879133333333,
+          "text": "leve"
+        },
+        {
+          "start": 429.9547493333333,
+          "text": "é"
+        },
+        {
+          "start": 430.0217083333333,
+          "text": "essa."
+        }
+      ]
+    },
+    {
+      "start": 431.1324583333333,
+      "end": 432.9181663333333,
+      "text": "Se a entrada dobra, qual parte",
+      "words": [
+        {
+          "start": 431.1324583333333,
+          "text": "Se"
+        },
+        {
+          "start": 431.3221663333333,
+          "text": "a"
+        },
+        {
+          "start": 431.3668333333333,
+          "text": "entrada"
+        },
+        {
+          "start": 431.7685833333333,
+          "text": "dobra,"
+        },
+        {
+          "start": 432.3266243333333,
+          "text": "qual"
+        },
+        {
+          "start": 432.5721663333333,
+          "text": "parte"
+        }
+      ]
+    },
+    {
+      "start": 432.9181663333333,
+      "end": 433.8305823333333,
+      "text": "do trabalho muda?",
+      "words": [
+        {
+          "start": 432.9181663333333,
+          "text": "do"
+        },
+        {
+          "start": 433.0185833333333,
+          "text": "trabalho"
+        },
+        {
+          "start": 433.3869163333333,
+          "text": "muda?"
+        }
+      ]
+    },
+    {
+      "start": 434.4806663333333,
+      "end": 435.8199583333333,
+      "text": "Você viu um acesso que fica",
+      "words": [
+        {
+          "start": 434.4806663333333,
+          "text": "Você"
+        },
+        {
+          "start": 434.8043333333333,
+          "text": "viu"
+        },
+        {
+          "start": 434.9270833333333,
+          "text": "um"
+        },
+        {
+          "start": 435.0163743333333,
+          "text": "acesso"
+        },
+        {
+          "start": 435.4627913333333,
+          "text": "que"
+        },
+        {
+          "start": 435.5855833333333,
+          "text": "fica"
+        }
+      ]
+    },
+    {
+      "start": 435.8199583333333,
+      "end": 437.4717083333333,
+      "text": "igual, uma busca que ganha só",
+      "words": [
+        {
+          "start": 435.8199583333333,
+          "text": "igual,"
+        },
+        {
+          "start": 436.3668333333333,
+          "text": "uma"
+        },
+        {
+          "start": 436.5453743333333,
+          "text": "busca"
+        },
+        {
+          "start": 436.9359993333333,
+          "text": "que"
+        },
+        {
+          "start": 437.0364583333333,
+          "text": "ganha"
+        },
+        {
+          "start": 437.3043333333333,
+          "text": "só"
+        }
+      ]
+    },
+    {
+      "start": 437.4717083333333,
+      "end": 438.6994163333333,
+      "text": "mais um passo e dois exemplos",
+      "words": [
+        {
+          "start": 437.4717083333333,
+          "text": "mais"
+        },
+        {
+          "start": 437.6279583333333,
+          "text": "um"
+        },
+        {
+          "start": 437.7953743333333,
+          "text": "passo"
+        },
+        {
+          "start": 438.0855833333333,
+          "text": "e"
+        },
+        {
+          "start": 438.1190413333333,
+          "text": "dois"
+        },
+        {
+          "start": 438.2529583333333,
+          "text": "exemplos"
+        }
+      ]
+    },
+    {
+      "start": 438.6994163333333,
+      "end": 439.9605833333333,
+      "text": "em que o trabalho cresce junto",
+      "words": [
+        {
+          "start": 438.6994163333333,
+          "text": "em"
+        },
+        {
+          "start": 438.8444993333333,
+          "text": "que"
+        },
+        {
+          "start": 438.9114583333333,
+          "text": "o"
+        },
+        {
+          "start": 438.9449583333333,
+          "text": "trabalho"
+        },
+        {
+          "start": 439.3355833333333,
+          "text": "cresce"
+        },
+        {
+          "start": 439.6592083333333,
+          "text": "junto"
+        }
+      ]
+    },
+    {
+      "start": 439.9605833333333,
+      "end": 441.0766243333333,
+      "text": "com a entrada ou bem mais",
+      "words": [
+        {
+          "start": 439.9605833333333,
+          "text": "com"
+        },
+        {
+          "start": 440.0944993333333,
+          "text": "a"
+        },
+        {
+          "start": 440.1279583333333,
+          "text": "entrada"
+        },
+        {
+          "start": 440.5520833333333,
+          "text": "ou"
+        },
+        {
+          "start": 440.6413743333333,
+          "text": "bem"
+        },
+        {
+          "start": 440.8534163333333,
+          "text": "mais"
+        }
+      ]
+    },
+    {
+      "start": 441.0766243333333,
+      "end": 441.5984153333333,
+      "text": "rápido.",
+      "words": [
+        {
+          "start": 441.0766243333333,
+          "text": "rápido."
+        }
+      ]
+    },
+    {
+      "start": 442.2484993333333,
+      "end": 443.7328743333333,
+      "text": "Os três desafios e as saídas",
+      "words": [
+        {
+          "start": 442.2484993333333,
+          "text": "Os"
+        },
+        {
+          "start": 442.4382493333333,
+          "text": "três"
+        },
+        {
+          "start": 442.6949583333333,
+          "text": "desafios"
+        },
+        {
+          "start": 443.1748333333333,
+          "text": "e"
+        },
+        {
+          "start": 443.2752913333333,
+          "text": "as"
+        },
+        {
+          "start": 443.3869163333333,
+          "text": "saídas"
+        }
+      ]
+    },
+    {
+      "start": 443.7328743333333,
+      "end": 445.4377083333333,
+      "text": "esperadas estão na descrição.",
+      "words": [
+        {
+          "start": 443.7328743333333,
+          "text": "esperadas"
+        },
+        {
+          "start": 444.2909163333333,
+          "text": "estão"
+        },
+        {
+          "start": 444.6145833333333,
+          "text": "na"
+        },
+        {
+          "start": 444.7373333333333,
+          "text": "descrição."
+        }
+      ]
+    },
+    {
+      "start": 446.0877913333333,
+      "end": 447.3824583333333,
+      "text": "Faz uma tentativa e usa os",
+      "words": [
+        {
+          "start": 446.0877913333333,
+          "text": "Faz"
+        },
+        {
+          "start": 446.2998333333333,
+          "text": "uma"
+        },
+        {
+          "start": 446.5230833333333,
+          "text": "tentativa"
+        },
+        {
+          "start": 447.0364583333333,
+          "text": "e"
+        },
+        {
+          "start": 447.1034163333333,
+          "text": "usa"
+        },
+        {
+          "start": 447.2708333333333,
+          "text": "os"
+        }
+      ]
+    },
+    {
+      "start": 447.3824583333333,
+      "end": 448.4734153333333,
+      "text": "testes pra conferir.",
+      "words": [
+        {
+          "start": 447.3824583333333,
+          "text": "testes"
+        },
+        {
+          "start": 447.7730833333333,
+          "text": "pra"
+        },
+        {
+          "start": 447.9069993333333,
+          "text": "conferir."
+        }
+      ]
+    }
+  ],
+  "frames": 10800
+}

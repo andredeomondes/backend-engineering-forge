@@ -21,6 +21,7 @@ function initializeSchema(db) {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       study_date TEXT NOT NULL,
       minutes INTEGER NOT NULL CHECK (minutes BETWEEN 1 AND 600),
+      duration_seconds INTEGER,
       summary TEXT NOT NULL,
       difficulty TEXT NOT NULL DEFAULT '',
       next_step TEXT NOT NULL DEFAULT '',
@@ -92,7 +93,25 @@ function initializeSchema(db) {
       item_id TEXT PRIMARY KEY,
       checked_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
+
+    CREATE TABLE IF NOT EXISTS algorithm_attempts (
+      request_id TEXT PRIMARY KEY,
+      practice_id TEXT NOT NULL,
+      minutes INTEGER NOT NULL CHECK (minutes BETWEEN 1 AND 120),
+      result TEXT NOT NULL CHECK (result IN ('attempted', 'helped', 'autonomous')),
+      difficulty TEXT NOT NULL,
+      notes TEXT NOT NULL,
+      review_on TEXT,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
+    CREATE TABLE IF NOT EXISTS algorithm_calendar_progress (
+      day INTEGER PRIMARY KEY CHECK (day BETWEEN 1 AND 60),
+      completed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
   `);
+  if (!db.prepare("PRAGMA table_info(study_sessions)").all().some(({ name }) => name === "duration_seconds")) {
+    db.exec("ALTER TABLE study_sessions ADD COLUMN duration_seconds INTEGER");
+  }
 }
 
 function unitIdFromLegacyFocus(focus) {
@@ -159,6 +178,42 @@ export function setSetting(key, value) {
     .run(key, String(value));
 }
 
+const timerKey = "desktop_study_timer";
+const emptyTimer = { unitId: null, startedAt: null, elapsedMs: 0 };
+
+export function readStudyTimer() {
+  return JSON.parse(getSetting(timerKey, JSON.stringify(emptyTimer)));
+}
+
+export function updateStudyTimer(action, unitId, now = Date.now()) {
+  if (!["start", "pause", "finish"].includes(action)) throw new Error("Ação de estudo inválida.");
+  const db = getDatabase();
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    const timer = readStudyTimer();
+    if (action === "start") {
+      if (timer.startedAt === null) timer.startedAt = now;
+      timer.unitId ??= unitId;
+    } else {
+      if (timer.startedAt !== null) timer.elapsedMs += Math.max(0, now - timer.startedAt);
+      timer.startedAt = null;
+    }
+    const seconds = Math.floor(timer.elapsedMs / 1000);
+    if (action === "finish" && seconds > 0) {
+      db.prepare(`INSERT INTO study_sessions (study_date, minutes, duration_seconds, summary, unit_id)
+                  VALUES (?, ?, ?, ?, ?)`)
+        .run(localDateString(new Date(now)), Math.max(1, Math.min(600, Math.round(seconds / 60))), seconds, "Sessão de estudo no ForgeOS", timer.unitId);
+    }
+    const next = action === "finish" ? emptyTimer : timer;
+    setSetting(timerKey, JSON.stringify(next));
+    db.exec("COMMIT");
+    return next;
+  } catch (error) {
+    db.exec("ROLLBACK");
+    throw error;
+  }
+}
+
 export function createStudySession({
   date,
   minutes,
@@ -196,7 +251,7 @@ export function listStudySessions(limit = 8) {
   return getDatabase()
     .prepare(
       `
-      SELECT id, study_date AS date, minutes, summary, difficulty,
+      SELECT id, study_date AS date, minutes, duration_seconds AS durationSeconds, summary, difficulty,
              next_step AS nextStep, unit_id AS unitId, created_at AS createdAt
       FROM study_sessions
       ORDER BY study_date DESC, id DESC
@@ -210,7 +265,7 @@ export function listAllStudySessions() {
   return getDatabase()
     .prepare(
       `
-      SELECT id, study_date AS date, minutes, summary, difficulty,
+      SELECT id, study_date AS date, minutes, duration_seconds AS durationSeconds, summary, difficulty,
              next_step AS nextStep, unit_id AS unitId, created_at AS createdAt
       FROM study_sessions ORDER BY study_date, id
     `,
@@ -424,14 +479,15 @@ export function restoreData(data) {
 
     const insertSession = db.prepare(`
       INSERT INTO study_sessions
-        (id, study_date, minutes, summary, difficulty, next_step, unit_id, created_at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, COALESCE(?, CURRENT_TIMESTAMP))
+        (id, study_date, minutes, duration_seconds, summary, difficulty, next_step, unit_id, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, CURRENT_TIMESTAMP))
     `);
     for (const session of data.sessions) {
       insertSession.run(
         session.id,
         session.date,
         session.minutes,
+        session.durationSeconds ?? null,
         session.summary,
         session.difficulty || "",
         session.nextStep || "",
@@ -520,6 +576,25 @@ export function restoreData(data) {
     }
 
     setSetting("current_unit", data.currentUnit || "js-01");
+    if (Array.isArray(data.algorithmAttempts)) {
+      db.exec("DELETE FROM algorithm_attempts");
+      const insert = db.prepare(`INSERT INTO algorithm_attempts
+        (request_id, practice_id, minutes, result, difficulty, notes, review_on, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`);
+      // Export lists newest first. Insert oldest first to preserve ordering
+      // between attempts sharing the same timestamp.
+      for (const row of [...data.algorithmAttempts].reverse()) {
+        insert.run(row.requestId, row.practiceId, row.minutes, row.result,
+          row.difficulty, row.notes, row.reviewOn ?? null, row.createdAt);
+      }
+    }
+    if (Array.isArray(data.algorithmDays)) {
+      db.exec("DELETE FROM algorithm_calendar_progress");
+      const insertDay = db.prepare(
+        "INSERT INTO algorithm_calendar_progress (day, completed_at) VALUES (?, ?)",
+      );
+      for (const row of data.algorithmDays) insertDay.run(row.day, row.completedAt);
+    }
     db.exec("COMMIT");
   } catch (error) {
     db.exec("ROLLBACK");

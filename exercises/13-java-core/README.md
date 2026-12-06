@@ -38,3 +38,10 @@ comando e lê o relatório em `target/surefire-reports/`.
 As próximas (exceções e I/O, generics, testes com JUnit/Mockito) são
 materializadas quando a java-01 estiver ativa, seguindo a regra de no
 máximo duas unidades à frente.
+
+## Próximos assuntos catalogados
+
+Exceções e I/O; generics e comparadores; datas e BigDecimal; JUnit/Mockito;
+concorrência; JDBC/transações; HttpClient/HttpServer e DI manual antes de Spring.
+São briefs no [roteiro](../../docs/curriculum/study-sessions.md), não unidades
+completas já geradas. Consulte a [auditoria](../../docs/curriculum/module-audit.md).

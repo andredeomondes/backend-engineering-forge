@@ -1,0 +1,883 @@
+1
+00:00:00,386 --> 00:00:01,913
+Pensa num número de 1 a 100
+
+2
+00:00:02,557 --> 00:00:05,322
+Guarda aí Eu vou chutar 50
+
+3
+00:00:05,972 --> 00:00:07,178
+Você só pode me dizer se
+
+4
+00:00:07,178 --> 00:00:08,729
+o seu número é maior menor
+
+5
+00:00:08,729 --> 00:00:10,760
+ou se eu acertei Se for
+
+6
+00:00:10,760 --> 00:00:13,093
+maior posso riscar do 1 ao 50 de
+
+7
+00:00:13,093 --> 00:00:15,091
+uma vez Será que dá pra
+
+8
+00:00:15,091 --> 00:00:16,876
+acertar qualquer número em até sete
+
+9
+00:00:16,876 --> 00:00:18,986
+palpites E o que isso tem
+
+10
+00:00:18,986 --> 00:00:20,236
+a ver com encontrar um pedido
+
+11
+00:00:20,236 --> 00:00:23,113
+num sistema Vamos jogar pra descobrir
+
+12
+00:00:25,470 --> 00:00:26,717
+DSA no quadro.
+
+13
+00:00:29,261 --> 00:00:31,025
+Um palpite pode eliminar metade da
+
+14
+00:00:31,025 --> 00:00:31,524
+lista.
+
+15
+00:00:32,803 --> 00:00:34,801
+Vou usar 73 pra gente conseguir
+
+16
+00:00:34,801 --> 00:00:37,675
+acompanhar junto Chutei 50 e ouvi é
+
+17
+00:00:37,675 --> 00:00:40,074
+maior Agora só pode estar entre
+
+18
+00:00:40,074 --> 00:00:42,697
+51 e 100 Chuto no meio de
+
+19
+00:00:42,697 --> 00:00:46,299
+novo 75 Dessa vez é menor
+
+20
+00:00:46,949 --> 00:00:49,025
+Então o jogo ficou entre 51 e
+
+21
+00:00:49,025 --> 00:00:51,860
+74 Repara na única regra que
+
+22
+00:00:51,860 --> 00:00:53,958
+eu repeti Olho pro meio do
+
+23
+00:00:53,958 --> 00:00:55,331
+intervalo que sobrou e uso a
+
+24
+00:00:55,331 --> 00:00:56,983
+resposta pra decidir qual lado
+
+25
+00:00:56,983 --> 00:01:01,023
+continua O próximo é 62 Depois
+
+26
+00:01:01,023 --> 00:01:05,934
+68 71 e enfim 73 Seis palpites
+
+27
+00:01:05,934 --> 00:01:06,645
+nesse jogo
+
+28
+00:01:08,595 --> 00:01:09,998
+E se eu tivesse chutado 1
+
+29
+00:01:10,068 --> 00:01:13,121
+2 3 até chegar lá Seriam
+
+30
+00:01:13,121 --> 00:01:15,877
+73 O número escolhido muda o
+
+31
+00:01:15,877 --> 00:01:17,562
+resultado da partida então vamos
+
+32
+00:01:17,562 --> 00:01:20,096
+olhar também pro pior caso Entre
+
+33
+00:01:20,096 --> 00:01:21,792
+1 e 100 chutar em ordem pode
+
+34
+00:01:21,792 --> 00:01:24,393
+custar 100 tentativas Cortar o
+
+35
+00:01:24,393 --> 00:01:26,246
+intervalo ao meio precisa de no
+
+36
+00:01:26,246 --> 00:01:28,879
+máximo sete Essa é a busca
+
+37
+00:01:28,879 --> 00:01:29,435
+binária
+
+38
+00:01:31,803 --> 00:01:33,511
+Agora troca o número secreto por
+
+39
+00:01:33,511 --> 00:01:34,144
+um pedido.
+
+40
+00:01:35,428 --> 00:01:37,236
+Imagina que um serviço exportou os
+
+41
+00:01:37,236 --> 00:01:38,921
+pedidos do dia já ordenados pelo
+
+42
+00:01:38,921 --> 00:01:41,204
+ID Você carregou essa lista em
+
+43
+00:01:41,204 --> 00:01:43,436
+memória e precisa conferir muitos IDs
+
+44
+00:01:43,436 --> 00:01:46,650
+nela Pra achar o pedido 73 dá pra
+
+45
+00:01:46,650 --> 00:01:49,217
+repetir nosso jogo Abro o pedido
+
+46
+00:01:49,217 --> 00:01:51,036
+do meio Se o ID dele
+
+47
+00:01:51,036 --> 00:01:53,157
+for menor que 73 o alvo
+
+48
+00:01:53,157 --> 00:01:55,211
+só pode estar à direita Por
+
+49
+00:01:55,211 --> 00:01:57,510
+quê Porque todos os IDs à
+
+50
+00:01:57,510 --> 00:01:59,920
+esquerda são menores ainda Se os
+
+51
+00:01:59,920 --> 00:02:01,873
+pedidos estiverem fora de ordem eu
+
+52
+00:02:01,873 --> 00:02:03,087
+perco essa garantia
+
+53
+00:02:05,011 --> 00:02:06,953
+No JavaScript, eu guardo o primeiro
+
+54
+00:02:06,953 --> 00:02:08,159
+e o último índice em duas
+
+55
+00:02:08,159 --> 00:02:08,926
+variáveis.
+
+56
+00:02:09,571 --> 00:02:11,479
+A cada passagem, calculo o índice
+
+57
+00:02:11,479 --> 00:02:12,562
+do meio e leio o ID
+
+58
+00:02:12,562 --> 00:02:13,586
+naquela posição.
+
+59
+00:02:14,236 --> 00:02:16,253
+Se encontrou, retorna o índice.
+
+60
+00:02:16,903 --> 00:02:17,818
+Se o ID do meio é
+
+61
+00:02:17,818 --> 00:02:20,014
+menor, a busca começa depois dele.
+
+62
+00:02:20,664 --> 00:02:22,372
+Se é maior, a busca termina
+
+63
+00:02:22,372 --> 00:02:23,106
+antes dele.
+
+64
+00:02:23,756 --> 00:02:25,137
+Quando o início passa do fim,
+
+65
+00:02:25,285 --> 00:02:26,733
+o intervalo ficou vazio.
+
+66
+00:02:27,383 --> 00:02:29,055
+A função devolve menos um.
+
+67
+00:02:29,705 --> 00:02:31,066
+O quadro que a gente desenhou
+
+68
+00:02:31,066 --> 00:02:31,856
+virou código.
+
+69
+00:02:33,803 --> 00:02:35,578
+Agora imagina um milhão de IDs
+
+70
+00:02:35,578 --> 00:02:36,523
+já ordenados.
+
+71
+00:02:37,168 --> 00:02:38,541
+A busca em ordem pode olhar
+
+72
+00:02:38,541 --> 00:02:39,911
+um milhão de posições.
+
+73
+00:02:40,561 --> 00:02:42,266
+A binária olha no máximo vinte.
+
+74
+00:02:42,916 --> 00:02:44,478
+Esses números contam posições
+
+75
+00:02:44,478 --> 00:02:45,335
+consultadas.
+
+76
+00:02:45,985 --> 00:02:47,626
+O tempo em milissegundos depende de
+
+77
+00:02:47,626 --> 00:02:49,344
+onde os dados estão, da máquina
+
+78
+00:02:49,344 --> 00:02:50,594
+e de quanto custa ler cada
+
+79
+00:02:50,594 --> 00:02:51,239
+posição.
+
+80
+00:02:53,178 --> 00:02:54,584
+E tem uma escolha de engenharia
+
+81
+00:02:54,584 --> 00:02:54,994
+aqui.
+
+82
+00:02:55,639 --> 00:02:57,068
+Se a lista já chega ordenada
+
+83
+00:02:57,068 --> 00:02:58,786
+e você faz muitas buscas, dá
+
+84
+00:02:58,786 --> 00:03:00,089
+pra aproveitar essa ordem.
+
+85
+00:03:00,740 --> 00:03:02,190
+Se chega bagunçada e você só
+
+86
+00:03:02,190 --> 00:03:04,144
+precisa procurar uma vez, percorrer a
+
+87
+00:03:04,144 --> 00:03:05,728
+lista pode sair mais barato do
+
+88
+00:03:05,728 --> 00:03:07,177
+que ordenar tudo antes.
+
+89
+00:03:07,827 --> 00:03:09,308
+Se os pedidos estão no banco,
+
+90
+00:03:09,434 --> 00:03:11,019
+comece pedindo ao próprio banco o
+
+91
+00:03:11,019 --> 00:03:11,987
+ID que você quer.
+
+92
+00:03:14,345 --> 00:03:15,324
+A lista dobrou.
+
+93
+00:03:15,969 --> 00:03:17,096
+Olha o que acontece com o
+
+94
+00:03:17,096 --> 00:03:17,640
+trabalho.
+
+95
+00:03:18,928 --> 00:03:19,810
+Big O dá um nome pro
+
+96
+00:03:19,810 --> 00:03:21,182
+limite de como o custo cresce
+
+97
+00:03:21,182 --> 00:03:22,597
+à medida que a entrada aumenta.
+
+98
+00:03:23,242 --> 00:03:24,961
+Aqui, o n é a quantidade
+
+99
+00:03:24,961 --> 00:03:25,739
+de pedidos.
+
+100
+00:03:26,389 --> 00:03:27,717
+No jogo, a gente olhou pro
+
+101
+00:03:27,717 --> 00:03:29,489
+pior caso e contou palpites.
+
+102
+00:03:30,139 --> 00:03:32,159
+Em outro exemplo, pode contar acessos
+
+103
+00:03:32,159 --> 00:03:33,942
+à memória ou visitas aos itens.
+
+104
+00:03:35,886 --> 00:03:38,216
+Primeiro, custo constante, O de um.
+
+105
+00:03:38,861 --> 00:03:40,022
+Se os pedidos já estão num
+
+106
+00:03:40,022 --> 00:03:41,037
+array em memória e eu quero
+
+107
+00:03:41,037 --> 00:03:42,767
+o item da posição zero, faço
+
+108
+00:03:42,767 --> 00:03:43,490
+um acesso.
+
+109
+00:03:44,140 --> 00:03:45,912
+Com quatro ou quatro mil pedidos,
+
+110
+00:03:46,015 --> 00:03:47,273
+continua um acesso.
+
+111
+00:03:49,220 --> 00:03:51,675
+Agora custo logarítmico O de log
+
+112
+00:03:51,675 --> 00:03:51,876
+n.
+
+113
+00:03:51,876 --> 00:03:53,812
+É o nosso jogo A cada
+
+114
+00:03:53,812 --> 00:03:56,120
+palpite risca mais ou menos metade
+
+115
+00:03:56,770 --> 00:03:59,348
+De 100 pra 200 candidatos o pior caso
+
+116
+00:03:59,348 --> 00:04:01,075
+vai de sete pra oito palpites
+
+117
+00:04:03,011 --> 00:04:04,080
+O de n é linear.
+
+118
+00:04:04,725 --> 00:04:06,008
+Pra somar o valor de todos
+
+119
+00:04:06,008 --> 00:04:07,749
+os pedidos, eu tenho que visitar
+
+120
+00:04:07,749 --> 00:04:08,327
+cada um.
+
+121
+00:04:08,977 --> 00:04:11,106
+Quatro pedidos, quatro visitas.
+
+122
+00:04:11,756 --> 00:04:13,271
+Oito pedidos, oito.
+
+123
+00:04:13,921 --> 00:04:15,361
+Se a tarefa exige ler todos
+
+124
+00:04:15,361 --> 00:04:16,943
+os itens, isso é normal.
+
+125
+00:04:18,886 --> 00:04:20,535
+O de n log n aparece,
+
+126
+00:04:20,639 --> 00:04:22,332
+por exemplo, no merge sort.
+
+127
+00:04:22,977 --> 00:04:24,696
+Imagine que você precisa ordenar os
+
+128
+00:04:24,696 --> 00:04:25,351
+pedidos.
+
+129
+00:04:26,001 --> 00:04:27,352
+Você separa a pilha em metades
+
+130
+00:04:27,352 --> 00:04:29,539
+até ficar fácil, depois vai juntando
+
+131
+00:04:29,539 --> 00:04:30,541
+as pilhas em ordem.
+
+132
+00:04:31,191 --> 00:04:32,617
+A divisão cria níveis.
+
+133
+00:04:33,267 --> 00:04:35,298
+Em cada nível da junção, somando
+
+134
+00:04:35,298 --> 00:04:36,872
+todas as pilhas, o trabalho é
+
+135
+00:04:36,872 --> 00:04:38,633
+proporcional ao total de pedidos.
+
+136
+00:04:40,553 --> 00:04:41,848
+Por fim, O de n ao
+
+137
+00:04:41,848 --> 00:04:42,481
+quadrado.
+
+138
+00:04:43,126 --> 00:04:45,336
+Imagine quatro pessoas, e cada dupla
+
+139
+00:04:45,336 --> 00:04:46,438
+dá um aperto de mão.
+
+140
+00:04:47,088 --> 00:04:49,150
+A primeira cumprimenta três pessoas.
+
+141
+00:04:49,800 --> 00:04:51,884
+A segunda, duas que ainda faltam.
+
+142
+00:04:52,534 --> 00:04:53,759
+A terceira, uma.
+
+143
+00:04:54,409 --> 00:04:55,656
+São seis apertos.
+
+144
+00:04:56,307 --> 00:04:58,170
+Com oito pessoas, já são vinte
+
+145
+00:04:58,170 --> 00:04:58,603
+e oito.
+
+146
+00:04:59,253 --> 00:05:01,351
+No software, a mesma conta aparece
+
+147
+00:05:01,351 --> 00:05:03,159
+quando você precisa conferir cada par
+
+148
+00:05:03,159 --> 00:05:03,938
+de pedidos.
+
+149
+00:05:04,588 --> 00:05:06,307
+A diagonal do quadro fica vazia
+
+150
+00:05:06,307 --> 00:05:08,045
+porque ninguém aperta a própria mão.
+
+151
+00:05:08,695 --> 00:05:10,735
+A outra metade repetiria os pares.
+
+152
+00:05:11,385 --> 00:05:13,115
+Mesmo contando cada dupla uma única
+
+153
+00:05:13,115 --> 00:05:14,778
+vez, o total cresce como n
+
+154
+00:05:14,778 --> 00:05:15,467
+ao quadrado.
+
+155
+00:05:17,345 --> 00:05:18,840
+Na prática, a pergunta é se
+
+156
+00:05:18,840 --> 00:05:20,659
+você realmente precisa visitar todos
+
+157
+00:05:20,659 --> 00:05:21,538
+esses pares.
+
+158
+00:05:22,183 --> 00:05:23,598
+E tempo é só uma parte.
+
+159
+00:05:24,248 --> 00:05:25,520
+A busca binária que a gente
+
+160
+00:05:25,520 --> 00:05:27,529
+escreveu guarda poucos índices, então
+
+161
+00:05:27,529 --> 00:05:28,977
+o espaço extra é constante.
+
+162
+00:05:29,627 --> 00:05:31,290
+Se você montar um índice auxiliar
+
+163
+00:05:31,290 --> 00:05:32,861
+pra acelerar outras consultas,
+
+164
+00:05:32,975 --> 00:05:34,605
+registre quanto de memória ele usa
+
+165
+00:05:34,605 --> 00:05:35,104
+também.
+
+166
+00:05:37,428 --> 00:05:38,653
+Agora é sua vez.
+
+167
+00:05:39,298 --> 00:05:40,737
+O placar está nos testes do
+
+168
+00:05:40,737 --> 00:05:41,315
+Forge.
+
+169
+00:05:42,595 --> 00:05:44,659
+No exercício da unidade 27, a
+
+170
+00:05:44,659 --> 00:05:46,599
+função recebe um inteiro positivo.
+
+171
+00:05:47,243 --> 00:05:48,728
+Ela conta quantas vezes dá pra
+
+172
+00:05:48,728 --> 00:05:50,681
+dividir por dois, arredondando pra
+
+173
+00:05:50,681 --> 00:05:52,073
+baixo, até sobrar um.
+
+174
+00:05:52,723 --> 00:05:54,718
+Com oito, faz três cortes.
+
+175
+00:05:55,368 --> 00:05:57,299
+Pausa, desenha os cortes e escreve
+
+176
+00:05:57,299 --> 00:05:57,932
+a função.
+
+177
+00:05:58,583 --> 00:06:00,734
+Depois confere os casos da descrição.
+
+178
+00:06:01,384 --> 00:06:03,033
+Repara numa coisa quando voltar.
+
+179
+00:06:03,683 --> 00:06:05,268
+Cortar até restar um candidato e
+
+180
+00:06:05,268 --> 00:06:07,132
+fazer o último palpite são contagens
+
+181
+00:06:07,132 --> 00:06:07,899
+diferentes.
+
+182
+00:06:13,803 --> 00:06:15,265
+Esse vem da primeira unidade de
+
+183
+00:06:15,265 --> 00:06:16,512
+DSA do Forge.
+
+184
+00:06:17,157 --> 00:06:18,719
+Você recebe um array com valores
+
+185
+00:06:18,719 --> 00:06:20,235
+de pedidos e devolve o total.
+
+186
+00:06:20,885 --> 00:06:22,525
+Se a lista estiver vazia, o
+
+187
+00:06:22,525 --> 00:06:23,583
+resultado é zero.
+
+188
+00:06:24,233 --> 00:06:25,302
+Pausa e resolve.
+
+189
+00:06:25,952 --> 00:06:27,559
+Depois explica em uma frase por
+
+190
+00:06:27,559 --> 00:06:29,353
+que, se o último valor mudar,
+
+191
+00:06:29,445 --> 00:06:30,636
+ele pode mudar a soma.
+
+192
+00:06:31,286 --> 00:06:32,581
+É isso que faz cada item
+
+193
+00:06:32,581 --> 00:06:33,170
+importar.
+
+194
+00:06:39,053 --> 00:06:40,716
+Voltou pro quadro dos apertos de
+
+195
+00:06:40,716 --> 00:06:41,115
+mão?
+
+196
+00:06:41,760 --> 00:06:43,199
+Seu desafio agora é contar as
+
+197
+00:06:43,199 --> 00:06:44,762
+duplas sem contar ninguém com si
+
+198
+00:06:44,762 --> 00:06:46,377
+mesmo e sem repetir a ordem.
+
+199
+00:06:47,028 --> 00:06:48,802
+Com quatro itens, o resultado é
+
+200
+00:06:48,802 --> 00:06:49,391
+seis.
+
+201
+00:06:50,041 --> 00:06:52,552
+Neste exercício da unidade 27, use
+
+202
+00:06:52,552 --> 00:06:53,956
+dois laços de verdade.
+
+203
+00:06:54,606 --> 00:06:56,570
+Pausa, lista as duplas no papel
+
+204
+00:06:56,570 --> 00:06:57,839
+e só depois tenta codar.
+
+205
+00:06:58,490 --> 00:07:00,052
+No final, dobra a entrada e
+
+206
+00:07:00,052 --> 00:07:01,269
+compara a contagem com a do
+
+207
+00:07:01,269 --> 00:07:02,404
+exercício anterior.
+
+208
+00:07:08,303 --> 00:07:09,352
+A ideia que eu quero que
+
+209
+00:07:09,352 --> 00:07:10,488
+você leve é essa.
+
+210
+00:07:11,132 --> 00:07:12,918
+Se a entrada dobra, qual parte
+
+211
+00:07:12,918 --> 00:07:13,831
+do trabalho muda?
+
+212
+00:07:14,481 --> 00:07:15,820
+Você viu um acesso que fica
+
+213
+00:07:15,820 --> 00:07:17,472
+igual, uma busca que ganha só
+
+214
+00:07:17,472 --> 00:07:18,699
+mais um passo e dois exemplos
+
+215
+00:07:18,699 --> 00:07:19,961
+em que o trabalho cresce junto
+
+216
+00:07:19,961 --> 00:07:21,077
+com a entrada ou bem mais
+
+217
+00:07:21,077 --> 00:07:21,598
+rápido.
+
+218
+00:07:22,248 --> 00:07:23,733
+Os três desafios e as saídas
+
+219
+00:07:23,733 --> 00:07:25,438
+esperadas estão na descrição.
+
+220
+00:07:26,088 --> 00:07:27,382
+Faz uma tentativa e usa os
+
+221
+00:07:27,382 --> 00:07:28,473
+testes pra conferir.

@@ -2,7 +2,19 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { getUnit } from "./curriculum.js";
-import { runUnitTests, summarizeRun, summarizeSurefire } from "./test-runner.js";
+import { runUnitTests, summarizeRun, summarizeSurefire, summarizeSqlRun } from "./test-runner.js";
+
+test("suíte SQL exige processo bem-sucedido e confirmação das verificações", () => {
+  const green = "sql-01 concluída com verificações verdes.\n";
+  assert.deepEqual(summarizeSqlRun(0, green), { success: true, passed: 1, failed: 0, total: 1 });
+  for (const [code, output] of [[0, ""], [1, green], [1, "Docker indisponível"], [0, "CREATE TABLE"]]) {
+    assert.equal(summarizeSqlRun(code, output).success, false);
+  }
+});
+
+test("runner SQL orienta usar suíte completa para missão individual", async () => {
+  await assert.rejects(runUnitTests("sql-01", "sql-ex-1"), /suíte completa/);
+});
 
 test("summarizeRun trata 0 testes como falha", () => {
   const out = "ℹ tests 0\nℹ pass 0\nℹ fail 0\n";

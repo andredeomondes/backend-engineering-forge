@@ -1,61 +1,73 @@
 import { useRef, useState } from "react";
+import ReactMarkdown from "react-markdown";
 
-import roadmap from "../../../../docs/curriculum/study-sessions.md?raw";
+import plan from "../../../../docs/curriculum/formation-plan.json";
+import notebook from "../../../../docs/curriculum/theory-notebook.md?raw";
+import browserTheory from "../../../../docs/curriculum/browser-foundations.md?raw";
+import { formationStorageKey, nextStudyDay, readBrowserFormationDays, setStudyStart } from "../lib/roadmap-progress";
 import type { UnitSummary } from "../types";
 import { Button } from "./ui/8bit/button";
 
-const storageKey = "forge-roadmap-completed";
-const blocks = roadmap
-  .split(/^## Dias /m)
-  .slice(1)
-  .map((block) => {
-    const title = block.split("\n", 1)[0].trim();
-    const days = Array.from(
-      block.matchAll(/^\| (\d+) \| (.+?) \| (.+?) \| (.+?) \|$/gm),
-      (row) => ({
-        number: Number(row[1]),
-        focus: row[2].replaceAll("`", ""),
-        practice: row[3].replaceAll("`", ""),
-        english: row[4],
-      }),
-    );
-    return { title, days };
-  });
-const days = blocks.flatMap((block) => block.days);
+const days = plan.days;
+const blocks: Array<{ title: string; days: typeof days }> = [];
+for (const day of days) {
+  const previous = blocks.at(-1);
+  if (previous?.days.at(-1)?.block === day.block) previous.days.push(day);
+  else blocks.push({ title: day.block, days: [day] });
+}
+for (const block of blocks) block.title = `${block.days[0].number}–${block.days.at(-1)!.number} · ${block.title}`;
+const theoryByDay = new Map(
+  Array.from(
+    (notebook + "\n" + browserTheory).matchAll(/^## Dia (\d+) — (.+)\r?\n([\s\S]*?)(?=^## |(?![\s\S]))/gm),
+    ([, number, title, body]) => [Number(number), { title, body: body.trim() }] as const,
+  ),
+);
 
-function readCompleted(): number[] {
-  try {
-    const saved: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
-    return Array.isArray(saved)
-      ? days.filter((day) => saved.includes(day.number)).map((day) => day.number)
-      : [];
-  } catch {
-    return [];
-  }
+function binderFor(focus: string) {
+  if (/\b(?:rag|llm|mcp|python|evals|ia|spring ai|job|embeddings)\b/i.test(focus))
+    return "Automação e IA";
+  if (/\b(?:sql-\d+|sql|postgresql|migrations|joins|pgvector)\b/i.test(focus))
+    return "SQL e PostgreSQL";
+  if (/\b(?:html|css|dom|eventos|react|vite|formulário|interface|acessibilidade)\b/i.test(focus))
+    return "React e web";
+  if (/\b(?:java-\d+|java|spring|jpa|ledgerflow|junit)\b/i.test(focus))
+    return "Java e Spring";
+  if (/\b(?:ponteiros|malloc|socket|structs|heap|linguagem c|http c)\b/i.test(focus))
+    return "C, memória e protocolos";
+  if (/\b(?:linux|docker|terraform|ci|ssh|systemd|bash|git|pipeline)\b/i.test(focus))
+    return "Linux, Git e DevOps";
+  if (/\b(?:js-\d+|ts-\d+|node-\d+|javascript|typescript|node|express|nestjs)\b/i.test(focus))
+    return "JS, TS e Node";
+  return "Arquitetura e produção";
 }
 
 type Props = {
   units: UnitSummary[];
   onOpenUnit: (id: string) => Promise<void>;
   mode?: "today" | "roadmap";
+  initialDay?: number;
+  onOpenMission: () => void;
+  onOpenToday: () => void;
 };
 
-export function RoadmapView({ units, onOpenUnit, mode = "roadmap" }: Props) {
-  const [completed, setCompleted] = useState(readCompleted);
+export function RoadmapView({ units, onOpenUnit, mode = "roadmap", initialDay, onOpenMission, onOpenToday }: Props) {
+  const [completed, setCompleted] = useState(readBrowserFormationDays);
   const [browsedDay, setSelected] = useState(
-    () => days.find((day) => !completed.includes(day.number))?.number ?? days.length,
+    () => initialDay ?? nextStudyDay(days, new Set(completed))?.number ?? days.length,
   );
   const [openingUnit, setOpeningUnit] = useState(false);
   const [error, setError] = useState("");
   const [copiedDay, setCopiedDay] = useState<number | null>(null);
   const dayHeading = useRef<HTMLHeadingElement>(null);
-  const currentDay = days.find((entry) => !completed.includes(entry.number));
+  const currentDay = nextStudyDay(days, new Set(completed));
   const isToday = mode === "today";
   const selected = isToday ? (currentDay?.number ?? days.length) : browsedDay;
   const day = days[selected - 1];
+  const theory = theoryByDay.get(selected);
+  const technicalMinutes = day.technicalMinutes;
   const block = blocks.find((entry) => entry.days.includes(day))!;
   const references = new Set(
-    `${day.focus} ${day.practice}`.match(/\b(?:js|ts|node|sql|java)-\d{2}\b/g),
+    [...day.unitIds, ...(`${day.focus} ${day.practice}`.match(/\b(?:js|ts|node|sql|java)-\d{2}\b/g) ?? [])],
   );
   const linkedUnits = units.filter((unit) => references.has(unit.id));
   const isComplete = completed.includes(selected);
@@ -64,6 +76,15 @@ export function RoadmapView({ units, onOpenUnit, mode = "roadmap" }: Props) {
     setSelected(number);
     setError("");
     dayHeading.current?.focus();
+  }
+
+  function resumeFromDay() {
+    try {
+      setStudyStart(day.id);
+      onOpenToday();
+    } catch {
+      setError("O navegador não conseguiu salvar o ponto de retomada.");
+    }
   }
 
   async function copyEnglishPrompt() {
@@ -82,7 +103,7 @@ export function RoadmapView({ units, onOpenUnit, mode = "roadmap" }: Props) {
       ? completed.filter((number) => number !== selected)
       : [...completed, selected];
     try {
-      localStorage.setItem(storageKey, JSON.stringify(next));
+      localStorage.setItem(formationStorageKey, JSON.stringify(next));
       setCompleted(next);
       setError("");
     } catch {
@@ -106,18 +127,27 @@ export function RoadmapView({ units, onOpenUnit, mode = "roadmap" }: Props) {
     <section className="roadmap-view" aria-labelledby="roadmap-title">
       <header className="roadmap-heading">
         <h1 id="roadmap-title">
-          {isToday ? "Dia atual" : `Roteiro de ${days.length} dias`}
+          {isToday ? "Hoje" : `Roteiro de ${days.length} dias`}
         </h1>
+        {isToday && currentDay && (
+          <div className="study-today">
+            <div>
+              <span className="study-meta">Próxima prática · Dia {currentDay.number}</span>
+              <p>{currentDay.focus}</p>
+            </div>
+            <Button variant="secondary" onClick={onOpenMission}>Ver plano da semana</Button>
+          </div>
+        )}
         {!isToday && (
           <p>
             TicketAtlas com TypeScript, Express, NestJS e React. LedgerFlow com Java e
-            Spring. Inglês falado todos os dias.
+            Spring, precedido de Java puro. Linux, HTTP e C com prática gradual.
           </p>
         )}
         <p>
-          Uma hora por dia: 5 min de revisão, 10 min de teoria, 25 min de prática e 20 min
-          de inglês.
+          15 h técnicas por semana, com 20 min de inglês por dia à parte.
         </p>
+        {!isToday && <p>{plan.coreDays} dias de núcleo + {plan.totalDays - plan.coreDays} de aprofundamento. Extensões por escolha em Competências.</p>}
         <label htmlFor="roadmap-progress">
           {completed.length} de {days.length} dias concluídos neste navegador
         </label>
@@ -135,7 +165,7 @@ export function RoadmapView({ units, onOpenUnit, mode = "roadmap" }: Props) {
                 )}
               </>
             ) : (
-              <strong>Roteiro concluído</strong>
+              <strong>Sem dias pendentes a partir do ponto de retomada</strong>
             )}
           </div>
         )}
@@ -143,7 +173,7 @@ export function RoadmapView({ units, onOpenUnit, mode = "roadmap" }: Props) {
 
       {isToday && !currentDay ? (
         <p className="panel">
-          Roteiro concluído. Abra Roteiro para revisar qualquer sessão.
+          Sem dias pendentes a partir do ponto de retomada. Abra Roteiro para escolher outra sessão.
         </p>
       ) : (
         <article className="panel roadmap-day">
@@ -169,15 +199,18 @@ export function RoadmapView({ units, onOpenUnit, mode = "roadmap" }: Props) {
             </>
           )}
           <div aria-live="polite">
-            <p className="roadmap-block">Dias {block.title}</p>
+            <p className="roadmap-block">
+              {day.cycle === "advanced" ? "Ciclo avançado" : "Núcleo profissional"} · Dias {block.title}
+            </p>
             <h2 ref={dayHeading} tabIndex={-1}>
               Dia {selected}
             </h2>
+            <p>{technicalMinutes / 60} h técnicas + 20 min de inglês</p>
             <div className="roadmap-session-grid">
               <section className="roadmap-step">
                 {isToday && (
                   <>
-                    <h3>Revisão · 5 min</h3>
+                    <h3>Revisão · 10 min</h3>
                     <p>
                       {selected === 1
                         ? "Explique de memória o que já sabe sobre o tema antes de abrir a unidade."
@@ -185,12 +218,14 @@ export function RoadmapView({ units, onOpenUnit, mode = "roadmap" }: Props) {
                     </p>
                   </>
                 )}
-                <h3>{isToday ? "Estudo · 10 min" : "Estude"}</h3>
+                <h3>Estudo · 20 min</h3>
                 <p>{day.focus}</p>
+                <ul>{day.topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
               </section>
               <section className="roadmap-step">
-                <h3>{isToday ? "Prática e registro · 25 min" : "Pratique e registre"}</h3>
+                <h3>Prática e resumo A4 · {technicalMinutes - 30} min</h3>
                 <p>{day.practice}</p>
+                <p><strong>Evidência:</strong> {plan.evidenceGuide}</p>
               </section>
               <section className="roadmap-step">
                 <h3>Inglês por voz · 20 min</h3>
@@ -202,6 +237,36 @@ export function RoadmapView({ units, onOpenUnit, mode = "roadmap" }: Props) {
               </section>
             </div>
           </div>
+          <details className="roadmap-theory" key={selected}>
+            <summary>
+              {theory ? `Teoria e resumo A4 · ${theory.title}` : "Guia de teoria e resumo A4"}
+            </summary>
+            <div className="unit-read unit-markdown roadmap-theory-body">
+              {theory ? (
+                <ReactMarkdown components={{
+                  pre({ children }) {
+                    const code = Array.isArray(children) ? children[0] : children;
+                    if (
+                      code && typeof code === "object" && "props" in code &&
+                      (code.props as { className?: string }).className === "language-mermaid"
+                    ) {
+                      return <details><summary>Código Mermaid do diagrama</summary><pre>{children}</pre></details>;
+                    }
+                    return <pre>{children}</pre>;
+                  },
+                }}>{theory.body}</ReactMarkdown>
+              ) : (
+                <>
+                  <p><strong>Classificador sugerido:</strong> {binderFor(day.focus)}.</p>
+                  <p>Use o assunto de “Estudo” como título. Consulte a unidade vinculada ou o material da fase. Formule uma hipótese e compare com o resultado da prática.</p>
+                  <p>Na folha, explique o conceito, desenhe a relação ou o fluxo, anote onde usaria e registre um erro ou caso limite.</p>
+                </>
+              )}
+              <p><strong>Material:</strong> {plan.materialGuide} {linkedUnits.length > 0 ? "As unidades vinculadas já possuem exercícios; escolha missões para o tempo da sessão." : "Este dia não possui unidade própria de exercícios preparada."}</p>
+              <p>{plan.notebookGuide}</p>
+              <p>Reserve os últimos 10 min de prática para escrever ou atualizar a folha. Identifique com tema, Dia {selected} e data. Registre a folha no índice do classificador para achar depois.</p>
+            </div>
+          </details>
           <div className="roadmap-footer">
             {linkedUnits.length > 0 && (
               <div className="roadmap-actions" aria-label="Unidades deste dia">
@@ -218,6 +283,9 @@ export function RoadmapView({ units, onOpenUnit, mode = "roadmap" }: Props) {
               </div>
             )}
             <div className="roadmap-actions">
+              {!isToday && selected !== currentDay?.number && (
+                <Button variant="secondary" onClick={resumeFromDay}>Retomar a partir deste dia</Button>
+              )}
               {!isToday && (
                 <Button
                   variant="secondary"

@@ -33,8 +33,21 @@ BEGIN
   IF check_count < 3 THEN RAISE EXCEPTION 'Esperadas constraints CHECK para status, quantidade e preço.'; END IF;
 
   SELECT count(*) INTO unique_count
-  FROM information_schema.table_constraints
-  WHERE constraint_schema = 'sql_01' AND constraint_type = 'UNIQUE';
+  FROM (
+    SELECT tc.table_name, tc.constraint_name
+    FROM information_schema.table_constraints tc
+    JOIN information_schema.key_column_usage kcu
+      ON kcu.constraint_catalog = tc.constraint_catalog
+     AND kcu.constraint_schema = tc.constraint_schema
+     AND kcu.constraint_name = tc.constraint_name
+     AND kcu.table_name = tc.table_name
+    WHERE tc.constraint_schema = 'sql_01'
+      AND tc.constraint_type IN ('UNIQUE', 'PRIMARY KEY')
+    GROUP BY tc.table_name, tc.constraint_name
+    HAVING (tc.table_name = 'customers' AND array_agg(kcu.column_name::text ORDER BY kcu.column_name) = ARRAY['email'])
+        OR (tc.table_name = 'products' AND array_agg(kcu.column_name::text ORDER BY kcu.column_name) = ARRAY['sku'])
+        OR (tc.table_name = 'order_items' AND array_agg(kcu.column_name::text ORDER BY kcu.column_name) = ARRAY['order_id', 'product_id'])
+  ) AS uniqueness_rules;
   IF unique_count < 3 THEN RAISE EXCEPTION 'Esperadas unicidades para email, sku e item do pedido.'; END IF;
 END $$;
 

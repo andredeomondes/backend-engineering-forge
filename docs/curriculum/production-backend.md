@@ -1,5 +1,8 @@
 ## Fase 9 — Testes, qualidade e manutenção
 
+> Referência de conteúdo/histórico. A ordem vigente e o escopo consolidado estão na [matriz completa](formation-map.md) e no roteiro de 540 sessões. Números antigos, prazos e gates obrigatórios neste texto não substituem as regras atuais de progressão aberta.
+
+
 Testes devem existir desde o início, mas esta fase aprofunda a estratégia.
 
 ### Conteúdo
@@ -366,6 +369,9 @@ Proporção geral do Forge continua ~80% backend / ~20% frontend (seção 3) —
 esta fase não vira um curso de React genérico.
 
 ### 13.1 HTML e CSS
+
+Na sequência atual, pratique a [ponte de navegador](browser-foundations.md),
+dias 17–30, antes de React (dia 31).
 
 - HTML semântico;
 - formulários;

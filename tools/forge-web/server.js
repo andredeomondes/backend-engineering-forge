@@ -1,4 +1,5 @@
 import express from "express";
+import { timingSafeEqual } from "node:crypto";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,17 +23,36 @@ import {
   setTrailItem,
   testUnit,
 } from "../forge-core/services.js";
-import { getDatabase } from "../forge-core/database.js";
+import { getDatabase, getSetting, listAllStudySessions, readStudyTimer, setSetting, updateStudyTimer } from "../forge-core/database.js";
+import { getUnit } from "../forge-core/curriculum.js";
+import { getAlgorithms, markAlgorithmDay, recordAlgorithmAttempt } from "../forge-core/algorithms.js";
+import { runAlgorithmPractice } from "../forge-core/algorithm-runner.js";
+import { getExerciseSource, saveExerciseSource } from "../forge-core/exercise-source.js";
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const clientRoot = path.join(currentDirectory, "src");
 const distRoot = path.join(currentDirectory, "dist");
 const port = Number(process.env.FORGE_PORT || 4310);
 const isProduction = process.argv.includes("--production");
+const isDesktop = process.argv.includes("--desktop");
+const desktopToken = Buffer.from(process.env.FORGE_DESKTOP_TOKEN || "");
+if (isDesktop && desktopToken.length === 0) {
+  throw new Error("Inicie o modo desktop pelo ForgeOS.");
+}
+if (isDesktop) delete process.env.FORGE_DESKTOP_TOKEN;
 const app = express();
 
 getDatabase();
 app.disable("x-powered-by");
+if (isDesktop) {
+  app.use((request, response, next) => {
+    const token = Buffer.from(request.get("x-forge-desktop-token") || "");
+    if (token.length !== desktopToken.length || !timingSafeEqual(token, desktopToken)) {
+      return response.status(403).json({ error: "Abra a API pelo aplicativo ForgeOS." });
+    }
+    next();
+  });
+}
 app.use(express.json({ limit: "256kb" }));
 
 function api(handler) {
@@ -46,10 +66,41 @@ function api(handler) {
   };
 }
 
+const localHosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
+let runningTests = false;
+
+function requireLocalEditor(request, response, next) {
+  const host = request.get("Host");
+  const origin = request.get("Origin");
+  if (!localHosts.has(host) || (origin && origin !== `http://${host}`) ||
+      request.get("Sec-Fetch-Site") === "cross-site") {
+    response.status(403).json({ error: "Abra o Forge pelo endereço local do painel." });
+    return;
+  }
+  response.set("Cache-Control", "no-store");
+  next();
+}
+
+async function withTestSlot(action) {
+  if (runningTests) throw new Error("Há testes em execução. Aguarde e tente novamente.");
+  runningTests = true;
+  try {
+    return await action();
+  } finally {
+    runningTests = false;
+  }
+}
+
 app.get(
   "/api/dashboard",
   api(() => getDashboard()),
 );
+app.get("/api/algorithms", api(() => getAlgorithms()));
+app.post("/api/algorithms/attempts", api((request) => recordAlgorithmAttempt(request.body)));
+app.post("/api/algorithms/days", api((request) => markAlgorithmDay(request.body)));
+app.post("/api/algorithms/:practiceId/run", requireLocalEditor, api((request) =>
+  withTestSlot(() => runAlgorithmPractice(request.params.practiceId, request.body?.code, request.body?.language)),
+));
 app.get(
   "/api/units/:unitId",
   api((request) => getUnitDetail(request.params.unitId)),
@@ -62,6 +113,24 @@ app.post(
   "/api/study-sessions",
   api((request) => addStudySession(request.body)),
 );
+const appearanceKey = "desktop_appearance";
+app.get("/api/desktop-appearance", requireLocalEditor, api(() => JSON.parse(getSetting(appearanceKey, "null"))));
+app.put("/api/desktop-appearance", requireLocalEditor, api((request) => {
+  const { accent, light } = request.body ?? {};
+  if (!["neutral", "emerald", "glacier", "amethyst", "amber"].includes(accent) || typeof light !== "boolean") {
+    throw new Error("Aparência inválida.");
+  }
+  const appearance = { accent, light };
+  setSetting(appearanceKey, JSON.stringify(appearance));
+  return appearance;
+}));
+app.get("/api/study-sessions", api(() => listAllStudySessions().reverse()));
+app.get("/api/study-timer", requireLocalEditor, api(() => readStudyTimer()));
+app.post("/api/study-timer", requireLocalEditor, api((request) => {
+  const { action, unitId } = request.body ?? {};
+  if (action === "start" && !getUnit(unitId)) throw new Error("Unidade inválida para esta sessão de estudo.");
+  return updateStudyTimer(action, unitId);
+}));
 app.delete(
   "/api/study-sessions/:id",
   api((request) => removeStudySession(request.params.id)),
@@ -72,8 +141,22 @@ app.post(
 );
 app.post(
   "/api/units/:unitId/tests",
-  api((request) => testUnit(request.params.unitId, request.body?.exerciseId)),
+  requireLocalEditor,
+  api((request) => withTestSlot(() => testUnit(request.params.unitId, request.body?.exerciseId))),
 );
+app.get("/api/units/:unitId/missions/:exerciseId/code", requireLocalEditor, api((request) =>
+  getExerciseSource(request.params.unitId, request.params.exerciseId),
+));
+app.put("/api/units/:unitId/missions/:exerciseId/code", requireLocalEditor, api((request) =>
+  withTestSlot(() => saveExerciseSource(request.params.unitId, request.params.exerciseId, request.body)),
+));
+app.post("/api/units/:unitId/missions/:exerciseId/code/tests", requireLocalEditor, api((request) =>
+  withTestSlot(async () => {
+    const { unitId, exerciseId } = request.params;
+    const source = saveExerciseSource(unitId, exerciseId, request.body);
+    return { ...await testUnit(unitId, exerciseId), source };
+  }),
+));
 app.post(
   "/api/units/:unitId/missions/:exerciseId",
   api((request) => {
@@ -132,7 +215,11 @@ app.use("/api", (error, _request, response, _next) => {
     .json({ error: error.message || "Não foi possível concluir a operação." });
 });
 
-if (isProduction) {
+if (isDesktop) {
+  app.use((_request, response) =>
+    response.status(404).json({ error: "Rota da API local indisponível." }),
+  );
+} else if (isProduction) {
   if (!existsSync(distRoot))
     throw new Error("Execute npm run build:web antes do modo de produção.");
   app.use(express.static(distRoot));
@@ -149,5 +236,6 @@ if (isProduction) {
 }
 
 app.listen(port, "127.0.0.1", () => {
+  if (isDesktop) console.log("FORGE_DESKTOP_READY");
   console.log(`Forge Web disponível em http://127.0.0.1:${port}`);
 });

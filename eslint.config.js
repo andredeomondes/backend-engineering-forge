@@ -12,10 +12,11 @@ export default defineConfig([
     "archive/**",
     "solutions/**",
     "exercises/**",
+    "src-tauri/target/**",
   ]),
   js.configs.recommended,
   {
-    files: ["**/*.js"],
+    files: ["**/*.{js,mjs}"],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",

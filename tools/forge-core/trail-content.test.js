@@ -6,12 +6,12 @@ import { loadTrailContent, validateTrailContent } from "./trail-content.js";
 const clone = () => structuredClone(loadTrailContent());
 const node = (c, id) => c.nodes.find((n) => n.id === id);
 
-test("trilha cobre fases 0–27, Java na Fase 2 e DSA paralela na 12", () => {
+test("trilha cobre fases 0–36, Java na Fase 2 e DSA paralela na 12", () => {
   const c = loadTrailContent();
   const phases = c.nodes.map((n) => n.phase).sort((a, b) => a - b);
   assert.deepEqual(
     phases,
-    Array.from({ length: 28 }, (_, i) => i),
+    Array.from({ length: 37 }, (_, i) => i),
   );
   assert.equal(node(c, "f02").units, true);
   assert.match(node(c, "f02").title, /Java/);
@@ -21,14 +21,17 @@ test("trilha cobre fases 0–27, Java na Fase 2 e DSA paralela na 12", () => {
   );
 });
 
-test("cinco níveis cobrem cada fase principal uma única vez", () => {
+test("sete níveis seguem a ordem da trilha AI Engineer e cobrem cada fase uma vez", () => {
   const { levels, nodes } = loadTrailContent();
   const phases = nodes.filter((node) => node.kind === "phase").map((node) => node.phase);
-  assert.deepEqual(levels.map((level) => level.id), ["lv1", "lv2", "lv3", "lv5", "lv4"]);
+  assert.deepEqual(levels.map((level) => level.id), ["lv1", "lv2", "lv3", "lv4", "lv5", "lv6", "lv7"]);
   const studyOrder = levels.flatMap((level) => level.phases);
   assert.deepEqual([...studyOrder].sort((a, b) => a - b), phases);
-  assert.deepEqual(studyOrder.slice(0, 9), [0, 1, 6, 3, 9, 26, 2, 4, 5]);
-  assert.ok(studyOrder.indexOf(27) > studyOrder.indexOf(4));
+  assert.deepEqual(studyOrder.slice(0, 11), [0, 28, 1, 3, 31, 8, 9, 26, 6, 7, 27]);
+  assert.ok(studyOrder.indexOf(34) < studyOrder.indexOf(35));
+  assert.ok(studyOrder.indexOf(35) < studyOrder.indexOf(36));
+  assert.deepEqual(levels.filter((level) => level.compact).map((level) => level.id), ["lv6", "lv7"]);
+  assert.deepEqual(levels.filter((level) => level.hidden).map((level) => level.id), ["lv7"]);
 });
 
 test("fases com unidades são declaradas no conteúdo", () => {
@@ -59,11 +62,22 @@ test("ids de itens são slugs curtos de palavras inteiras", () => {
     }
 });
 
-test("fases sem unidades têm de 5 a 10 itens", () => {
-  for (const n of loadTrailContent().nodes.filter(
-    (n) => n.kind === "phase" && !n.units && n.phase !== 0,
-  ))
-    assert.ok(n.items.length >= 5 && n.items.length <= 10, `fase ${n.phase}`);
+test("fases sem unidades têm de 5 a 10 itens; em nível compacto, de 2 a 10", () => {
+  const c = loadTrailContent();
+  const compact = new Set(c.levels.filter((l) => l.compact).flatMap((l) => l.phases));
+  for (const n of c.nodes.filter((n) => n.kind === "phase" && !n.units && n.phase !== 0)) {
+    const min = compact.has(n.phase) ? 2 : 5;
+    assert.ok(n.items.length >= min && n.items.length <= 10, `fase ${n.phase}`);
+  }
+});
+
+test("fase de nível compacto aceita 2 itens e recusa 1", () => {
+  const two = clone();
+  node(two, "f05").items = node(two, "f05").items.slice(0, 2);
+  assert.doesNotThrow(() => validateTrailContent(two));
+  const one = clone();
+  node(one, "f05").items = node(one, "f05").items.slice(0, 1);
+  assert.throws(() => validateTrailContent(one), /f05: precisa de 2–10 itens \(tem 1\)/);
 });
 
 test("todo nó tem quem você é e o que vira", () => {
@@ -97,8 +111,8 @@ test("validação recusa fase ausente", () => {
 
 test("validação recusa quantidade de itens fora de 5–10", () => {
   const few = clone();
-  node(few, "f05").items = node(few, "f05").items.slice(0, 4);
-  assert.throws(() => validateTrailContent(few), /f05: precisa de 5–10 itens \(tem 4\)/);
+  node(few, "f27").items = node(few, "f27").items.slice(0, 4);
+  assert.throws(() => validateTrailContent(few), /f27: precisa de 5–10 itens \(tem 4\)/);
 
   const many = clone();
   const f11 = node(many, "f11");
@@ -122,4 +136,18 @@ test("validação recusa nível que referencia fase desconhecida", () => {
   const c = clone();
   c.levels[0].phases.push(99);
   assert.throws(() => validateTrailContent(c), /lv1 referencia fase desconhecida: 99/);
+});
+
+test("validação aceita qualquer id lvN e recusa outros formatos", () => {
+  const c = clone();
+  c.levels.push({ id: "lv9", name: "Extra", phases: [] });
+  assert.doesNotThrow(() => validateTrailContent(c));
+  c.levels.push({ id: "nivel-x", name: "X", phases: [] });
+  assert.throws(() => validateTrailContent(c), /nível desconhecido: nivel-x/);
+});
+
+test("compact só aceita booleano", () => {
+  const c = clone();
+  c.levels[0].compact = "sim";
+  assert.throws(() => validateTrailContent(c), /compact deve ser booleano/);
 });

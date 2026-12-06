@@ -20,6 +20,7 @@ type Props = {
   onRunAll: () => void;
   onSaveReflection: (reflection: string, confidence: number) => void;
   onMarkAll: () => void;
+  onShowMissions: () => void;
 };
 
 const CONFIDENCE_LABEL = ["", "perdido", "inseguro", "razoável", "seguro", "dominado"];
@@ -32,6 +33,7 @@ export function CloseUnit({
   onRunAll,
   onSaveReflection,
   onMarkAll,
+  onShowMissions,
 }: Props) {
   const [reflection, setReflection] = useState(unit.progress.reflection || "");
   const [confidence, setConfidence] = useState<number | null>(unit.progress.confidence);
@@ -41,6 +43,8 @@ export function CloseUnit({
   const savedReflection = (unit.progress.reflection || "").trim().length;
   const savedConfidence = unit.progress.confidence ?? 0;
   const pendingMissions = unit.missions.filter((m) => !isMissionDone(m.status)).length;
+  const passedMissions = unit.missions.filter((m) => m.status === "passed").length;
+  const manualMissions = unit.missions.filter((m) => m.status === "manual").length;
   // Marcar todas conclui a unidade (irreversível, agenda revisões) se ainda não estava.
   const completesUnit = !unit.gate.completed && unit.missions.length > 0;
   const dirty =
@@ -67,6 +71,20 @@ export function CloseUnit({
           Roda todos os testes da unidade. Verde aqui marca todas as missões como
           concluídas.
         </p>
+        <p className="unit-read close-help" role="status">
+          {unit.progress.attempts === 0
+            ? "A suíte completa ainda não foi executada pelo painel."
+            : unit.gate.tests
+              ? "Última execução da suíte completa: verde."
+              : "Última execução da suíte completa: sem verde. Consulte a saída para identificar o erro."}
+        </p>
+        {unit.track === "sql" && (
+          <p className="unit-read close-help">
+            Valida exercises.sql e checks.sql no PostgreSQL local. Requer Docker
+            em execução com Docker Compose. O resultado representa um lote de
+            validação do schema; as missões não têm testes individuais.
+          </p>
+        )}
         <div className="unit-actions">
           <button
             type="button"
@@ -82,11 +100,16 @@ export function CloseUnit({
 
         <h3 className="close-sub">Missões</h3>
         <p className="unit-read close-help">
-          {pendingMissions === 0
-            ? "Todas as missões estão concluídas ou marcadas."
-            : `${pendingMissions} missão(ões) ainda sem verde nem marca.`}
+          {unit.missions.length === 0
+            ? "Esta unidade não tem missões cadastradas."
+            : `${unit.missions.length} missões: ${passedMissions} com teste verde, ${manualMissions} marcadas manualmente sem teste verde e ${pendingMissions} pendentes.`}
         </p>
         <div className="unit-actions">
+          {unit.missions.length > 0 && (
+            <button type="button" className="unit-btn" onClick={onShowMissions}>
+              Ver as {unit.missions.length} missões
+            </button>
+          )}
           <button
             type="button"
             id={MARK_ALL_ID}

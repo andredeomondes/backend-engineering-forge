@@ -1,0 +1,153 @@
+[
+  {
+    "visual": "binary-hook",
+    "title": "Pense num número de 1 a 100",
+    "voice": "Pensa num número de 1 a 100. Guarda aí. Eu vou chutar 50. Você só pode me dizer se o seu número é maior, menor ou se eu acertei. Se for maior, posso riscar do 1 ao 50 de uma vez. Será que dá pra acertar qualquer número em até sete palpites? E o que isso tem a ver com encontrar um pedido num sistema? Vamos jogar pra descobrir.",
+    "section": "AULA"
+  },
+  {
+    "visual": "ident",
+    "title": "DSA no quadro",
+    "voice": "DSA no quadro.",
+    "section": "VINHETA",
+    "sting": true,
+    "holdSeconds": 3.8
+  },
+  {
+    "visual": "chapter-1",
+    "title": "Corte pela metade",
+    "voice": "Um palpite pode eliminar metade da lista.",
+    "section": "VINHETA",
+    "sting": true,
+    "holdSeconds": 3.8
+  },
+  {
+    "visual": "binary-game",
+    "title": "Encontre o 73",
+    "voice": "Vou usar 73 pra gente conseguir acompanhar junto. Chutei 50 e ouvi “é maior”. Agora só pode estar entre 51 e 100. Chuto no meio de novo, 75. Dessa vez, é menor. Então o jogo ficou entre 51 e 74. Repara na única regra que eu repeti. Olho pro meio do intervalo que sobrou e uso a resposta pra decidir qual lado continua. O próximo é 62. Depois 68, 71 e, enfim, 73. Seis palpites nesse jogo.",
+    "section": "AULA"
+  },
+  {
+    "visual": "binary-small",
+    "title": "Pior caso · 100 candidatos",
+    "voice": "E se eu tivesse chutado 1, 2, 3, até chegar lá? Seriam 73. O número escolhido muda o resultado da partida, então vamos olhar também pro pior caso. Entre 1 e 100, chutar em ordem pode custar 100 tentativas. Cortar o intervalo ao meio precisa de, no máximo, sete. Essa é a busca binária.",
+    "section": "AULA"
+  },
+  {
+    "visual": "chapter-2",
+    "title": "Do jogo ao software",
+    "voice": "Agora troca o número secreto por um pedido.",
+    "section": "VINHETA",
+    "sting": true,
+    "holdSeconds": 3.8
+  },
+  {
+    "visual": "binary-orders",
+    "title": "Pedidos em ordem",
+    "voice": "Imagina que um serviço exportou os pedidos do dia já ordenados pelo ID. Você carregou essa lista em memória e precisa conferir muitos IDs nela. Pra achar o pedido 73, dá pra repetir nosso jogo. Abro o pedido do meio. Se o ID dele for menor que 73, o alvo só pode estar à direita. Por quê? Porque todos os IDs à esquerda são menores ainda. Se os pedidos estiverem fora de ordem, eu perco essa garantia.",
+    "section": "AULA"
+  },
+  {
+    "visual": "binary-code",
+    "title": "Busca binária em JavaScript",
+    "voice": "No JavaScript, eu guardo o primeiro e o último índice em duas variáveis. A cada passagem, calculo o índice do meio e leio o ID naquela posição. Se encontrou, retorna o índice. Se o ID do meio é menor, a busca começa depois dele. Se é maior, a busca termina antes dele. Quando o início passa do fim, o intervalo ficou vazio. A função devolve menos um. O quadro que a gente desenhou virou código.",
+    "section": "AULA"
+  },
+  {
+    "visual": "binary-scale",
+    "title": "Um milhão de IDs",
+    "voice": "Agora imagina um milhão de IDs já ordenados. A busca em ordem pode olhar um milhão de posições. A binária olha no máximo vinte. Esses números contam posições consultadas. O tempo em milissegundos depende de onde os dados estão, da máquina e de quanto custa ler cada posição.",
+    "section": "AULA"
+  },
+  {
+    "visual": "binary-choices",
+    "title": "Escolha de engenharia",
+    "voice": "E tem uma escolha de engenharia aqui. Se a lista já chega ordenada e você faz muitas buscas, dá pra aproveitar essa ordem. Se chega bagunçada e você só precisa procurar uma vez, percorrer a lista pode sair mais barato do que ordenar tudo antes. Se os pedidos estão no banco, comece pedindo ao próprio banco o ID que você quer.",
+    "section": "AULA"
+  },
+  {
+    "visual": "chapter-3",
+    "title": "Como o trabalho cresce",
+    "voice": "A lista dobrou. Olha o que acontece com o trabalho.",
+    "section": "VINHETA",
+    "sting": true,
+    "holdSeconds": 3.8
+  },
+  {
+    "visual": "binary-big-o",
+    "title": "O tamanho da entrada",
+    "voice": "Big O dá um nome pro limite de como o custo cresce à medida que a entrada aumenta. Aqui, o n é a quantidade de pedidos. No jogo, a gente olhou pro pior caso e contou palpites. Em outro exemplo, pode contar acessos à memória ou visitas aos itens.",
+    "section": "AULA"
+  },
+  {
+    "visual": "constant",
+    "title": "Acesso direto",
+    "voice": "Primeiro, custo constante, O de um. Se os pedidos já estão num array em memória e eu quero o item da posição zero, faço um acesso. Com quatro ou quatro mil pedidos, continua um acesso.",
+    "section": "AULA"
+  },
+  {
+    "visual": "binary-halving",
+    "title": "Crescimento logarítmico",
+    "voice": "Agora, custo logarítmico, O de log n. É o nosso jogo. A cada palpite, risca mais ou menos metade. De 100 pra 200 candidatos, o pior caso vai de sete pra oito palpites.",
+    "section": "AULA"
+  },
+  {
+    "visual": "linear",
+    "title": "Uma visita por item",
+    "voice": "O de n é linear. Pra somar o valor de todos os pedidos, eu tenho que visitar cada um. Quatro pedidos, quatro visitas. Oito pedidos, oito. Se a tarefa exige ler todos os itens, isso é normal.",
+    "section": "AULA"
+  },
+  {
+    "visual": "binary-merge",
+    "title": "Dividir e juntar",
+    "voice": "O de n log n aparece, por exemplo, no merge sort. Imagine que você precisa ordenar os pedidos. Você separa a pilha em metades até ficar fácil, depois vai juntando as pilhas em ordem. A divisão cria níveis. Em cada nível da junção, somando todas as pilhas, o trabalho é proporcional ao total de pedidos.",
+    "section": "AULA"
+  },
+  {
+    "visual": "binary-quadratic",
+    "title": "Cada dupla importa",
+    "voice": "Por fim, O de n ao quadrado. Imagine quatro pessoas, e cada dupla dá um aperto de mão. A primeira cumprimenta três pessoas. A segunda, duas que ainda faltam. A terceira, uma. São seis apertos. Com oito pessoas, já são vinte e oito. No software, a mesma conta aparece quando você precisa conferir cada par de pedidos. A diagonal do quadro fica vazia porque ninguém aperta a própria mão. A outra metade repetiria os pares. Mesmo contando cada dupla uma única vez, o total cresce como n ao quadrado.",
+    "section": "AULA"
+  },
+  {
+    "visual": "binary-space",
+    "title": "Tempo e memória",
+    "voice": "Na prática, a pergunta é se você realmente precisa visitar todos esses pares. E tempo é só uma parte. A busca binária que a gente escreveu guarda poucos índices, então o espaço extra é constante. Se você montar um índice auxiliar pra acelerar outras consultas, registre quanto de memória ele usa também.",
+    "section": "AULA"
+  },
+  {
+    "visual": "chapter-4",
+    "title": "Três desafios do Forge",
+    "voice": "Agora é sua vez. O placar está nos testes do Forge.",
+    "section": "VINHETA",
+    "sting": true,
+    "holdSeconds": 3.8
+  },
+  {
+    "visual": "binary-exercise-1",
+    "title": "Conte os cortes",
+    "voice": "No exercício da unidade 27, a função recebe um inteiro positivo. Ela conta quantas vezes dá pra dividir por dois, arredondando pra baixo, até sobrar um. Com oito, faz três cortes. Pausa, desenha os cortes e escreve a função. Depois confere os casos da descrição. Repara numa coisa quando voltar. Cortar até restar um candidato e fazer o último palpite são contagens diferentes.",
+    "section": "AULA",
+    "pause": 4
+  },
+  {
+    "visual": "binary-exercise-2",
+    "title": "Some os valores",
+    "voice": "Esse vem da primeira unidade de DSA do Forge. Você recebe um array com valores de pedidos e devolve o total. Se a lista estiver vazia, o resultado é zero. Pausa e resolve. Depois explica em uma frase por que, se o último valor mudar, ele pode mudar a soma. É isso que faz cada item importar.",
+    "section": "AULA",
+    "pause": 4
+  },
+  {
+    "visual": "binary-exercise-3",
+    "title": "Conte as duplas",
+    "voice": "Voltou pro quadro dos apertos de mão? Seu desafio agora é contar as duplas sem contar ninguém com si mesmo e sem repetir a ordem. Com quatro itens, o resultado é seis. Neste exercício da unidade 27, use dois laços de verdade. Pausa, lista as duplas no papel e só depois tenta codar. No final, dobra a entrada e compara a contagem com a do exercício anterior.",
+    "section": "AULA",
+    "pause": 4
+  },
+  {
+    "visual": "binary-recap",
+    "title": "Quando a entrada dobra",
+    "voice": "A ideia que eu quero que você leve é essa. Se a entrada dobra, qual parte do trabalho muda? Você viu um acesso que fica igual, uma busca que ganha só mais um passo e dois exemplos em que o trabalho cresce junto com a entrada ou bem mais rápido. Os três desafios e as saídas esperadas estão na descrição. Faz uma tentativa e usa os testes pra conferir.",
+    "section": "AULA"
+  }
+]
