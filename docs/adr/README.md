@@ -27,3 +27,6 @@ estão no [ADR 0003](0003-competency-levels-and-gcp.md).
 - [`0008-niveis-por-evidencia-era-ia.md`](0008-niveis-por-evidencia-era-ia.md)
   — três níveis (Júnior, Pleno, Sênior) por evidência em 11 eixos, código à
   mão como instrumento de julgamento. Ajusta a 0003.
+- [`0009-sete-niveis-c-ts-python.md`](0009-sete-niveis-c-ts-python.md)
+  — sete níveis (LV1–LV7), C + TypeScript + Python, biblioteca técnica e domínio
+  por evidência. Complementa a 0007 e a 0008; Java e LedgerFlow viram histórico.

@@ -1,0 +1,890 @@
+{
+  "note": "Leituras associadas por assunto. Capítulos e páginas só entram quando a edição for confirmada. Não inclua trechos de obras protegidas.",
+  "priorities": [
+    "essential",
+    "recommended",
+    "complementary",
+    "academic"
+  ],
+  "books": [
+    {
+      "id": "eloquent-javascript",
+      "title": "Eloquent JavaScript",
+      "author": "Marijn Haverbeke",
+      "edition": null,
+      "area": "programming",
+      "freeLegal": true,
+      "url": "https://eloquentjavascript.net/",
+      "readings": [
+        {
+          "module": "f01",
+          "priority": "essential",
+          "topics": [
+            "valores e funções",
+            "estruturas de dados",
+            "funções de alta ordem",
+            "erros e bugs",
+            "programação assíncrona"
+          ]
+        },
+        {
+          "module": "f28",
+          "priority": "recommended",
+          "topics": [
+            "JavaScript no navegador",
+            "DOM e eventos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "effective-typescript",
+      "title": "Effective TypeScript",
+      "author": "Dan Vanderkam",
+      "edition": null,
+      "area": "programming",
+      "readings": [
+        {
+          "module": "f31",
+          "priority": "essential",
+          "topics": [
+            "sistema de tipos",
+            "generics",
+            "inferência",
+            "design de tipos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pragmatic-programmer",
+      "title": "O Programador Pragmático",
+      "author": "David Thomas e Andrew Hunt",
+      "edition": null,
+      "area": "programming",
+      "readings": [
+        {
+          "module": "f00",
+          "priority": "recommended",
+          "topics": [
+            "hábitos de engenharia",
+            "depuração"
+          ]
+        },
+        {
+          "module": "f31",
+          "priority": "complementary",
+          "topics": [
+            "debugging"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-command-line",
+      "title": "The Linux Command Line",
+      "author": "William Shotts",
+      "edition": null,
+      "area": "programming",
+      "freeLegal": true,
+      "readings": [
+        {
+          "module": "f00",
+          "priority": "essential",
+          "topics": [
+            "terminal",
+            "arquivos e permissões",
+            "shell scripting"
+          ]
+        },
+        {
+          "module": "f30",
+          "priority": "recommended",
+          "topics": [
+            "processos",
+            "Bash"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c-modern-approach",
+      "title": "C Programming: A Modern Approach",
+      "author": "K. N. King",
+      "edition": null,
+      "area": "cs",
+      "readings": [
+        {
+          "module": "f37",
+          "priority": "essential",
+          "topics": [
+            "tipos e arrays",
+            "ponteiros",
+            "strings",
+            "alocação dinâmica",
+            "structs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kr-c",
+      "title": "The C Programming Language",
+      "author": "Brian Kernighan e Dennis Ritchie",
+      "edition": null,
+      "area": "cs",
+      "readings": [
+        {
+          "module": "f37",
+          "priority": "academic",
+          "topics": [
+            "referência da linguagem C"
+          ]
+        },
+        {
+          "module": "f29",
+          "priority": "academic",
+          "topics": [
+            "entrada, saída e sistema"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grokking-algorithms",
+      "title": "Entendendo Algoritmos",
+      "author": "Aditya Bhargava",
+      "edition": null,
+      "area": "cs",
+      "readings": [
+        {
+          "module": "f39",
+          "priority": "essential",
+          "topics": [
+            "Big O",
+            "hash tables",
+            "recursão",
+            "grafos",
+            "programação dinâmica"
+          ]
+        },
+        {
+          "module": "f12",
+          "priority": "recommended",
+          "topics": [
+            "prática diária de algoritmos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sicp",
+      "title": "Structure and Interpretation of Computer Programs",
+      "author": "Harold Abelson e Gerald Jay Sussman",
+      "edition": null,
+      "area": "cs",
+      "readings": [
+        {
+          "module": "f38",
+          "priority": "complementary",
+          "topics": [
+            "abstração e interpretação de programas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sicp-js",
+      "title": "SICP JavaScript Edition",
+      "author": "Harold Abelson e Gerald Jay Sussman",
+      "edition": null,
+      "area": "cs",
+      "freeLegal": true,
+      "url": "https://sourceacademy.org/sicpjs/",
+      "readings": [
+        {
+          "module": "f38",
+          "priority": "complementary",
+          "topics": [
+            "abstração e interpretação de programas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "csapp",
+      "title": "Computer Systems: A Programmer's Perspective",
+      "author": "Randal Bryant e David O'Hallaron",
+      "edition": null,
+      "area": "cs",
+      "readings": [
+        {
+          "module": "f37",
+          "priority": "recommended",
+          "topics": [
+            "representação de dados",
+            "memória",
+            "linkedição"
+          ]
+        },
+        {
+          "module": "f38",
+          "priority": "essential",
+          "topics": [
+            "processador",
+            "hierarquia de memória",
+            "processos",
+            "memória virtual"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ostep",
+      "title": "Operating Systems: Three Easy Pieces",
+      "author": "Remzi e Andrea Arpaci-Dusseau",
+      "edition": null,
+      "area": "cs",
+      "freeLegal": true,
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "readings": [
+        {
+          "module": "f38",
+          "priority": "essential",
+          "topics": [
+            "virtualização de CPU e memória",
+            "concorrência",
+            "persistência e sistemas de arquivos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kurose-ross",
+      "title": "Redes de Computadores e a Internet",
+      "author": "James Kurose e Keith Ross",
+      "edition": null,
+      "area": "cs",
+      "readings": [
+        {
+          "module": "f29",
+          "priority": "essential",
+          "topics": [
+            "camada de transporte e TCP",
+            "DNS",
+            "sockets",
+            "HTTP"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clrs",
+      "title": "Introduction to Algorithms",
+      "author": "Thomas Cormen e outros",
+      "edition": null,
+      "area": "cs",
+      "readings": [
+        {
+          "module": "f39",
+          "priority": "academic",
+          "topics": [
+            "análise de algoritmos",
+            "árvores",
+            "grafos",
+            "programação dinâmica"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rosen-discreta",
+      "title": "Matemática Discreta e Suas Aplicações",
+      "author": "Kenneth Rosen",
+      "edition": null,
+      "area": "cs",
+      "readings": [
+        {
+          "module": "f39",
+          "priority": "recommended",
+          "topics": [
+            "lógica",
+            "conjuntos",
+            "relações",
+            "combinatória",
+            "grafos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nodejs-design-patterns",
+      "title": "Node.js Design Patterns",
+      "author": "Mario Casciaro e Luciano Mammino",
+      "edition": null,
+      "area": "software",
+      "readings": [
+        {
+          "module": "f09",
+          "priority": "essential",
+          "topics": [
+            "event loop",
+            "streams e buffers",
+            "padrões assíncronos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refatoracao",
+      "title": "Refatoração",
+      "author": "Martin Fowler",
+      "edition": null,
+      "area": "software",
+      "readings": [
+        {
+          "module": "f42",
+          "priority": "essential",
+          "topics": [
+            "refatoração segura",
+            "code smells"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gof",
+      "title": "Design Patterns",
+      "author": "Gang of Four",
+      "edition": null,
+      "area": "software",
+      "readings": [
+        {
+          "module": "f42",
+          "priority": "academic",
+          "topics": [
+            "catálogo de padrões"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "padroes-projeto-shvets",
+      "title": "Mergulho nos Padrões de Projeto",
+      "author": "Alexander Shvets",
+      "edition": null,
+      "area": "software",
+      "readings": [
+        {
+          "module": "f42",
+          "priority": "recommended",
+          "topics": [
+            "padrões de projeto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unit-testing",
+      "title": "Unit Testing: Principles, Practices, and Patterns",
+      "author": "Vladimir Khorikov",
+      "edition": null,
+      "area": "software",
+      "readings": [
+        {
+          "module": "f42",
+          "priority": "essential",
+          "topics": [
+            "testes unitários",
+            "testes de integração"
+          ]
+        },
+        {
+          "module": "f27",
+          "priority": "recommended",
+          "topics": [
+            "qualidade de testes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codigo-limpo",
+      "title": "Código Limpo",
+      "author": "Robert C. Martin",
+      "edition": null,
+      "area": "software",
+      "readings": [
+        {
+          "module": "f42",
+          "priority": "complementary",
+          "topics": [
+            "legibilidade e nomes, lido com crítica"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql-antipatterns",
+      "title": "SQL Antipatterns",
+      "author": "Bill Karwin",
+      "edition": null,
+      "area": "software",
+      "readings": [
+        {
+          "module": "f03",
+          "priority": "recommended",
+          "topics": [
+            "modelagem",
+            "consultas e índices"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elmasri-navathe",
+      "title": "Sistemas de Banco de Dados",
+      "author": "Ramez Elmasri e Shamkant Navathe",
+      "edition": null,
+      "area": "software",
+      "readings": [
+        {
+          "module": "f03",
+          "priority": "academic",
+          "topics": [
+            "modelo relacional",
+            "transações"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ddd-khononov",
+      "title": "Introdução ao Domain-Driven Design",
+      "author": "Vlad Khononov",
+      "edition": null,
+      "area": "software",
+      "readings": [
+        {
+          "module": "f42",
+          "priority": "recommended",
+          "topics": [
+            "domínio",
+            "bounded contexts"
+          ]
+        },
+        {
+          "module": "f11",
+          "priority": "recommended",
+          "topics": [
+            "arquitetura orientada ao domínio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fluent-python",
+      "title": "Fluent Python",
+      "author": "Luciano Ramalho",
+      "edition": null,
+      "area": "python-ai",
+      "readings": [
+        {
+          "module": "f34",
+          "priority": "essential",
+          "topics": [
+            "modelo de dados",
+            "iteradores e generators",
+            "decorators",
+            "asyncio"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hands-on-llms",
+      "title": "Hands-On Large Language Models",
+      "author": "Jay Alammar e Maarten Grootendorst",
+      "edition": null,
+      "area": "python-ai",
+      "readings": [
+        {
+          "module": "f40",
+          "priority": "essential",
+          "topics": [
+            "tokenização",
+            "embeddings",
+            "transformers"
+          ]
+        },
+        {
+          "module": "f35",
+          "priority": "recommended",
+          "topics": [
+            "busca semântica e RAG"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-engineering-huyen",
+      "title": "AI Engineering",
+      "author": "Chip Huyen",
+      "edition": null,
+      "area": "python-ai",
+      "readings": [
+        {
+          "module": "f35",
+          "priority": "essential",
+          "topics": [
+            "RAG",
+            "agentes",
+            "avaliação"
+          ]
+        },
+        {
+          "module": "f41",
+          "priority": "essential",
+          "topics": [
+            "avaliação de aplicações de IA"
+          ]
+        },
+        {
+          "module": "f36",
+          "priority": "recommended",
+          "topics": [
+            "arquitetura de aplicações de IA"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "designing-ml-systems",
+      "title": "Designing Machine Learning Systems",
+      "author": "Chip Huyen",
+      "edition": null,
+      "area": "python-ai",
+      "readings": [
+        {
+          "module": "f40",
+          "priority": "recommended",
+          "topics": [
+            "fundamentos de ML em produção"
+          ]
+        },
+        {
+          "module": "f21",
+          "priority": "complementary",
+          "topics": [
+            "operação de sistemas de ML"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llm-from-scratch",
+      "title": "Build a Large Language Model (From Scratch)",
+      "author": "Sebastian Raschka",
+      "edition": null,
+      "area": "python-ai",
+      "readings": [
+        {
+          "module": "f40",
+          "priority": "complementary",
+          "topics": [
+            "construção de um LLM"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ddia",
+      "title": "Designing Data-Intensive Applications",
+      "author": "Martin Kleppmann",
+      "edition": null,
+      "area": "production",
+      "readings": [
+        {
+          "module": "f17",
+          "priority": "essential",
+          "topics": [
+            "armazenamento e consulta",
+            "replicação"
+          ]
+        },
+        {
+          "module": "f18",
+          "priority": "essential",
+          "topics": [
+            "mensageria e processamento de eventos"
+          ]
+        },
+        {
+          "module": "f22",
+          "priority": "essential",
+          "topics": [
+            "sistemas distribuídos",
+            "consistência"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web-app-security",
+      "title": "Web Application Security",
+      "author": "Andrew Hoffman",
+      "edition": null,
+      "area": "production",
+      "readings": [
+        {
+          "module": "f19",
+          "priority": "essential",
+          "topics": [
+            "ameaças a aplicações web"
+          ]
+        },
+        {
+          "module": "f42",
+          "priority": "recommended",
+          "topics": [
+            "segurança de aplicações"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "google-sre",
+      "title": "Site Reliability Engineering",
+      "author": "Google",
+      "edition": null,
+      "area": "production",
+      "freeLegal": true,
+      "url": "https://sre.google/books/",
+      "readings": [
+        {
+          "module": "f15",
+          "priority": "essential",
+          "topics": [
+            "SLI, SLO e error budgets",
+            "resposta a incidentes"
+          ]
+        },
+        {
+          "module": "f16",
+          "priority": "recommended",
+          "topics": [
+            "monitoramento"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devops-handbook",
+      "title": "The DevOps Handbook",
+      "author": "Gene Kim e outros",
+      "edition": null,
+      "area": "production",
+      "readings": [
+        {
+          "module": "f10",
+          "priority": "recommended",
+          "topics": [
+            "CI/CD e entrega contínua"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fundamentos-arquitetura",
+      "title": "Fundamentos de Arquitetura de Software",
+      "author": "Mark Richards e Neal Ford",
+      "edition": null,
+      "area": "production",
+      "readings": [
+        {
+          "module": "f11",
+          "priority": "essential",
+          "topics": [
+            "estilos e trade-offs arquiteturais"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hard-parts",
+      "title": "Software Architecture: The Hard Parts",
+      "author": "Neal Ford e outros",
+      "edition": null,
+      "area": "production",
+      "readings": [
+        {
+          "module": "f11",
+          "priority": "recommended",
+          "topics": [
+            "decomposição e dados distribuídos"
+          ]
+        },
+        {
+          "module": "f22",
+          "priority": "recommended",
+          "topics": [
+            "trade-offs de sistemas distribuídos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "system-design-interview",
+      "title": "System Design Interview",
+      "author": "Alex Xu",
+      "edition": null,
+      "area": "production",
+      "readings": [
+        {
+          "module": "f22",
+          "priority": "essential",
+          "topics": [
+            "system design"
+          ]
+        },
+        {
+          "module": "f11",
+          "priority": "recommended",
+          "topics": [
+            "preparação para entrevistas"
+          ]
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "id": "cs50",
+      "title": "CS50 de Harvard",
+      "url": "https://cs50.harvard.edu/x/",
+      "modules": [
+        "f37",
+        "f29",
+        "f39"
+      ],
+      "priority": "essential"
+    },
+    {
+      "id": "boot-dev",
+      "title": "Boot.dev",
+      "url": "https://www.boot.dev/",
+      "modules": [
+        "f01",
+        "f34",
+        "f09"
+      ],
+      "priority": "complementary"
+    },
+    {
+      "id": "teach-yourself-cs",
+      "title": "Teach Yourself Computer Science",
+      "url": "https://teachyourselfcs.com/",
+      "modules": [
+        "f38",
+        "f39"
+      ],
+      "priority": "recommended"
+    },
+    {
+      "id": "ossu",
+      "title": "OSSU Computer Science",
+      "url": "https://github.com/ossu/computer-science",
+      "modules": [
+        "f38",
+        "f39"
+      ],
+      "priority": "complementary"
+    },
+    {
+      "id": "missing-semester",
+      "title": "Missing Semester do MIT",
+      "url": "https://missing.csail.mit.edu/",
+      "modules": [
+        "f00",
+        "f30"
+      ],
+      "priority": "recommended"
+    },
+    {
+      "id": "nand2tetris",
+      "title": "Nand2Tetris",
+      "url": "https://www.nand2tetris.org/",
+      "modules": [
+        "f38"
+      ],
+      "priority": "complementary"
+    },
+    {
+      "id": "eloquent-javascript-web",
+      "title": "Eloquent JavaScript (online)",
+      "url": "https://eloquentjavascript.net/",
+      "modules": [
+        "f01",
+        "f28"
+      ],
+      "priority": "essential"
+    },
+    {
+      "id": "sicp-js-web",
+      "title": "SICP JavaScript",
+      "url": "https://sourceacademy.org/sicpjs/",
+      "modules": [
+        "f38"
+      ],
+      "priority": "complementary"
+    },
+    {
+      "id": "ostep-web",
+      "title": "Operating Systems: Three Easy Pieces (online)",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "modules": [
+        "f38"
+      ],
+      "priority": "essential"
+    },
+    {
+      "id": "crafting-interpreters",
+      "title": "Crafting Interpreters",
+      "url": "https://craftinginterpreters.com/",
+      "modules": [
+        "f38"
+      ],
+      "priority": "complementary"
+    },
+    {
+      "id": "google-sre-web",
+      "title": "Google SRE Books (online)",
+      "url": "https://sre.google/books/",
+      "modules": [
+        "f15",
+        "f16"
+      ],
+      "priority": "essential"
+    },
+    {
+      "id": "fsdl",
+      "title": "Full Stack Deep Learning",
+      "url": "https://fullstackdeeplearning.com/",
+      "modules": [
+        "f41",
+        "f36"
+      ],
+      "priority": "complementary"
+    },
+    {
+      "id": "hf-learn",
+      "title": "Hugging Face Learn",
+      "url": "https://huggingface.co/learn",
+      "modules": [
+        "f40",
+        "f35"
+      ],
+      "priority": "recommended"
+    }
+  ]
+}

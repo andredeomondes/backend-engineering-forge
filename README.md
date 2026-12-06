@@ -40,17 +40,19 @@ e registra o progresso.
 
 Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e o próximo
 passo em [`PROGRESS.md`](PROGRESS.md). Ritmo: 10 h/semana em sessões de 2 h,
-com DSA diário em Python e 20 minutos de inglês. São 30 fases em 6 níveis,
-puxadas pelos projetos.
+com DSA diário em Python e 20 minutos de inglês. São 38 fases em 7 níveis,
+puxadas pelos projetos. Linguagens: C (base de computação), TypeScript (produto)
+e Python (IA, algoritmos e automação).
 
 | Nível | Foco | Fases | Entrega |
 | --- | --- | --- | --- |
-| `lv1` Fundamentos | JS, SQL, TS aplicado, HTML/CSS/DOM, IA, Node e HTTP | 7 | Base para a Estação 1 |
-| `lv2` Estação 1 | TicketAtlas em TS: API, React, cache, mensageria, Docker, auth, qualidade | 4 | Produto web completo |
-| `lv3` Python para IA | Linguagem, testes, async | 1 | Base do cérebro de IA |
-| `lv4` Estação 2 | Cérebro de IA: LLM, RAG, agentes, evals, integração externa, cloud e CI/CD | 3 | Cérebro de IA do TicketAtlas |
-| `lv5` Estação 3 | App de treino: MCP, memória, AI Gateway, multi-tenant, arquitetura | 2 | Produto de IA em produção |
-| `lv6` Horizonte 2 | Rumo a Sênior, sem prazo: performance, SRE, segurança, system design, liderança | 13 | Profundidade de Sênior |
+| `lv1` Programming Foundations | Terminal, Git, JS, TS aplicado, HTML/CSS/DOM, introdução a IA | 5 | Autonomia em programação |
+| `lv2` Computer Science Foundations | C e memória, sockets e redes, SO e arquitetura, algoritmos e matemática discreta | 4 | Como o computador funciona |
+| `lv3` Software & Backend Engineering | Node, SQL, design e testes, TicketAtlas (Express, React, NestJS), cache e mensageria | 7 | Produto web profissional |
+| `lv4` Python & AI Foundations | Python intermediário, FastAPI, NumPy, matemática e ML para IA | 2 | Base do cérebro de IA |
+| `lv5` Applied AI Engineering | RAG, agentes, MCP, evals e segurança de IA | 2 | Cérebro de IA do TicketAtlas |
+| `lv6` Production Engineering | Linux, AWS, CI/CD, Terraform, observabilidade, performance, App de treino | 8 | Sistema em produção |
+| `lv7` Advanced Engineering | Arquitetura, sistemas distribuídos, SRE, segurança, system design, liderança | 10 | Sem prazo |
 
 Níveis de carreira (Júnior, Pleno, Sênior) em
 [`definicao-de-niveis.md`](docs/curriculum/definicao-de-niveis.md) e no
@@ -67,10 +69,11 @@ Se este bloco divergir, valem essas fontes.
 | Frente | Situação |
 | --- | --- |
 | `lv1` JavaScript | Em andamento: unidades 1–9 concluídas; faltam as essenciais 12, 13 e 18–23 (erros, classes, promises, async, event loop) |
-| `lv1` SQL | Disponível: 8 unidades e ambiente Docker; `sql-01` concluída, suíte a revisar |
-| `lv1` Git, HTTP, TS e Node | Git no fluxo profissional (branch, commit pequeno, PR) é o próximo passo; 8 unidades de TS e 7 de Node preparadas |
+| `lv3` SQL | Disponível: 8 unidades e ambiente Docker; `sql-01` concluída, suíte a revisar (SQL passou do `lv1` para o `lv3`, sem perder progresso) |
+| `lv1` Git e TS | Git no fluxo profissional (branch, commit pequeno, PR) é o próximo passo; 8 unidades de TS preparadas |
+| `lv2` C e CS | Catalogado (C, SO, redes, algoritmos, discreta); aulas e exercícios entram perto do bloco |
 | DSA em paralelo | 2 exercícios/dia em Python no terminal de algoritmos |
-| `lv2`–`lv6` | Planejados |
+| `lv3`–`lv7` | Planejados; 7 unidades de Node preparadas no `lv3` |
 
 Suíte de sistema: 131/131 testes (`npm run test:system`).
 

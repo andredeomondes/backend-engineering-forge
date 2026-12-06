@@ -7,6 +7,10 @@ por fase continua abaixo.
 
 ## Próxima sessão
 
+Reformulação em 7 níveis ([ADR 0009](docs/adr/0009-sete-niveis-c-ts-python.md)):
+IDs e progresso preservados; C passou para o `lv2`, Java e LedgerFlow viraram
+arquivo. Diagnóstico em [`diagnostico-reformulacao.md`](docs/curriculum/diagnostico-reformulacao.md).
+
 **Semana 1 (a partir de 07/12/2026) — nível `lv1`, Fundamentos com propósito.**
 
 1. Consertar a suíte do `sql-01` (concluída no painel, mas a última execução

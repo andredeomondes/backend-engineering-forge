@@ -9,8 +9,8 @@ const services = await import("./services.js");
 test("XP pesa fases igualmente e ignora a Fase 12", () => {
   services.markTrailNode("f00");
   const t = services.getTrail();
-  assert.equal(t.sheet.phasesTotal, 30);
-  assert.equal(t.sheet.xpPercent, Math.round(100 / 30));
+  assert.equal(t.sheet.phasesTotal, 38);
+  assert.equal(t.sheet.xpPercent, Math.round(100 / 38));
   assert.equal(t.sheet.phasesDone, 1);
 });
 
@@ -31,7 +31,7 @@ test("fase 1 lista unidades e nível LV1", () => {
   const t = services.getTrail();
   assert.equal(t.nodes.find((n) => n.id === "f01").items[0].kind, "unit");
   assert.equal(t.sheet.level.id, "lv1");
-  assert.equal(t.sheet.nextLevel.firstPhase, 26);
+  assert.equal(t.sheet.nextLevel.firstPhase, 37);
   assert.equal(t.sheet.nextLevel.id, "lv2");
   assert.equal(t.nodes.find((n) => n.id === "f01").state, "current");
 });
@@ -79,11 +79,11 @@ test("unidades opcionais aparecem, mas não contam no percentual da fase", () =>
   assert.equal(services.getTrail().nodes.find((n) => n.id === "f01").percent, 100);
 });
 
-test("opcionais (lv7) ficam fora da trilha e do XP, mas as unidades Java seguem abertas", () => {
+test("o arquivo histórico (lv8) fica fora da trilha e do XP, mas as unidades Java seguem abertas", () => {
   const t = services.getTrail();
-  const hidden = ["f02", "f04", "f05", "f32", "f29", "f24"];
+  const hidden = ["f02", "f04", "f05", "f32"];
   assert.deepEqual(t.nodes.filter((n) => hidden.includes(n.id)), []);
-  assert.ok(!t.levels.some((level) => level.id === "lv7"));
+  assert.ok(!t.levels.some((level) => level.id === "lv8"));
   assert.equal(t.sheet.java.percent, 0);
   assert.ok(services.getDashboard().phases.some((p) => p.number === 2));
 });
