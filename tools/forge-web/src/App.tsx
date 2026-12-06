@@ -10,7 +10,7 @@ import { DesktopContextMenu } from "./components/ide/DesktopContextMenu";
 import { DesktopExercise } from "./components/ide/DesktopExercise";
 import { DesktopLesson } from "./components/ide/DesktopLesson";
 import { DesktopPages } from "./components/ide/DesktopPages";
-import { accents, DesktopHeader, DesktopInspector, DesktopRail, DesktopStatus, TitleBar } from "./components/ide/DesktopShell";
+import { accents, DesktopHeader, DesktopInspector, DesktopStatus, TitleBar } from "./components/ide/DesktopShell";
 import { EditorTabs } from "./components/ide/EditorTabs";
 import { Explorer } from "./components/ide/Explorer";
 import { OsBar } from "./components/ide/OsBar";
@@ -1020,7 +1020,6 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
       {desktop
         ? <DesktopHeader path={path} onOpen={go} onPalette={() => setPalette(true)} onExplorer={() => setDrawer(true)}
             exerciseFocused={exerciseFocused} onExerciseFocus={canFocusExercise ? () => setExerciseFocus((value) => !value) : undefined}
-            accent={accent} onAccent={(color) => changeAppearance({ accent: color, light })}
             light={light} onMode={() => changeAppearance({ accent, light: !light })} />
         : <OsBar
         left={bar.left}
@@ -1032,7 +1031,6 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
         onTerminal={() => setPanel("terminal")}
       />}
       <div className="ide-body">
-        {desktop && <DesktopRail path={path} onOpen={go} onPalette={() => setPalette(true)} />}
         <Explorer
           roots={roots}
           active={desktop ? path : undefined}
@@ -1169,7 +1167,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
           timerBusy={timerBusy} timerError={timerError} recentSessions={data?.recentSessions ?? []}
           onTimer={(action) => void changeStudyTimer(action)} />}
       </div>
-      {desktop && <DesktopStatus level={currentLevel?.label} clock={now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })} />}
+      {desktop && <DesktopStatus accent={accent} onAccent={(color) => changeAppearance({ accent: color, light })} level={currentLevel?.label} clock={now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })} />}
       <CommandPalette studyResults={studyResults} open={palette} onClose={() => setPalette(false)} onOpen={go} />
     </main>
   );

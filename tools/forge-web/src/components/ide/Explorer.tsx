@@ -47,7 +47,7 @@ function Branch({ node, depth, onOpen, active }: {
 export function Explorer({ roots, open, onOpen, onClose, active }: { active?: string; roots?: ExplorerNode[]; open: boolean; onOpen: (path: string) => void; onClose: () => void }) {
   return (
     <aside className={`ide-explorer${open ? " is-open" : ""}`} aria-label="Explorador da trilha">
-      <header><span>EXPLORADOR</span><button type="button" className="ide-explorer-close" aria-label="Fechar explorador" onClick={onClose}>×</button></header>
+      <header><span>Explorador</span><button type="button" className="ide-explorer-close" aria-label="Fechar explorador" onClick={onClose}>×</button></header>
       {roots ? <ul className="ide-tree">{roots.map((root) =>
         <Branch key={root.id} node={root} depth={0} active={active} onOpen={(path) => { onOpen(path); onClose(); }} />)}</ul>
         : <p className="ide-muted" role="status">Lendo a trilha…</p>}

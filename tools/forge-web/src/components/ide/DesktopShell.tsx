@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import {
-  BookOpen, Boxes, ChevronRight, CircleHelp, Code2, FolderOpen, GitFork, History, Layers,
+  BookOpen, Boxes, ChevronRight, CircleHelp, Code2, FolderOpen, GitFork, Layers,
   LayoutGrid, Maximize2, Minimize2, Minus, Moon, Palette, Pause, Play, Square, Sun, Target, Timer, X,
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -65,7 +65,7 @@ export function DesktopRoot({ children }: { children: (data: DashboardData) => R
     setResult(undefined);
     setStartup(startDesktop(choose));
   };
-  return <main className="ide ide--desktop desktop-start">
+  return <main className="ide ide--desktop desktop-start" data-tauri-drag-region>
     <TitleBar />
     <section>
       <Brand />
@@ -82,48 +82,32 @@ export function DesktopRoot({ children }: { children: (data: DashboardData) => R
 
 type Navigation = { path: string; onOpen: (path: string) => void; onPalette: () => void };
 
-export function DesktopHeader({ path, onOpen, onPalette, onExplorer, accent, onAccent, light, onMode, exerciseFocused, onExerciseFocus }: Navigation & {
+export function DesktopHeader({ path, onOpen, onPalette, onExplorer, light, onMode, exerciseFocused, onExerciseFocus }: Navigation & {
   onExplorer: () => void;
-  accent: DesktopAccent;
-  onAccent: (accent: DesktopAccent) => void;
   light: boolean;
   onMode: () => void;
   exerciseFocused: boolean;
   onExerciseFocus?: () => void;
 }) {
-  return <header className="desktop-header">
-    <div className="desktop-leading">
+  return <header className="desktop-header" data-tauri-drag-region>
+    <div className="desktop-leading" data-tauri-drag-region>
       <button type="button" className="desktop-explorer-toggle" onClick={onExplorer} aria-label="Abrir explorador"><LayoutGrid size={19} /></button>
       <button type="button" onClick={() => onOpen("/")} aria-label="Início do ForgeOS"><Brand /></button>
     </div>
-    <nav aria-label="Menus do sistema">
+    <nav aria-label="Menus do sistema" data-tauri-drag-region>
       {menus.map(({ label, path: target, icon: Icon }) => <button key={label} type="button"
         aria-current={path === target || path.startsWith(target + "/") ? "page" : undefined}
         onClick={() => onOpen(target)}><Icon size={17} /> {label}</button>)}
     </nav>
-    <div className="desktop-tools">
+    <div className="desktop-tools" data-tauri-drag-region>
       {onExerciseFocus && <button type="button" className="desktop-focus-toggle desktop-secondary" aria-pressed={exerciseFocused} aria-label={exerciseFocused ? "Sair do foco" : "Modo foco"} onClick={onExerciseFocus}>
         {exerciseFocused ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
         <span>{exerciseFocused ? "Sair do foco" : "Modo foco"}</span>
       </button>}
       <button type="button" className="desktop-quick" onClick={onPalette} aria-label="Buscar conteúdo"><kbd>Ctrl K</kbd><span>Buscar conteúdo</span></button>
-      <label className="desktop-theme" title="Cor de destaque"><Palette size={17} />
-        <select aria-label="Cor de destaque" value={accent} onChange={(event) => onAccent(event.target.value as DesktopAccent)}>
-          {Object.entries(accents).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
-        </select>
-      </label>
       <button type="button" className="desktop-mode" onClick={onMode} aria-label={light ? "Ativar modo escuro" : "Ativar modo claro"}>{light ? <Moon size={17} /> : <Sun size={17} />}</button>
     </div>
   </header>;
-}
-
-export function DesktopRail({ path, onOpen, onPalette }: Navigation) {
-  return <nav className="desktop-rail" aria-label="Atalhos do espaço de estudo">
-    <button type="button" title="Trilha" aria-label="Atalho para a trilha" aria-current={path.startsWith("/trilha") ? "page" : undefined} onClick={() => onOpen("/trilha")}><LayoutGrid /></button>
-    <button type="button" title="Projetos" aria-label="Atalho para projetos" aria-current={path.startsWith("/projetos") ? "page" : undefined} onClick={() => onOpen("/projetos")}><FolderOpen /></button>
-    <button type="button" title="DSA" aria-label="Atalho para DSA" aria-current={path.startsWith("/algoritmos") ? "page" : undefined} onClick={() => onOpen("/algoritmos")}><GitFork /></button>
-    <button type="button" title="Buscar conteúdo" aria-label="Atalho para busca" onClick={onPalette}><CircleHelp /></button>
-  </nav>;
 }
 
 type InspectorProps = {
@@ -139,6 +123,7 @@ type InspectorProps = {
 };
 
 export function DesktopInspector({ sheet, timer, now, recentSessions, dsaToday, timerBusy, timerError, onTimer, onOpen }: InspectorProps) {
+  const lastSession = recentSessions[0];
   const percent = Math.round(sheet?.xpPercent ?? 0);
   const running = typeof timer?.startedAt === "number";
   const seconds = Math.floor(((timer?.elapsedMs ?? 0) + (running ? Math.max(0, now - timer!.startedAt!) : 0)) / 1000);
@@ -154,15 +139,9 @@ export function DesktopInspector({ sheet, timer, now, recentSessions, dsaToday, 
       </div>
       <p className={running ? "desktop-studying" : undefined}>{running ? "Estudando" : seconds ? "Sessão pausada" : "Pronto para estudar"}</p>
       {timerError && <p role="alert">{timerError}</p>}
-    </section>
-    <section>
-      <h2><History /> Sessões registradas</h2>
-      {recentSessions.length ? <ul className="desktop-session-history">{recentSessions.slice(0, 5).map((session) => <li key={session.id}>
-        <span>{session.unitId ?? "Estudo"}<small><time dateTime={session.date}>{session.date.split("-").reverse().join("/")}</time></small></span>
-        <strong>{formatStudyDuration(session.durationSeconds ?? session.minutes * 60)}</strong>
-      </li>)}</ul> : <p>As sessões encerradas aparecem aqui.</p>}
       <button type="button" className="desktop-goal" onClick={() => onOpen("/progresso")}>
-        Ver histórico <ChevronRight size={15} />
+        <span>{lastSession ? `Última sessão: ${formatStudyDuration(lastSession.durationSeconds ?? lastSession.minutes * 60)}` : "Histórico de sessões"}</span>
+        <ChevronRight size={15} />
       </button>
     </section>
     <section>
@@ -183,11 +162,18 @@ export function DesktopInspector({ sheet, timer, now, recentSessions, dsaToday, 
   </aside>;
 }
 
-export function DesktopStatus({ level, clock }: { level?: string; clock: string }) {
+export function DesktopStatus({ level, clock, accent, onAccent }: {
+  level?: string; clock: string; accent: DesktopAccent; onAccent: (accent: DesktopAccent) => void;
+}) {
   return <footer className="desktop-status">
-    <span><Boxes /> ForgeOS</span><span>● Local</span>
+    <span><Boxes /> ForgeOS</span>
     {level && <span className="desktop-status-level"><BookOpen /> {level}</span>}
-    <span className="desktop-status-version"><small>{version}</small></span>
+    <label className="desktop-status-accent desktop-status-version" title="Cor de destaque"><Palette />
+      <select aria-label="Cor de destaque" value={accent} onChange={(event) => onAccent(event.target.value as DesktopAccent)}>
+        {Object.entries(accents).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+      </select>
+    </label>
+    <span><small>{version}</small></span>
     <time>{clock}</time>
   </footer>;
 }
