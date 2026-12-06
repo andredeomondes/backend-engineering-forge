@@ -75,7 +75,7 @@ Se este bloco divergir, valem essas fontes.
 | DSA em paralelo | 2 exercícios/dia em Python no terminal de algoritmos |
 | `lv3`–`lv7` | Planejados; 7 unidades de Node preparadas no `lv3` |
 
-Suíte de sistema: 131/131 testes (`npm run test:system`).
+Suíte de sistema: 142/142 testes (`npm run test:system`).
 
 ## ForgeOS desktop
 
@@ -90,6 +90,29 @@ Omarchy, com os temas Tokyo Night, Catppuccin, Gruvbox, Everforest e Matte Black
 | `I` | mostra ou esconde sessão e progresso |
 | `J` / `K` | navega no explorador |
 | `?` | lista os atalhos |
+
+### Telas
+
+| Hoje | Trilha |
+| --- | --- |
+| ![Hoje: próxima missão e DSA do dia](docs/screenshots/forgeos-hoje.png) | ![Trilha com os 7 níveis no explorador](docs/screenshots/forgeos-trilha.png) |
+
+### Teoria, resumo e mapa mental
+
+Cada item de teoria do LV1 (ambiente e Web, HTML/CSS/DOM, TypeScript aplicado e
+fundamentos de IA, 30 páginas em [`docs/lessons`](docs/lessons)) abre num leitor
+com tipografia de leitura, sumário lateral que acompanha a rolagem, avisos
+(Dica, Atenção, Na prática) e blocos de código com botão de copiar. Cada página,
+e também cada unidade de código, tem duas abas suas, salvas em `.forge/forge.db` e
+incluídas no backup:
+
+- **Resumo**: editor de Markdown que formata ao vivo, estilo Notion (`#` vira título,
+  `**negrito**`, listas, citações e código).
+- **Mapa mental**: quadro Excalidraw por página.
+
+| Leitor de teoria | Resumo em Markdown | Unidade com Resumo e Mapa |
+| --- | --- | --- |
+| ![Leitor de teoria](docs/screenshots/forgeos-teoria.png) | ![Editor de resumo](docs/screenshots/forgeos-resumo.png) | ![Unidade de JavaScript](docs/screenshots/forgeos-unidade.png) |
 
 Próximos passos do app: tema único oficial como base e robustez do Rust (Node
 órfão, porta dinâmica, queda do sidecar, logs, instância única), em

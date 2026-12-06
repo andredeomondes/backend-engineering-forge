@@ -178,7 +178,7 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .desktop-lesson-nav { margin-left: auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
 .desktop-lesson-nav button { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 7px; }
 .desktop-lesson-nav button:not(:disabled):hover { color: var(--green); background: var(--desktop-accent); }
-.desktop-lesson-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.desktop-lesson-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
 .desktop-lesson-tabs button {
   display: flex; justify-content: center; align-items: center; gap: 7px; padding: 9px 4px;
   color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap;
@@ -512,3 +512,4 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .theory-editor { min-height: 360px; border: 1px solid var(--line); border-radius: 10px; background: var(--glass-raised); }
 .theory-editor:focus-within { outline: 2px solid color-mix(in srgb, var(--green) 60%, transparent); outline-offset: 1px; }
 .theory-editor .cm-editor { min-height: 360px; }
+.theory-editor .cm-content { min-height: 360px; }
