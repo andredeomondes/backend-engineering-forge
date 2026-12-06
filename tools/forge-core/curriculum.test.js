@@ -74,8 +74,8 @@ test("unidade expõe conteúdo, exercícios e três níveis de dica", () => {
 
 test("currículo inclui projeto progressivo", () => {
   const projects = listProjects();
-  assert.equal(projects[0].id, "project-01-order-workbench");
-  assert.equal(projects[0].unlockAfter, "js-06");
+  assert.equal(projects[0].id, "project-11-ticketatlas");
+  assert.deepEqual(projects.map((project) => project.id), ["project-11-ticketatlas", "project-12-app-treino"]);
 });
 
 test("roadmap expõe as fases 0–33 do catálogo", () => {

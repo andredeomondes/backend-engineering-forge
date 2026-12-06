@@ -2,6 +2,7 @@
 id: project-11-ticketatlas
 title: TicketAtlas — gestão de chamados com agente de suporte
 status: planned
+trail: true
 estimatedHours: 130
 unlockAfter: null
 ---

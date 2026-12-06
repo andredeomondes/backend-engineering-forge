@@ -219,7 +219,10 @@ export function listProjects() {
     )
     .map((entry) => {
       const raw = readFileSync(path.join(PROJECTS_PATH, entry.name, "README.md"), "utf8");
-      const parsed = matter(raw);
+      return { entry, parsed: matter(raw) };
+    })
+    .filter(({ parsed }) => parsed.data.trail === true)
+    .map(({ entry, parsed }) => {
       return {
         id: parsed.data.id || entry.name,
         title: parsed.data.title || titleFromMarkdown(parsed.content, entry.name),

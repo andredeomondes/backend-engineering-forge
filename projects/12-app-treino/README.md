@@ -2,6 +2,7 @@
 id: project-12-app-treino
 title: App de treino — agente pessoal ponta a ponta
 status: planned
+trail: true
 estimatedHours: 120
 unlockAfter: null
 ---

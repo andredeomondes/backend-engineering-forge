@@ -46,10 +46,7 @@ function displayWeek(data: DashboardData, item?: string, front?: string): Screen
   };
   const projectStage = [...projectProgression].reverse().find((entry) => entry.from <= week.start)!;
   const stageProject = data.projects.find((entry) => projectSlug(entry.id) === projectStage.id);
-  const referenceProject = data.projects.find((entry) => projectSlug(entry.id) === "order-workbench" && entry.completed);
   const projectLines = stageProject ? [
-    ...(referenceProject && projectStage.id !== "order-workbench" && (week.number === 3 || front === "projects")
-      ? [`[x] ${referenceProject.title} · concluído · $ cd /projetos/order-workbench`] : []),
     `${marker(Boolean(stageProject.completed))} ${stageProject.title} · ${projectStage.scope}`,
     projectStage.result, `$ cd /projetos/${projectStage.id}`,
   ] : [];
