@@ -9,19 +9,19 @@ const services = await import("./services.js");
 test("XP pesa fases igualmente e ignora a Fase 12", () => {
   services.markTrailNode("f00");
   const t = services.getTrail();
-  assert.equal(t.sheet.phasesTotal, 36);
-  assert.equal(t.sheet.xpPercent, Math.round(100 / 36));
+  assert.equal(t.sheet.phasesTotal, 30);
+  assert.equal(t.sheet.xpPercent, Math.round(100 / 30));
   assert.equal(t.sheet.phasesDone, 1);
 });
 
 test("tópico marcado persiste e desmarca", () => {
-  const id = services.getTrail().nodes.find((n) => n.id === "f05").items[0].id;
+  const id = services.getTrail().nodes.find((n) => n.id === "f08").items[0].id;
   assert.equal(
-    services.setTrailItem(id, true).nodes.find((n) => n.id === "f05").items[0].done,
+    services.setTrailItem(id, true).nodes.find((n) => n.id === "f08").items[0].done,
     true,
   );
   assert.equal(
-    services.setTrailItem(id, false).nodes.find((n) => n.id === "f05").items[0].done,
+    services.setTrailItem(id, false).nodes.find((n) => n.id === "f08").items[0].done,
     false,
   );
 });
@@ -43,10 +43,10 @@ test("fase atual 12 usa nível da primeira fase pendente", () => {
 
 test("status das fases no Progresso segue a Trilha (tópicos contam)", () => {
   services.setCurrentUnit("js-09");
-  const f05 = services.getTrail().nodes.find((n) => n.id === "f05");
-  for (const item of f05.items) services.setTrailItem(item.id, true);
+  const f08 = services.getTrail().nodes.find((n) => n.id === "f08");
+  for (const item of f08.items) services.setTrailItem(item.id, true);
   const phases = services.getDashboard().phases;
-  assert.equal(phases.find((p) => p.number === 5).status, "completed");
+  assert.equal(phases.find((p) => p.number === 8).status, "completed");
   assert.equal(phases.find((p) => p.number === 1).status, "active");
   assert.equal(phases.find((p) => p.number === 6).status, "available");
 });
@@ -79,13 +79,11 @@ test("unidades opcionais aparecem, mas não contam no percentual da fase", () =>
   assert.equal(services.getTrail().nodes.find((n) => n.id === "f01").percent, 100);
 });
 
-test("Fase 2 lista as unidades Java e alimenta o slot Java da ficha", () => {
+test("opcionais (lv7) ficam fora da trilha e do XP, mas as unidades Java seguem abertas", () => {
   const t = services.getTrail();
-  const f02 = t.nodes.find((n) => n.id === "f02");
-  assert.deepEqual(
-    f02.items.filter((i) => i.kind === "unit").map((i) => i.id),
-    ["java-01", "java-02", "java-03"],
-  );
-  assert.ok(f02.items.some((i) => i.kind === "topic"));
-  assert.equal(t.sheet.java.percent, f02.percent);
+  const hidden = ["f02", "f04", "f05", "f32", "f29", "f24"];
+  assert.deepEqual(t.nodes.filter((n) => hidden.includes(n.id)), []);
+  assert.ok(!t.levels.some((level) => level.id === "lv7"));
+  assert.equal(t.sheet.java.percent, 0);
+  assert.ok(services.getDashboard().phases.some((p) => p.number === 2));
 });

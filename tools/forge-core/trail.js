@@ -43,7 +43,15 @@ function nodePercent(items) {
   return percentOf(required.filter((item) => item.done).length, required.length);
 }
 
-export function computeTrail({ content, units, checkedItemIds, currentUnitId }) {
+// Níveis `hidden` (opcionais) saem da trilha, do explorador e do XP; as unidades continuam abertas.
+export function computeTrail({ content: fullContent, units, checkedItemIds, currentUnitId }) {
+  const hiddenPhases = new Set(
+    fullContent.levels.filter((level) => level.hidden).flatMap((level) => level.phases),
+  );
+  const content = {
+    levels: fullContent.levels.filter((level) => !level.hidden),
+    nodes: fullContent.nodes.filter((node) => !hiddenPhases.has(node.phase)),
+  };
   const checked = new Set(checkedItemIds);
   const currentUnit = units.find((unit) => unit.id === currentUnitId) || units[0];
   const currentPhase = currentUnit?.phase ?? 0;

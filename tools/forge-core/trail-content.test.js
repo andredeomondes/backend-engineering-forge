@@ -31,6 +31,7 @@ test("sete níveis seguem a ordem da trilha AI Engineer e cobrem cada fase uma v
   assert.ok(studyOrder.indexOf(34) < studyOrder.indexOf(35));
   assert.ok(studyOrder.indexOf(35) < studyOrder.indexOf(36));
   assert.deepEqual(levels.filter((level) => level.compact).map((level) => level.id), ["lv6", "lv7"]);
+  assert.deepEqual(levels.filter((level) => level.hidden).map((level) => level.id), ["lv7"]);
 });
 
 test("fases com unidades são declaradas no conteúdo", () => {

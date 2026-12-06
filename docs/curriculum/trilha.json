@@ -70,6 +70,7 @@
     {
       "id": "lv7",
       "name": "Opcionais · Java, C e extensões",
+      "hidden": true,
       "phases": [
         2,
         4,

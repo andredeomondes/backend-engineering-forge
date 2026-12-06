@@ -13,15 +13,15 @@ const { getTrail } = await import("./services.js");
 const flatten = (nodes) =>
   nodes.flatMap((node) => [node, ...flatten(node.children ?? [])]);
 
-test("explorer lists lv1…lv7 then DSA, dashing compact groups and DSA", () => {
+test("explorer lists lv1…lv6 then DSA; opcionais (lv7) ficam ocultos", () => {
   const roots = buildExplorer(getTrail());
   assert.deepEqual(
     roots.map(({ id }) => id),
-    ["lv1", "lv2", "lv3", "lv4", "lv5", "lv6", "lv7", "dsa"],
+    ["lv1", "lv2", "lv3", "lv4", "lv5", "lv6", "dsa"],
   );
   assert.deepEqual(
     roots.filter(({ dashed }) => dashed).map(({ id }) => id),
-    ["lv6", "lv7", "dsa"],
+    ["lv6", "dsa"],
   );
   assert.ok(roots.every(({ kind }) => kind === "level"));
 });

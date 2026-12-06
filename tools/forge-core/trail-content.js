@@ -85,6 +85,8 @@ export function validateTrailContent(raw) {
     requireString(level.name, `${level.id}.name`);
     if (level.compact !== undefined && typeof level.compact !== "boolean")
       fail(`${level.id}.compact deve ser booleano`);
+    if (level.hidden !== undefined && typeof level.hidden !== "boolean")
+      fail(`${level.id}.hidden deve ser booleano`);
     if (!Array.isArray(level.phases)) fail(`${level.id}.phases deve ser lista`);
     for (const phase of level.phases) {
       if (!phases.has(phase)) fail(`${level.id} referencia fase desconhecida: ${phase}`);
