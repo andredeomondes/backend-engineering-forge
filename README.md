@@ -5,18 +5,19 @@
 
 # Backend Engineering Forge
 
-Formação backend-first em Java/Spring e TypeScript, orientada a projetos e com
-engenharia de IA aplicada, com um painel local em estilo RPG para acompanhar
+Formação de **AI Engineer** orientada a projetos: TypeScript no produto
+(API, regras, MCP, React) e Python no cérebro de IA (agente, RAG, memória,
+evals). Um aplicativo desktop (ForgeOS, Tauri + Rust) e um painel local acompanham
 unidades, testes, dicas e revisões.
 
-![Java](https://img.shields.io/badge/Java-21+-b07219?logo=openjdk&logoColor=white)
-![Spring](https://img.shields.io/badge/Spring_Boot-3-6db33f?logo=springboot&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3-3776ab?logo=python&logoColor=white)
+![Tauri](https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-24-3c873a?logo=nodedotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-local-003b57?logo=sqlite&logoColor=white)
-![Testes](https://img.shields.io/badge/suíte_de_sistema-84%2F84-2f9c6e)
+![Testes](https://img.shields.io/badge/suíte_de_sistema-131%2F131-2f9c6e)
 
 ![Dashboard do Forge Web](docs/screenshots/dashboard.png)
 
@@ -26,7 +27,8 @@ unidades, testes, dicas e revisões.
 > desenvolvedor pleno. Senioridade também exige experiência real,
 > responsabilidade em produção, colaboração e capacidade de lidar com
 > problemas ambíguos. O objetivo é desenvolver competências técnicas e
-> comportamentais compatíveis com um backend pleno.
+> comportamentais compatíveis com um AI Engineer pleno, com evidência em
+> projeto ([níveis por evidência](docs/curriculum/definicao-de-niveis.md)).
 
 ## Sumário
 
@@ -47,14 +49,13 @@ unidades, testes, dicas e revisões.
 
 | | | |
 | --- | --- | --- |
-| <img src="docs/assets/icons/book-open.svg" width="20" alt=""> | **Currículo** | 29 fases com TicketAtlas em TypeScript, LedgerFlow em Java/Spring, React web, [ementa de engenharia de IA](docs/curriculum/ai-engineering.md) e inglês falado. |
-| <img src="docs/assets/icons/flask-conical.svg" width="20" alt=""> | **Exercícios com testes** | Cada unidade tem aula em Markdown, código para implementar e testes que validam (`node --test` para JS/TS, JUnit 5 via Maven para Java). |
+| <img src="docs/assets/icons/book-open.svg" width="20" alt=""> | **Currículo** | Trilha de 30 fases em 6 níveis: fundamentos, TicketAtlas em TypeScript, Python, cérebro de IA, App de treino e Horizonte 2, com [ementa de engenharia de IA](docs/curriculum/ai-engineering.md), DSA e inglês. Java/Spring, C, MuleSoft, .NET e Go são opcionais e ficam ocultos. |
+| <img src="docs/assets/icons/flask-conical.svg" width="20" alt=""> | **Exercícios com testes** | Cada unidade tem aula em Markdown, código para implementar e testes que validam (`node --test` para JS/TS; JUnit 5 via Maven nas unidades Java opcionais). |
 | <img src="docs/assets/icons/terminal.svg" width="20" alt=""> | **Ferramentas locais** | CLI e painel web que registram sessões, rodam testes, liberam dicas, marcam progresso e agendam revisões. |
 
-O [plano profissional](docs/curriculum/professional-year.md) (legado, pré-ADR 0007) tinha 540 dias de estudo,
-1.157 horas técnicas e 20 minutos diários de inglês à parte. Java/Spring é o
-backend principal, TypeScript/NestJS a segunda stack e Python apoia automação.
-O ciclo avançado segue aberto e sem prazo fixo.
+O ritmo é de 10 h/semana em sessões de 2 h, com DSA diário em Python e 20
+minutos de inglês. O [plano de 540 dias](docs/curriculum/professional-year.md)
+(Java-first, pré-ADR 0007) é legado. O ciclo avançado segue aberto e sem prazo fixo.
 
 Antes de React, os dias 43–56 ensinam [HTML, CSS, DOM e eventos](docs/curriculum/browser-foundations.md).
 Você constrói pedra/papel/tesoura, depois um formulário e uma lista com fetch.
@@ -70,7 +71,7 @@ equipamento por tecnologia e registro de eventos.
 
 Ficha do personagem com nível (dos fundamentos ao ciclo avançado), XP
 da formação, slots de equipamento que acendem conforme você avança em cada
-tecnologia e skills em porcentagem. Abaixo, a árvore das 29 fases, com o
+tecnologia e skills em porcentagem. Abaixo, a árvore das 30 fases, com o
 herói no nó atual. Cada fase abre um painel com o perfil daquele estágio, o
 que já foi feito, o que falta (com checkbox) e o perfil seguinte.
 
@@ -171,14 +172,20 @@ Regras completas do método e da mentoria em
 
 ## Como rodar
 
-Requer Node.js 24 ou superior. Para as unidades Java (Fase 2 em diante): JDK 21+ e Maven 3.9+.
+Requer Node.js 24 ou superior. Para o app desktop: Rust e o Visual Studio
+Build Tools (MSVC v143 e Windows 11 SDK). Para as unidades Java opcionais: JDK 21+ e Maven 3.9+.
 
 ```bash
 npm install
-npm run forge:web
+npm run forge:desktop   # app ForgeOS (Tauri)
 ```
 
-Abra `http://127.0.0.1:4310`. O banco SQLite é criado em `.forge/forge.db`
+O app desktop tem 4 abas (Hoje, Trilha, Praticar, Projetos) e atalhos: `Ctrl K`
+busca, `1`–`4` trocam de aba, `I` mostra a sessão, `J`/`K` navegam no explorador
+e `?` lista os atalhos.
+
+O mesmo painel também roda no navegador com `npm run forge:web`, em
+`http://127.0.0.1:4310`. O banco SQLite é criado em `.forge/forge.db`
 na primeira execução.
 
 O ForgeOS usa uma janela com saída e prompt xterm.js. Use **Ctrl+K** para
@@ -213,6 +220,7 @@ no editor local e R para rodar o teste.
 
 | Comando | Para quê |
 | --- | --- |
+| `npm run forge:desktop` | app desktop ForgeOS (Tauri) |
 | `npm run forge:web` | painel web local |
 | `npm test` | testes da unidade ativa |
 | `npm run test:unit -- js-02` | testes de uma unidade específica (`java-01` roda via Maven) |
@@ -346,11 +354,12 @@ Mapa detalhado em [`docs/REPOSITORY_MAP.md`](docs/REPOSITORY_MAP.md).
 | Camada | Tecnologia |
 | --- | --- |
 | Runtime | Node.js 24, ES Modules |
-| Linguagens dos exercícios | JavaScript, TypeScript, SQL e Java 21+ |
+| Desktop | Tauri 2 e Rust, com o Node como sidecar |
+| Linguagens dos exercícios | JavaScript, TypeScript, SQL, Python (DSA e IA) e Java 21+ (opcional) |
 | Testes | `node --test` (JS/TS) e JUnit 5 com Maven (Java) |
 | API do painel | Express 5 |
 | Interface | React 19, Vite 8, Tailwind CSS 4, Radix UI, lucide-react |
-| Visual | tema próprio, RPGUI, sprites 0x72, fontes Jersey 10 e VT323 |
+| Visual | painel RPG (RPGUI, sprites 0x72, Jersey 10 e VT323); desktop em estilo Omarchy, translúcido e monoespaçado |
 | Persistência | SQLite local (`node:sqlite`) |
 | Conteúdo | Markdown com front matter (`gray-matter`, `react-markdown`) |
 | Qualidade | ESLint, Prettier, TypeScript |
