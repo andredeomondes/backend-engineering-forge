@@ -123,7 +123,7 @@ const theme = EditorView.theme({
     lineHeight: "1.75",
     overflow: "auto",
   },
-  ".cm-content": { padding: "16px 20px", caretColor: "var(--green)", maxWidth: "78ch" },
+  ".cm-content": { padding: "16px 20px", caretColor: "var(--green)" },
   ".cm-line": { padding: "0" },
   ".cm-cursor": { borderLeftColor: "var(--green)" },
   ".cm-selectionBackground, &.cm-focused .cm-selectionBackground": {
