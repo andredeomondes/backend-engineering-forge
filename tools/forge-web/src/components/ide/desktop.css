@@ -186,7 +186,7 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .desktop-lesson-tabs button:hover { color: var(--foreground); background: var(--hover); }
 .desktop-lesson-tabs button[aria-selected="true"] { color: var(--foreground); border-bottom-color: var(--green); }
 
-.desktop-lesson-content { max-width: 74ch; font-family: var(--desktop-prose); padding-block: 16px; font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
+.desktop-lesson-content { max-width: none; font-family: var(--desktop-prose); padding-block: 16px; font-size: 15px; line-height: 1.7; overflow-wrap: anywhere; }
 .desktop-lesson-content > :first-child { margin-top: 0; }
 .desktop-lesson-content :is(h2, h3, h4) { margin: 26px 0 10px; line-height: 1.3; font-weight: 680; letter-spacing: -.015em; }
 .desktop-lesson-content p { margin: 0 0 12px; }
@@ -447,7 +447,7 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .theory-tabs button[aria-selected="true"] { color: var(--green); border-bottom-color: var(--green); }
 .theory-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 
-.theory-layout { display: grid; grid-template-columns: minmax(0, 68ch) 220px; gap: 56px; justify-content: center; align-items: start; }
+.theory-layout { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 48px; justify-content: stretch; align-items: start; }
 .theory-article { font: 400 17px/1.75 var(--desktop-prose); color: var(--foreground); min-width: 0; overflow-wrap: break-word; }
 .theory-article h1 { font: 700 2rem/1.2 var(--desktop-prose); letter-spacing: -0.02em; margin: 0 0 20px; text-wrap: balance; }
 .theory-article h2 { font: 650 1.4rem/1.3 var(--desktop-prose); letter-spacing: -0.01em; margin: 2.4em 0 0.6em; padding-top: 0.4em; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
@@ -496,7 +496,7 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .theory-toc a[aria-current="location"] { color: var(--green); border-left-color: var(--green); }
 @media (max-width: 1000px) { .theory-layout { grid-template-columns: minmax(0, 1fr); } .theory-toc { display: none; } }
 
-.theory-empty { padding: 32px 4px; color: var(--muted); max-width: 68ch; }
+.theory-empty { padding: 32px 4px; color: var(--muted); }
 .theory-empty h2 { color: var(--foreground); margin: 0 0 8px; }
 .theory-summary { display: grid; gap: 10px; width: 100%; }
 .theory-summary label { font-weight: 650; }
