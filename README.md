@@ -126,30 +126,33 @@ Regras de progresso:
 
 ## Estado atual
 
-Retrato de 2026-11-16. O estado narrativo oficial fica em
+Retrato de 2026-12-06. O estado narrativo oficial fica em
 [`PROGRESS.md`](PROGRESS.md) e as marcações do painel em `.forge/forge.db`.
 Se este bloco divergir, valem essas fontes.
 
+Trilha **AI Engineer** desde 2026-12-04 ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)):
+TypeScript no produto, Python no cérebro de IA. Estou no `lv1` (Fundamentos),
+com a Semana 1 começando em 07/12/2026.
+
 | Frente | Situação |
 | --- | --- |
-| Fase 0 — Ambiente e fundamentos da Web | Em andamento: repositório, lint, testes e painel prontos; tópicos conceituais pendentes |
-| Fase 1 — JavaScript essencial | Em andamento: unidades 1–9 concluídas; faltam 8 essenciais (12, 13 e 18–23); 10 opcionais |
-| Fase 2 — Java base | Disponível: 3 unidades prontas (Maven + JUnit 5) |
-| Fase 3 — SQL e PostgreSQL | Disponível: 8/8 unidades e ambiente Docker |
-| Fases 4–11 — LedgerFlow | Catálogo e marcos Java definidos |
-| Fase 8 — Engenharia de IA aplicada | Ementa A0–A8 pronta, com 9 tópicos no painel; unidades com teste serão criadas perto do dia 162 |
-| Fases 26–27 — TicketAtlas | Planejado: primeiro projeto web, com Express, React e evolução em NestJS |
-| Fase 12 — DSA em paralelo | Em andamento: sessão 01 (Big O e arrays) entregue, aguardando tentativa |
+| `lv1` Fundamentos: JavaScript | Em andamento: unidades 1–9 concluídas; faltam as essenciais 12, 13 e 18–23 (erros, classes, promises, async, event loop) |
+| `lv1` Fundamentos: SQL | Disponível: 8 unidades e ambiente Docker; `sql-01` concluída, suíte a revisar |
+| `lv1` Fundamentos: Git, HTTP, TS e Node | Git no fluxo profissional (branch, commit pequeno, PR) é o próximo passo; 8 unidades de TS e 7 de Node preparadas |
+| DSA em paralelo | 2 exercícios/dia em Python no terminal de algoritmos; sessão 01 (Big O) entregue |
+| Inglês | 20 min/dia |
+| `lv2`–`lv6` | Planejados: Estação 1 (TicketAtlas), Python, Estação 2 (cérebro de IA), Estação 3 (App de treino) e Horizonte 2 |
+| `lv7` Opcionais | Ocultos da trilha: Java/Spring, LedgerFlow, C, MuleSoft, .NET e Go |
 | Project 01 — Order Workbench CLI | Concluído: 12/12 testes, retrospectiva e explicação oral |
-| Project 04 — Marketplace Database Lab | Disponível: material preparado |
-| Trilhas opcionais (.NET, Go) | Disponíveis: nenhuma selecionada |
+| ForgeOS desktop | Navegação em 4 abas e estética Omarchy prontas; verificação visual bloqueada por `msvcrt.lib` (ver [Roadmap](#roadmap)) |
 
 Números:
 
-- 54 unidades catalogadas (27 JS, 3 Java, 8 SQL, 8 TS, 7 Node, 1 DSA).
-- 9/54 unidades concluídas; personagem em LV1, Fase 1, XP 3%.
-- Suíte de sistema: 84/84 testes (`npm run test:system`).
-- Autonomia: 78% (baseada no nível de dica revelado).
+- 54 unidades catalogadas (27 JS, 8 SQL, 8 TS, 7 Node, 1 DSA e 3 Java opcionais).
+- 9 unidades de JavaScript concluídas; progresso fino no painel.
+- Suíte de sistema: 131/131 testes (`npm run test:system`).
+- Definição de Júnior, Pleno e Sênior em
+  [`definicao-de-niveis.md`](docs/curriculum/definicao-de-niveis.md).
 
 ## Como funciona uma unidade
 
