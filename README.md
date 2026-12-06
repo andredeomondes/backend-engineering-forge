@@ -1,154 +1,123 @@
 <div align="center">
 
-> **Trilha AI Engineer** ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)): TS no produto, Python na IA, trilhas paralelas que se encaixam em checkpoints e estações, 10 h/semana + DSA diário + inglês. Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e o próximo passo em [`PROGRESS.md`](PROGRESS.md).
-
-
 # Backend Engineering Forge
 
 Formação de **AI Engineer** orientada a projetos: TypeScript no produto
 (API, regras, MCP, React) e Python no cérebro de IA (agente, RAG, memória,
-evals). Um aplicativo desktop (ForgeOS, Tauri + Rust) e um painel local acompanham
-unidades, testes, dicas e revisões.
+evals). O ForgeOS, um app desktop (Tauri + Rust), guia a trilha, roda os testes
+e registra o progresso.
 
 ![Python](https://img.shields.io/badge/Python-3-3776ab?logo=python&logoColor=white)
-![Tauri](https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-24-3c873a?logo=nodedotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-local-003b57?logo=sqlite&logoColor=white)
+![Tauri](https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white)
 ![Testes](https://img.shields.io/badge/suíte_de_sistema-131%2F131-2f9c6e)
-
-![Dashboard do Forge Web](docs/screenshots/dashboard.png)
 
 </div>
 
 > Concluir esta trilha não transforma alguém automaticamente em
 > desenvolvedor pleno. Senioridade também exige experiência real,
-> responsabilidade em produção, colaboração e capacidade de lidar com
-> problemas ambíguos. O objetivo é desenvolver competências técnicas e
-> comportamentais compatíveis com um AI Engineer pleno, com evidência em
-> projeto ([níveis por evidência](docs/curriculum/definicao-de-niveis.md)).
+> responsabilidade em produção e colaboração. O objetivo é desenvolver
+> competências compatíveis com um AI Engineer pleno, com evidência em projeto
+> ([níveis por evidência](docs/curriculum/definicao-de-niveis.md)).
 
 ## Sumário
 
-- [O que é](#o-que-é)
-- [Painel](#painel)
+- [A trilha](#a-trilha)
 - [Estado atual](#estado-atual)
-- [Como funciona uma unidade](#como-funciona-uma-unidade)
+- [ForgeOS desktop](#forgeos-desktop)
 - [Como rodar](#como-rodar)
+- [Como funciona uma unidade](#como-funciona-uma-unidade)
 - [CLI](#cli)
-- [Roadmap](#roadmap)
-- [Arquitetura do painel](#arquitetura-do-painel)
+- [Arquitetura](#arquitetura)
 - [Estrutura do repositório](#estrutura-do-repositório)
 - [Stack](#stack)
-- [Documentos de acompanhamento](#documentos-de-acompanhamento)
+- [Documentos](#documentos)
 - [Créditos](#créditos)
 
-## O que é
+## A trilha
 
-| | | |
-| --- | --- | --- |
-| <img src="docs/assets/icons/book-open.svg" width="20" alt=""> | **Currículo** | Trilha de 30 fases em 6 níveis: fundamentos, TicketAtlas em TypeScript, Python, cérebro de IA, App de treino e Horizonte 2, com [ementa de engenharia de IA](docs/curriculum/ai-engineering.md), DSA e inglês. Extensões opcionais ficam ocultas. |
-| <img src="docs/assets/icons/flask-conical.svg" width="20" alt=""> | **Exercícios com testes** | Cada unidade tem aula em Markdown, código para implementar e testes que validam (`node --test` para JS/TS e Python). |
-| <img src="docs/assets/icons/terminal.svg" width="20" alt=""> | **Ferramentas locais** | CLI e painel web que registram sessões, rodam testes, liberam dicas, marcam progresso e agendam revisões. |
+Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e o próximo
+passo em [`PROGRESS.md`](PROGRESS.md). Ritmo: 10 h/semana em sessões de 2 h,
+com DSA diário em Python e 20 minutos de inglês. São 30 fases em 6 níveis,
+puxadas pelos projetos.
 
-O ritmo é de 10 h/semana em sessões de 2 h, com DSA diário em Python e 20
-minutos de inglês. O ciclo avançado segue aberto e sem prazo fixo.
+| Nível | Foco | Fases | Entrega |
+| --- | --- | --- | --- |
+| `lv1` Fundamentos | JS, SQL, TS aplicado, HTML/CSS/DOM, IA, Node e HTTP | 7 | Base para a Estação 1 |
+| `lv2` Estação 1 | TicketAtlas em TS: API, React, cache, mensageria, Docker, auth, qualidade | 4 | Produto web completo |
+| `lv3` Python para IA | Linguagem, testes, async | 1 | Base do cérebro de IA |
+| `lv4` Estação 2 | Cérebro de IA: LLM, RAG, agentes, evals, integração externa, cloud e CI/CD | 3 | Cérebro de IA do TicketAtlas |
+| `lv5` Estação 3 | App de treino: MCP, memória, AI Gateway, multi-tenant, arquitetura | 2 | Produto de IA em produção |
+| `lv6` Horizonte 2 | Rumo a Sênior, sem prazo: performance, SRE, segurança, system design, liderança | 13 | Profundidade de Sênior |
 
-## Painel
-
-Roda em `127.0.0.1`, sem conta, sem hospedagem e sem container. O visual
-segue um cliente de MMORPG clássico: molduras, herói em pixel art,
-equipamento por tecnologia e registro de eventos.
-
-### <img src="docs/assets/icons/map.svg" width="20" alt=""> Trilha
-
-Ficha do personagem com nível (dos fundamentos ao ciclo avançado), XP
-da formação, slots de equipamento que acendem conforme você avança em cada
-tecnologia e skills em porcentagem. Abaixo, a árvore das 30 fases, com o
-herói no nó atual. Cada fase abre um painel com o perfil daquele estágio, o
-que já foi feito, o que falta (com checkbox) e o perfil seguinte.
-
-![Trilha com ficha do personagem e árvore de fases](docs/screenshots/trail.png)
-
-### <img src="docs/assets/icons/swords.svg" width="20" alt=""> Unidade
-
-Cada exercício é uma missão com objetivo, exemplo de entrada e saída,
-regras, armadilhas, teste individual e três níveis de dica. A lista lateral
-mostra o status de cada missão. O último grupo é o chefão da unidade.
-
-![Unidade com lista de missões e cartão de missão](docs/screenshots/unit.png)
-
-### <img src="docs/assets/icons/layout-dashboard.svg" width="20" alt=""> Dashboard
-
-Foco atual, tempo registrado, autonomia, registro de sessões, histórico de
-unidades concluídas e exportação em JSON ou CSV. É a imagem do topo deste
-arquivo.
-
-### <img src="docs/assets/icons/chart-no-axes-column.svg" width="20" alt=""> Progresso
-
-Todas as fases agrupadas por parte da formação, com status e unidades.
-
-![Progresso da formação](docs/screenshots/progress.png)
-
-### <img src="docs/assets/icons/sun-moon.svg" width="20" alt=""> Temas, Pomodoro e celular
-
-Tema escuro (ardósia e dourado) e tema claro (pergaminho). O Pomodoro
-registra a sessão ao terminar e tem ruído e lo-fi embutidos. No celular, a
-navegação fica na barra inferior.
-
-| Dashboard no tema claro | Trilha no tema claro |
-| --- | --- |
-| ![Dashboard no tema claro](docs/screenshots/dashboard-light.png) | ![Trilha no tema claro](docs/screenshots/trail-light.png) |
-
-![Pomodoro aberto sobre o Dashboard](docs/screenshots/pomodoro.png)
-
-<p align="center">
-  <img src="docs/screenshots/mobile-dashboard.png" alt="Dashboard no celular" width="260">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/mobile-trail.png" alt="Ficha do personagem no celular" width="260">
-</p>
-
-Regras de progresso:
-
-- Toda unidade, fase e projeto ficam abertos. O progresso é
-  marcado livremente.
-- Gate é conquista, não bloqueio: suíte verde, reflexão de pelo menos 30
-  caracteres e confiança 3 ou mais rendem um selo.
-- Missão marcada à mão conta como feita e aparece como "marcada · sem teste
-  verde".
-- A classe do herói (Cavaleiro, Mago, Elfa, Lagarto) é escolhida na ficha.
+Níveis de carreira (Júnior, Pleno, Sênior) em
+[`definicao-de-niveis.md`](docs/curriculum/definicao-de-niveis.md) e no
+[ADR 0008](docs/adr/0008-niveis-por-evidencia-era-ia.md). Ementa de IA em
+[`ai-engineering.md`](docs/curriculum/ai-engineering.md). Projetos em
+[`projects/README.md`](projects/README.md).
 
 ## Estado atual
 
 Retrato de 2026-12-06. O estado narrativo oficial fica em
-[`PROGRESS.md`](PROGRESS.md) e as marcações do painel em `.forge/forge.db`.
+[`PROGRESS.md`](PROGRESS.md) e as marcações do app em `.forge/forge.db`.
 Se este bloco divergir, valem essas fontes.
-
-Trilha **AI Engineer** desde 2026-12-04 ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)):
-TypeScript no produto, Python no cérebro de IA. Estou no `lv1` (Fundamentos),
-com a Semana 1 começando em 07/12/2026.
 
 | Frente | Situação |
 | --- | --- |
-| `lv1` Fundamentos: JavaScript | Em andamento: unidades 1–9 concluídas; faltam as essenciais 12, 13 e 18–23 (erros, classes, promises, async, event loop) |
-| `lv1` Fundamentos: SQL | Disponível: 8 unidades e ambiente Docker; `sql-01` concluída, suíte a revisar |
-| `lv1` Fundamentos: Git, HTTP, TS e Node | Git no fluxo profissional (branch, commit pequeno, PR) é o próximo passo; 8 unidades de TS e 7 de Node preparadas |
-| DSA em paralelo | 2 exercícios/dia em Python no terminal de algoritmos; sessão 01 (Big O) entregue |
-| Inglês | 20 min/dia |
-| `lv2`–`lv6` | Planejados: Estação 1 (TicketAtlas), Python, Estação 2 (cérebro de IA), Estação 3 (App de treino) e Horizonte 2 |
-| `lv7` Opcionais | Extensões fora do caminho principal, ocultas da trilha |
-| Project 01 — Order Workbench CLI | Concluído: 12/12 testes, retrospectiva e explicação oral |
-| ForgeOS desktop | Navegação em 4 abas e estética Omarchy prontas; verificação visual bloqueada por `msvcrt.lib` (ver [Roadmap](#roadmap)) |
+| `lv1` JavaScript | Em andamento: unidades 1–9 concluídas; faltam as essenciais 12, 13 e 18–23 (erros, classes, promises, async, event loop) |
+| `lv1` SQL | Disponível: 8 unidades e ambiente Docker; `sql-01` concluída, suíte a revisar |
+| `lv1` Git, HTTP, TS e Node | Git no fluxo profissional (branch, commit pequeno, PR) é o próximo passo; 8 unidades de TS e 7 de Node preparadas |
+| DSA em paralelo | 2 exercícios/dia em Python no terminal de algoritmos |
+| `lv2`–`lv6` | Planejados |
 
-Números:
+Suíte de sistema: 131/131 testes (`npm run test:system`).
 
-- 54 unidades catalogadas (27 JS, 8 SQL, 8 TS, 7 Node, 1 DSA e opcionais).
-- 9 unidades de JavaScript concluídas; progresso fino no painel.
-- Suíte de sistema: 131/131 testes (`npm run test:system`).
-- Definição de Júnior, Pleno e Sênior em
-  [`definicao-de-niveis.md`](docs/curriculum/definicao-de-niveis.md).
+## ForgeOS desktop
+
+App Tauri com 4 abas: **Hoje** (próxima missão), **Trilha**, **Praticar**
+(exercícios e DSA) e **Projetos**. Visual translúcido e monoespaçado, em estilo
+Omarchy, com os temas Tokyo Night, Catppuccin, Gruvbox, Everforest e Matte Black.
+
+| Atalho | Ação |
+| --- | --- |
+| `Ctrl K` | busca qualquer conteúdo |
+| `1` – `4` | troca de aba |
+| `I` | mostra ou esconde sessão e progresso |
+| `J` / `K` | navega no explorador |
+| `?` | lista os atalhos |
+
+Próximos passos do app: tema único oficial como base e robustez do Rust (Node
+órfão, porta dinâmica, queda do sidecar, logs, instância única), em
+[`forgeos-desktop-audit.md`](docs/architecture/forgeos-desktop-audit.md).
+
+## Como rodar
+
+Requer Node.js 24 ou superior, Rust e o Visual Studio Build Tools (MSVC v143 e
+Windows 11 SDK).
+
+```bash
+npm install
+npm run forge:desktop
+```
+
+O banco SQLite é criado em `.forge/forge.db` na primeira execução. A interface
+também abre no navegador com `npm run forge:web`, em `http://127.0.0.1:4310`.
+
+| Comando | Para quê |
+| --- | --- |
+| `npm run forge:desktop` | app desktop ForgeOS (Tauri) |
+| `npm run forge:web` | interface no navegador |
+| `npm test` | testes da unidade ativa |
+| `npm run test:unit -- js-02` | testes de uma unidade específica |
+| `npm run test:system` | suíte das ferramentas do Forge |
+| `npm run test:dsa` | sessão de DSA |
+| `npm run test:all` | tudo |
+| `npm run forge -- <comando>` | CLI |
+| `npm run lint` / `typecheck` / `format` | qualidade do código |
+| `npm run build:web` | build da interface |
+| `npm run sql:up` / `sql:down` / `sql:test` | PostgreSQL em Docker |
 
 ## Como funciona uma unidade
 
@@ -158,48 +127,13 @@ ler a aula → responder as perguntas iniciais → resolver as missões
 → fechar a unidade com reflexão → revisar
 ```
 
-- A unidade fecha com a suíte verde ou com todas as missões feitas. Fechar
-  agenda revisões em 2, 7 e 30 dias.
+- Toda unidade, fase e projeto ficam abertos. O progresso é marcado livremente.
+- Gate é conquista, não bloqueio: suíte verde, reflexão de pelo menos 30
+  caracteres e confiança 3 ou mais rendem um selo (★).
+- Fechar uma unidade agenda revisões em 2, 7 e 30 dias.
 - A autonomia registra o nível mais alto de dica revelada. Não é nota.
 
-Regras completas do método e da mentoria em
-[`LEARNING_CONTRACT.md`](LEARNING_CONTRACT.md).
-
-## Como rodar
-
-Requer Node.js 24 ou superior. Para o app desktop: Rust e o Visual Studio
-Build Tools (MSVC v143 e Windows 11 SDK).
-
-```bash
-npm install
-npm run forge:desktop   # app ForgeOS (Tauri)
-```
-
-O app desktop tem 4 abas (Hoje, Trilha, Praticar, Projetos) e atalhos: `Ctrl K`
-busca, `1`–`4` trocam de aba, `I` mostra a sessão, `J`/`K` navegam no explorador
-e `?` lista os atalhos.
-
-O mesmo painel também roda no navegador com `npm run forge:web`, em
-`http://127.0.0.1:4310`. O banco SQLite é criado em `.forge/forge.db`
-na primeira execução.
-
-Dentro do app, abra uma unidade pela aba **Praticar** ou pelo explorador. O
-editor aceita **Ctrl+S** para salvar e **Ctrl+Enter** para rodar o teste.
-
-| Comando | Para quê |
-| --- | --- |
-| `npm run forge:desktop` | app desktop ForgeOS (Tauri) |
-| `npm run forge:web` | painel web local |
-| `npm test` | testes da unidade ativa |
-| `npm run test:unit -- js-02` | testes de uma unidade específica |
-| `npm run test:system` | suíte das ferramentas do Forge |
-| `npm run test:dsa` | sessão de DSA |
-| `npm run test:project-01` | Project 01 — Order Workbench CLI |
-| `npm run test:all` | tudo |
-| `npm run forge -- <comando>` | CLI |
-| `npm run lint` / `typecheck` / `format` | qualidade do código |
-| `npm run build:web` | build do painel |
-| `npm run sql:up` / `sql:down` / `sql:test` | PostgreSQL em Docker (Fase 3) |
+Regras completas em [`LEARNING_CONTRACT.md`](LEARNING_CONTRACT.md).
 
 ## CLI
 
@@ -230,56 +164,10 @@ Unidades concluídas: 9/54
 | `export [json\|csv]` | exporta os dados |
 | `import <json> --replace` | restaura um backup |
 
-## Roadmap
-
-### Trilha de estudo (AI Engineer)
-
-Fonte da verdade: [`docs/curriculum/trilha.json`](docs/curriculum/trilha.json).
-TypeScript no produto (API, regras, MCP, React) e Python no cérebro de IA
-(agente, RAG, memória, evals). Método: 10 h/semana em sessões de 2 h, base
-puxada pela estação.
-
-| Nível | Foco | Entrega |
-| --- | --- | --- |
-| `lv1` Fundamentos | JS, SQL, TS, IA, HTTP e Python para DSA | Base para a Estação 1 |
-| `lv2` Estação 1 | TicketAtlas em TS: Express, React, Docker, auth | Produto web completo |
-| `lv3` Python para IA | Linguagem, testes, async | Base do cérebro de IA |
-| `lv4` Estação 2 | LLM, RAG, agentes, evals, integração externa | Cérebro de IA do TicketAtlas |
-| `lv5` Estação 3 | App de treino: MCP, memória, AI Gateway, multi-tenant | Produto de IA em produção |
-| `lv6` Horizonte 2 | Rumo a Sênior, sem prazo: cloud, SRE, arquitetura | Profundidade de Sênior |
-| `lv7` Opcionais | Extensões fora do caminho principal | Ocultos da trilha |
-
-Níveis de carreira por evidência (Júnior, Pleno, Sênior, era da IA):
-[`definicao-de-niveis.md`](docs/curriculum/definicao-de-niveis.md) e
-[ADR 0008](docs/adr/0008-niveis-por-evidencia-era-ia.md). Auditoria da
-trilha: [`trilha-audit.md`](docs/curriculum/trilha-audit.md). Catálogo de
-projetos em [`projects/README.md`](projects/README.md).
-
-### ForgeOS desktop (Tauri + Rust)
-
-| Etapa | Situação |
-| --- | --- |
-| Design Omarchy: translúcido, monoespaçado, temas Tokyo Night, Catppuccin, Gruvbox, Everforest e Matte Black | Feito |
-| Navegação em 4 abas (Hoje, Trilha, Praticar, Projetos) com atalhos `1`–`4`, `I`, `J`/`K`, `?` e `Ctrl K` | Feito |
-| Tela Hoje com um único foco; painel de sessão escondido por padrão; explorador só no nível atual | Feito |
-| Verificação visual no app (modo claro, foco, janela estreita, acrylic vs mica) | Bloqueada: falta `msvcrt.lib` no Build Tools |
-| Tema único oficial como base | Próximo |
-| Robustez do Rust: Node órfão, porta dinâmica, queda do sidecar, logs, instância única | Planejado ([auditoria](docs/architecture/forgeos-desktop-audit.md)) |
-| Atualizador e assinatura de release | Planejado |
-
-### Planejamento pendente
-
-- Avaliações por estação: debugging, code review, system design de LLM, mock de entrevista.
-- Recorte de operação de produção (incidente, runbook, postmortem) nas Estações 2 e 3.
-- Marco para começar a aplicar a vagas na Estação 2.
-
-Índice completo em [`BACKEND_ENGINEERING_FORGE.md`](BACKEND_ENGINEERING_FORGE.md);
-tabela legada fase a fase em [`ROADMAP.md`](ROADMAP.md).
-
-## Arquitetura do painel
+## Arquitetura
 
 ```text
-React local (Vite)
+Tauri (Rust) → janela com React (Vite)
     │
     ▼
 API Node/Express ─────── Markdown, missions.json e arquivos de teste
@@ -298,15 +186,12 @@ missão roda com padrão ancorado no nome do exercício. Detalhes em
 ## Estrutura do repositório
 
 ```text
-exercises/      unidades por fase (01-javascript-core, 02-typescript-core,
-                03-node-core, 04-sql-postgresql, 12-dsa-algorithms)
-projects/       catálogo de projetos (01-order-workbench-cli,
-                11-ticketatlas, 04-postgres-marketplace-lab e outros; ver projects/README.md)
+exercises/      unidades por fase (JavaScript, TypeScript, Node, SQL, DSA)
+projects/       TicketAtlas (11), App de treino (12) e demais; ver projects/README.md
 labs/           laboratórios (http, database, node-runtime, queues, security, observability)
 assessments/    gates de fase, code review, debugging, system design, mock interviews
-solutions/      soluções de referência
-notes/          anotações de estudo
-docs/           currículo, trilha (trilha.json), arquitetura, ADRs, screenshots
+docs/           currículo, trilha (trilha.json), arquitetura, ADRs
+src-tauri/      app desktop (Rust)
 tools/          forge-cli, forge-core, forge-sql, forge-web
 .forge/         banco SQLite local com sessões e progresso (não versionado)
 ```
@@ -317,23 +202,22 @@ Mapa detalhado em [`docs/REPOSITORY_MAP.md`](docs/REPOSITORY_MAP.md).
 
 | Camada | Tecnologia |
 | --- | --- |
-| Runtime | Node.js 24, ES Modules |
 | Desktop | Tauri 2 e Rust, com o Node como sidecar |
+| Runtime | Node.js 24, ES Modules |
 | Linguagens dos exercícios | JavaScript, TypeScript, SQL e Python (DSA e IA) |
 | Testes | `node --test` (JS/TS) e testes de Python |
-| API do painel | Express 5 |
+| API | Express 5 |
 | Interface | React 19, Vite 8, Tailwind CSS 4, Radix UI, lucide-react |
-| Visual | painel RPG (RPGUI, sprites 0x72, Jersey 10 e VT323); desktop em estilo Omarchy, translúcido e monoespaçado |
 | Persistência | SQLite local (`node:sqlite`) |
 | Conteúdo | Markdown com front matter (`gray-matter`, `react-markdown`) |
 | Qualidade | ESLint, Prettier, TypeScript |
 
-## Documentos de acompanhamento
+## Documentos
 
 - [`PROGRESS.md`](PROGRESS.md) — estado narrativo e de mentoria.
 - [`ROADMAP.md`](ROADMAP.md) — fases completas da formação.
 - [`docs/curriculum/ai-engineering.md`](docs/curriculum/ai-engineering.md) — ementa de engenharia de IA.
-- [`docs/adr/`](docs/adr/README.md) — decisões de arquitetura (trilha AI Engineer na ADR 0007 e níveis por evidência na ADR 0008).
+- [`docs/adr/`](docs/adr/README.md) — decisões (ADR 0007 trilha AI Engineer, ADR 0008 níveis por evidência).
 - [`STUDY_LOG.md`](STUDY_LOG.md) — diário de sessões de estudo.
 - [`SKILLS_MATRIX.md`](SKILLS_MATRIX.md) — estado de cada competência.
 - [`LEARNING_CONTRACT.md`](LEARNING_CONTRACT.md) — regras do método e da mentoria.
@@ -356,14 +240,3 @@ Comandos de mentoria (`INICIAR`, `PROXIMA_UNIDADE`, `SELECIONAR_TRILHA`,
 
 Detalhes em [`tools/forge-web/src/public/CREDITS.md`](tools/forge-web/src/public/CREDITS.md).
 
-## Algoritmos em paralelo
-
-Abra **Algoritmos** para praticar por 20–30 minutos em Python e registrar
-tentativas, dificuldades, ajuda e revisão. Você pode continuar a prática
-anterior. Consulte a [rotina paralela](docs/curriculum/algorithm-practice.md).
-Os fundamentos DSA continuam na formação principal.
-
-O painel Algoritmos tem um ciclo de 60 sessões, com problemas locais, Codeforces
-e LeetCode. A [sequência diária](docs/curriculum/algorithm-practice.md) alterna
-tentativas, continuação e revisão. A conclusão de uma sessão fica separada do
-resultado do problema e do progresso profissional.
