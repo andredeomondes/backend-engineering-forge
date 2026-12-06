@@ -1,6 +1,6 @@
 <div align="center">
 
-> **Trilha AI Engineer** ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)): TS no produto, Python na IA, trilhas paralelas que se encaixam em checkpoints e estações, 10 h/semana + DSA diário + inglês. Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e o próximo passo em [`PROGRESS.md`](PROGRESS.md). O [roteiro de 540 dias](docs/curriculum/study-sessions.md) é legado.
+> **Trilha AI Engineer** ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)): TS no produto, Python na IA, trilhas paralelas que se encaixam em checkpoints e estações, 10 h/semana + DSA diário + inglês. Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e o próximo passo em [`PROGRESS.md`](PROGRESS.md).
 
 
 # Backend Engineering Forge
@@ -49,17 +49,12 @@ unidades, testes, dicas e revisões.
 
 | | | |
 | --- | --- | --- |
-| <img src="docs/assets/icons/book-open.svg" width="20" alt=""> | **Currículo** | Trilha de 30 fases em 6 níveis: fundamentos, TicketAtlas em TypeScript, Python, cérebro de IA, App de treino e Horizonte 2, com [ementa de engenharia de IA](docs/curriculum/ai-engineering.md), DSA e inglês. Java/Spring, C, MuleSoft, .NET e Go são opcionais e ficam ocultos. |
-| <img src="docs/assets/icons/flask-conical.svg" width="20" alt=""> | **Exercícios com testes** | Cada unidade tem aula em Markdown, código para implementar e testes que validam (`node --test` para JS/TS; JUnit 5 via Maven nas unidades Java opcionais). |
+| <img src="docs/assets/icons/book-open.svg" width="20" alt=""> | **Currículo** | Trilha de 30 fases em 6 níveis: fundamentos, TicketAtlas em TypeScript, Python, cérebro de IA, App de treino e Horizonte 2, com [ementa de engenharia de IA](docs/curriculum/ai-engineering.md), DSA e inglês. Extensões opcionais ficam ocultas. |
+| <img src="docs/assets/icons/flask-conical.svg" width="20" alt=""> | **Exercícios com testes** | Cada unidade tem aula em Markdown, código para implementar e testes que validam (`node --test` para JS/TS e Python). |
 | <img src="docs/assets/icons/terminal.svg" width="20" alt=""> | **Ferramentas locais** | CLI e painel web que registram sessões, rodam testes, liberam dicas, marcam progresso e agendam revisões. |
 
 O ritmo é de 10 h/semana em sessões de 2 h, com DSA diário em Python e 20
-minutos de inglês. O [plano de 540 dias](docs/curriculum/professional-year.md)
-(Java-first, pré-ADR 0007) é legado. O ciclo avançado segue aberto e sem prazo fixo.
-
-Antes de React, os dias 43–56 ensinam [HTML, CSS, DOM e eventos](docs/curriculum/browser-foundations.md).
-Você constrói pedra/papel/tesoura, depois um formulário e uma lista com fetch.
-React começa no dia 62 e Java Core no dia 68.
+minutos de inglês. O ciclo avançado segue aberto e sem prazo fixo.
 
 ## Painel
 
@@ -143,13 +138,13 @@ com a Semana 1 começando em 07/12/2026.
 | DSA em paralelo | 2 exercícios/dia em Python no terminal de algoritmos; sessão 01 (Big O) entregue |
 | Inglês | 20 min/dia |
 | `lv2`–`lv6` | Planejados: Estação 1 (TicketAtlas), Python, Estação 2 (cérebro de IA), Estação 3 (App de treino) e Horizonte 2 |
-| `lv7` Opcionais | Ocultos da trilha: Java/Spring, LedgerFlow, C, MuleSoft, .NET e Go |
+| `lv7` Opcionais | Extensões fora do caminho principal, ocultas da trilha |
 | Project 01 — Order Workbench CLI | Concluído: 12/12 testes, retrospectiva e explicação oral |
 | ForgeOS desktop | Navegação em 4 abas e estética Omarchy prontas; verificação visual bloqueada por `msvcrt.lib` (ver [Roadmap](#roadmap)) |
 
 Números:
 
-- 54 unidades catalogadas (27 JS, 8 SQL, 8 TS, 7 Node, 1 DSA e 3 Java opcionais).
+- 54 unidades catalogadas (27 JS, 8 SQL, 8 TS, 7 Node, 1 DSA e opcionais).
 - 9 unidades de JavaScript concluídas; progresso fino no painel.
 - Suíte de sistema: 131/131 testes (`npm run test:system`).
 - Definição de Júnior, Pleno e Sênior em
@@ -173,7 +168,7 @@ Regras completas do método e da mentoria em
 ## Como rodar
 
 Requer Node.js 24 ou superior. Para o app desktop: Rust e o Visual Studio
-Build Tools (MSVC v143 e Windows 11 SDK). Para as unidades Java opcionais: JDK 21+ e Maven 3.9+.
+Build Tools (MSVC v143 e Windows 11 SDK).
 
 ```bash
 npm install
@@ -188,43 +183,15 @@ O mesmo painel também roda no navegador com `npm run forge:web`, em
 `http://127.0.0.1:4310`. O banco SQLite é criado em `.forge/forge.db`
 na primeira execução.
 
-O ForgeOS usa uma janela com saída e prompt xterm.js. Use **Ctrl+K** para
-focar e `help` para ver as ações da tela atual. `map` lista as telas e
-`help /semana` consulta outra tela. `help test` explica um comando.
-`ls` lista diretórios, `pwd` mostra o
-caminho e `cd ..` sobe um nível. Digite `cd` e pressione **Tab** para abrir
-o menu de pastas. Use **↑/↓** ou **Tab** para escolher, **Enter** para abrir,
-**→** para explorar subpastas e **Esc** para cancelar.
-Use `man cd` para consultar a ajuda, `cd /linux` para abrir as práticas e
-`tabs`, `tab 2` e `exit` para gerenciar as abas pelo prompt. Use
-**Page Up** e **Page Down** para percorrer a saída.
-A tela inicial mostra as sete frentes da semana. Abra `cd /semana/3` para
-ver outro plano e use `start` para deixá-lo na tela inicial.
-Os temas progridem dos fundamentos à operação em produção, adaptados do
-roteiro da Jacque Tech. Abra uma frente, como `cd /semana/3/backend`, para ver
-as unidades da matriz previstas e quais já estão concluídas.
-
-Experimente `cd /unidade` e use `cd` + **Tab** para escolher uma linguagem.
-O caminho `cd /unidade/javascript/js-01` abre a primeira unidade de JavaScript.
-Use `ls` e `cd classifyValue`. Dentro do
-exercício, `ide` ou `edit` abre somente seu arquivo virtual, `write` grava a tentativa
-e `test` executa os testes. Use `check` ou `uncheck` para marcar ou desmarcar
-o exercício. Em sessões, semanas e projetos, as linhas indicam os IDs das
-etapas e metas. O editor também aceita **Ctrl+S** e **Ctrl+Enter**.
-`cd /algoritmos/1` abre a primeira prática local em Java. `ls /conteudo`
-lista as pautas de vídeo vinculadas ao roteiro.
-
-Abra a versão React Ink com `npm run forge:terminal -- ts-01`. Use
-↑/↓ para escolher a unidade, ←/→ para trocar de missão, E para abrir o arquivo
-no editor local e R para rodar o teste.
+Dentro do app, abra uma unidade pela aba **Praticar** ou pelo explorador. O
+editor aceita **Ctrl+S** para salvar e **Ctrl+Enter** para rodar o teste.
 
 | Comando | Para quê |
 | --- | --- |
 | `npm run forge:desktop` | app desktop ForgeOS (Tauri) |
 | `npm run forge:web` | painel web local |
 | `npm test` | testes da unidade ativa |
-| `npm run test:unit -- js-02` | testes de uma unidade específica (`java-01` roda via Maven) |
-| `mvn -q -f exercises/13-java-core/pom.xml test` | todos os testes Java (Fase 2) |
+| `npm run test:unit -- js-02` | testes de uma unidade específica |
 | `npm run test:system` | suíte das ferramentas do Forge |
 | `npm run test:dsa` | sessão de DSA |
 | `npm run test:project-01` | Project 01 — Order Workbench CLI |
@@ -280,7 +247,7 @@ puxada pela estação.
 | `lv4` Estação 2 | LLM, RAG, agentes, evals, integração externa | Cérebro de IA do TicketAtlas |
 | `lv5` Estação 3 | App de treino: MCP, memória, AI Gateway, multi-tenant | Produto de IA em produção |
 | `lv6` Horizonte 2 | Rumo a Sênior, sem prazo: cloud, SRE, arquitetura | Profundidade de Sênior |
-| `lv7` Opcionais | Java/Spring, C, MuleSoft, .NET, Go | Ocultos da trilha |
+| `lv7` Opcionais | Extensões fora do caminho principal | Ocultos da trilha |
 
 Níveis de carreira por evidência (Júnior, Pleno, Sênior, era da IA):
 [`definicao-de-niveis.md`](docs/curriculum/definicao-de-niveis.md) e
@@ -307,8 +274,7 @@ projetos em [`projects/README.md`](projects/README.md).
 - Marco para começar a aplicar a vagas na Estação 2.
 
 Índice completo em [`BACKEND_ENGINEERING_FORGE.md`](BACKEND_ENGINEERING_FORGE.md);
-tabela legada fase a fase em [`ROADMAP.md`](ROADMAP.md). C#/.NET e Go podem ser
-ativados a qualquer momento ([trilha poliglota](docs/tracks/POLYGLOT_BACKEND_TRACK.md)).
+tabela legada fase a fase em [`ROADMAP.md`](ROADMAP.md).
 
 ## Arquitetura do painel
 
@@ -318,7 +284,7 @@ React local (Vite)
     ▼
 API Node/Express ─────── Markdown, missions.json e arquivos de teste
     │
-    ├─────────────── execução permitida de node --test e do Maven/JUnit (Java)
+    ├─────────────── execução permitida de node --test
     │
     ▼
 SQLite local (.forge/forge.db)
@@ -326,17 +292,15 @@ SQLite local (.forge/forge.db)
 
 O executor não aceita caminho vindo do navegador: a unidade é localizada no
 currículo e o teste precisa estar dentro do workspace. O teste de uma
-missão roda com padrão ancorado no nome do exercício. Nas unidades Java, ele
-chama o Maven em `exercises/13-java-core` e lê o relatório do Surefire. Detalhes em
+missão roda com padrão ancorado no nome do exercício. Detalhes em
 [`docs/architecture/forge-web-local.md`](docs/architecture/forge-web-local.md).
 
 ## Estrutura do repositório
 
 ```text
 exercises/      unidades por fase (01-javascript-core, 02-typescript-core,
-                03-node-core, 04-sql-postgresql, 12-dsa-algorithms,
-                13-java-core: projeto Maven com JUnit 5)
-projects/       catálogo de projetos (01-order-workbench-cli, 02-ledgerflow,
+                03-node-core, 04-sql-postgresql, 12-dsa-algorithms)
+projects/       catálogo de projetos (01-order-workbench-cli,
                 11-ticketatlas, 04-postgres-marketplace-lab e outros; ver projects/README.md)
 labs/           laboratórios (http, database, node-runtime, queues, security, observability)
 assessments/    gates de fase, code review, debugging, system design, mock interviews
@@ -355,8 +319,8 @@ Mapa detalhado em [`docs/REPOSITORY_MAP.md`](docs/REPOSITORY_MAP.md).
 | --- | --- |
 | Runtime | Node.js 24, ES Modules |
 | Desktop | Tauri 2 e Rust, com o Node como sidecar |
-| Linguagens dos exercícios | JavaScript, TypeScript, SQL, Python (DSA e IA) e Java 21+ (opcional) |
-| Testes | `node --test` (JS/TS) e JUnit 5 com Maven (Java) |
+| Linguagens dos exercícios | JavaScript, TypeScript, SQL e Python (DSA e IA) |
+| Testes | `node --test` (JS/TS) e testes de Python |
 | API do painel | Express 5 |
 | Interface | React 19, Vite 8, Tailwind CSS 4, Radix UI, lucide-react |
 | Visual | painel RPG (RPGUI, sprites 0x72, Jersey 10 e VT323); desktop em estilo Omarchy, translúcido e monoespaçado |
@@ -369,7 +333,7 @@ Mapa detalhado em [`docs/REPOSITORY_MAP.md`](docs/REPOSITORY_MAP.md).
 - [`PROGRESS.md`](PROGRESS.md) — estado narrativo e de mentoria.
 - [`ROADMAP.md`](ROADMAP.md) — fases completas da formação.
 - [`docs/curriculum/ai-engineering.md`](docs/curriculum/ai-engineering.md) — ementa de engenharia de IA.
-- [`docs/adr/`](docs/adr/README.md) — decisões de arquitetura (trilha AI Engineer na ADR 0007; Java-first e GCP são históricos).
+- [`docs/adr/`](docs/adr/README.md) — decisões de arquitetura (trilha AI Engineer na ADR 0007 e níveis por evidência na ADR 0008).
 - [`STUDY_LOG.md`](STUDY_LOG.md) — diário de sessões de estudo.
 - [`SKILLS_MATRIX.md`](SKILLS_MATRIX.md) — estado de cada competência.
 - [`LEARNING_CONTRACT.md`](LEARNING_CONTRACT.md) — regras do método e da mentoria.
@@ -394,7 +358,7 @@ Detalhes em [`tools/forge-web/src/public/CREDITS.md`](tools/forge-web/src/public
 
 ## Algoritmos em paralelo
 
-Abra **Algoritmos** para praticar por 20–30 minutos em Java e registrar
+Abra **Algoritmos** para praticar por 20–30 minutos em Python e registrar
 tentativas, dificuldades, ajuda e revisão. Você pode continuar a prática
 anterior. Consulte a [rotina paralela](docs/curriculum/algorithm-practice.md).
 Os fundamentos DSA continuam na formação principal.
