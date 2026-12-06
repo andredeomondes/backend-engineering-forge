@@ -152,7 +152,7 @@ export function DesktopLesson({
         ))}
       </div>
       <div
-        className="desktop-lesson-content"
+        className={`desktop-lesson-content${tab === "Resumo" || tab === "Mapa" ? " is-wide" : ""}`}
         role="tabpanel"
         id="study-tab-content"
         aria-labelledby={`study-tab-${tab}`}

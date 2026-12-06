@@ -431,7 +431,7 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .ide--desktop .ide-palette li span { min-width: 0; overflow-wrap: anywhere; }
 
 /* Leitor de teoria */
-.theory { display: grid; gap: 18px; max-width: 1080px; margin-inline: auto; padding: 8px 4px 48px; }
+.theory { display: grid; gap: 18px; max-width: none; margin-inline: auto; padding: 8px 4px 48px; }
 .theory-state { color: var(--muted); padding: 24px; }
 .theory-header { display: flex; align-items: center; gap: 14px; }
 .theory-header > div { flex: 1; display: grid; gap: 2px; min-width: 0; }
@@ -513,3 +513,4 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .theory-editor:focus-within { outline: 2px solid color-mix(in srgb, var(--green) 60%, transparent); outline-offset: 1px; }
 .theory-editor .cm-editor { min-height: 360px; }
 .theory-editor .cm-content { min-height: 360px; }
+.desktop-lesson-content.is-wide { max-width: none; }
