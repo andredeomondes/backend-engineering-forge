@@ -3,6 +3,10 @@ import {
   BookMarked,
   Check,
   ChevronLeft,
+  Eraser,
+  Minus,
+  PenLine,
+  Plus,
   ChevronRight,
   Library,
   SkipForward,
@@ -17,7 +21,9 @@ import remarkGfm from "remark-gfm";
 import { api } from "../api";
 import { onOpenBook, rangeFromOffsets, textOffset } from "../lib/books";
 import { createIdFactory } from "../lib/theory";
+import { BookInk, inkColors } from "./BookInk";
 import type {
+  InkStroke,
   BookChapterData,
   BookDetail,
   BookHighlight,
@@ -252,6 +258,21 @@ function Chapter({
     localStorage.setItem("forge.books.lang", next);
     setLangState(next);
   };
+  const [zoom, setZoomState] = useState(() => {
+    const stored = Number(localStorage.getItem("forge.books.zoom"));
+    return stored >= 70 && stored <= 220 ? stored : 110;
+  });
+  const setZoom = (next: number) => {
+    const value = Math.min(220, Math.max(70, next));
+    localStorage.setItem("forge.books.zoom", String(value));
+    setZoomState(value);
+  };
+  const [ink, setInk] = useState<{ zoom: number; strokes: InkStroke[] }>({ zoom: 110, strokes: [] });
+  const [drawMode, setDrawMode] = useState(false);
+  const [pen, setPen] = useState<string>(inkColors[0]);
+  const [eraser, setEraser] = useState(false);
+  const inkSave = useRef<number>(0);
+  const sheet = useRef<HTMLDivElement>(null);
   const [highlights, setHighlights] = useState<BookHighlight[]>([]);
   const [status, setStatus] = useState<"lido" | "pulado" | null>(null);
   const [pending, setPending] = useState<{
@@ -271,6 +292,7 @@ function Chapter({
         setData(result);
         setHighlights(result.highlights);
         setStatus(result.status);
+        setInk(result.drawing ?? { zoom: 0, strokes: [] });
       },
       (failure: Error) => active && setError(failure.message),
     );
@@ -340,6 +362,16 @@ function Chapter({
     setStatus(next);
   };
 
+  const draw = (strokes: InkStroke[]) => {
+    setInk({ zoom, strokes });
+    window.clearTimeout(inkSave.current);
+    const language = data?.lang ?? "en";
+    inkSave.current = window.setTimeout(() => {
+      void api.saveDrawing(slug, chapter, { lang: language, zoom, strokes });
+    }, 700);
+  };
+  const otherZoomInk = ink.strokes.length > 0 && ink.zoom !== zoom;
+
   const jump = (item: BookHighlight) => {
     const root = article.current;
     const range = root && rangeFromOffsets(root, item.start, item.end, item.quote);
@@ -358,6 +390,59 @@ function Chapter({
           <ArrowLeft size={15} /> {data.book.title}
         </button>
         <span className="books-spacer" />
+        <span className="books-zoom" role="group" aria-label="Tamanho do texto">
+          <button type="button" aria-label="Diminuir texto" onClick={() => setZoom(zoom - 10)}>
+            <Minus size={14} />
+          </button>
+          <button type="button" aria-label="Tamanho padrão" onClick={() => setZoom(110)}>
+            {zoom}%
+          </button>
+          <button type="button" aria-label="Aumentar texto" onClick={() => setZoom(zoom + 10)}>
+            <Plus size={14} />
+          </button>
+        </span>
+        <button
+          type="button"
+          aria-pressed={drawMode}
+          className={drawMode ? "is-on" : undefined}
+          onClick={() => setDrawMode(!drawMode)}
+        >
+          <PenLine size={15} /> Desenhar
+        </button>
+        {drawMode && (
+          <span className="books-pens">
+            {inkColors.map((value) => (
+              <button
+                key={value}
+                type="button"
+                className="books-pen"
+                aria-label={`Caneta ${value}`}
+                aria-pressed={!eraser && pen === value}
+                style={{ background: value }}
+                onClick={() => {
+                  setPen(value);
+                  setEraser(false);
+                }}
+              />
+            ))}
+            <button
+              type="button"
+              aria-pressed={eraser}
+              aria-label="Borracha"
+              onClick={() => setEraser(!eraser)}
+            >
+              <Eraser size={15} />
+            </button>
+            <button
+              type="button"
+              aria-label="Apagar todo o desenho"
+              disabled={!ink.strokes.length}
+              onClick={() => draw([])}
+            >
+              <Trash2 size={15} />
+            </button>
+          </span>
+        )}
         <span className="books-lang" role="group" aria-label="Idioma">
           <button type="button" aria-pressed={lang === "pt"} onClick={() => setLang("pt")}>
             PT
@@ -399,7 +484,22 @@ function Chapter({
           </>
         )}
       </div>
-      <div className="books-columns">
+      <div className="books-columns" style={{ "--book-zoom": zoom / 100 } as React.CSSProperties}>
+        <div className="books-sheet" ref={sheet}>
+        <BookInk
+          target={sheet}
+          strokes={ink.zoom === zoom ? ink.strokes : []}
+          active={drawMode}
+          color={pen}
+          width={pen === inkColors[0] ? 14 : 3}
+          eraser={eraser}
+          onChange={draw}
+        />
+        {otherZoomInk && (
+          <p className="books-untranslated" role="note">
+            Há um desenho feito com o texto em {ink.zoom}%. Volte para esse zoom para vê-lo.
+          </p>
+        )}
         <article className="books-article" ref={article}>
           <p className="books-meta">
             Capítulo {data.chapter.number} · p. {data.chapter.printedPages.join("–")} ·{" "}
@@ -426,6 +526,7 @@ function Chapter({
             </button>
           )}
         </article>
+        </div>
         <aside className="books-notes" aria-label="Grifos deste capítulo">
           <small>Grifos ({highlights.length})</small>
           {!highlights.length && (

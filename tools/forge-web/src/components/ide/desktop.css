@@ -545,8 +545,9 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .books-chapter-actions button:hover { color: var(--green); border-color: var(--green); }
 .books-reader { display: grid; gap: 14px; }
 .books-toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; position: sticky; top: -20px; z-index: 2; padding: 8px 0; background: color-mix(in srgb, var(--base) 96%, black); }
-.books-columns { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; align-items: start; }
-.books-article { font: 400 17px/1.75 var(--desktop-prose); overflow-wrap: break-word; min-width: 0; max-width: 88ch; }
+.books-columns { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: start; max-width: 1280px; margin-inline: auto; }
+.books-sheet { position: relative; min-width: 0; padding: 36px clamp(24px, 5vw, 72px) 48px; border: 1px solid var(--line); border-radius: 16px; background: color-mix(in srgb, var(--base) 90%, white); }
+.books-article { font: 400 calc(17px * var(--book-zoom, 1)) / 1.8 var(--desktop-prose); overflow-wrap: break-word; min-width: 0; max-width: 72ch; margin-inline: auto; }
 .books-article h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 18px; }
 .books-article h2 { font-size: 1.4rem; margin: 2em 0 .6em; padding-top: .4em; border-top: 1px solid var(--line); }
 .books-article h3 { font-size: 1.15rem; margin: 1.6em 0 .4em; }
@@ -598,3 +599,12 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .books-toolbar .books-lang button:last-child { border-radius: 0 8px 8px 0; border-left: 0; }
 .books-toolbar .books-lang button[aria-pressed="true"] { color: var(--green); border-color: var(--green); }
 .books-untranslated { margin: 0 0 16px; padding: 10px 14px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 13px; }
+
+.books-ink { position: absolute; inset: 0; z-index: 3; pointer-events: none; touch-action: none; }
+.books-ink.is-active { pointer-events: auto; cursor: crosshair; }
+.books-ink.is-eraser { cursor: cell; }
+.books-zoom, .books-pens { display: inline-flex; gap: 4px; align-items: center; }
+.books-toolbar button.is-on, .books-toolbar button[aria-pressed="true"]:not(.books-pen) { color: var(--green); border-color: var(--green); }
+.books-toolbar .books-pen { width: 22px; height: 22px; padding: 0; border-radius: 50%; }
+.books-toolbar .books-pen[aria-pressed="true"] { outline: 2px solid var(--foreground); outline-offset: 2px; }
+.books-article pre { font-size: calc(13.5px * var(--book-zoom, 1)); }

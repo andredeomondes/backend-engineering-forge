@@ -250,6 +250,8 @@ export type BookHighlight = {
   chapter?: number;
 };
 
+export type InkStroke = { c: string; w: number; p: number[] };
+
 export type BookChapterData = {
   book: { slug: string; title: string };
   chapter: { number: number; title: string; pdfPages: [number, number]; printedPages: string[]; minutes: number };
@@ -258,6 +260,7 @@ export type BookChapterData = {
   status: "lido" | "pulado" | null;
   lang: "en" | "pt";
   translated: boolean;
+  drawing: { zoom: number; strokes: InkStroke[] } | null;
   markdown: string;
   highlights: BookHighlight[];
 };

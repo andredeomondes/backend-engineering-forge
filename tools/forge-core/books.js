@@ -127,6 +127,53 @@ function translationFile(dir, chapter) {
   return path.join(dir, "translations", "pt", path.basename(chapter.file));
 }
 
+const INK = ["#f7c948", "#7bd88f", "#6cb6ff", "#ff7b9c", "#f2f2f2"];
+const MAX_STROKES = 1500;
+const MAX_POINTS = 6000;
+
+function readDrawing(slug, number, lang) {
+  const row = getDatabase()
+    .prepare("SELECT zoom, strokes FROM book_drawings WHERE book = ? AND chapter = ? AND lang = ?")
+    .get(slug, number, lang);
+  if (!row) return null;
+  try {
+    return { zoom: row.zoom, strokes: JSON.parse(row.strokes) };
+  } catch {
+    return null;
+  }
+}
+
+export function saveDrawing(slug, number, body) {
+  const { chapters } = loadBook(slug);
+  if (!chapters.some((entry) => entry.number === Number(number)))
+    throw new Error("Capítulo não encontrado.");
+  const lang = body?.lang === "pt" ? "pt" : "en";
+  const zoom = Number(body?.zoom);
+  if (!Number.isInteger(zoom) || zoom < 50 || zoom > 300) throw new Error("Zoom inválido.");
+  if (!Array.isArray(body?.strokes) || body.strokes.length > MAX_STROKES)
+    throw new Error("Desenho inválido.");
+  const strokes = body.strokes.map((stroke) => {
+    const points = Array.isArray(stroke?.p) ? stroke.p : [];
+    if (points.length % 2 || points.length > MAX_POINTS * 2 || !points.every(Number.isFinite))
+      throw new Error("Desenho inválido.");
+    return {
+      c: INK.includes(stroke.c) ? stroke.c : INK[0],
+      w: Math.min(24, Math.max(1, Number(stroke.w) || 3)),
+      p: points.map((value) => Math.round(value * 1000) / 1000),
+    };
+  });
+  const db = getDatabase();
+  if (!strokes.length) {
+    db.prepare("DELETE FROM book_drawings WHERE book = ? AND chapter = ? AND lang = ?").run(slug, Number(number), lang);
+    return { saved: true };
+  }
+  db.prepare(
+    `INSERT INTO book_drawings (book, chapter, lang, zoom, strokes, updated_at) VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+     ON CONFLICT(book, chapter, lang) DO UPDATE SET zoom = excluded.zoom, strokes = excluded.strokes, updated_at = CURRENT_TIMESTAMP`,
+  ).run(slug, Number(number), lang, zoom, JSON.stringify(strokes));
+  return { saved: true };
+}
+
 function highlightRow(row) {
   return {
     id: row.id,
@@ -181,6 +228,7 @@ export function getChapter(slug, number, lang = "en") {
       : null,
     status: statuses(slug).get(chapter.number) ?? null,
     lang: useTranslation ? "pt" : "en",
+    drawing: readDrawing(slug, chapter.number, useTranslation ? "pt" : "en"),
     translated: existsSync(translation),
     markdown,
     highlights,
@@ -291,6 +339,9 @@ export function exportBookData() {
       .prepare(
         "SELECT book, chapter, status, updated_at AS updatedAt FROM book_progress ORDER BY book, chapter",
       )
+      .all(),
+    bookDrawings: db
+      .prepare("SELECT book, chapter, lang, zoom, strokes FROM book_drawings ORDER BY book, chapter")
       .all(),
     bookHighlights: db
       .prepare(

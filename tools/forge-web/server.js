@@ -31,7 +31,7 @@ import { getExerciseSource, saveExerciseSource } from "../forge-core/exercise-so
 import { getTheory, saveTheoryNote } from "../forge-core/theory.js";
 import {
   addHighlight, deleteHighlight, getBook, getBookAsset, getChapter, listBooks, listHighlights,
-  readingsFor, setChapterStatus, updateHighlight,
+  readingsFor, saveDrawing, setChapterStatus, updateHighlight,
 } from "../forge-core/books.js";
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
@@ -111,6 +111,9 @@ app.put("/api/books/:slug/chapters/:number/status", requireLocalEditor, api((req
 ));
 app.post("/api/books/:slug/chapters/:number/highlights", requireLocalEditor, api((request) =>
   addHighlight(request.params.slug, request.params.number, request.body),
+));
+app.put("/api/books/:slug/chapters/:number/drawing", requireLocalEditor, api((request) =>
+  saveDrawing(request.params.slug, request.params.number, request.body),
 ));
 app.put("/api/highlights/:id", requireLocalEditor, api((request) => updateHighlight(request.params.id, request.body)));
 app.delete("/api/highlights/:id", requireLocalEditor, api((request) => deleteHighlight(request.params.id)));

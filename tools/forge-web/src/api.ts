@@ -112,6 +112,10 @@ export const api = {
     request<{ status: string | null }>(`/api/books/${slug}/chapters/${chapter}/status`, {
       method: "PUT", body: JSON.stringify({ status }),
     }),
+  saveDrawing: (slug: string, chapter: number, input: { lang: "en" | "pt"; zoom: number; strokes: import("./types").InkStroke[] }) =>
+    request<{ saved: boolean }>(`/api/books/${slug}/chapters/${chapter}/drawing`, {
+      method: "PUT", body: JSON.stringify(input),
+    }),
   addHighlight: (slug: string, chapter: number, input: { quote: string; start: number; end: number; color: string; note?: string; lang?: "en" | "pt" }) =>
     request<import("./types").BookHighlight>(`/api/books/${slug}/chapters/${chapter}/highlights`, {
       method: "POST", body: JSON.stringify(input),

@@ -133,6 +133,15 @@ function initializeSchema(db) {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
     CREATE INDEX IF NOT EXISTS idx_book_highlights_chapter ON book_highlights (book, chapter);
+    CREATE TABLE IF NOT EXISTS book_drawings (
+      book TEXT NOT NULL,
+      chapter INTEGER NOT NULL,
+      lang TEXT NOT NULL DEFAULT 'en',
+      zoom INTEGER NOT NULL,
+      strokes TEXT NOT NULL,
+      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      PRIMARY KEY (book, chapter, lang)
+    );
   `);
   if (
     !db
@@ -658,6 +667,18 @@ export function restoreData(data) {
         if (/^[a-z0-9-]{1,64}$/.test(row.book) && Number.isInteger(row.chapter) && typeof row.quote === "string") {
           insertHighlight.run(row.book, row.chapter, row.quote.slice(0, 5000), Number(row.start) || 0, Number(row.end) || 0,
             String(row.color || "amarelo"), String(row.note ?? "").slice(0, 5000), row.createdAt || null, row.lang === "pt" ? "pt" : "en");
+        }
+      }
+    }
+
+    if (Array.isArray(data.bookDrawings)) {
+      db.exec("DELETE FROM book_drawings");
+      const insertDrawing = db.prepare(
+        "INSERT OR REPLACE INTO book_drawings (book, chapter, lang, zoom, strokes) VALUES (?, ?, ?, ?, ?)",
+      );
+      for (const row of data.bookDrawings) {
+        if (/^[a-z0-9-]{1,64}$/.test(row.book) && Number.isInteger(row.chapter) && typeof row.strokes === "string") {
+          insertDrawing.run(row.book, row.chapter, row.lang === "pt" ? "pt" : "en", Number(row.zoom) || 100, row.strokes.slice(0, 1_500_000));
         }
       }
     }

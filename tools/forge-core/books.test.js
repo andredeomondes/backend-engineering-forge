@@ -69,3 +69,20 @@ test("leituras do módulo vêm do mapa currículo → livros", options, () => {
   assert.ok(readings.entries[0].pointers.length > 0);
   assert.equal(books.readingsFor("js-01", "javascript").module, "f01");
 });
+
+test("desenho do capítulo é salvo por idioma, validado e sobrevive a backup", options, () => {
+  const slug = books.listBooks().books[0].slug;
+  const strokes = [{ c: "#6cb6ff", w: 3, p: [0.1, 20, 0.2, 30] }];
+  books.saveDrawing(slug, 1, { lang: "en", zoom: 110, strokes });
+  assert.deepEqual(books.getChapter(slug, 1, "en").drawing, { zoom: 110, strokes });
+  assert.throws(() => books.saveDrawing(slug, 1, { lang: "en", zoom: 5, strokes }), /Zoom/);
+  assert.throws(
+    () => books.saveDrawing(slug, 1, { lang: "en", zoom: 110, strokes: [{ c: "x", w: 3, p: [1] }] }),
+    /Desenho/,
+  );
+  const exported = services.exportData();
+  db.restoreData(exported);
+  assert.equal(books.getChapter(slug, 1, "en").drawing.strokes.length, 1);
+  books.saveDrawing(slug, 1, { lang: "en", zoom: 110, strokes: [] });
+  assert.equal(books.getChapter(slug, 1, "en").drawing, null);
+});
