@@ -7,7 +7,6 @@
 
 // test: node --test --test-name-pattern="extractFirstTwo" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function extractFirstTwo(arr) {
-  throw new Error("not implemented: extractFirstTwo");
   
 }
 
