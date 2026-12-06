@@ -96,6 +96,12 @@ export const api = {
       body: JSON.stringify({ reflection, confidence }),
     }),
   trail: () => request<import("./types").TrailData>("/api/trail"),
+  theory: (itemId: string) =>
+    request<import("./types").TheoryPage>(`/api/theory/${encodeURIComponent(itemId)}`),
+  saveTheoryNote: (itemId: string, note: { summary?: string; mindmap?: string }) =>
+    request<import("./types").StudyNote>(`/api/theory/${encodeURIComponent(itemId)}/note`, {
+      method: "PUT", body: JSON.stringify(note),
+    }),
   trailItem: (itemId: string, done: boolean) =>
     request<import("./types").TrailData>(
       `/api/trail/items/${encodeURIComponent(itemId)}`,

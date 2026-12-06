@@ -28,6 +28,7 @@ import { getUnit } from "../forge-core/curriculum.js";
 import { getAlgorithms, markAlgorithmDay, recordAlgorithmAttempt } from "../forge-core/algorithms.js";
 import { runAlgorithmPractice } from "../forge-core/algorithm-runner.js";
 import { getExerciseSource, saveExerciseSource } from "../forge-core/exercise-source.js";
+import { getTheory, saveTheoryNote } from "../forge-core/theory.js";
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const clientRoot = path.join(currentDirectory, "src");
@@ -53,7 +54,7 @@ if (isDesktop) {
     next();
   });
 }
-app.use(express.json({ limit: "256kb" }));
+app.use(express.json({ limit: "3mb" }));
 
 function api(handler) {
   return async (request, response, next) => {
@@ -95,6 +96,8 @@ app.get(
   "/api/dashboard",
   api(() => getDashboard()),
 );
+app.get("/api/theory/:itemId", api((request) => getTheory(request.params.itemId)));
+app.put("/api/theory/:itemId/note", requireLocalEditor, api((request) => saveTheoryNote(request.params.itemId, request.body)));
 app.get("/api/algorithms", api(() => getAlgorithms()));
 app.post("/api/algorithms/attempts", api((request) => recordAlgorithmAttempt(request.body)));
 app.post("/api/algorithms/days", api((request) => markAlgorithmDay(request.body)));

@@ -108,8 +108,19 @@ function initializeSchema(db) {
       day INTEGER PRIMARY KEY CHECK (day BETWEEN 1 AND 60),
       completed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     );
+    CREATE TABLE IF NOT EXISTS study_notes (
+      item_id TEXT PRIMARY KEY,
+      summary TEXT NOT NULL DEFAULT '',
+      mindmap TEXT NOT NULL DEFAULT '',
+      updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    );
   `);
-  if (!db.prepare("PRAGMA table_info(study_sessions)").all().some(({ name }) => name === "duration_seconds")) {
+  if (
+    !db
+      .prepare("PRAGMA table_info(study_sessions)")
+      .all()
+      .some(({ name }) => name === "duration_seconds")
+  ) {
     db.exec("ALTER TABLE study_sessions ADD COLUMN duration_seconds INTEGER");
   }
 }
@@ -186,7 +197,8 @@ export function readStudyTimer() {
 }
 
 export function updateStudyTimer(action, unitId, now = Date.now()) {
-  if (!["start", "pause", "finish"].includes(action)) throw new Error("Ação de estudo inválida.");
+  if (!["start", "pause", "finish"].includes(action))
+    throw new Error("Ação de estudo inválida.");
   const db = getDatabase();
   db.exec("BEGIN IMMEDIATE");
   try {
@@ -200,9 +212,16 @@ export function updateStudyTimer(action, unitId, now = Date.now()) {
     }
     const seconds = Math.floor(timer.elapsedMs / 1000);
     if (action === "finish" && seconds > 0) {
-      db.prepare(`INSERT INTO study_sessions (study_date, minutes, duration_seconds, summary, unit_id)
-                  VALUES (?, ?, ?, ?, ?)`)
-        .run(localDateString(new Date(now)), Math.max(1, Math.min(600, Math.round(seconds / 60))), seconds, "Sessão de estudo no ForgeOS", timer.unitId);
+      db.prepare(
+        `INSERT INTO study_sessions (study_date, minutes, duration_seconds, summary, unit_id)
+                  VALUES (?, ?, ?, ?, ?)`,
+      ).run(
+        localDateString(new Date(now)),
+        Math.max(1, Math.min(600, Math.round(seconds / 60))),
+        seconds,
+        "Sessão de estudo no ForgeOS",
+        timer.unitId,
+      );
     }
     const next = action === "finish" ? emptyTimer : timer;
     setSetting(timerKey, JSON.stringify(next));
@@ -575,6 +594,23 @@ export function restoreData(data) {
       db.prepare("DELETE FROM settings WHERE key = ?").run("migration_trail_phase0_v1");
     }
 
+    if (Array.isArray(data.studyNotes)) {
+      db.exec("DELETE FROM study_notes");
+      const insertNote = db.prepare(
+        "INSERT OR IGNORE INTO study_notes (item_id, summary, mindmap, updated_at) VALUES (?, ?, ?, COALESCE(?, CURRENT_TIMESTAMP))",
+      );
+      for (const note of data.studyNotes) {
+        if (STUDY_NOTE_ID.test(note.itemId)) {
+          insertNote.run(
+            note.itemId,
+            String(note.summary ?? ""),
+            String(note.mindmap ?? ""),
+            note.updatedAt || null,
+          );
+        }
+      }
+    }
+
     setSetting("current_unit", data.currentUnit || "js-01");
     if (Array.isArray(data.algorithmAttempts)) {
       db.exec("DELETE FROM algorithm_attempts");
@@ -584,8 +620,16 @@ export function restoreData(data) {
       // Export lists newest first. Insert oldest first to preserve ordering
       // between attempts sharing the same timestamp.
       for (const row of [...data.algorithmAttempts].reverse()) {
-        insert.run(row.requestId, row.practiceId, row.minutes, row.result,
-          row.difficulty, row.notes, row.reviewOn ?? null, row.createdAt);
+        insert.run(
+          row.requestId,
+          row.practiceId,
+          row.minutes,
+          row.result,
+          row.difficulty,
+          row.notes,
+          row.reviewOn ?? null,
+          row.createdAt,
+        );
       }
     }
     if (Array.isArray(data.algorithmDays)) {
@@ -646,6 +690,51 @@ export function setTopicCheck(itemId, done) {
   } else {
     db.prepare("DELETE FROM topic_checks WHERE item_id = ?").run(itemId);
   }
+}
+
+export const STUDY_NOTE_ID = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const MAX_SUMMARY = 20_000;
+const MAX_MINDMAP = 2_000_000;
+
+export function getStudyNote(itemId) {
+  const row = getDatabase()
+    .prepare(
+      "SELECT summary, mindmap, updated_at AS updatedAt FROM study_notes WHERE item_id = ?",
+    )
+    .get(itemId);
+  return row || { summary: "", mindmap: "", updatedAt: null };
+}
+
+/** Resumo (texto) e mapa mental (JSON do Excalidraw) por item da trilha. Campos ausentes mantêm o valor salvo. */
+export function saveStudyNote(itemId, { summary, mindmap }) {
+  if (!STUDY_NOTE_ID.test(itemId)) throw new Error("Item inválido.");
+  if (
+    summary !== undefined &&
+    (typeof summary !== "string" || summary.length > MAX_SUMMARY)
+  ) {
+    throw new Error("Resumo inválido ou grande demais.");
+  }
+  if (mindmap !== undefined) {
+    if (typeof mindmap !== "string" || mindmap.length > MAX_MINDMAP)
+      throw new Error("Mapa mental grande demais.");
+    if (mindmap) JSON.parse(mindmap);
+  }
+  const current = getStudyNote(itemId);
+  getDatabase()
+    .prepare(
+      `INSERT INTO study_notes (item_id, summary, mindmap, updated_at) VALUES (?, ?, ?, CURRENT_TIMESTAMP)
+       ON CONFLICT(item_id) DO UPDATE SET summary = excluded.summary, mindmap = excluded.mindmap, updated_at = CURRENT_TIMESTAMP`,
+    )
+    .run(itemId, summary ?? current.summary, mindmap ?? current.mindmap);
+  return getStudyNote(itemId);
+}
+
+export function listStudyNotes() {
+  return getDatabase()
+    .prepare(
+      "SELECT item_id AS itemId, summary, mindmap, updated_at AS updatedAt FROM study_notes ORDER BY item_id",
+    )
+    .all();
 }
 
 export function listTopicChecks() {

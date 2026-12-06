@@ -200,3 +200,14 @@ export type AlgorithmsData = {
   currentDay: number | null;
   dueIds: string[];
 };
+
+export type StudyNote = { summary: string; mindmap: string; updatedAt: string | null };
+
+export type TheoryPage = {
+  itemId: string;
+  nodeId: string;
+  label: string;
+  markdown: string | null;
+  readingMinutes: number;
+  note: StudyNote;
+};

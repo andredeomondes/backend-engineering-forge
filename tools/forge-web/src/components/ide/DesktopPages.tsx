@@ -1,3 +1,4 @@
+import { TheoryReader } from "../TheoryReader";
 import {
   BookOpen,
   Check,
@@ -314,17 +315,13 @@ export function DesktopPages({
     const topic = node?.items.find((entry) => entry.id === route.exercise);
     if (topic) title = topic.label;
     content = topic && (
-      <div className="desktop-topic">
-        <p className="desktop-page-meta">{node?.title}</p>
-        <button
-          type="button"
-          className="desktop-primary"
-          onClick={() => onCheck(!topic.done)}
-        >
-          <Check size={16} />
-          {topic.done ? "Retirar marcação" : "Marcar como concluído"}
-        </button>
-      </div>
+      <TheoryReader
+        key={topic.id}
+        itemId={topic.id}
+        nodeTitle={node?.title}
+        done={topic.done}
+        onCheck={onCheck}
+      />
     );
   } else if (route.section === "algoritmos" && details?.algorithms) {
     const day = Number(route.item ?? details.algorithms.currentDay ?? 60);

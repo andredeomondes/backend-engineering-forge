@@ -16,6 +16,7 @@ import {
   markUnitCompleted,
   recordMissionRun,
   recordTestRun,
+  listStudyNotes,
   listTopicChecks,
   restoreData,
   revealHint,
@@ -393,6 +394,7 @@ export function exportData() {
     reviews: listReviews(),
     exerciseProgress: listExerciseProgress(),
     topicChecks: listTopicChecks(),
+    studyNotes: listStudyNotes(),
     algorithmAttempts: listAlgorithmAttempts(),
     algorithmDays: listAlgorithmDays(),
   };
