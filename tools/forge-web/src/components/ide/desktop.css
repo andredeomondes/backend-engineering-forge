@@ -107,11 +107,15 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .desktop-brand { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .desktop-brand img { width: 20px; height: 20px; display: block; }
 .desktop-brand strong { font: 650 13px/1 var(--desktop-brand-font); }
-.desktop-header nav { flex-wrap: nowrap; }
+.desktop-header nav { flex-wrap: nowrap; align-self: stretch; }
+.desktop-header > * { line-height: 1; }
 .desktop-header :is(nav button, .desktop-quick, .desktop-mode) {
-  display: flex; align-items: center; gap: 7px; min-height: 28px;
+  display: flex; align-items: center; gap: 7px; min-height: 28px; line-height: 1;
   padding: 0 10px; border-radius: var(--desktop-radius); color: var(--muted); white-space: nowrap;
 }
+/* abas ocupam a altura da barra: texto no centro exato e sublinhado rente à borda inferior */
+.desktop-header nav button { align-self: stretch; min-height: 0; }
+.desktop-header nav svg, .desktop-header .desktop-quick svg, .desktop-header .desktop-mode svg { flex: none; }
 .desktop-header :is(nav button, .desktop-mode):hover, .desktop-header .desktop-quick:hover { color: var(--foreground); background: var(--hover); }
 .desktop-header nav [aria-current="page"] { color: var(--green); box-shadow: inset 0 -2px var(--green); border-radius: 0; background: none; }
 .desktop-header .desktop-quick { border: 1px solid var(--line); }
@@ -425,3 +429,86 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .ide--desktop .desktop-history-list strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ide--desktop .ide-palette { overscroll-behavior: contain; }
 .ide--desktop .ide-palette li span { min-width: 0; overflow-wrap: anywhere; }
+
+/* Leitor de teoria */
+.theory { display: grid; gap: 18px; max-width: 1080px; margin-inline: auto; padding: 8px 4px 48px; }
+.theory-state { color: var(--muted); padding: 24px; }
+.theory-header { display: flex; align-items: center; gap: 14px; }
+.theory-header > div { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.theory-header small { color: var(--muted); font-size: 12px; }
+.theory-reading { display: inline-flex; align-items: center; gap: 5px; }
+.theory-badge { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: var(--glass-raised); border: 1px solid var(--line); }
+.theory-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); }
+.theory-tabs button {
+  display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; margin-bottom: -1px;
+  color: var(--muted); border-bottom: 2px solid transparent; font: 600 13px var(--desktop-prose);
+}
+.theory-tabs button:hover { color: var(--foreground); }
+.theory-tabs button[aria-selected="true"] { color: var(--green); border-bottom-color: var(--green); }
+.theory-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+.theory-layout { display: grid; grid-template-columns: minmax(0, 68ch) 220px; gap: 56px; justify-content: center; align-items: start; }
+.theory-article { font: 400 17px/1.75 var(--desktop-prose); color: var(--foreground); min-width: 0; overflow-wrap: break-word; }
+.theory-article h1 { font: 700 2rem/1.2 var(--desktop-prose); letter-spacing: -0.02em; margin: 0 0 20px; text-wrap: balance; }
+.theory-article h2 { font: 650 1.4rem/1.3 var(--desktop-prose); letter-spacing: -0.01em; margin: 2.4em 0 0.6em; padding-top: 0.4em; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.theory-article h3 { font: 650 1.1rem/1.4 var(--desktop-prose); margin: 1.8em 0 0.4em; scroll-margin-top: 16px; }
+.theory-article :is(h2, h3) a { color: inherit; text-decoration: none; }
+.theory-article p { margin: 0 0 1.1em; }
+.theory-article :is(ul, ol) { margin: 0 0 1.2em; padding-left: 1.4em; }
+.theory-article li { margin: 0.3em 0; }
+.theory-article li::marker { color: var(--muted); }
+.theory-article a { color: var(--green); }
+.theory-article strong { font-weight: 650; }
+.theory-article :not(pre) > code { font: 0.86em var(--desktop-mono); padding: 0.12em 0.4em; border-radius: 5px; background: var(--glass-raised); border: 1px solid var(--line); }
+.theory-article hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+.theory-article blockquote { margin: 1.2em 0; padding: 0 0 0 16px; border-left: 3px solid var(--line); color: var(--muted); }
+.theory-article blockquote.theory-lead { font-size: 1.12em; line-height: 1.6; color: var(--foreground); border-left-color: var(--green); margin: 0 0 1.8em; }
+
+.theory-callout { margin: 1.4em 0; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--line); border-left-width: 4px; background: var(--glass-raised); font-size: 0.94em; line-height: 1.65; }
+.theory-callout > strong { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.06em; }
+.theory-callout > :last-child { margin-bottom: 0; }
+.theory-callout--dica { border-left-color: var(--green); }
+.theory-callout--dica > strong { color: var(--green); }
+.theory-callout--atencao { border-left-color: #e5a50a; }
+.theory-callout--atencao > strong { color: #e5a50a; }
+.theory-callout--pratica { border-left-color: #62a0ea; }
+.theory-callout--pratica > strong { color: #62a0ea; }
+
+.theory-code { margin: 1.3em 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: color-mix(in srgb, var(--base) 82%, black); }
+.theory-code figcaption { display: flex; justify-content: space-between; align-items: center; padding: 5px 8px 5px 14px; border-bottom: 1px solid var(--line); font: 11px var(--desktop-mono); color: var(--muted); }
+.theory-code figcaption button { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px; color: var(--muted); font: 11px var(--desktop-mono); }
+.theory-code figcaption button:hover { color: var(--foreground); background: var(--glass-raised); }
+.theory-code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 13.5px/1.6 var(--desktop-mono); }
+.theory-code pre code { background: none; border: 0; padding: 0; font: inherit; }
+
+.theory-table { overflow-x: auto; margin: 1.3em 0; border: 1px solid var(--line); border-radius: 10px; }
+.theory-table table { border-collapse: collapse; width: 100%; font-size: 0.92em; line-height: 1.5; }
+.theory-table :is(th, td) { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.theory-table th { background: var(--glass-raised); font-weight: 650; }
+.theory-table tr:last-child td { border-bottom: 0; }
+
+.theory-toc { position: sticky; top: 8px; display: grid; gap: 8px; font: 13px/1.4 var(--desktop-prose); max-height: calc(100vh - 160px); overflow-y: auto; }
+.theory-toc small { color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; font-size: 11px; }
+.theory-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+.theory-toc li[data-level="3"] { padding-left: 12px; }
+.theory-toc a { display: block; padding: 4px 12px; margin-left: -1px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; }
+.theory-toc a:hover { color: var(--foreground); }
+.theory-toc a[aria-current="location"] { color: var(--green); border-left-color: var(--green); }
+@media (max-width: 1000px) { .theory-layout { grid-template-columns: minmax(0, 1fr); } .theory-toc { display: none; } }
+
+.theory-empty { padding: 32px 4px; color: var(--muted); max-width: 68ch; }
+.theory-empty h2 { color: var(--foreground); margin: 0 0 8px; }
+.theory-summary { display: grid; gap: 10px; max-width: 78ch; margin-inline: auto; width: 100%; }
+.theory-summary label { font-weight: 650; }
+.theory-summary textarea { width: 100%; resize: vertical; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--glass-raised); color: var(--foreground); font: 16px/1.7 var(--desktop-prose); }
+.theory-summary textarea:focus { outline: 2px solid color-mix(in srgb, var(--green) 60%, transparent); outline-offset: 1px; }
+.theory-save-status { margin: 0; font-size: 12px; color: var(--muted); }
+.theory-save-status[data-state="erro"] { color: #e5484d; }
+.theory-board { display: grid; grid-template-rows: auto 1fr; gap: 6px; height: calc(100vh - 260px); min-height: 420px; }
+.theory-board > :last-child { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.tech-icon { flex: none; }
+
+.theory-summary label small { margin-left: 8px; color: var(--muted); font-weight: 400; font-size: 12px; }
+.theory-editor { min-height: 360px; border: 1px solid var(--line); border-radius: 10px; background: var(--glass-raised); }
+.theory-editor:focus-within { outline: 2px solid color-mix(in srgb, var(--green) 60%, transparent); outline-offset: 1px; }
+.theory-editor .cm-editor { min-height: 360px; }
