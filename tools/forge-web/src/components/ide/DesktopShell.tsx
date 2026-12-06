@@ -1,17 +1,18 @@
 import { invoke } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import {
-  BookOpen, Boxes, ChevronRight, CircleHelp, Code2, FolderOpen, GitFork, Layers,
-  LayoutGrid, Minus, Orbit, Pause, Play, Square, Target, Timer, X,
+  BookOpen, Boxes, ChevronRight, CircleHelp, Code2, FolderOpen, GitFork, History, Layers,
+  LayoutGrid, Maximize2, Minimize2, Minus, Moon, Palette, Pause, Play, Square, Sun, Target, Timer, X,
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { api } from "../../api";
-import { formatFocus } from "../../lib/ide-status";
-import type { DashboardData, TrailData } from "../../types";
+import { formatStudyDuration } from "../../lib/ide-status";
+import type { DashboardData, DesktopAccent, Session, StudyTimer, StudyTimerAction, TrailData } from "../../types";
 import "./desktop.css";
 
 const version = `v${__FORGE_VERSION__}`;
+export const accents = { neutral: "Raiz", emerald: "Musgo", glacier: "Ardósia", amethyst: "Cinza violeta", amber: "Areia" } satisfies Record<DesktopAccent, string>;
 const menus = [
   { label: "Trilha", path: "/trilha", icon: BookOpen },
   { label: "Exercícios", path: "/unidade", icon: Code2 },
@@ -21,16 +22,16 @@ const menus = [
 ];
 
 function Brand() {
-  return <span className="desktop-brand"><Orbit size={25} /> <strong>ForgeOS</strong> <small>{version}</small></span>;
+  return <span className="desktop-brand"><img src="/forgeos-icon.svg" alt="" width={32} height={32} /> <strong translate="no">ForgeOS</strong></span>;
 }
 
-export function TitleBar() {
+export function TitleBar({ children }: { children?: ReactNode }) {
   const [error, setError] = useState("");
   const window = getCurrentWindow();
   const run = (action: Promise<void>) => void action.catch(() => setError("Controle da janela indisponível."));
   return <div className="desktop-titlebar">
     <div className="desktop-drag" data-tauri-drag-region>
-      {error && <span role="alert">{error}</span>}
+      {(error || children) && <span role="alert">{error || children}</span>}
     </div>
     <button type="button" aria-label="Minimizar" onClick={() => run(window.minimize())}><Minus /></button>
     <button type="button" aria-label="Maximizar ou restaurar" onClick={() => run(window.toggleMaximize())}><Square /></button>
@@ -81,50 +82,88 @@ export function DesktopRoot({ children }: { children: (data: DashboardData) => R
 
 type Navigation = { path: string; onOpen: (path: string) => void; onPalette: () => void };
 
-export function DesktopHeader({ path, onOpen, onPalette, onExplorer }: Navigation & { onExplorer: () => void }) {
+export function DesktopHeader({ path, onOpen, onPalette, onExplorer, accent, onAccent, light, onMode, exerciseFocused, onExerciseFocus }: Navigation & {
+  onExplorer: () => void;
+  accent: DesktopAccent;
+  onAccent: (accent: DesktopAccent) => void;
+  light: boolean;
+  onMode: () => void;
+  exerciseFocused: boolean;
+  onExerciseFocus?: () => void;
+}) {
   return <header className="desktop-header">
-    <button type="button" className="desktop-explorer-toggle" onClick={onExplorer} aria-label="Abrir explorador"><LayoutGrid size={19} /></button>
-    <button type="button" onClick={() => onOpen("/")} aria-label="Início do ForgeOS"><Brand /></button>
+    <div className="desktop-leading">
+      <button type="button" className="desktop-explorer-toggle" onClick={onExplorer} aria-label="Abrir explorador"><LayoutGrid size={19} /></button>
+      <button type="button" onClick={() => onOpen("/")} aria-label="Início do ForgeOS"><Brand /></button>
+    </div>
     <nav aria-label="Menus do sistema">
       {menus.map(({ label, path: target, icon: Icon }) => <button key={label} type="button"
         aria-current={path === target || path.startsWith(target + "/") ? "page" : undefined}
         onClick={() => onOpen(target)}><Icon size={17} /> {label}</button>)}
     </nav>
-    <button type="button" className="desktop-quick" onClick={onPalette}><kbd>Ctrl K</kbd><span>Comandos rápidos…</span></button>
+    <div className="desktop-tools">
+      {onExerciseFocus && <button type="button" className="desktop-focus-toggle desktop-secondary" aria-pressed={exerciseFocused} aria-label={exerciseFocused ? "Sair do foco" : "Modo foco"} onClick={onExerciseFocus}>
+        {exerciseFocused ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
+        <span>{exerciseFocused ? "Sair do foco" : "Modo foco"}</span>
+      </button>}
+      <button type="button" className="desktop-quick" onClick={onPalette} aria-label="Buscar conteúdo"><kbd>Ctrl K</kbd><span>Buscar conteúdo</span></button>
+      <label className="desktop-theme" title="Cor de destaque"><Palette size={17} />
+        <select aria-label="Cor de destaque" value={accent} onChange={(event) => onAccent(event.target.value as DesktopAccent)}>
+          {Object.entries(accents).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+        </select>
+      </label>
+      <button type="button" className="desktop-mode" onClick={onMode} aria-label={light ? "Ativar modo escuro" : "Ativar modo claro"}>{light ? <Moon size={17} /> : <Sun size={17} />}</button>
+    </div>
   </header>;
 }
 
-export function DesktopRail({ onOpen, onPalette }: Pick<Navigation, "onOpen" | "onPalette">) {
+export function DesktopRail({ path, onOpen, onPalette }: Navigation) {
   return <nav className="desktop-rail" aria-label="Atalhos do espaço de estudo">
-    <button type="button" title="Trilha" aria-label="Trilha" onClick={() => onOpen("/trilha")}><LayoutGrid /></button>
-    <button type="button" title="Projetos" aria-label="Projetos" onClick={() => onOpen("/projetos")}><FolderOpen /></button>
-    <button type="button" title="DSA" aria-label="DSA" onClick={() => onOpen("/algoritmos")}><GitFork /></button>
-    <button type="button" title="Comandos rápidos" aria-label="Comandos rápidos" onClick={onPalette}><CircleHelp /></button>
+    <button type="button" title="Trilha" aria-label="Atalho para a trilha" aria-current={path.startsWith("/trilha") ? "page" : undefined} onClick={() => onOpen("/trilha")}><LayoutGrid /></button>
+    <button type="button" title="Projetos" aria-label="Atalho para projetos" aria-current={path.startsWith("/projetos") ? "page" : undefined} onClick={() => onOpen("/projetos")}><FolderOpen /></button>
+    <button type="button" title="DSA" aria-label="Atalho para DSA" aria-current={path.startsWith("/algoritmos") ? "page" : undefined} onClick={() => onOpen("/algoritmos")}><GitFork /></button>
+    <button type="button" title="Buscar conteúdo" aria-label="Atalho para busca" onClick={onPalette}><CircleHelp /></button>
   </nav>;
 }
 
 type InspectorProps = {
   sheet?: TrailData["sheet"];
-  focus: { running: boolean; seconds: number };
+  timer?: StudyTimer;
+  now: number;
+  recentSessions: Session[];
   dsaToday: number;
-  onFocusToggle: () => void;
-  onFocusStop: () => void;
+  timerBusy: boolean;
+  timerError: string;
+  onTimer: (action: StudyTimerAction) => void;
   onOpen: Navigation["onOpen"];
 };
 
-export function DesktopInspector({ sheet, focus, dsaToday, onFocusToggle, onFocusStop, onOpen }: InspectorProps) {
+export function DesktopInspector({ sheet, timer, now, recentSessions, dsaToday, timerBusy, timerError, onTimer, onOpen }: InspectorProps) {
   const percent = Math.round(sheet?.xpPercent ?? 0);
+  const running = typeof timer?.startedAt === "number";
+  const seconds = Math.floor(((timer?.elapsedMs ?? 0) + (running ? Math.max(0, now - timer!.startedAt!) : 0)) / 1000);
   return <aside className="desktop-inspector" aria-label="Sessão e progresso">
     <section>
       <h2><Timer /> Minha sessão</h2>
       <div className="desktop-session">
-        <strong>{formatFocus(focus.seconds)}</strong>
-        <button type="button" onClick={onFocusToggle} aria-label={focus.running ? "Pausar sessão" : "Retomar sessão"}>
-          {focus.running ? <Pause /> : <Play />}
+        <strong>{formatStudyDuration(seconds)}</strong>
+        <button type="button" disabled={timerBusy} onClick={() => onTimer(running ? "pause" : "start")} aria-label={running ? "Pausar sessão" : seconds ? "Retomar sessão" : "Iniciar sessão"}>
+          {running ? <Pause /> : <Play />}
         </button>
-        <button type="button" onClick={onFocusStop} aria-label="Zerar sessão"><Square /></button>
+        <button type="button" disabled={timerBusy || (!running && !seconds)} onClick={() => onTimer("finish")} aria-label="Encerrar e salvar sessão"><Square /></button>
       </div>
-      <p className={focus.running ? "desktop-studying" : undefined}>{focus.running ? "Estudando" : "Sessão pausada"}</p>
+      <p className={running ? "desktop-studying" : undefined}>{running ? "Estudando" : seconds ? "Sessão pausada" : "Pronto para estudar"}</p>
+      {timerError && <p role="alert">{timerError}</p>}
+    </section>
+    <section>
+      <h2><History /> Sessões registradas</h2>
+      {recentSessions.length ? <ul className="desktop-session-history">{recentSessions.slice(0, 5).map((session) => <li key={session.id}>
+        <span>{session.unitId ?? "Estudo"}<small><time dateTime={session.date}>{session.date.split("-").reverse().join("/")}</time></small></span>
+        <strong>{formatStudyDuration(session.durationSeconds ?? session.minutes * 60)}</strong>
+      </li>)}</ul> : <p>As sessões encerradas aparecem aqui.</p>}
+      <button type="button" className="desktop-goal" onClick={() => onOpen("/progresso")}>
+        Ver histórico <ChevronRight size={15} />
+      </button>
     </section>
     <section>
       <h2><Layers /> Progresso da trilha</h2>
@@ -141,11 +180,6 @@ export function DesktopInspector({ sheet, focus, dsaToday, onFocusToggle, onFocu
         Plano da semana <ChevronRight size={15} />
       </button>
     </section>
-    <section>
-      <h2><CircleHelp /> Sobre o aplicativo</h2>
-      <div className="desktop-about"><Orbit /> <strong>Tauri + Rust</strong></div>
-      <p>Seu ambiente local de estudo e prática do ForgeOS.</p>
-    </section>
   </aside>;
 }
 
@@ -153,7 +187,7 @@ export function DesktopStatus({ level, clock }: { level?: string; clock: string 
   return <footer className="desktop-status">
     <span><Boxes /> ForgeOS</span><span>● Local</span>
     {level && <span className="desktop-status-level"><BookOpen /> {level}</span>}
-    <span className="desktop-status-version"><Orbit /> Tauri + Rust <small>{version}</small></span>
+    <span className="desktop-status-version"><small>{version}</small></span>
     <time>{clock}</time>
   </footer>;
 }

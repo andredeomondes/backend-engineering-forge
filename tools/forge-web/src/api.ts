@@ -1,4 +1,5 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
+import type { DesktopAppearance } from "./types";
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   if (isTauri()) {
@@ -41,6 +42,13 @@ export const api = {
       method: "POST", body: JSON.stringify({ code, language }),
     }),
   dashboard: () => request<import("./types").DashboardData>("/api/dashboard"),
+  desktopAppearance: () => request<DesktopAppearance | null>("/api/desktop-appearance"),
+  saveDesktopAppearance: (appearance: DesktopAppearance) =>
+    request<DesktopAppearance>("/api/desktop-appearance", { method: "PUT", body: JSON.stringify(appearance) }),
+  studySessions: () => request<import("./types").Session[]>("/api/study-sessions"),
+  studyTimer: () => request<import("./types").StudyTimer>("/api/study-timer"),
+  updateStudyTimer: (action: import("./types").StudyTimerAction, unitId: string) =>
+    request<import("./types").StudyTimer>("/api/study-timer", { method: "POST", body: JSON.stringify({ action, unitId }) }),
   unit: (unitId: string) => request<import("./types").UnitDetail>(`/api/units/${unitId}`),
   focus: (unitId: string) =>
     request<import("./types").UnitDetail>("/api/focus", {

@@ -18,11 +18,18 @@ export type Session = {
   id: number;
   date: string;
   minutes: number;
+  durationSeconds?: number | null;
   summary: string;
   difficulty: string;
   nextStep: string;
   unitId: string;
 };
+
+export type DesktopAccent = "neutral" | "emerald" | "glacier" | "amethyst" | "amber";
+export type DesktopAppearance = { accent: DesktopAccent; light: boolean };
+
+export type StudyTimer = { unitId: string | null; startedAt: number | null; elapsedMs: number };
+export type StudyTimerAction = "start" | "pause" | "finish";
 
 export type DashboardData = {
   currentUnit: UnitSummary;

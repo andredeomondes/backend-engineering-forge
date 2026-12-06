@@ -23,7 +23,8 @@ import {
   setTrailItem,
   testUnit,
 } from "../forge-core/services.js";
-import { getDatabase } from "../forge-core/database.js";
+import { getDatabase, getSetting, listAllStudySessions, readStudyTimer, setSetting, updateStudyTimer } from "../forge-core/database.js";
+import { getUnit } from "../forge-core/curriculum.js";
 import { getAlgorithms, markAlgorithmDay, recordAlgorithmAttempt } from "../forge-core/algorithms.js";
 import { runAlgorithmPractice } from "../forge-core/algorithm-runner.js";
 import { getExerciseSource, saveExerciseSource } from "../forge-core/exercise-source.js";
@@ -112,6 +113,24 @@ app.post(
   "/api/study-sessions",
   api((request) => addStudySession(request.body)),
 );
+const appearanceKey = "desktop_appearance";
+app.get("/api/desktop-appearance", requireLocalEditor, api(() => JSON.parse(getSetting(appearanceKey, "null"))));
+app.put("/api/desktop-appearance", requireLocalEditor, api((request) => {
+  const { accent, light } = request.body ?? {};
+  if (!["neutral", "emerald", "glacier", "amethyst", "amber"].includes(accent) || typeof light !== "boolean") {
+    throw new Error("Aparência inválida.");
+  }
+  const appearance = { accent, light };
+  setSetting(appearanceKey, JSON.stringify(appearance));
+  return appearance;
+}));
+app.get("/api/study-sessions", api(() => listAllStudySessions().reverse()));
+app.get("/api/study-timer", requireLocalEditor, api(() => readStudyTimer()));
+app.post("/api/study-timer", requireLocalEditor, api((request) => {
+  const { action, unitId } = request.body ?? {};
+  if (action === "start" && !getUnit(unitId)) throw new Error("Unidade inválida para esta sessão de estudo.");
+  return updateStudyTimer(action, unitId);
+}));
 app.delete(
   "/api/study-sessions/:id",
   api((request) => removeStudySession(request.params.id)),

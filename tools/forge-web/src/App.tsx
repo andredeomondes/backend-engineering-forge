@@ -6,8 +6,11 @@ import { CommandBar } from "./components/CommandBar";
 import { BootScreen, shouldBoot } from "./components/ide/BootScreen";
 import { BottomPanel, type PanelTab } from "./components/ide/BottomPanel";
 import { CommandPalette } from "./components/ide/CommandPalette";
+import { DesktopContextMenu } from "./components/ide/DesktopContextMenu";
+import { DesktopExercise } from "./components/ide/DesktopExercise";
 import { DesktopLesson } from "./components/ide/DesktopLesson";
-import { DesktopHeader, DesktopInspector, DesktopRail, DesktopStatus, TitleBar } from "./components/ide/DesktopShell";
+import { DesktopPages } from "./components/ide/DesktopPages";
+import { accents, DesktopHeader, DesktopInspector, DesktopRail, DesktopStatus, TitleBar } from "./components/ide/DesktopShell";
 import { EditorTabs } from "./components/ide/EditorTabs";
 import { Explorer } from "./components/ide/Explorer";
 import { OsBar } from "./components/ide/OsBar";
@@ -66,7 +69,11 @@ import {
 import type {
   AlgorithmsData,
   DashboardData,
+  DesktopAccent,
+  DesktopAppearance,
   ExerciseSource,
+  StudyTimer,
+  StudyTimerAction,
   TestResult,
   TrailData,
 } from "./types";
@@ -83,6 +90,19 @@ type Editor = ExerciseSource & {
 };
 const editorKey = (unit: string, exercise: string) =>
   `forge-code-draft-v2:${unit}:${exercise}`;
+async function readExerciseEditor(unit: string, exercise: string, path: string): Promise<Editor> {
+  const source = await api.exerciseSource(unit, exercise);
+  const key = editorKey(unit, exercise);
+  const draft = readLocal<{ content: string; revision: string } | null>(key, null);
+  return { ...source, ...(draft ?? {}), key, path };
+}
+
+function desktopPage(target: string, previousPath?: string) {
+  return { ...initialTabs, tabs: [{ id: initialTabs.active, path: target }], previousPath };
+}
+
+const accentKey = "forge-desktop-accent-v1";
+const themeKey = "forge-desktop-light-v1";
 const showResult = (result: TestResult) =>
   `[${result.success ? "OK" : "FALHA"}] ${result.passed}/${result.total} testes passaram.\n\n${result.output}`;
 
@@ -91,7 +111,7 @@ function updateMark<T>(marks: Set<T>, item: T, complete: boolean) {
   else marks.delete(item);
 }
 
-async function loadDetails(path: string): Promise<Details> {
+async function loadDetails(path: string, desktop = false): Promise<Details> {
   const { section, item, exercise } = directoryAt(path);
   if (section === "unidade" && item) return { unit: await api.unit(item) };
   if (
@@ -101,6 +121,7 @@ async function loadDetails(path: string): Promise<Details> {
     return { algorithms: await api.algorithms() };
   }
   if (section === "trilha") return { trail: await api.trail() };
+  if (desktop && section === "progresso") return { sessions: await api.studySessions() };
   return {};
 }
 
@@ -133,12 +154,16 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
   const desktop = Boolean(desktopDashboard);
   const [workspace, setWorkspace] = useState(() =>
     desktopDashboard?.currentUnit
-      ? openWorkspaceTab(initialTabs, `/unidade/${desktopDashboard.currentUnit.id}`)
+      ? desktopPage(`/unidade/${desktopDashboard.currentUnit.id}`)
       : initialTabs,
   );
   const output = useRef<HTMLDivElement>(null);
   const path = workspace.tabs.find((tab) => tab.id === workspace.active)!.path;
   const route = directoryAt(path);
+  const [exerciseFocus, setExerciseFocus] = useState(false);
+  const canFocusExercise = desktop && Boolean(route.exercise) &&
+    (route.section === "unidade" || route.section === "algoritmos");
+  const exerciseFocused = canFocusExercise && exerciseFocus;
   const [data, setData] = useState(desktopDashboard);
   const pendingDashboard = useRef<Promise<DashboardData> | undefined>(undefined);
   const [loaded, setLoaded] = useState<{
@@ -148,6 +173,12 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
   }>();
   const [fatal, setFatal] = useState("");
   const [editor, setEditor] = useState<Editor>();
+  const [editorProblem, setEditorProblem] = useState<{ path: string; text: string }>();
+  const [accent, setAccent] = useState<DesktopAccent>(() => {
+    const saved = readLocal<DesktopAccent>(accentKey, "neutral");
+    return Object.hasOwn(accents, saved) ? saved : "neutral";
+  });
+  const [light, setLight] = useState(() => readLocal(themeKey, false));
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ path: string; text: string }>();
   const [, reread] = useState(0);
@@ -160,10 +191,17 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
   const [booting, setBooting] = useState(() => !desktop && shouldBoot());
   const [dsaToday, setDsaToday] = useState(() => readDsaToday().length);
   const [focus, setFocus] = useState({ running: true, seconds: 0 });
+  const appearancePending = useRef<Promise<unknown> | undefined>(undefined);
+  const [appearanceError, setAppearanceError] = useState("");
+  const [studyTimer, setStudyTimer] = useState<StudyTimer>();
+  const [timerBusy, setTimerBusy] = useState(false);
+  const [timerError, setTimerError] = useState("");
   const [now, setNow] = useState(() => new Date());
   const endBoot = useCallback(() => setBooting(false), []);
   const activeEditor = editor?.path === path ? editor : undefined;
   const details = loaded?.path === path ? loaded.details : undefined;
+  const codeUnit = desktop && route.section === "unidade" && details?.unit?.missionTestable ? route.item : undefined;
+  const codeExercise = codeUnit ? route.exercise : undefined;
 
   useEffect(() => {
     let active = true;
@@ -184,7 +222,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
 
   useEffect(() => {
     let active = true;
-    loadDetails(path)
+    loadDetails(path, desktop)
       .then((result) => {
         if (active) setLoaded({ path, details: result });
       })
@@ -194,11 +232,24 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
     return () => {
       active = false;
     };
-  }, [path]);
+  }, [path, desktop]);
 
+  const lastScreen = useRef(path);
   useEffect(() => {
     output.current?.scrollTo(0, 0);
-  }, [path]);
+    if (desktop && lastScreen.current !== path) output.current?.focus({ preventScroll: true });
+    lastScreen.current = path;
+  }, [path, desktop]);
+
+  useEffect(() => {
+    if (!codeUnit || !codeExercise) return;
+    let active = true;
+    void readExerciseEditor(codeUnit, codeExercise, path).then(
+      (source) => { if (active) setEditor(source); },
+      (error: Error) => { if (active) setEditorProblem({ path, text: error.message }); },
+    );
+    return () => { active = false; };
+  }, [codeUnit, codeExercise, path]);
 
   useEffect(() => {
     if (!data) return;
@@ -221,9 +272,17 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
   }, [data]);
 
   useEffect(() => {
+    if (!desktop) return;
+    let active = true;
+    void api.studyTimer().then((timer) => { if (active) setStudyTimer(timer); })
+      .catch((error: Error) => { if (active) setTimerError(error.message); });
+    return () => { active = false; };
+  }, [desktop]);
+
+  useEffect(() => {
     const timer = window.setInterval(() => {
       setNow(new Date());
-      setFocus((state) =>
+      if (!desktop) setFocus((state) =>
         state.running ? { ...state, seconds: state.seconds + 1 } : state,
       );
     }, 1000);
@@ -232,14 +291,57 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
         event.preventDefault();
         setPalette((open) => !open);
       }
-      if (event.ctrlKey && event.key === "`") setPanel("terminal");
+      if (!desktop && event.ctrlKey && event.key === "`") setPanel("terminal");
     }
     window.addEventListener("keydown", shortcut, true);
     return () => {
       window.clearInterval(timer);
       window.removeEventListener("keydown", shortcut, true);
     };
-  }, []);
+  }, [desktop]);
+
+  useEffect(() => {
+    if (!desktop) return;
+    let active = true;
+    void api.desktopAppearance().then((appearance) => {
+      if (!active || !appearance || appearancePending.current) return;
+      setAccent(appearance.accent);
+      setLight(appearance.light);
+    }).catch((error: Error) => { if (active) setAppearanceError(error.message); });
+    return () => { active = false; };
+  }, [desktop]);
+
+  function changeAppearance(appearance: DesktopAppearance) {
+    setAccent(appearance.accent);
+    setLight(appearance.light);
+    setAppearanceError("");
+    appearancePending.current = (appearancePending.current ?? Promise.resolve())
+      .then(() => api.saveDesktopAppearance(appearance))
+      .catch((error: Error) => setAppearanceError(error.message));
+  }
+
+  async function changeStudyTimer(action: StudyTimerAction) {
+    if (!data || timerBusy) return;
+    setTimerBusy(true);
+    setTimerError("");
+    try {
+      const unit = details?.unit?.id ?? data.currentUnit.id;
+      setStudyTimer(await api.updateStudyTimer(action, unit));
+      setNow(new Date());
+      if (action === "finish") {
+        const dashboard = await api.dashboard();
+        setData(dashboard);
+        if (route.section === "progresso") {
+          const sessions = await api.studySessions();
+          setLoaded((state) => state?.path === path ? { path, details: { sessions } } : state);
+        }
+      }
+    } catch (error) {
+      setTimerError(error instanceof Error ? error.message : "Não foi possível atualizar a sessão.");
+    } finally {
+      setTimerBusy(false);
+    }
+  }
 
   async function openEditor() {
     if (activeEditor) return "O editor desta aba já está aberto.";
@@ -249,10 +351,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
     if (route.section === "unidade" && route.item && route.exercise) {
       if (details?.unit?.track === "sql")
         return "Esta missão usa os arquivos SQL da unidade. Rode a suíte com test.";
-      const source = await api.exerciseSource(route.item, route.exercise);
-      const key = editorKey(route.item, route.exercise);
-      const draft = readLocal<{ content: string; revision: string } | null>(key, null);
-      setEditor({ ...source, ...(draft ?? {}), key, path });
+      setEditor(await readExerciseEditor(route.item, route.exercise, path));
       return;
     }
     if (route.section === "algoritmos" && details?.algorithms) {
@@ -289,7 +388,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
         next.practice ? content : JSON.stringify({ content, revision: next.revision }),
       );
     } catch {
-      setMessage({ path, text: "Rascunho na tela. Use write para salvar." });
+      setMessage({ path, text: "Rascunho na tela. Salve o código antes de sair." });
     }
   }
 
@@ -336,7 +435,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
           route.exercise,
           activeEditor,
         );
-        setEditor({ ...activeEditor, ...saved });
+        setEditor((previous) => previous?.path === path ? { ...previous, ...saved } : previous);
         localStorage.removeItem(activeEditor.key);
         return "Exercício salvo.";
       }
@@ -348,10 +447,10 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
               details?.unit?.track === "sql" ? undefined : route.exercise,
             );
       if (activeEditor && "source" in response) {
-        setEditor({ ...activeEditor, ...(response.source as ExerciseSource) });
+        setEditor((previous) => previous?.path === path ? { ...previous, ...(response.source as ExerciseSource) } : previous);
         localStorage.removeItem(activeEditor.key);
       }
-      setLoaded({ path, details: { unit: response.unit } });
+      setLoaded((previous) => previous?.path === path ? { path, details: { unit: response.unit } } : previous);
       setData(await api.dashboard());
       const report = response.noTests
         ? "Esta missão não tem teste individual."
@@ -527,7 +626,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
           command.showHidden,
         );
       }
-      setWorkspace((state) => openWorkspaceTab(state, target));
+      setWorkspace((state) => desktop ? desktopPage(target, path) : openWorkspaceTab(state, target));
       return;
     }
     if (command.kind === "tabs")
@@ -833,6 +932,12 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
       .catch((error: Error) => setMessage({ path, text: error.message }));
   }
 
+  function desktopAction(command: ForgeCommand) {
+    void navigate(command).then((text) => {
+      if (text) setMessage({ path, text });
+    }).catch((error: Error) => setMessage({ path, text: error.message }));
+  }
+
   const needsDetails =
     (route.section === "unidade" && route.item) ||
     route.section === "algoritmos" ||
@@ -877,10 +982,31 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
       setMessage({ path, text: error.message }),
     );
   };
+  const studyResults = useMemo(() => desktop && data ? [
+    ...Object.values(screenMap).filter(([path]) => path !== "/linux").map(([path, label]) => ({
+      id: path, label, path, category: "Navegação",
+    })),
+    ...data.units.map((unit) => ({ id: unit.id, label: unit.title, path: "/unidade/" + unit.id, category: "Unidade" })),
+    ...data.projects.map((project) => ({ id: project.id, label: project.title, path: "/projetos/" + projectSlug(project.id), category: "Projeto" })),
+    ...(trail?.nodes ?? []).map((node) => ({ id: node.id, label: node.title, path: "/trilha/" + node.id, category: "Trilha" })),
+  ] : undefined, [desktop, data, trail]);
+  const selectedUnit = desktop ? details?.unit : undefined;
+  const selectedExercise = route.exercise
+    ? selectedUnit?.exercises.find((entry) => entry.id === route.exercise)
+    : undefined;
+  const previous = directoryAt(workspace.previousPath ?? "/");
+  const sourceError = editorProblem?.path === path ? editorProblem.text : undefined;
+  const result = message?.path === path ? message.text : undefined;
+  const markSolved = (id: string) => {
+    markDsaSolved(id);
+    setDsaToday(readDsaToday().length);
+  };
 
   return (
-    <main className={desktop ? "ide ide--desktop" : "ide"}>
-      {desktop && <TitleBar />}
+    <main className={desktop ? "ide ide--desktop" : "ide"} data-exercise-focus={exerciseFocused || undefined} data-mode={desktop ? (light ? "light" : "dark") : undefined} data-accent={desktop ? accent : undefined}>
+      {desktop && <a className="desktop-skip-link" href="#desktop-content" onClick={(event) => { event.preventDefault(); output.current?.focus(); }}>Ir para o conteúdo</a>}
+      {desktop && <DesktopContextMenu onOpen={go} back={workspace.previousPath} />}
+      {desktop && <TitleBar>{appearanceError || undefined}</TitleBar>}
       {booting ? (
         <BootScreen
           onDone={endBoot}
@@ -892,7 +1018,10 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
         />
       ) : null}
       {desktop
-        ? <DesktopHeader path={path} onOpen={go} onPalette={() => setPalette(true)} onExplorer={() => setDrawer(true)} />
+        ? <DesktopHeader path={path} onOpen={go} onPalette={() => setPalette(true)} onExplorer={() => setDrawer(true)}
+            exerciseFocused={exerciseFocused} onExerciseFocus={canFocusExercise ? () => setExerciseFocus((value) => !value) : undefined}
+            accent={accent} onAccent={(color) => changeAppearance({ accent: color, light })}
+            light={light} onMode={() => changeAppearance({ accent, light: !light })} />
         : <OsBar
         left={bar.left}
         right={bar.right}
@@ -903,7 +1032,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
         onTerminal={() => setPanel("terminal")}
       />}
       <div className="ide-body">
-        {desktop && <DesktopRail onOpen={go} onPalette={() => setPalette(true)} />}
+        {desktop && <DesktopRail path={path} onOpen={go} onPalette={() => setPalette(true)} />}
         <Explorer
           roots={roots}
           active={desktop ? path : undefined}
@@ -912,20 +1041,34 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
           onClose={() => setDrawer(false)}
         />
         <section className="ide-main" aria-label={`Tela ${path}`}>
-          <EditorTabs
-            desktop={desktop}
+          {!desktop && <EditorTabs
             tabs={workspace.tabs}
             active={workspace.active}
             onSelect={(id) => setWorkspace((state) => selectWorkspaceTab(state, id))}
             onClose={(id) => setWorkspace((state) => closeWorkspaceTab(state, id))}
-          />
-          <div className="ide-editor os-output" ref={output}>
-            {desktop && details?.unit && !route.exercise && data
-              ? <DesktopLesson key={details.unit.id} unit={details.unit} units={data.units} onOpen={go}
-                  busy={busy} onRun={() => {
-                    void executeCode(true).catch((error: Error) => setTestLog(error.message))
-                      .finally(() => setPanel("testes"));
-                  }} />
+          />}
+          <div className="ide-editor os-output" ref={output} id={desktop ? "desktop-content" : undefined} tabIndex={desktop ? -1 : undefined} role={desktop ? "region" : undefined} aria-label={desktop ? title : undefined}>
+            {desktop && data
+              ? screenProblem
+                ? <p role={loaded?.error ? "alert" : "status"}>{screenProblem === "Lendo diretório…" ? "Carregando conteúdo…" : screenProblem}</p>
+                : selectedUnit && selectedExercise
+                ? <DesktopExercise key={path} unit={selectedUnit} exercise={selectedExercise} onOpen={go}
+                    onHint={(level) => navigate({ kind: "hint", argument: String(level) })}
+                    onCheck={() => desktopAction({ kind: "check", argument: "" })}
+                    onRun={() => editorAction(true)} onSave={() => editorAction(false)}
+                    filename={activeEditor?.filename} sourceError={sourceError} busy={busy} message={result}
+                    loading={Boolean(codeExercise && !activeEditor && !sourceError)}
+                    editor={activeEditor && <Suspense fallback={<p role="status">Carregando editor…</p>}>
+                      <CodePad key={activeEditor.path} appearance="study" filename={activeEditor.filename} initial={activeEditor.content}
+                        busy={busy} onChange={editCode} onRun={() => editorAction(true)} onSave={() => editorAction(false)} />
+                    </Suspense>} />
+                : selectedUnit
+                  ? <DesktopLesson key={selectedUnit.id} unit={selectedUnit} units={data.units} onOpen={go}
+                      startAtExercises={Boolean(previous.item === selectedUnit.id && previous.exercise)}
+                      busy={busy} onRun={() => editorAction(true)}
+                      onReflect={(confidence, text) => navigate({ kind: "reflect", argument: `${confidence} ${text}` })} />
+                  : <DesktopPages key={path} path={path} title={title} body={body} details={details} data={data}
+                      onOpen={go} onSolved={markSolved} onCheck={(done) => desktopAction({ kind: done ? "check" : "uncheck", argument: "" })} />
               : <>
             {path === "/" ? (
               <pre className="os-wordmark" aria-hidden="true">
@@ -958,7 +1101,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
               })}
             </pre>
               </>}
-            {activeEditor ? (
+            {!desktop && activeEditor ? (
               <section className="os-editor" aria-label="Editor de código">
                 <header>
                   <strong>{activeEditor.filename}</strong>
@@ -978,14 +1121,13 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
                 </Suspense>
               </section>
             ) : null}
-            {message?.path === path ? (
-              <pre className="os-result" role="region" aria-label="Resultado da execução">
-                {message.text}
+            {result && !selectedExercise ? (
+              <pre aria-live={desktop ? "polite" : undefined} className="os-result" role="region" aria-label="Resultado da execução">
+                {result}
               </pre>
             ) : null}
           </div>
-          <BottomPanel
-            desktop={desktop}
+          {!desktop && <BottomPanel
             tab={panel}
             onTab={setPanel}
             panes={{
@@ -999,10 +1141,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
                 <AlgorithmWorkbench
                   key={dsaPractice.id}
                   practiceId={dsaPractice.id}
-                  onSolved={(id) => {
-                    markDsaSolved(id);
-                    setDsaToday(readDsaToday().length);
-                  }}
+                  onSolved={markSolved}
                 />
               ) : (
                 <p className="ide-muted">
@@ -1024,14 +1163,14 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
                 />
               ),
             }}
-          />
+          />}
         </section>
-        {desktop && <DesktopInspector sheet={trail?.sheet} focus={focus} dsaToday={dsaToday} onOpen={go}
-          onFocusToggle={() => setFocus((state) => ({ ...state, running: !state.running }))}
-          onFocusStop={() => setFocus({ running: false, seconds: 0 })} />}
+        {desktop && <DesktopInspector sheet={trail?.sheet} timer={studyTimer} now={now.getTime()} dsaToday={dsaToday} onOpen={go}
+          timerBusy={timerBusy} timerError={timerError} recentSessions={data?.recentSessions ?? []}
+          onTimer={(action) => void changeStudyTimer(action)} />}
       </div>
       {desktop && <DesktopStatus level={currentLevel?.label} clock={now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })} />}
-      <CommandPalette open={palette} onClose={() => setPalette(false)} onOpen={go} />
+      <CommandPalette studyResults={studyResults} open={palette} onClose={() => setPalette(false)} onOpen={go} />
     </main>
   );
 }

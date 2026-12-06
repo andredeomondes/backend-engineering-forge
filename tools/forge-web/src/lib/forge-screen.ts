@@ -1,5 +1,5 @@
 import { projects } from "../components/ProjectsView";
-import type { AlgorithmsData, DashboardData, TrailData, UnitDetail } from "../types";
+import type { AlgorithmsData, DashboardData, Session, TrailData, UnitDetail } from "../types";
 import { contentIdeas } from "./content-ideas";
 import { renderContent } from "./content-screen";
 import { contentSeries } from "./content-series";
@@ -12,7 +12,7 @@ import { projectProgression } from "./project-progression";
 import { nextStudyDay, readBrowserFormationDays } from "./roadmap-progress";
 import { chooseStudyWeek, orderWeekUnits } from "./weekly-progress";
 
-export type Details = { unit?: UnitDetail; algorithms?: AlgorithmsData; trail?: TrailData };
+export type Details = { unit?: UnitDetail; algorithms?: AlgorithmsData; trail?: TrailData; sessions?: Session[] };
 export const marker = (done: boolean) => done ? "[x]" : "[ ]";
 type Screen = [title: string, ...body: string[]];
 const videoTag = (idea: (typeof contentIdeas)[number]) =>

@@ -9,7 +9,7 @@ import { TerminalHeader } from "./unit/ExerciseWorkbench";
 const InkConsole = lazy(async () => ({ default: (await import("./unit/InkConsole")).InkConsole }));
 
 
-export function AlgorithmWorkbench({ practiceId, onSolved }: { practiceId: string; onSolved?: (id: string) => void }) {
+export function AlgorithmWorkbench({ practiceId, onSolved, appearance }: { practiceId: string; onSolved?: (id: string) => void; appearance?: "study" }) {
   const [language, setLanguage] = useState<PracticeLanguage>("python");
   const key = practiceDraftKey(practiceId, language);
   const { filename, command, template } = practiceFiles[language];
@@ -51,28 +51,37 @@ export function AlgorithmWorkbench({ practiceId, onSolved }: { practiceId: strin
   }
 
   return (
-    <section className="forge-terminal" aria-labelledby="algorithm-terminal-title">
-      <TerminalHeader id="algorithm-terminal-title" label="Terminal de algoritmos" filename={filename} />
-      <div className="forge-terminal-controls" role="radiogroup" aria-label="Linguagem">
+    <section className={appearance === "study" ? "forge-terminal desktop-codeglass desktop-dsa" : "forge-terminal"} aria-labelledby="algorithm-terminal-title">
+      {appearance === "study" ? <header id="algorithm-terminal-title">{filename}</header>
+        : <TerminalHeader id="algorithm-terminal-title" label="Terminal de algoritmos" filename={filename} />}
+      <div className="forge-terminal-controls" role="radiogroup" aria-label="Linguagem" onKeyDown={(event) => {
+        const direction = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1
+          : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
+        if (!direction || busy) return;
+        event.preventDefault();
+        const index = (practiceLanguages.indexOf(language) + direction + practiceLanguages.length) % practiceLanguages.length;
+        choose(practiceLanguages[index]);
+        event.currentTarget.querySelectorAll("button")[index]?.focus();
+      }}>
         {practiceLanguages.map((entry) => <button key={entry} type="button" role="radio"
-          aria-checked={entry === language} className={`unit-btn${entry === language ? " is-primary" : ""}`}
+          aria-checked={entry === language} tabIndex={entry === language ? 0 : -1} className={`unit-btn${entry === language ? " is-primary" : ""}`}
           disabled={busy} onClick={() => choose(entry)}>
           {{ python: "Python", java: "Java", javascript: "JavaScript" }[entry]}
         </button>)}
       </div>
-      <CodePad key={language} filename={filename} initial={code} busy={busy} onChange={change} onRun={() => void run()} />
+      <CodePad key={language} appearance={appearance} filename={filename} initial={code} busy={busy} onChange={change} onRun={() => void run()} />
       <div className="forge-terminal-controls">
         <button className="unit-btn is-primary" type="button" disabled={busy} onClick={() => void run()}>
           {busy ? "Executando…" : "Rodar casos de teste"}
         </button>
-        <p className="terminal-keys">Execute com <kbd>Ctrl</kbd> + <kbd>Enter</kbd>. O rascunho fica neste navegador.</p>
+        <p className="terminal-keys">Execute com <kbd>Ctrl</kbd> + <kbd>Enter</kbd>. Seu rascunho é salvo neste dispositivo.</p>
       </div>
-      <Suspense fallback={<p className="terminal-message" role="status">Carregando console…</p>}>
+      {appearance !== "study" && <Suspense fallback={<p className="terminal-message" role="status">Carregando console…</p>}>
         <InkConsole busy={busy} label={command}
           output={error || result?.compileError || (result && result.cases.map((item, index) =>
             `Caso ${index + 1} · ${item.passed ? "passou" : "falhou"}`).join("\n"))}
           onRun={() => void run()} onClear={() => { setResult(undefined); setError(""); }} />
-      </Suspense>
+      </Suspense>}
       {error ? <p className="terminal-message" role="alert">{error}</p> : null}
       {result?.compileError ? <div className="terminal-message" role="alert"><strong>{language === "java" ? "Erro de compilação" : "Erro"}</strong><pre>{result.compileError}</pre></div> : null}
       {result && !result.compileError ? <div className="terminal-message">

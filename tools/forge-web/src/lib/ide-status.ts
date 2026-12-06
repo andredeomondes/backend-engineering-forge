@@ -1,5 +1,10 @@
 const two = (value: number) => String(value).padStart(2, "0");
 
+export function formatStudyDuration(seconds: number) {
+  const total = Math.max(0, Math.floor(seconds));
+  return [Math.floor(total / 3600), Math.floor(total / 60) % 60, total % 60].map(two).join(":");
+}
+
 export function formatFocus(seconds: number) {
   const total = Math.max(0, Math.floor(seconds));
   const hours = Math.floor(total / 3600);

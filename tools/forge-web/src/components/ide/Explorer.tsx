@@ -1,7 +1,8 @@
-import { Check, Circle, Folder } from "lucide-react";
+import { BookOpen, Check, ChevronDown, ChevronRight, Circle, FileCode2, Folder, Layers } from "lucide-react";
 import { useState } from "react";
 
 import type { ExplorerNode } from "../../lib/ide-explorer";
+import { directoryAt } from "../../lib/forge-directories";
 
 const glyph = { done: "✓", current: "●", pending: "○" } as const;
 
@@ -12,8 +13,13 @@ export function explorerPath(node: ExplorerNode) {
 }
 
 function containsPath(node: ExplorerNode, active: string): boolean {
-  return (node.kind !== "level" && explorerPath(node) === active)
+  return (node.kind !== "level" && matchesPath(node, active))
     || Boolean(node.children?.some((child) => containsPath(child, active)));
+}
+
+function matchesPath(node: ExplorerNode, active: string) {
+  const route = directoryAt(active);
+  return node.unitId ? route.section === "unidade" && node.unitId === route.item : active === explorerPath(node);
 }
 
 function Branch({ node, depth, onOpen, active }: {
@@ -21,14 +27,14 @@ function Branch({ node, depth, onOpen, active }: {
 }) {
   const [open, setOpen] = useState(() => node.state === "current" || Boolean(active && containsPath(node, active)));
   const folder = Boolean(node.children?.length);
-  const selected = node.kind !== "level" && active === explorerPath(node);
-  const Icon = folder ? Folder : node.state === "done" ? Check : Circle;
+  const selected = node.kind !== "level" && Boolean(active && matchesPath(node, active));
+  const Icon = node.kind === "level" ? Layers : folder ? Folder : node.state === "done" ? Check : node.unitId ? FileCode2 : active ? BookOpen : Circle;
   return (
     <li className={`ide-tree-${node.kind} is-${node.state}${node.dashed ? " is-dashed" : ""}`}>
-      <button type="button" style={{ paddingLeft: 8 + depth * 14 }} aria-expanded={folder ? open : undefined}
+      <button type="button" style={{ paddingLeft: 8 + depth * 14 }} aria-expanded={folder ? open : undefined} title={node.label}
         aria-current={selected ? "page" : undefined}
         onClick={() => folder && node.kind === "level" ? setOpen(!open) : (folder && setOpen(!open), onOpen(explorerPath(node)))}>
-        <span className="ide-tree-caret" aria-hidden="true">{folder ? (open ? "▾" : "▸") : " "}</span>
+        <span className="ide-tree-caret" aria-hidden="true">{folder && (active ? open ? <ChevronDown size={11} /> : <ChevronRight size={11} /> : open ? "▾" : "▸")}</span>
         <span className="ide-tree-glyph" aria-label={node.state === "done" ? "concluído" : node.state === "current" ? "atual" : "pendente"}>{active ? <Icon size={13} /> : glyph[node.state]}</span>
         <span className="ide-tree-label">{node.label}</span>
       </button>
