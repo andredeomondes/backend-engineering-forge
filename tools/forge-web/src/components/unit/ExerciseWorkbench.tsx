@@ -156,7 +156,7 @@ function SourceEditor({ source, draftKey, unitId, exerciseId, onReload, onTest }
   return (
     <>
       <CodePad filename={source.filename} initial={draft.content} busy={Boolean(action)}
-        onChange={change} onRun={() => void execute("test")} />
+        context={saved.context} onChange={change} onRun={() => void execute("test")} />
       <div className="forge-terminal-controls">
         <button className="unit-btn is-primary" type="button" disabled={Boolean(action) || stale}
           onClick={() => void execute("test")}>{action === "test" ? "Rodando testes…" : "Rodar teste da missão"}</button>

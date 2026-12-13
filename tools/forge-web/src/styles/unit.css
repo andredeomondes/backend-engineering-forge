@@ -513,6 +513,12 @@
   font-size: 12px;
   white-space: nowrap;
 }
+.mission-prompt code {
+  white-space: normal;
+}
+.mission-prompt button {
+  align-self: flex-start;
+}
 .mission-note {
   margin: 10px 0 0;
   padding: 8px 10px;

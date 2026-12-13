@@ -6,7 +6,7 @@ type Fronts = Record<StudyDomainId, string>;
 // sessions follow the Forge curriculum so the themes land with their prerequisites.
 export const weeklyReference = [
   {
-    from: 1, title: "Fundamentos",
+    from: 1, title: "TypeScript com TicketAtlas",
     fronts: {
       dsa: "Big O, arrays, strings e hashing",
       "system-design": "Cliente/servidor, DNS e HTTP; depois SQL, cache e escala básica",
@@ -94,9 +94,9 @@ export function dsaTopic(week: number) {
 // These are existing units. The weekly workload is spread out across the
 // Forge's study sequence instead of treating every mention in a session as a deadline.
 export const weeklyCompletion: Readonly<Record<number, readonly string[]>> = {
-  1: ["js-01"],
-  2: ["js-02", "js-03", "js-04"],
-  3: ["sql-01", "sql-02", "ts-01", "js-12", "js-09", "dsa-01"],
+  1: ["ts-01"],
+  2: ["ts-09", "js-01", "js-02", "js-03", "js-04"],
+  3: ["sql-01", "sql-02", "js-12", "js-09", "dsa-01"],
   4: ["js-18", "js-19", "ts-02", "sql-03"],
   5: ["node-01", "node-02", "ts-03"],
   6: ["node-06"],
@@ -121,7 +121,7 @@ export const weeklyCompletion: Readonly<Record<number, readonly string[]>> = {
 };
 
 export const foundationalTopics: Readonly<Record<number, Partial<Fronts>>> = {
-  1: { "system-design": "Cliente/servidor, IP e portas", cloud: "WSL, caminhos, permissões e pipes", backend: "Valores, tipos e operadores de JS", projects: "Diagnóstico de log", interviews: "Explique entrada, saída e erro" },
+  1: { backend: "Funções e arrays de JS com tipos básicos em TS", ai: "Tutoria após a tentativa", projects: "Preparação para o TicketAtlas", interviews: "Explique o que muda ao adicionar tipos" },
   2: { "system-design": "Fronteira entre entrada, regra e saída", cloud: "Reprodução de ambiente e configuração", backend: "Controle de fluxo, funções, escopo e debugger", projects: "Git, diff e revisão de uma correção", interviews: "História STAR de um bug" },
   3: { dsa: "Arrays, strings e contagem por frequência", "system-design": "Modelo relacional, PK/FK e fronteiras de validação", backend: "JS, inferência em TS e constraints no PostgreSQL", cloud: "Compose, porta e logs do PostgreSQL", ai: "Prompt com dados sintéticos e checagem de saída", projects: "Modelo e prova de integridade do TicketAtlas", interviews: "Defesa de uma decisão de validação" },
   4: { "system-design": "Contrato de criação e mapeamento de erros", backend: "Callbacks, Promises, interfaces e joins", projects: "Contrato de abertura de chamado" },

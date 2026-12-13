@@ -1,6 +1,6 @@
 # Matriz completa da formação
 
-Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda stack; React web; Python aplicado e C para fundamentos. Números de módulo não substituem os IDs existentes. Pré-requisitos orientam estudo, sem bloquear acesso. Unidades preparadas têm enunciado/testes; aplicações e novos laboratórios permanecem planejados até sua preparação.
+Inventário de formation-plan.json. Para a ordem atual de estudo, consulte a trilha do ForgeOS e PROGRESS.md. Números de módulo mantêm os IDs existentes. Pré-requisitos orientam estudo, sem bloquear acesso. Unidades preparadas têm enunciado/testes; aplicações e novos laboratórios permanecem planejados até sua preparação.
 
 ## 1. Método e autonomia
 
@@ -199,7 +199,7 @@ Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda s
 - contratos externos
 - estados de domínio
 
-**Unidades existentes:** ts-04 (16 missões), ts-05 (16 missões), ts-06 (16 missões), ts-07 (16 missões), ts-08 (16 missões).
+**Unidades existentes:** ts-04 (16 missões), ts-05 (16 missões), ts-06 (16 missões), ts-07 (16 missões), ts-08 (16 missões), ts-09 (6 missões).
 
 **Evidência:** Demonstre TypeScript: aplicação profissional com um cenário válido, um erro reproduzido e uma variação própria; registre limites e explique as decisões.
 

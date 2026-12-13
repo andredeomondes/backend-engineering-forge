@@ -37,6 +37,13 @@ function readSource(unitId, exerciseId) {
       filename: `${exerciseId}${path.extname(file)}`,
       content,
       revision: revisionOf(content),
+      // Language tools analyze the whole script, but only the mission is editable.
+      ...(unit.track !== "java" && {
+        context: {
+          before: original.slice(0, range.from).replace(/\r\n/g, "\n"),
+          after: original.slice(range.to).replace(/\r\n/g, "\n"),
+        },
+      }),
     },
   };
 }

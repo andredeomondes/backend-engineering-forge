@@ -46,8 +46,8 @@ export function renderFormation() {
     schedule += "\n";
   }
   let matrix = "# Matriz completa da formação\n\n" +
-    "Fonte canônica: formation-plan.json. Java/Spring principal; TS/NestJS segunda stack; React web; " +
-    "Python aplicado e C para fundamentos. Números de módulo não substituem os IDs existentes. " +
+    "Inventário de formation-plan.json. Para a ordem atual de estudo, consulte a trilha do ForgeOS e PROGRESS.md. " +
+    "Números de módulo mantêm os IDs existentes. " +
     "Pré-requisitos orientam estudo, sem bloquear acesso. Unidades preparadas têm enunciado/testes; " +
     "aplicações e novos laboratórios permanecem planejados até sua preparação.\n\n";
   for (const module of plan.modules) {
@@ -67,7 +67,7 @@ export function renderFormation() {
     "| Stack | Unidades | Missões | Avaliação de cobertura |\n|---|---:|---:|---|\n";
   const assessments = {
     javascript: "27 unidades cobrem a ementa da linguagem; prática de projeto e revisões continuam necessárias.",
-    typescript: "8 unidades, não 7; 128 missões cobrem fundamentos e tipos avançados. Aplicações profissionais estão no roteiro e na Fase 31.",
+    typescript: "O primeiro fluxo do TicketAtlas está no ts-09. As demais unidades cobrem fundamentos e tipos avançados para consulta e prática.",
     node: "7 unidades cobrem runtime, I/O e HTTP; cliente e CRUD sem framework receberam sessões próprias.",
     java: "3 unidades são uma base parcial. I/O, exceções, dinheiro/datas, JDBC e HTTP têm catálogo antes de Spring; não são exercícios já entregues.",
     sql: "8 unidades. Catálogo de missões agora independente dos comentários TODO do aluno.",

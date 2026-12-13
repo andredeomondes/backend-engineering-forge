@@ -20,8 +20,20 @@ test("currículo descobre as unidades preparadas", () => {
   assert.equal(units.filter((unit) => unit.track === "dsa").length, 1);
   assert.equal(units.filter((unit) => unit.track === "sql").length, 8);
   assert.equal(units.filter((unit) => unit.track === "java").length, 3);
-  assert.equal(units.filter((unit) => unit.track === "typescript").length, 8);
-  assert.equal(units.filter((unit) => unit.track === "typescript").reduce((sum,unit) => sum+unit.exercises.length,0), 128);
+  assert.equal(units.filter((unit) => unit.track === "typescript").length, 9);
+  assert.equal(units.filter((unit) => unit.track === "typescript").reduce((sum,unit) => sum+unit.exercises.length,0), 134);
+});
+
+test("prática do TicketAtlas oferece tutoria, revisão e uma variação independente", () => {
+  const unit = getUnit("ts-09");
+  assert.equal(unit.exercises.length, 6);
+  assert.deepEqual(unit.hints.map(({ level }) => level), [1, 2, 3]);
+  for (const mission of unit.exercises) {
+    const policy = mission.detail.aiPractice;
+    assert.ok(policy.mode && policy.reason && policy.check, mission.id);
+    if (mission.id === "canChangeStatus") assert.equal(policy.prompt, undefined);
+    else assert.ok(policy.prompt, mission.id);
+  }
 });
 
 test("fase de cada trilha segue a cronologia Java-first", () => {

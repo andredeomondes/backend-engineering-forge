@@ -5,12 +5,24 @@ import { Button } from "./ui/8bit/button";
 
 const milestoneKey = "forge-project-milestones-v1";
 
-export const projects = [
+type Milestone = {
+  id: string;
+  title: string;
+  evidence: string;
+} & ({ day: number; unitId?: never } | { unitId: string; day?: never });
+
+export const projects: Array<{
+  id: string;
+  name: string;
+  description: string;
+  milestones: Milestone[];
+}> = [
   {
     id: "project-11-ticketatlas",
     name: "TicketAtlas",
-    description: "Gestão de chamados com TypeScript, da primeira rota em Express até NestJS.",
+    description: "Gestão de chamados em TypeScript, com testes e debugging desde a primeira rota.",
     milestones: [
+      { id: "primeiro-fluxo", title: "Comece aqui · API com testes", evidence: "Demonstre um POST válido, uma entrada recusada e a listagem. Explique um bug que reproduziu e o teste que protege a correção.", unitId: "ts-09" },
       { id: "express", title: "API Express", evidence: "Mostre uma transição de status aceita e outra recusada.", day: 39 },
       { id: "postgres", title: "Dados em PostgreSQL", evidence: "Reproduza a migration e teste a regra do banco.", day: 40 },
       { id: "browser", title: "Interface HTML, CSS e DOM", evidence: "Abra um chamado pelo formulário e mostre uma falha visível.", day: 55 },
@@ -44,9 +56,10 @@ function readMilestones(): string[] {
   }
 }
 
-export function ProjectsView({ catalog, onOpenDay }: {
+export function ProjectsView({ catalog, onOpenDay, onOpenUnit }: {
   catalog: DashboardData["projects"];
   onOpenDay: (day: number) => void;
+  onOpenUnit: (id: string) => void;
 }) {
   const [delivered, setDelivered] = useState(readMilestones);
   const [error, setError] = useState("");
@@ -67,7 +80,7 @@ export function ProjectsView({ catalog, onOpenDay }: {
     <section className="roadmap-view" aria-labelledby="projects-title">
       <header className="roadmap-heading">
         <h1 id="projects-title">Projetos</h1>
-        <p>Acompanhe as entregas do TicketAtlas e do LedgerFlow. As marcações são salvas neste navegador.</p>
+        <p>Acompanhe as entregas do TicketAtlas e do App de treino. As marcações são salvas neste navegador.</p>
       </header>
       {error && <p role="alert">{error}</p>}
       <div className="study-columns study-projects">
@@ -90,7 +103,11 @@ export function ProjectsView({ catalog, onOpenDay }: {
                         <input type="checkbox" checked={delivered.includes(key)} onChange={(event) => mark(key, event.target.checked)} />
                         <span><strong>{item.title}</strong><span>{item.evidence}</span></span>
                       </label>
-                      <Button variant="ghost" onClick={() => onOpenDay(item.day)}>Dia {item.day}</Button>
+                      {item.day !== undefined ? (
+                        <Button variant="ghost" onClick={() => onOpenDay(item.day)}>Dia {item.day}</Button>
+                      ) : (
+                        <Button variant="ghost" onClick={() => onOpenUnit(item.unitId)}>Abrir prática</Button>
+                      )}
                     </li>
                   );
                 })}

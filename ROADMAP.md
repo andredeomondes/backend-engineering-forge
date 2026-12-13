@@ -1,32 +1,29 @@
 # Roadmap
 
-> **Trilha AI Engineer** ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)): TS no produto, Python na IA, trilhas paralelas que se encaixam em checkpoints e estações, 10 h/semana + DSA diário + inglês. Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e o próximo passo em [`PROGRESS.md`](PROGRESS.md). O [roteiro de 540 dias](docs/curriculum/study-sessions.md) é legado.
+> **Faça a ponte de JavaScript para TypeScript em `ts-01`.** A primeira entrega do TicketAtlas está no
+> `ts-09`, com testes, debugging e tutoria por missão. Veja a [auditoria do
+> método](docs/curriculum/auditoria-aprendizado-mit.md), a ordem na
+> [trilha do ForgeOS](docs/curriculum/trilha.json) e a sessão atual em
+> [PROGRESS.md](PROGRESS.md).
 
-## Sequência da trilha AI Engineer
+## Sequência recomendada
 
-| Nível | Conteúdo | Ritmo de referência (10 h/semana) |
-|---|---|---|
-| `lv1` Fundamentos com propósito | Ambiente, interface (HTML/DOM), JS que falta, SQL, TS, IA A0–A1 (CLI com Claude API), Node/HTTP (CRUD) | semanas 1–9 |
-| `lv2` Estação 1 · TicketAtlas (TS) | Auth, Redis, índices e transações, React, Docker, LLM integrado | semanas 10–14 |
-| `lv3` Python para IA | Python, pytest, Pydantic, FastAPI, SQLAlchemy | semanas 15–17 |
-| `lv4` Estação 2 · Cérebro de IA (Python) | Ingestão, RAG/pgvector, LangGraph, guardrails, Langfuse, evals no CI, AWS | semanas 18–25 |
-| `lv5` Estação 3 · App de treino | MCP, Mem0 + Redis, agentes longos, AI Gateway, Terraform, multi-tenant, LGPD | semanas 26–38 |
-| `lv6` Horizonte 2 | Rumo a Senior, sem prazo | — |
-| `lv7` Opcionais | Java, Spring, C, Salesforce, Go, .NET | — |
+| Nível | Escopo |
+| --- | --- |
+| `lv1` | TypeScript com TicketAtlas. Comece com tipos básicos em funções de JavaScript conhecidas. Aplique em seguida no contrato, nos testes e no debugging da API em memória. |
+| `lv2` | Ciência da computação. Pratique estruturas de dados e complexidade com exemplos do projeto. C serve de laboratório de memória. |
+| `lv3` | Backend em TypeScript. Evolua para Node, Postgres, segurança, testes de integração e mensageria conforme houver necessidade. |
+| `lv4` | Python e fundamentos de IA ligados a uma tarefa concreta de avaliação ou dados. |
+| `lv5` | IA aplicada. Evolua o TicketAtlas com avaliação de respostas e busca de fontes. |
+| `lv6` | Operação, observabilidade e produção. |
+| `lv7` | Engenharia avançada. |
+| `lv8` | Arquivo da formação histórica. |
 
-Paralelo, fora das 10 h: DSA (2 exercícios/dia, Python, no terminal de algoritmos) e inglês (20 min/dia).
+DSA e inglês complementam a prática, conforme o tempo e a necessidade do projeto.
+A seção abaixo é referência para aprofundamento. O [roteiro de 540 dias](docs/curriculum/study-sessions.md)
+preserva o histórico.
 
 
-Índice completo: `BACKEND_ENGINEERING_FORGE.md`. Currículo modular em
-`docs/curriculum/`. Este arquivo resume fases e a ordem recomendada; o estado detalhado
-fica em `PROGRESS.md`.
-
-O catálogo usa a numeração de fases definida no ADR 0002. A ordem
-prática adotada para TypeScript e Java está no roteiro abaixo.
-
-A sequência recomendada, os diagnósticos e os ritmos de 6, 10 e 15 horas estão nos
-[níveis de competência](docs/curriculum/competency-levels.md). Veja os
-[catálogo de projetos](projects/README.md) para acompanhar as entregas.
 
 ## Ponte de fundamentos web
 

@@ -1,16 +1,25 @@
 import { indentMore, indentLess, indentSelection, indentWithTab } from "@codemirror/commands";
+import { acceptCompletion, startCompletion } from "@codemirror/autocomplete";
 import { python } from "@codemirror/lang-python";
 import { java } from "@codemirror/lang-java";
 import { javascript } from "@codemirror/lang-javascript";
 import { HighlightStyle, indentUnit, syntaxHighlighting } from "@codemirror/language";
-import { Compartment, EditorState } from "@codemirror/state";
+import { Compartment, EditorState, Prec } from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 import { basicSetup } from "codemirror";
 import { useEffect, useRef, useState } from "react";
+import type { ExerciseSource } from "../../types";
+import { cSupport, formatOtherLanguage, pythonLint } from "./other-editor-languages";
+import { formatScript, scriptEditorSupport } from "./script-editor";
 
 const readonly = new Compartment();
 const indentation = new Compartment();
+const scriptSettings = /\.(?:[cm]?[jt]s|[jt]sx)$/i;
+const completionKeys = Prec.highest(keymap.of([
+  { key: "Ctrl-Space", run: startCompletion },
+  { key: "Tab", run: acceptCompletion },
+]));
 const terminalSyntax = HighlightStyle.define([
   { tag: [tags.keyword, tags.operator], color: "#fff", fontWeight: "bold" },
   { tag: [tags.comment, tags.lineComment, tags.blockComment], color: "#aaa", fontStyle: "italic" },
@@ -53,22 +62,35 @@ type Props = {
   busy: boolean;
   autoFocus?: boolean;
   appearance?: "study";
+  context?: ExerciseSource["context"];
   onChange: (value: string) => void;
   onRun: () => void;
   onSave?: () => void;
 };
 
-export function CodePad({ filename, initial, busy, autoFocus = false, appearance, onChange, onRun, onSave }: Props) {
+export function CodePad({ filename, initial, busy, autoFocus = false, appearance, context, onChange, onRun, onSave }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const instance = useRef<EditorView>(null);
   const initialCode = useRef(initial);
-  const [indent, setIndent] = useState("2");
-  const actions = useRef({ onChange, onRun, onSave });
+  const isPython = /\.py$/i.test(filename);
+  const isC = /\.[ch]$/i.test(filename);
+  const script = scriptSettings.test(filename);
+  const typescript = /\.(?:[cm]?ts|tsx)$/i.test(filename);
+  const canFormat = script || isPython || isC;
+  const [indent, setIndent] = useState(isPython ? "4" : "2");
+  const [formatError, setFormatError] = useState("");
+  const actions = useRef({ onChange, onRun, onSave, context, formatCode });
   useEffect(() => {
-    actions.current = { onChange, onRun, onSave };
-  }, [onChange, onRun, onSave]);
+    actions.current = { onChange, onRun, onSave, context, formatCode };
+  });
 
   useEffect(() => {
+    const language = isPython ? python()
+      : filename.endsWith(".java") ? java()
+      : javascript({ typescript, jsx: /\.[jt]sx$/i.test(filename) });
+    const support = script
+      ? scriptEditorSupport(filename, typescript, () => actions.current.context)
+      : null;
     const view = new EditorView({
       parent: host.current ?? undefined,
       state: EditorState.create({
@@ -78,15 +100,28 @@ export function CodePad({ filename, initial, busy, autoFocus = false, appearance
           appearance === "study" ? studyTheme : terminalTheme,
           EditorView.lineWrapping,
           syntaxHighlighting(appearance === "study" ? studySyntax : terminalSyntax),
-          filename.endsWith(".py") ? python() : filename.endsWith(".java") ? java() : javascript({ typescript: filename.endsWith(".ts") }),
+          isC ? cSupport : language,
+          ...(isPython ? [pythonLint] : []),
+          ...(canFormat ? [completionKeys] : []),
+          ...(support ? [
+            language.language.data.of({ autocomplete: support.complete }),
+            support.lint,
+          ] : []),
           indentation.of(indentUnit.of("  ")),
           readonly.of(EditorState.readOnly.of(false)),
           EditorView.contentAttributes.of({ "aria-label": `Código de ${filename}`, spellcheck: "false" }),
           EditorView.updateListener.of((update) => {
-            if (update.docChanged) actions.current.onChange(update.state.doc.toString());
+            if (update.docChanged) {
+              setFormatError("");
+              actions.current.onChange(update.state.doc.toString());
+            }
           }),
           keymap.of([
             ...(appearance === "study" ? [indentWithTab] : []),
+            ...(canFormat ? [{
+              key: "Shift-Alt-f",
+              run: () => { void actions.current.formatCode(); return true; },
+            }] : []),
             { key: "Mod-Enter", run: () => { actions.current.onRun(); return true; } },
             { key: "Mod-s", run: () => { actions.current.onSave?.(); return Boolean(actions.current.onSave); } },
           ]),
@@ -95,8 +130,12 @@ export function CodePad({ filename, initial, busy, autoFocus = false, appearance
     });
     instance.current = view;
     if (autoFocus) view.focus();
-    return () => { instance.current = null; view.destroy(); };
-  }, [filename, autoFocus, appearance]);
+    return () => {
+      instance.current = null;
+      view.destroy();
+      support?.dispose();
+    };
+  }, [filename, autoFocus, appearance, script, typescript, isPython, isC, canFormat]);
 
   useEffect(() => {
     instance.current?.dispatch({ effects: readonly.reconfigure(EditorState.readOnly.of(busy)) });
@@ -106,6 +145,31 @@ export function CodePad({ filename, initial, busy, autoFocus = false, appearance
     const unit = indent === "tab" ? "\t" : " ".repeat(Number(indent));
     instance.current?.dispatch({ effects: indentation.reconfigure(indentUnit.of(unit)) });
   }, [indent, filename, appearance, autoFocus]);
+
+  async function formatCode() {
+    const view = instance.current;
+    if (!view || view.state.readOnly) return;
+    const state = view.state;
+    setFormatError("");
+    try {
+      const { formatted, cursorOffset } = script
+        ? await formatScript(state, typescript, indent, Boolean(context))
+        : await formatOtherLanguage(state, isPython ? "python" : "c", indent);
+      if (instance.current !== view || view.state.readOnly || view.state.doc !== state.doc) return;
+      if (formatted !== state.doc.toString()) {
+        view.dispatch({
+          changes: { from: 0, to: state.doc.length, insert: formatted },
+          selection: { anchor: cursorOffset },
+          userEvent: "input.format",
+        });
+      }
+      view.focus();
+    } catch {
+      if (instance.current === view && view.state.doc === state.doc) {
+        setFormatError("O código não pôde ser formatado. Confira a sintaxe e tente novamente.");
+      }
+    }
+  }
 
   function changeIndent(command: (view: EditorView) => boolean, all = false) {
     const view = instance.current;
@@ -120,14 +184,19 @@ export function CodePad({ filename, initial, busy, autoFocus = false, appearance
   }
 
   return <>
-    {appearance === "study" && <div className="study-editor-tools" aria-label="Formatação de código">
-      <button type="button" disabled={busy} onClick={() => changeIndent(indentSelection, true)}>Reindentar</button>
-      <button type="button" disabled={busy} onClick={() => changeIndent(indentLess)}>Diminuir recuo</button>
-      <button type="button" disabled={busy} onClick={() => changeIndent(indentMore)}>Aumentar recuo</button>
-      <label>Indentação <select value={indent} onChange={(event) => setIndent(event.target.value)}>
-        <option value="2">2 espaços</option><option value="4">4 espaços</option><option value="tab">Tab</option>
-      </select></label>
+    {(canFormat || appearance === "study") && <div className="study-editor-tools" aria-label="Ferramentas do editor">
+      {canFormat && <button type="button" disabled={busy} title="Shift + Alt + F" aria-keyshortcuts="Shift+Alt+F"
+        onClick={() => void formatCode()}>Formatar código</button>}
+      {appearance === "study" && <>
+        <button type="button" disabled={busy} onClick={() => changeIndent(indentSelection, true)}>Reindentar</button>
+        <button type="button" disabled={busy} onClick={() => changeIndent(indentLess)}>Diminuir recuo</button>
+        <button type="button" disabled={busy} onClick={() => changeIndent(indentMore)}>Aumentar recuo</button>
+        <label>Indentação <select value={indent} onChange={(event) => setIndent(event.target.value)}>
+          <option value="2">2 espaços</option><option value="4">4 espaços</option><option value="tab">Tab</option>
+        </select></label>
+      </>}
     </div>}
+    {formatError && <p className="terminal-message" role="alert">{formatError}</p>}
     <div className="forge-code-pad" ref={host} />
   </>;
 }

@@ -13,6 +13,13 @@ const { getTrail } = await import("./services.js");
 const flatten = (nodes) =>
   nodes.flatMap((node) => [node, ...flatten(node.children ?? [])]);
 
+test("o explorador recomenda fundamentos de TypeScript antes do TicketAtlas", () => {
+  const items = flatten(buildExplorer(getTrail())).filter(({ kind }) => kind === "item");
+  assert.equal(items[0].unitId, "ts-01");
+  assert.equal(items[1].unitId, "ts-09");
+  assert.equal(items[0].state, "current");
+});
+
 test("explorer lists lv1…lv7 then DSA; o arquivo histórico (lv8) fica oculto", () => {
   const roots = buildExplorer(getTrail());
   assert.deepEqual(

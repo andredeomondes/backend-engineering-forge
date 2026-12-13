@@ -233,6 +233,11 @@ export function DesktopPages({
       content = (
         <>
           <p>{milestone.evidence}</p>
+          {milestone.unitId && (
+            <button type="button" onClick={() => onOpen(`/unidade/${milestone.unitId}`)}>
+              Abrir prática em TypeScript
+            </button>
+          )}
           <button
             type="button"
             className="desktop-primary"

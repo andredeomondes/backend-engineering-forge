@@ -5,7 +5,7 @@ Inventário de arquivos em 22/11/2026. Preparado descreve presença de material,
 | Stack | Unidades | Missões | Avaliação de cobertura |
 |---|---:|---:|---|
 | javascript | 27 | 432 | 27 unidades cobrem a ementa da linguagem; prática de projeto e revisões continuam necessárias. |
-| typescript | 8 | 128 | 8 unidades, não 7; 128 missões cobrem fundamentos e tipos avançados. Aplicações profissionais estão no roteiro e na Fase 31. |
+| typescript | 9 | 134 | O primeiro fluxo do TicketAtlas está no ts-09. As demais unidades cobrem fundamentos e tipos avançados para consulta e prática. |
 | node | 7 | 112 | 7 unidades cobrem runtime, I/O e HTTP; cliente e CRUD sem framework receberam sessões próprias. |
 | java | 3 | 30 | 3 unidades são uma base parcial. I/O, exceções, dinheiro/datas, JDBC e HTTP têm catálogo antes de Spring; não são exercícios já entregues. |
 | sql | 8 | 28 | 8 unidades. Catálogo de missões agora independente dos comentários TODO do aluno. |
@@ -61,6 +61,7 @@ Linux operacional, C, Java sem Spring, IaC e aplicações TS possuem novos nós 
 | ts-06 | Unidade 6 — Classes abstratas, interfaces e composição | 16 | exercises/02-typescript-core/unit-06-classes-abstratas-composicao |
 | ts-07 | Unidade 7 — Módulos com tipos, declarações ambientes, `unknown`, `never` e `any` | 16 | exercises/02-typescript-core/unit-07-modulos-unknown-never-any |
 | ts-08 | Unidade 8 — tsconfig, strict mode, erros tipados e validação em runtime | 16 | exercises/02-typescript-core/unit-08-tsconfig-strict-validacao-runtime |
+| ts-09 | TicketAtlas em TypeScript | 6 | exercises/02-typescript-core/unit-09-ticketatlas |
 | node-01 | Unidade 1 — Runtime do Node, event loop, blocking vs non-blocking | 16 | exercises/03-node-core/unit-01-runtime-event-loop |
 | node-02 | Unidade 2 — Módulos (ESM/CJS), process, sinais de OS e variáveis de ambiente | 16 | exercises/03-node-core/unit-02-modulos-process-ambiente |
 | node-03 | Unidade 3 — node:fs, node:path e segurança de caminhos | 16 | exercises/03-node-core/unit-03-fs-path |

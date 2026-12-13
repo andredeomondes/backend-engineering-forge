@@ -4,6 +4,7 @@ import { api } from "./api";
 import { AlgorithmWorkbench } from "./components/AlgorithmWorkbench";
 import { CommandBar } from "./components/CommandBar";
 import { BootScreen, shouldBoot } from "./components/ide/BootScreen";
+import { BooksOverlay } from "./components/BooksOverlay";
 import { BottomPanel, type PanelTab } from "./components/ide/BottomPanel";
 import { CommandPalette } from "./components/ide/CommandPalette";
 import { DesktopContextMenu } from "./components/ide/DesktopContextMenu";
@@ -1232,6 +1233,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
                           key={activeEditor.path}
                           appearance="study"
                           filename={activeEditor.filename}
+                          context={activeEditor.context}
                           initial={activeEditor.content}
                           busy={busy}
                           onChange={editCode}
@@ -1317,6 +1319,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
                     key={activeEditor.path}
                     autoFocus
                     filename={activeEditor.filename}
+                    context={activeEditor.context}
                     initial={activeEditor.content}
                     busy={busy}
                     onChange={editCode}
@@ -1408,6 +1411,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
         onClose={() => setPalette(false)}
         onOpen={go}
       />
+      {desktop && <BooksOverlay />}
     </main>
   );
 }

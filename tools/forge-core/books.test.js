@@ -19,6 +19,11 @@ test("lista livros e capítulos sem expor caminhos de arquivo", options, () => {
   const detail = books.getBook(list[0].slug);
   assert.ok(detail.chapters.length > 0);
   assert.equal("file" in detail.chapters[0], false);
+  for (const book of list) {
+    const { translatedChapters, chapters } = books.getBook(book.slug);
+    assert.equal(book.translatedChapters, translatedChapters);
+    assert.equal(translatedChapters, chapters.filter((chapter) => chapter.translated).length);
+  }
 });
 
 test("slug, capítulo e arquivo de imagem inválidos são recusados", options, () => {
@@ -38,17 +43,18 @@ test("progresso e grifos sobrevivem a backup e restauração", options, () => {
     end: 23,
     color: "verde",
     note: "nota",
+    lang: "en",
   });
   assert.equal(books.updateHighlight(saved.id, { color: "azul" }).color, "azul");
-  assert.equal(books.getChapter(slug, 1).highlights.length, 1);
+  assert.equal(books.getChapter(slug, 1, "en").highlights.length, 1);
   const exported = services.exportData();
   assert.equal(exported.bookProgress.length, 1);
   assert.equal(exported.bookHighlights.length, 1);
   db.restoreData(exported);
-  assert.equal(books.getChapter(slug, 1).highlights[0].note, "nota");
-  assert.equal(books.getChapter(slug, 1).status, "lido");
-  books.deleteHighlight(books.getChapter(slug, 1).highlights[0].id);
-  assert.equal(books.getChapter(slug, 1).highlights.length, 0);
+  assert.equal(books.getChapter(slug, 1, "en").highlights[0].note, "nota");
+  assert.equal(books.getChapter(slug, 1, "en").status, "lido");
+  books.deleteHighlight(books.getChapter(slug, 1, "en").highlights[0].id);
+  assert.equal(books.getChapter(slug, 1, "en").highlights.length, 0);
 });
 
 test("grifo com posição ou trecho inválido é recusado", options, () => {
@@ -68,6 +74,22 @@ test("leituras do módulo vêm do mapa currículo → livros", options, () => {
   assert.ok(readings.entries.length > 0);
   assert.ok(readings.entries[0].pointers.length > 0);
   assert.equal(books.readingsFor("js-01", "javascript").module, "f01");
+});
+
+test("leitor prefere a tradução e localiza o sumário e as leituras", options, () => {
+  const slug = "eloquent-javascript";
+  const book = books.getBook(slug);
+  const chapter = books.getChapter(slug, 12);
+  assert.equal(book.title, "JavaScript eloquente");
+  assert.equal(chapter.chapter.title, "Programação Assíncrona");
+  assert.equal(chapter.lang, chapter.translated ? "pt" : "en");
+  assert.match(chapter.markdown, /%%PAGINA:\d+\|\d+%%/);
+  assert.equal(books.getChapter(slug, 12, "en").lang, "en");
+  const entry = books.readingsFor("f01").entries.find(({ topic }) => topic === "event-loop-async");
+  assert.equal(entry.bookTitle, book.title);
+  assert.equal(entry.pointers[0].chapterTitle, chapter.chapter.title);
+  assert.equal(entry.pointers[0].section, "Assincronicidade");
+  assert.equal(entry.pointers[0].originalSection, "Asynchronicity");
 });
 
 test("desenho do capítulo é salvo por idioma, validado e sobrevive a backup", options, () => {

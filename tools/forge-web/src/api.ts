@@ -104,8 +104,8 @@ export const api = {
     }),
   books: () => request<{ available: boolean; books: import("./types").BookSummary[] }>("/api/books"),
   book: (slug: string) => request<import("./types").BookDetail>(`/api/books/${slug}`),
-  bookChapter: (slug: string, chapter: number, lang: "en" | "pt" = "en") =>
-    request<import("./types").BookChapterData>(`/api/books/${slug}/chapters/${chapter}${lang === "pt" ? "?lang=pt" : ""}`),
+  bookChapter: (slug: string, chapter: number, lang: "en" | "pt" = "pt") =>
+    request<import("./types").BookChapterData>(`/api/books/${slug}/chapters/${chapter}?lang=${lang}`),
   bookAsset: (slug: string, file: string) =>
     request<{ dataUrl: string }>(`/api/books/${slug}/assets/${encodeURIComponent(file)}`),
   chapterStatus: (slug: string, chapter: number, status: "lido" | "pulado" | null) =>

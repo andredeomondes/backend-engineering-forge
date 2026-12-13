@@ -51,6 +51,10 @@ export function validateTrailContent(raw) {
     if (node.units !== undefined && typeof node.units !== "boolean") {
       fail(`${node.id}.units deve ser booleano`);
     }
+    if (node.firstUnit !== undefined) {
+      if (!node.units) fail(`${node.id}: firstUnit exige units: true`);
+      requireString(node.firstUnit, `${node.id}.firstUnit`);
+    }
     if (node.optionalUnits !== undefined) {
       if (!node.units) fail(`${node.id}: optionalUnits exige units: true`);
       if (!Array.isArray(node.optionalUnits))
@@ -67,6 +71,8 @@ export function validateTrailContent(raw) {
     for (const item of node.items) {
       requireString(item?.id, `${node.id}: item sem id`);
       requireString(item.label, `${item.id}.label`);
+      if (item.optional !== undefined && typeof item.optional !== "boolean")
+        fail(`${item.id}.optional deve ser booleano`);
       if (itemIds.has(item.id)) fail(`id de item duplicado: ${item.id}`);
       itemIds.add(item.id);
     }

@@ -42,12 +42,13 @@ export default defineConfig({
     alias: {
       "@": path.join(directory, "src"),
     },
-    dedupe: ["react", "react-dom", "@codemirror/state", "@codemirror/view", "@codemirror/language"],
+    dedupe: ["react", "react-dom", "@codemirror/state", "@codemirror/view", "@codemirror/language", "@codemirror/autocomplete", "@codemirror/lint"],
   },
   optimizeDeps: {
     // Pre-bundle the editor together so language and theme extensions share EditorState.
     include: [
       "codemirror", "@codemirror/state", "@codemirror/view", "@codemirror/language",
+      "@codemirror/autocomplete", "@codemirror/lint",
       "@codemirror/lang-javascript", "@codemirror/lang-java", "@lezer/highlight",
       "ink-web", "@xterm/xterm",
     ],

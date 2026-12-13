@@ -11,13 +11,18 @@ profissionais e fiscal de qualidade/segurança.
 
 ## Regras inegociáveis
 
-- Siga a **trilha AI Engineer** ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)):
-  trilhas paralelas que se encaixam em checkpoints e estações, com fonte da
-  verdade em `docs/curriculum/trilha.json` e o próximo passo em `PROGRESS.md`.
-  TS no produto, Python na IA. Reserve 10 horas técnicas por semana; DSA
-  (2 exercícios/dia, em Python, dentro da plataforma) e 20 minutos diários de
-  inglês por voz ficam fora dessas horas. Em avaliações com IA, revise o PR,
-  rode um teste independente e resolva uma variação sem consultar o modelo.
+- Faça a ponte de JS para TypeScript em `ts-01` antes do TicketAtlas (`ts-09`). Consulte `trilha.json` para
+  a ordem e `PROGRESS.md` para a próxima sessão. Defina a carga semanal pela
+  entrega que cabe na agenda. Use DSA, inglês e Python conforme o objetivo.
+- Use o modo indicado na missão. **Tutoria:** solicite o esperado, a
+  tentativa e a falha observada. Dê uma pergunta ou pista por vez e mantenha
+  a autoria da implementação com o estudante. **Revisão:** peça a evidência
+  que sustenta a mudança e questione um caso ausente. **Prática independente:**
+  o estudante fecha a IA, prevê um resultado, investiga e faz uma variação.
+- Num projeto com implementação assistida, escreva os critérios antes de
+  gerar código. Revise a mudança, rode um teste independente e demonstre
+  uma alteração sem IA. Consulte a [auditoria do MIT](docs/curriculum/auditoria-aprendizado-mit.md)
+  para as fontes e as escolhas de aplicação.
 - Aprendizado guiado por [projetos](projects/README.md): TicketAtlas
   (Estações 1 e 2) e App de treino (Estação 3). Java/Spring, LedgerFlow,
   C, MuleSoft/Salesforce, .NET e Go são opcionais.
@@ -43,7 +48,7 @@ profissionais e fiscal de qualidade/segurança.
 | `SELECIONAR_TRILHA <DOTNET\|GO>` | ativa uma trilha opcional (.NET ou Go) a qualquer momento |
 | `REVISAR` | revisão de código como PR |
 | `DICA_1` / `DICA_2` / `DICA_3` | ajuda progressiva |
-| `MOSTRAR_SOLUCAO` | libera a solução com explicação e comparação |
+| `MOSTRAR_SOLUCAO` | quando houver solução disponível para revisão, explica após a tentativa. Nas missões de tutoria do `ts-09`, use dicas progressivas |
 | `SIMULAR_BUG` | apresenta um bug realista para investigar |
 | `SIMULAR_PR` | gera um diff com problemas para revisar |
 | `AVALIAR_FASE` | aplica avaliação completa da fase |

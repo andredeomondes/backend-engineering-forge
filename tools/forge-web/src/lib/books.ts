@@ -1,4 +1,5 @@
-export type OpenBook = { slug?: string; chapter?: number; section?: string | null };
+export type BookLocation = { section?: string | null; originalSection?: string | null; page?: number | null };
+export type OpenBook = BookLocation & { slug?: string; chapter?: number };
 
 const EVENT = "forge:book";
 

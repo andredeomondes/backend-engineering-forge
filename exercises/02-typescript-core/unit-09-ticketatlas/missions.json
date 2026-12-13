@@ -1,0 +1,76 @@
+{
+  "parseTicketInput": {
+    "objective": "Transforme uma entrada JSON desconhecida em um título válido do TicketAtlas.",
+    "uses": "unknown, narrowing e validação",
+    "example": { "input": "Título com espaços nas pontas e estado closed", "output": "Somente o título Falha no login, sem os espaços das pontas" },
+    "rules": ["Aceite objetos com título textual de 1 a 80 caracteres após remover os espaços das pontas.", "Retorne null para entradas inválidas. Devolva apenas o campo title."],
+    "pitfalls": ["null e arrays também passam por algumas verificações de tipo de objeto.", "O tipo de um campo vindo de JSON precisa ser observado em execução."],
+    "aiPractice": {
+      "mode": "Tutoria após a tentativa",
+      "reason": "A prática é decidir em que ordem confiar nos dados externos.",
+      "prompt": "Estou praticando validação de entrada em TypeScript. Antes de ajudar, peça minha hipótese, minha tentativa e o erro do teste. Faça uma pergunta sobre um caso de fronteira. Se eu continuar travado, dê uma pista conceitual por vez, sem escrever código, pseudocódigo da solução ou patch.",
+      "check": "Explique por que o tipo unknown faz sentido e escreva um caso para título com 80 caracteres."
+    }
+  },
+  "listTickets": {
+    "objective": "Reproduza o bug de filtragem e confirme a correção com o mesmo caso.",
+    "uses": "leitura de código e debugging",
+    "example": { "input": "Chamados 1 (open) e 2 (closed), filtro open", "output": "Somente o chamado 1" },
+    "rules": ["Preserve a ordem original. Devolva uma lista nova, inclusive sem filtro.", "Com filtro, inclua exatamente os chamados do estado pedido. Preserve os dados de entrada."],
+    "pitfalls": ["Um filtro invertido pode parecer funcionar com uma lista vazia.", "Devolver a própria lista compartilha sua estrutura com o consumidor."],
+    "aiPractice": {
+      "mode": "Tutoria de debugging",
+      "reason": "Formular e testar uma hipótese é a habilidade central desta missão.",
+      "prompt": "Atue como tutor de debugging. Peça o esperado, o resultado real e minha hipótese. Sugira uma única observação para testar essa hipótese. Não aponte a linha exata, não diga qual operador trocar e não escreva a correção.",
+      "check": "Preveja os IDs para open e closed antes de rodar os dois casos."
+    }
+  },
+  "assertOpenTickets": {
+    "objective": "Escreva um teste de regressão que distinga o filtro correto de três implementações defeituosas.",
+    "uses": "teste que o aluno escreve",
+    "rules": ["Crie uma coleção com ao menos um chamado aberto e um fechado. Chame list com o filtro open.", "Compare com um resultado esperado explícito. Lance um erro se o resultado for diferente."],
+    "pitfalls": ["Calcular o esperado chamando a mesma função que está sendo testada.", "Usar apenas chamados fechados permite que uma implementação que sempre retorna [] passe."],
+    "aiPractice": {
+      "mode": "Revisão do teste após escrevê-lo",
+      "reason": "Você precisa decidir primeiro o que o teste observa.",
+      "prompt": "Vou colar meu teste já escrito. Imagine que a função sempre devolve [] ou copia a entrada inteira. Diga qual hipótese meu teste não distingue e me peça para melhorar o exemplo. Não escreva assert, fixture ou teste para mim.",
+      "check": "Explique qual dado da fixture faz o teste falhar quando o filtro é invertido."
+    }
+  },
+  "summarizeTicket": {
+    "objective": "Revise a proposta de integração com IA e trate respostas inválidas e falhas do provedor.",
+    "uses": "revisão, await e fallback",
+    "rules": ["Aceite um objeto com summary textual e não vazio após remover espaços das pontas.", "Use o título do chamado quando o formato for inválido ou a promessa for rejeitada. Os testes usam provedores simulados."],
+    "pitfalls": ["Uma asserção de tipo não valida dados externos.", "Uma chamada que rejeita não produz um objeto para validar."],
+    "aiPractice": {
+      "mode": "Revisão guiada",
+      "reason": "Você precisa verificar uma proposta plausível por meio do comportamento dela.",
+      "prompt": "Faça uma revisão do meu diagnóstico, sem escrever a correção. Peça a evidência de um teste para saída inválida e outra para rejeição do provedor. Se faltar um cenário, descreva só a entrada e o comportamento esperado, sem código.",
+      "check": "Mostre dois testes com fallback e um com resumo válido."
+    }
+  },
+  "canChangeStatus": {
+    "objective": "Implemente de forma independente uma regra pequena de transição de estado.",
+    "uses": "união de tipos e regra de domínio",
+    "example": { "input": "open → closed", "output": "false" },
+    "rules": ["Permita somente open → in_progress e in_progress → closed.", "Recuse toda outra combinação, inclusive a repetição de um estado."],
+    "pitfalls": ["Permitir fechar direto a partir de open.", "Tratar closed como estado que pode retornar a open."],
+    "aiPractice": {
+      "mode": "Tentativa e validação sem IA",
+      "reason": "Esta variação mede sua capacidade de aplicar o método com autonomia.",
+      "check": "Preveja um caso aceito e dois recusados. Explique suas previsões antes de executar a suíte."
+    }
+  },
+  "handleTicketRequest": {
+    "objective": "Monte o primeiro fluxo HTTP do TicketAtlas usando os contratos que você já testou.",
+    "uses": "HTTP, validação e teste de aceitação",
+    "rules": ["GET /tickets responde 200 com a lista em ordem.", "POST válido cria um chamado open e responde 201 com ele. Atribua 1 à primeira criação e incremente a partir do maior ID existente.", "POST com JSON malformado ou entrada inválida responde 400, com o campo error igual a invalid_ticket, e preserva a lista.", "Outra rota responde 404. Outro método em /tickets responde 405 com o cabeçalho Allow indicando GET, POST."],
+    "pitfalls": ["Confundir JSON sintaticamente válido com um chamado válido.", "Gravar no armazenamento antes de validar todo o corpo."],
+    "aiPractice": {
+      "mode": "Tutoria do contrato e revisão",
+      "reason": "O objetivo é transformar uma especificação em um fluxo que você consegue demonstrar.",
+      "prompt": "Vou mostrar a tabela de casos HTTP e minha tentativa. Revise apenas um caso por vez. Se houver uma lacuna, me pergunte qual status, corpo ou efeito no armazenamento eu espero. Não implemente a rota nem gere um patch.",
+      "check": "Mostre POST válido, POST inválido e o GET seguinte. Explique a diferença observável entre os POSTs."
+    }
+  }
+}

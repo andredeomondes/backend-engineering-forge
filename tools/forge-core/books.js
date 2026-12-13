@@ -9,6 +9,7 @@ import { loadTrailContent } from "./trail-content.js";
 
 export const BOOKS_DIR = path.join(WORKSPACE_ROOT, "knowledge", "private", "books");
 const CURRICULUM_MAP = path.join(WORKSPACE_ROOT, "knowledge", "curriculum-map.json");
+const CATALOG_PT = readJson(path.join(WORKSPACE_ROOT, "knowledge", "catalog.pt-BR.json"));
 const SLUG = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const ASSET = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 const COLORS = ["amarelo", "verde", "azul", "rosa"];
@@ -52,15 +53,39 @@ function loadBook(slug) {
   const dir = assertSlug(slug);
   const meta = readJson(path.join(dir, "metadata.json"));
   const manifest = readJson(path.join(dir, "manifest.json"));
-  const chapters = manifest.chapters.map((chapter) => ({
-    number: chapter.number,
-    title: chapter.title,
-    file: chapter.file,
-    pdfPages: chapter.pdfPages,
-    printedPages: chapter.printedPages,
-    minutes: Math.max(1, Math.round((chapter.chars ?? 0) / 5 / WORDS_PER_MINUTE)),
-  }));
-  return { dir, meta, chapters };
+  const localized = CATALOG_PT.books[slug];
+  const originalPortuguese = isPortuguese(meta);
+  const chapters = manifest.chapters.map((chapter) => {
+    const translation = translationFile(dir, chapter);
+    const translated = !originalPortuguese && existsSync(translation);
+    let title = chapter.titlePt ?? localized?.chapters[chapter.title];
+    if (!title && translated) {
+      const markdown = readFileSync(translation, "utf8").replace(/^\uFEFF/, "");
+      title = /^# ([^\r\n]+)/m.exec(markdown)?.[1];
+    }
+    return {
+      number: chapter.number,
+      title: title ?? chapter.title,
+      file: chapter.file,
+      translated: originalPortuguese || translated,
+      pdfPages: chapter.pdfPages,
+      printedPages: chapter.printedPages,
+      minutes: Math.max(1, Math.round((chapter.chars ?? 0) / 5 / WORDS_PER_MINUTE)),
+    };
+  });
+  return {
+    dir,
+    meta: {
+      ...meta,
+      title: meta.titlePt ?? (originalPortuguese ? meta.title : localized?.title ?? meta.title),
+      edition: (originalPortuguese ? null : localized?.edition) ?? meta.edition,
+    },
+    chapters,
+  };
+}
+
+function isPortuguese(meta) {
+  return /^pt(?:-|$)/i.test(meta.language ?? "");
 }
 
 function statuses(slug) {
@@ -80,6 +105,7 @@ function summarize(slug, meta, chapters) {
     edition: meta.edition ?? "",
     pages: meta.pages ?? 0,
     chapterCount: chapters.length,
+    translatedChapters: chapters.filter((chapter) => chapter.translated).length,
     read: [...done.values()].filter((status) => status === "lido").length,
     skipped: [...done.values()].filter((status) => status === "pulado").length,
   };
@@ -97,12 +123,12 @@ export function listBooks() {
       // livro ainda não convertido por completo: fica de fora da lista
     }
   }
-  books.sort((a, b) => a.title.localeCompare(b.title));
+  books.sort((a, b) => a.title.localeCompare(b.title, "pt-BR"));
   return { available: books.length > 0, books };
 }
 
 export function getBook(slug) {
-  const { dir, meta, chapters } = loadBook(slug);
+  const { meta, chapters } = loadBook(slug);
   const done = statuses(slug);
   const counts = new Map(
     getDatabase()
@@ -114,11 +140,10 @@ export function getBook(slug) {
   );
   return {
     ...summarize(slug, meta, chapters),
-    chapters: chapters.map(({ file, ...chapter }) => ({
+    chapters: chapters.map(({ file: _file, ...chapter }) => ({
       ...chapter,
       status: done.get(chapter.number) ?? null,
       highlights: counts.get(chapter.number) ?? 0,
-      translated: existsSync(translationFile(dir, { file })),
     })),
   };
 }
@@ -186,7 +211,7 @@ function highlightRow(row) {
   };
 }
 
-export function getChapter(slug, number, lang = "en") {
+export function getChapter(slug, number, lang = "pt") {
   const { dir, meta, chapters } = loadBook(slug);
   const chapter = chapters.find((entry) => entry.number === Number(number));
   if (!chapter) throw new Error("Capítulo não encontrado.");
@@ -194,11 +219,13 @@ export function getChapter(slug, number, lang = "en") {
   if (!file.startsWith(dir + path.sep) || !existsSync(file))
     throw new Error("Capítulo não encontrado.");
   const translation = translationFile(dir, chapter);
-  const useTranslation = lang === "pt" && existsSync(translation);
+  const originalPortuguese = isPortuguese(meta);
+  const useTranslation = !originalPortuguese && lang === "pt" && chapter.translated;
+  const readingLanguage = originalPortuguese || useTranslation ? "pt" : "en";
   const markdown = readFileSync(useTranslation ? translation : file, "utf8")
     .replace(
       /<!-- pdf-page: (\d+)(?: printed: ([^ ]+))? -->/g,
-      (_m, pdf, printed) => `\n\n%%PAGINA:${printed ?? pdf}%%\n\n`,
+      (_m, pdf, printed) => `\n\n%%PAGINA:${pdf}|${printed ?? pdf}%%\n\n`,
     )
     .replace(
       /\]\(\.\.\/assets\/([^)]+)\)/g,
@@ -208,7 +235,7 @@ export function getChapter(slug, number, lang = "en") {
     .prepare(
       "SELECT * FROM book_highlights WHERE book = ? AND chapter = ? AND lang = ? ORDER BY start_offset",
     )
-    .all(slug, chapter.number, useTranslation ? "pt" : "en")
+    .all(slug, chapter.number, readingLanguage)
     .map(highlightRow);
   const index = chapters.findIndex((entry) => entry.number === chapter.number);
   return {
@@ -227,9 +254,10 @@ export function getChapter(slug, number, lang = "en") {
       ? { number: chapters[index + 1].number, title: chapters[index + 1].title }
       : null,
     status: statuses(slug).get(chapter.number) ?? null,
-    lang: useTranslation ? "pt" : "en",
-    drawing: readDrawing(slug, chapter.number, useTranslation ? "pt" : "en"),
-    translated: existsSync(translation),
+    lang: readingLanguage,
+    drawing: readDrawing(slug, chapter.number, readingLanguage),
+    translated: chapter.translated,
+    englishAvailable: !originalPortuguese,
     markdown,
     highlights,
   };
@@ -376,6 +404,8 @@ export function readingsFor(id, unitTrack) {
     .filter((entry) => entry.module === module && titles.has(entry.book))
     .map((entry) => {
       const done = statuses(entry.book);
+      const { chapters } = loadBook(entry.book);
+      const chapterTitles = new Map(chapters.map((chapter) => [chapter.number, chapter.title]));
       return {
         topic: entry.topic,
         competency: entry.competency,
@@ -385,8 +415,9 @@ export function readingsFor(id, unitTrack) {
         bookTitle: titles.get(entry.book),
         pointers: entry.pointers.map((pointer) => ({
           chapter: pointer.chapter,
-          chapterTitle: pointer.chapterTitle,
-          section: pointer.section ?? null,
+          chapterTitle: chapterTitles.get(pointer.chapter) ?? pointer.chapterTitle,
+          section: CATALOG_PT.sections[pointer.section] ?? pointer.section ?? null,
+          originalSection: pointer.section ?? null,
           page: pointer.page ?? null,
           printedPages: pointer.printedPages ?? null,
           status: done.get(pointer.chapter) ?? null,

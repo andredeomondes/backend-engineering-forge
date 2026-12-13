@@ -1,28 +1,25 @@
 # Progress
 
-Trilha AI Engineer desde 2026-12-04 ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)).
-Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e esta seção
-"Próxima sessão". IDs e progresso no painel foram preservados. O histórico
-por fase continua abaixo.
+A sequência ativa está em [trilha.json](docs/curriculum/trilha.json).
+Os registros por fase abaixo preservam o histórico do estudo.
 
 ## Próxima sessão
 
-Reformulação em 7 níveis ([ADR 0009](docs/adr/0009-sete-niveis-c-ts-python.md)):
-IDs e progresso preservados; C passou para o `lv2`, Java e LedgerFlow viraram
-arquivo. Diagnóstico em [`diagnostico-reformulacao.md`](docs/curriculum/diagnostico-reformulacao.md).
+Continue no exercício atual de JavaScript. Pratique ler e modificar uma função
+que recebe um array e devolve um resultado. Use um teste para conferir o que
+esperava.
 
-**Semana 1 (a partir de 07/12/2026) — nível `lv1`, Fundamentos com propósito.**
+Quando esse fluxo estiver familiar, abra `ts-01` na trilha. Comece por
+`sum` e `sumNumberArray`. Compare com o JS que você já escreveu e explique
+o tipo dos parâmetros e do retorno. Faça uma pequena variação por conta própria.
 
-1. Consertar a suíte do `sql-01` (concluída no painel, mas a última execução
-   registrada falhou).
-2. Git no fluxo profissional: branch, commit pequeno e PR.
-3. Começar o checkpoint Interface: HTML, CSS, DOM e eventos
-   ([dias 43–56](docs/curriculum/browser-foundations.md)) → página de chat
-   estática chamando uma API pública.
+Em seguida, abra o TicketAtlas (`ts-09`) e faça a primeira tentativa em
+`parseTicketInput`. Os exercícios de JS e TS continuam disponíveis para
+consultar e praticar conforme surgirem dúvidas.
 
-Paralelo: DSA 2 exercícios/dia no terminal de algoritmos e inglês 20 min/dia.
-Plano detalhado das semanas 1–4: [próximas semanas](docs/curriculum/proximas-semanas.md).
-Ambiente, custos e repositórios: [checklist](docs/curriculum/ambiente-e-custos.md).
+[Plano das próximas semanas](docs/curriculum/proximas-semanas.md) ·
+[Auditoria do MIT](docs/curriculum/auditoria-aprendizado-mit.md)
+
 
 ## Fase 0 — Ambiente profissional e fundamentos da Web
 

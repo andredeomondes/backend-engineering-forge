@@ -17,7 +17,11 @@ export function buildNodeItems(node, units, checked) {
   const unitItems = node.units
     ? units
         .filter((unit) => unit.phase === node.phase)
-        .sort((a, b) => a.number - b.number)
+        .sort((a, b) =>
+          Number(b.id === node.firstUnit) - Number(a.id === node.firstUnit) ||
+          (node.firstUnit ? Number(optional.has(a.id)) - Number(optional.has(b.id)) : 0) ||
+          a.number - b.number,
+        )
         .map((unit) => ({
           id: unit.id,
           label: unit.title,
@@ -32,7 +36,7 @@ export function buildNodeItems(node, units, checked) {
     label: item.label,
     kind: "topic",
     done: checked.has(item.id),
-    optional: false,
+    optional: item.optional === true,
   }));
   return [...unitItems, ...topicItems];
 }

@@ -3,6 +3,7 @@ import { useState, type ReactNode } from "react";
 import Markdown from "react-markdown";
 
 import { ExerciseTabs } from "./ExerciseTabs";
+import { MissionAIPolicy } from "../unit/MissionCard";
 
 import type { Exercise, UnitDetail } from "../../types";
 
@@ -91,6 +92,7 @@ export function DesktopExercise({ unit, exercise, onOpen, onHint, onCheck, onRun
           <div><dt>Entrada</dt><dd><pre>{exercise.detail.example.input}</pre></dd></div>
           <div><dt>Saída esperada</dt><dd><pre>{exercise.detail.example.output}</pre></dd></div>
         </dl>}
+        <MissionAIPolicy practice={exercise.detail?.aiPractice} />
         <div className="desktop-exercise-actions">
           {hints.length > 0 && <button type="button" className="desktop-secondary" aria-expanded={Boolean(shownHint)} disabled={hintBusy || busy} onClick={() => void showHint()}>
             <Lightbulb size={16} />{!hintLevel ? "Ver dica" : nextHint ? "Próxima dica" : "Ocultar dica"}

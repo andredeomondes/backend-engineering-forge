@@ -214,7 +214,7 @@ def cmd_index(_args) -> int:
         write_book_index(slug, book, man, bdir)
         write_book_context(slug, book, man, bdir)
         dump_json(bdir / "metadata.json", {
-            **{k: book.get(k) for k in ("slug", "title", "authors", "language", "area", "edition", "license")},
+            **{k: book.get(k) for k in ("slug", "title", "titlePt", "authors", "language", "area", "edition", "license")},
             "sourceFile": man["sourceFile"], "sourceSha256": man["sourceSha256"], "pages": man["pages"],
             "chapters": len(man["chapters"]), "converter": man["converter"], "converterVersion": man["converterVersion"],
             "stats": man["stats"],

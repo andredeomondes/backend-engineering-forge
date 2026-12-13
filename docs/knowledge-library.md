@@ -84,4 +84,14 @@ Relatórios gerados: [`knowledge/QUALITY.md`](../knowledge/QUALITY.md) e [`knowl
 - Cobertura de ponteiros em C é parcial até chegar o King; complexidade de algoritmos só tem SICP (`Orders of Growth`) até chegar Grokking/CLRS.
 - Títulos de seção vêm do sumário do PDF; em livros com sumário pobre (Refactoring, OSTEP) vêm da fonte e podem incluir cabeçalhos de caixas.
 - `curriculum-seed.json` é autoral e deve ser revisado quando a trilha mudar.
-- Painel do ForgeOS ainda não consome a biblioteca.
+
+## Leitura no ForgeOS
+
+O leitor abre cada capítulo em português quando o PDF de origem está cadastrado
+com `language: "pt"` ou `"pt-BR"`, ou quando há uma tradução local em
+`knowledge/private/books/<slug>/translations/pt/` com o mesmo nome do
+Markdown original. Quando só há a edição em inglês, o leitor informa isso.
+
+O catálogo `knowledge/catalog.pt-BR.json` mantém os rótulos em português
+para o painel. Para livros novos, o registro em `knowledge/books.json` aceita
+`titlePt`, e o leitor pode usar o primeiro título Markdown de cada tradução.

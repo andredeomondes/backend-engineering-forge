@@ -35,8 +35,8 @@ const productionGoals = {
 } satisfies GoalSet;
 
 const firstWeeks = [
-  { start: 1, end: 7, title: "Investigue um log no Linux" },
-  { start: 8, end: 14, title: "Corrija um bug e explique o diff" },
+  { start: 1, end: 7, title: "Passe de JavaScript para TypeScript" },
+  { start: 8, end: 14, title: "Comece o TicketAtlas com um teste" },
   { start: 15, end: 19, title: "Modele um chamado do TicketAtlas" },
   { start: 20, end: 23, title: "Defina o contrato de abertura de chamado" },
   { start: 24, end: 30, title: "Investigue uma requisição HTTP" },
@@ -45,13 +45,17 @@ const firstWeeks = [
 
 const highlights: Partial<Record<number, Partial<GoalSet>>> = {
   1: {
-    backend: "Execute um script com configuração presente e ausente. Registre a diferença entre saída normal e erro.",
-    cloud: "Pratique caminhos, permissões e pipes no WSL. Reproduza o filtro de erros em outro log.",
-    projects: "Entregue um comando reproduzível para filtrar um log sintético e um exemplo do resultado.",
+    dsa: "Prática opcional: compare a filtragem de uma lista vazia com a de uma lista mista.",
+    "system-design": "Descreva a entrada e a saída de uma função que processa uma lista.",
+    backend: "Revise uma função de JS e pratique sum e sumNumberArray no ts-01.",
+    cloud: "Rode o teste da sua função localmente e leia uma falha.",
+    ai: "Apresente à IA sua hipótese, tentativa e erro. Peça uma pista e volte ao teste.",
+    projects: "Use um exemplo de lista de chamados para prever e testar o resultado de uma função.",
+    interviews: "Explique o tipo da entrada e da saída de uma função que escreveu.",
   },
   8: {
     "system-design": "Desenhe o caminho da entrada até o erro encontrado no debugger. Marque a fronteira da correção.",
-    backend: "Reproduza um bug, inspecione a variável no debugger e escreva um teste para conferir a correção.",
+    backend: "Abra o ts-09. Valide uma entrada, reproduza o bug de filtragem e escreva um teste para conferir a correção.",
     cloud: "Reproduza o bug com um comando local e documente a configuração necessária em outro checkout.",
     projects: "Prepare um PR curto com problema, mudança, teste e uma variação feita por você.",
   },
@@ -114,7 +118,9 @@ export const studyWeeks = schedules.map((schedule, index) => {
   const unitTargets = completion.map((id) => ({
     id,
     front: id.startsWith("dsa-") ? "dsa" : "backend",
-    task: number === 3 ? projectPrepTasks[id] : "",
+    task: id === "ts-01" && number === 1 ? "Pratique sum e sumNumberArray." :
+      id === "ts-09" ? "Comece pela validação e reproduza o bug do filtro." :
+      number === 3 ? projectPrepTasks[id] : "",
   } as const));
   const goals = studyDomains.map((domain) => {
     const modules = new Set<string>(domain.modules.filter((id) => id !== "m57"));

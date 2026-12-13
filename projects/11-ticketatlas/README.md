@@ -1,7 +1,7 @@
 ---
 id: project-11-ticketatlas
 title: TicketAtlas — gestão de chamados com agente de suporte
-status: planned
+status: available
 trail: true
 estimatedHours: 130
 unlockAfter: null
@@ -14,20 +14,43 @@ Um time precisa abrir, listar e acompanhar chamados, saber por que uma mudança
 de status foi recusada e, depois, receber respostas sobre os guias internos
 com fonte citada.
 
-Regra de linguagem: **TS no produto** (API, regras, React) e **Python no
-cérebro de IA** (agente, RAG, evals). O código vive num repositório público
-próprio (`ticketatlas`), criado no início da Estação 1; este README é o brief.
+Use TypeScript para a API, as regras e a primeira integração com IA. Python
+entra quando houver uma tarefa de avaliação, busca ou processamento que
+justifique o segundo ambiente.
+
+## Comece aqui · API com testes
+
+Abra **TicketAtlas → Comece aqui · API com testes → Abrir prática em
+TypeScript**, ou use **Trilha → LV1 → TypeScript → TicketAtlas**. Para quem
+está chegando do JavaScript, a trilha começa com `ts-01`. A [unidade
+`ts-09`](../../exercises/02-typescript-core/unit-09-ticketatlas/README.md)
+é a primeira fatia do projeto.
+
+O laboratório tem um contrato para `POST /tickets` e `GET /tickets`, código
+inicial, armazenamento em memória, um bug reproduzível e testes por missão.
+Depois de completar o fluxo, rode localmente:
+
+```sh
+node exercises/02-typescript-core/unit-09-ticketatlas/server.ts
+```
+
+Use `http://127.0.0.1:4325/tickets` para demonstrar um POST válido, um POST
+recusado e o GET seguinte. Para acompanhar a execução no depurador, rode o
+mesmo comando com `node --inspect` e coloque um breakpoint na função da rota.
+A lista é reiniciada quando o servidor fecha. A persistência em Postgres
+entra no próximo marco.
 
 ## Estação 1 · O produto (TypeScript)
 
 | Marco | Entrega | Evidência |
 |---|---|---|
-| 1 · Checkpoint CRUD | Express, abertura, listagem e mudança de status com PostgreSQL, migrations e Drizzle | Entrada inválida e transição recusada testadas contra Postgres real |
-| 2 · Autenticação e autorização | JWT, senha com bcrypt, autorização por recurso, CORS, rate limit com Redis | Testes de acesso negado e de limite atingido (OWASP Top 10) |
-| 3 · Desempenho e consistência | Índices com `EXPLAIN`, transações, N+1 eliminado, cache em Redis | Antes/depois do `EXPLAIN` e teste de concorrência |
-| 4 · Interface | React + TS + Vite + Tailwind: lista, formulário e chat com streaming | Estados de erro e carregamento visíveis; 1 teste de ponta a ponta com Playwright |
-| 5 · IA integrada | Chamada ao LLM para resumo e prioridade, com saída validada por Zod | Provedor simulado nos testes; falha do provedor nunca derruba a abertura do chamado |
-| 6 · Empacotamento | Docker Compose, logs estruturados (pino), health check | Ambiente limpo sobe tudo com um comando |
+| 1 · Primeiro fluxo | `ts-09`: abrir e listar em TypeScript com armazenamento em memória | Testes de aceitação e um bug explicado com hipótese, observação e regressão |
+| 2 · Persistência e transições | Levar a API para Express e salvar em PostgreSQL | Reexecutar o contrato HTTP e testar uma regra de integridade no banco |
+| 3 · Autenticação e autorização | JWT, senha com bcrypt, autorização por recurso, CORS e rate limit | Testes de acesso negado e de limite atingido |
+| 4 · Desempenho e consistência | Índices com `EXPLAIN`, transações e investigação de N+1 | Comparação antes e depois e teste de concorrência |
+| 5 · Interface | Lista e formulário em React e TypeScript | Estados de erro e carregamento visíveis e um teste de ponta a ponta |
+| 6 · IA integrada | Validar o resumo e a prioridade sugerida pelo LLM | Provedor simulado nos testes e abertura de chamado disponível mesmo com falha do provedor |
+| 7 · Empacotamento | Docker Compose, logs estruturados e health check | Ambiente limpo sobe tudo com um comando |
 
 ## Estação 2 · O cérebro de IA (Python)
 

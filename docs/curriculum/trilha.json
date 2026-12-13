@@ -2,12 +2,14 @@
   "levels": [
     {
       "id": "lv1",
-      "name": "LV1 · Programming Foundations",
+      "name": "LV1 · TypeScript com TicketAtlas",
       "phases": [
-        0,
-        28,
-        1,
+        6,
+        26,
         31,
+        0,
+        1,
+        28,
         8
       ]
     },
@@ -28,8 +30,6 @@
         9,
         3,
         42,
-        26,
-        6,
         7,
         27
       ]
@@ -256,35 +256,51 @@
       "kind": "phase",
       "phase": 6,
       "units": true,
-      "title": "TypeScript e fundamentos de React",
-      "shortTitle": "TS + REACT",
-      "who": "Você tem uma API pronta, mas ninguém consegue usá-la sem Postman.",
-      "becomes": "Modela dados em TypeScript e aplica React ao primeiro fluxo web do TicketAtlas.",
+      "title": "TypeScript na prática",
+      "shortTitle": "TYPESCRIPT",
+      "who": "Você quer dominar TypeScript construindo seu primeiro fluxo de chamados.",
+      "becomes": "Escreve um contrato, testa a API, depura um bug e explica as próprias decisões.",
       "items": [
         {
           "id": "f06-componentes-props",
-          "label": "Componentes, props e estado"
+          "label": "Componentes, props e estado",
+          "optional": true
         },
         {
           "id": "f06-hooks-efeitos",
-          "label": "Hooks e efeitos colaterais"
+          "label": "Hooks e efeitos colaterais",
+          "optional": true
         },
         {
           "id": "f06-formularios-validacao",
-          "label": "Formulários com validação"
+          "label": "Formulários com validação",
+          "optional": true
         },
         {
           "id": "f06-consumo-api",
-          "label": "Consumo de API e estados de carregamento/erro"
+          "label": "Consumo de API e estados de carregamento/erro",
+          "optional": true
         },
         {
           "id": "f06-rotas-autenticacao",
-          "label": "Rotas protegidas e sessão"
+          "label": "Rotas protegidas e sessão",
+          "optional": true
         },
         {
           "id": "f06-testes-front",
-          "label": "Testes de componente"
+          "label": "Testes de componente",
+          "optional": true
         }
+      ],
+      "firstUnit": "ts-01",
+      "optionalUnits": [
+        "ts-02",
+        "ts-03",
+        "ts-04",
+        "ts-05",
+        "ts-06",
+        "ts-07",
+        "ts-08"
       ]
     },
     {
@@ -1058,11 +1074,15 @@
       "id": "f26",
       "kind": "phase",
       "phase": 26,
-      "title": "TicketAtlas: Express, React e evolução em NestJS",
+      "title": "TicketAtlas: API, testes e evolução",
       "shortTitle": "TICKETATLAS",
-      "who": "Você pratica JavaScript, TypeScript, Node e SQL em rotação.",
-      "becomes": "Entrega um fluxo web de chamados de ponta a ponta (API + React) e evolui um módulo em NestJS.",
+      "who": "Você começou o fluxo HTTP em TypeScript e quer evoluí-lo por entregas pequenas.",
+      "becomes": "Entrega a API de chamados, valida cada comportamento e evolui dados e interface conforme o fluxo pede.",
       "items": [
+        {
+          "id": "f26-primeiro-fluxo",
+          "label": "Primeiro fluxo HTTP: especificação, testes e debugging em ts-09"
+        },
         {
           "id": "f26-express-http",
           "label": "Rotas de chamados em TypeScript e Express"
@@ -1263,6 +1283,10 @@
       "becomes": "Explica o mecanismo, executa uma prática verificável e resolve uma variação com autonomia.",
       "items": [
         {
+          "id": "f31-debugging",
+          "label": "Debugging: reproduzir, formular hipótese e teste de regressão · catálogo planejado"
+        },
+        {
           "id": "f31-topico-1",
           "label": "generics e constraints; keyof e typeof · catálogo planejado"
         },
@@ -1285,10 +1309,6 @@
         {
           "id": "f31-topico-6",
           "label": "estados de domínio · catálogo planejado"
-        },
-        {
-          "id": "f31-debugging",
-          "label": "Debugging: reproduzir, formular hipótese e teste de regressão · catálogo planejado"
         }
       ]
     },

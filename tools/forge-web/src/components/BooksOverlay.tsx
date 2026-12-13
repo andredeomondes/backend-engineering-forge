@@ -19,7 +19,7 @@ import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 
 import { api } from "../api";
-import { onOpenBook, rangeFromOffsets, textOffset } from "../lib/books";
+import { onOpenBook, rangeFromOffsets, textOffset, type BookLocation } from "../lib/books";
 import { createIdFactory } from "../lib/theory";
 import { BookInk, inkColors } from "./BookInk";
 import type {
@@ -47,7 +47,7 @@ const colors: { id: HighlightColor; label: string }[] = [
 type View =
   | { kind: "library" }
   | { kind: "book"; slug: string }
-  | { kind: "chapter"; slug: string; chapter: number; section?: string | null };
+  | ({ kind: "chapter"; slug: string; chapter: number } & BookLocation);
 
 const assetCache = new Map<string, Promise<string>>();
 
@@ -105,9 +105,9 @@ function ChapterText({ markdown }: { markdown: string }) {
         <BookImage src={typeof src === "string" ? src : undefined} alt={alt} />
       ),
       p: ({ children }) => {
-        const mark = /^%%PAGINA:(.+)%%$/.exec(textOf(children).trim());
+        const mark = /^%%PAGINA:(\d+)\|(.+)%%$/.exec(textOf(children).trim());
         return mark ? (
-          <span className="book-page-mark">p. {mark[1]}</span>
+          <span className="book-page-mark" data-pdf-page={mark[1]}>p. {mark[2]}</span>
         ) : (
           <p>{children}</p>
         );
@@ -147,9 +147,14 @@ function BookList({ onOpen }: { onOpen: (slug: string) => void }) {
       {data.books.map((book) => (
         <li key={book.slug}>
           <button type="button" onClick={() => onOpen(book.slug)}>
-            <BookMarked size={22} />
-            <strong>{book.title}</strong>
-            <small>{book.authors.join(", ")}</small>
+            <span className="books-card-icons" aria-hidden="true">
+              <BookMarked size={22} />
+              <ChevronRight size={16} />
+            </span>
+            <span className="books-card-heading">
+              <strong>{book.title}</strong>
+              <small>{book.authors.join(", ")}</small>
+            </span>
             <span className="books-bar" aria-hidden>
               <i
                 style={{
@@ -157,10 +162,18 @@ function BookList({ onOpen }: { onOpen: (slug: string) => void }) {
                 }}
               />
             </span>
-            <small>
-              {book.read}/{book.chapterCount} capítulos lidos
-              {book.skipped ? ` · ${book.skipped} pulados` : ""}
-            </small>
+            <span className="books-card-footer">
+              <small>{book.read}/{book.chapterCount} capítulos lidos
+                {book.skipped ? ` · ${book.skipped} pulados` : ""}
+              </small>
+              <small data-translated={book.translatedChapters > 0}>
+                {book.translatedChapters === 0
+                  ? "Original em inglês"
+                  : book.translatedChapters === book.chapterCount
+                    ? "Português completo"
+                    : `${book.translatedChapters}/${book.chapterCount} em português`}
+              </small>
+            </span>
           </button>
         </li>
       ))}
@@ -187,8 +200,9 @@ function Book({ slug, onOpen }: { slug: string; onOpen: (chapter: number) => voi
   return (
     <>
       <p className="books-sub">
-        {book.authors.join(", ")} · {book.edition && `${book.edition} ed. · `}
+        {book.authors.join(", ")} · {book.edition && `${book.edition} · `}
         {book.pages} páginas · {book.read}/{book.chapterCount} lidos
+        {book.translatedChapters > 0 && ` · ${book.translatedChapters}/${book.chapterCount} em português`}
       </p>
       <ol className="books-chapters">
         {book.chapters.map((chapter) => (
@@ -203,7 +217,7 @@ function Book({ slug, onOpen }: { slug: string; onOpen: (chapter: number) => voi
               <small>
                 p. {chapter.printedPages.join("–")} · {chapter.minutes} min
               </small>
-              {chapter.translated && <small>PT</small>}
+              {chapter.translated && <small aria-label="Tradução em português disponível">PT</small>}
               {chapter.highlights > 0 && <small>{chapter.highlights} grifos</small>}
               {chapter.status && <em>{statusLabel(chapter.status)}</em>}
             </button>
@@ -240,24 +254,19 @@ function Chapter({
   slug,
   chapter,
   section,
+  originalSection,
+  page,
   onOpen,
   onBook,
 }: {
   slug: string;
   chapter: number;
-  section?: string | null;
   onOpen: (chapter: number) => void;
   onBook: () => void;
-}) {
+} & BookLocation) {
   const [data, setData] = useState<BookChapterData>();
   const [error, setError] = useState("");
-  const [lang, setLangState] = useState<"en" | "pt">(
-    () => (localStorage.getItem("forge.books.lang") === "en" ? "en" : "pt"),
-  );
-  const setLang = (next: "en" | "pt") => {
-    localStorage.setItem("forge.books.lang", next);
-    setLangState(next);
-  };
+  const [lang, setLang] = useState<"en" | "pt">("pt");
   const [zoom, setZoomState] = useState(() => {
     const stored = Number(localStorage.getItem("forge.books.zoom"));
     return stored >= 70 && stored <= 220 ? stored : 110;
@@ -320,15 +329,16 @@ function Chapter({
   useEffect(() => {
     const root = article.current;
     if (!root || !data) return;
-    const wanted = section?.toLowerCase();
-    const target = wanted
+    const wanted = (data.lang === "en" ? originalSection : section)?.toLowerCase();
+    const heading = wanted
       ? [...root.querySelectorAll("h1, h2, h3, h4")].find((node) =>
           node.textContent?.toLowerCase().includes(wanted),
         )
       : null;
+    const target = heading ?? (page ? root.querySelector(`[data-pdf-page="${page}"]`) : null);
     if (target) target.scrollIntoView({ block: "start" });
     else root.closest(".books-body")?.scrollTo({ top: 0 });
-  }, [data, section]);
+  }, [data, section, originalSection, page]);
 
   const capture = () => {
     const selection = window.getSelection();
@@ -443,14 +453,18 @@ function Chapter({
             </button>
           </span>
         )}
-        <span className="books-lang" role="group" aria-label="Idioma">
-          <button type="button" aria-pressed={lang === "pt"} onClick={() => setLang("pt")}>
-            PT
-          </button>
-          <button type="button" aria-pressed={lang === "en"} onClick={() => setLang("en")}>
-            EN
-          </button>
-        </span>
+        {data.translated && data.englishAvailable && (
+          <span className="books-lang" role="group" aria-label="Idioma">
+            <button type="button" aria-label="Português"
+              aria-pressed={data.lang === "pt"} onClick={() => setLang("pt")}>
+              PT
+            </button>
+            <button type="button" aria-label="Inglês" aria-pressed={data.lang === "en"}
+              onClick={() => setLang("en")}>
+              EN
+            </button>
+          </span>
+        )}
         <button
           type="button"
           disabled={!data.previous}
@@ -505,14 +519,9 @@ function Chapter({
             Capítulo {data.chapter.number} · p. {data.chapter.printedPages.join("–")} ·{" "}
             {data.chapter.minutes} min
           </p>
-          {lang === "pt" && !data.translated && (
+          {!data.translated && (
             <p className="books-untranslated" role="note">
-              Este capítulo ainda não foi traduzido (mostrando o original em inglês). Peça
-              no chat do Claude Code:{" "}
-              <code>
-                traduzir {slug} capítulo {chapter}
-              </code>
-              . A tradução fica só neste computador.
+              Original em inglês. Tradução em português ainda indisponível.
             </p>
           )}
           <ChapterText markdown={data.markdown} />
@@ -630,10 +639,10 @@ export function BooksOverlay() {
   const [view, setView] = useState<View | null>(null);
   useEffect(
     () =>
-      onOpenBook(({ slug, chapter, section }) =>
+      onOpenBook(({ slug, chapter, ...location }) =>
         setView(
           slug && chapter
-            ? { kind: "chapter", slug, chapter, section }
+            ? { kind: "chapter", slug, chapter, ...location }
             : slug
               ? { kind: "book", slug }
               : { kind: "library" },
@@ -680,6 +689,8 @@ export function BooksOverlay() {
             slug={view.slug}
             chapter={view.chapter}
             section={view.section}
+            originalSection={view.originalSection}
+            page={view.page}
             onOpen={(chapter) => setView({ kind: "chapter", slug: view.slug, chapter })}
             onBook={() => setView({ kind: "book", slug: view.slug })}
           />

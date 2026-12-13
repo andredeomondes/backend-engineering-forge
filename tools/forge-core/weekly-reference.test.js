@@ -13,7 +13,8 @@ test("each prepared Forge unit has one planned completion week", () => {
   assert.equal(new Set(assigned).size, assigned.length);
   assert.deepEqual([...assigned].sort(), prepared);
   assert.ok(assigned.every((id) => inCurriculum.has(id)));
-  assert.deepEqual(weeklyCompletion[3].filter((id) => !id.startsWith("dsa-")), ["sql-01", "sql-02", "ts-01", "js-12", "js-09"]);
+  assert.deepEqual(weeklyCompletion[1], ["ts-01"]);
+  assert.equal(weeklyCompletion[2][0], "ts-09");
 });
 
 test("the study reference advances through six stages with all seven fronts", () => {

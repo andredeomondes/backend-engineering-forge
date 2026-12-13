@@ -73,6 +73,7 @@ export type MissionDetail = {
   example?: { input: string; output: string };
   rules: string[];
   pitfalls: string[];
+  aiPractice?: { mode: string; reason: string; prompt?: string; check: string };
 };
 
 export type Exercise = {
@@ -127,7 +128,10 @@ export type TestResult = {
 
 export type TestResponse = { result: TestResult; unit: UnitDetail; noTests: boolean };
 export type ExerciseEdit = { content: string; revision: string };
-export type ExerciseSource = ExerciseEdit & { filename: string };
+export type ExerciseSource = ExerciseEdit & {
+  filename: string;
+  context?: { before: string; after: string };
+};
 export type CodeTestResponse = TestResponse & { source: ExerciseSource };
 export type AlgorithmRun = {
   compileError: string;
@@ -220,6 +224,7 @@ export type BookSummary = {
   edition: string;
   pages: number;
   chapterCount: number;
+  translatedChapters: number;
   read: number;
   skipped: number;
 };
@@ -260,6 +265,7 @@ export type BookChapterData = {
   status: "lido" | "pulado" | null;
   lang: "en" | "pt";
   translated: boolean;
+  englishAvailable: boolean;
   drawing: { zoom: number; strokes: InkStroke[] } | null;
   markdown: string;
   highlights: BookHighlight[];
@@ -269,6 +275,7 @@ export type ReadingPointer = {
   chapter: number;
   chapterTitle: string;
   section: string | null;
+  originalSection: string | null;
   page: number | null;
   printedPages: string[] | null;
   status: "lido" | "pulado" | null;

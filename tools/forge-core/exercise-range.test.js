@@ -43,11 +43,15 @@ test("Java exibe o método do enum sem a indentação externa", () => {
     source.replace("return 1", "return 2"));
 });
 
-test("o endpoint de origem expõe só a declaração selecionada", () => {
+test("o contexto de análise fica fora do trecho editável da missão", () => {
   const first = getExerciseSource("js-01", "classifyValue");
   const second = getExerciseSource("js-01", "isTruthyManually");
   assert.equal(first.filename, "classifyValue.js");
   assert.match(first.content, /function classifyValue/);
   assert.doesNotMatch(first.content, /function isTruthyManually/);
   assert.notEqual(first.revision, second.revision);
+  const unit = listUnits().find(({ id }) => id === "js-01");
+  const source = readFileSync(unit.exercisePath, "utf8").replace(/\r\n/g, "\n");
+  assert.equal(first.context.before + first.content + first.context.after, source);
+  assert.equal(second.context.before + second.content + second.context.after, source);
 });

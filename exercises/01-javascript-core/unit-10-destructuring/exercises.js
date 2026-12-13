@@ -7,59 +7,78 @@
 
 // test: node --test --test-name-pattern="extractFirstTwo" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function extractFirstTwo(arr) {
-  
+  const [first, second] = arr;
+  return { first: first, second: second };
 }
 
 // test: node --test --test-name-pattern="swapPair" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function swapPair(pair) {
-  throw new Error("not implemented: swapPair");
+  const [a, b] = pair;
+  return [b, a];
 }
 
 // test: node --test --test-name-pattern="getNameAndAge" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function getNameAndAge(person) {
-  throw new Error("not implemented: getNameAndAge");
+  const { name, age } = person;
+  return `${name}, ${age} anos`;
 }
 
 // test: node --test --test-name-pattern="extractWithDefault" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function extractWithDefault(options) {
-  throw new Error("not implemented: extractWithDefault");
+  const { retries = 3, timeout = 1000 } = options;
+  return { retries: retries, timeout: timeout };
 }
 
 // test: node --test --test-name-pattern="extractNestedCity" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function extractNestedCity(user) {
-  throw new Error("not implemented: extractNestedCity");
+  const {
+    address: { city },
+  } = user;
+  return city;
 }
 
 // test: node --test --test-name-pattern="skipMiddleElement" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function skipMiddleElement(arr) {
-  throw new Error("not implemented: skipMiddleElement");
+  const [a, , c] = arr;
+  return [a, c];
 }
 
 // test: node --test --test-name-pattern="renameKeys" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function renameKeys(record) {
-  throw new Error("not implemented: renameKeys");
+  const { id, name } = record;
+  return { identifier: id, label: name };
 }
 
 // test: node --test --test-name-pattern="describeProduct" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function describeProduct({ name, price }) {
-  throw new Error("not implemented: describeProduct");
+  return `${name}: $${price}`;
 }
 
 // --- Intermediários --------------------------------------------------------
 
 // test: node --test --test-name-pattern="swapMatrixRows" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function swapMatrixRows(matrix) {
-  throw new Error("not implemented: swapMatrixRows");
+  const rows = [...matrix];
+  [rows[0], rows[rows.length - 1]] = [rows[rows.length - 1], rows[0]];
+  return rows
 }
 
 // test: node --test --test-name-pattern="describeMinMax" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function describeMinMax(getMinMax, numbers) {
-  throw new Error("not implemented: describeMinMax");
+  const result = getMinMax(numbers);
+  const [min, max] = result;
+  return `min=${min}, max=${max}`;
 }
 
 // test: node --test --test-name-pattern="describeShippingAddress" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function describeShippingAddress(order) {
-  throw new Error("not implemented: describeShippingAddress");
+  const {
+    customer: { name },
+    shipping: {
+      address: { zip, city = "não informado" },
+    },
+  } = order;
+  return `${name} - ${city} (${zip})`;
 }
 
 // test: node --test --test-name-pattern="entriesToLines" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js

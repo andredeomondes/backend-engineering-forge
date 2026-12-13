@@ -353,7 +353,8 @@
         "ts-05",
         "ts-06",
         "ts-07",
-        "ts-08"
+        "ts-08",
+        "ts-09"
       ],
       "status": "partial",
       "prerequisites": [
@@ -4652,7 +4653,8 @@
       ],
       "unitIds": [
         "ts-07",
-        "ts-08"
+        "ts-08",
+        "ts-09"
       ]
     },
     {
@@ -15216,6 +15218,15 @@
       "phase": 6,
       "missions": 16,
       "path": "exercises/02-typescript-core/unit-08-tsconfig-strict-validacao-runtime",
+      "status": "prepared"
+    },
+    {
+      "id": "ts-09",
+      "title": "TicketAtlas em TypeScript",
+      "track": "typescript",
+      "phase": 6,
+      "missions": 6,
+      "path": "exercises/02-typescript-core/unit-09-ticketatlas",
       "status": "prepared"
     },
     {

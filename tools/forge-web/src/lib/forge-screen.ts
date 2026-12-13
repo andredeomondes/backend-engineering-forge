@@ -142,11 +142,14 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
     ...contentIdeas.filter((idea) => "unit" in idea && idea.unit === unit.id).flatMap(videoTag)];
     const mission = unit.missions.find((entry) => entry.id === selected.id);
     const hint = unit.hints.filter((item) => item.revealed).at(-1);
+    const practice = selected.detail?.aiPractice;
     return [selected.name, `Exercício ${selected.index} · Status ${mission?.status ?? "todo"}`,
       ...(unit.missionTestable ? ["$ ide  Abrir IDE    $ test  Rodar testes"] : []),
       "", ">> ENUNCIADO", text(selected.detail?.objective || selected.summary),
       ...(selected.detail?.example ? ["", ">> EXEMPLO", selected.detail.example.input, `=> ${selected.detail.example.output}`] : []),
       ...(selected.detail?.rules.length ? ["", ">> REGRAS", ...selected.detail.rules.map((rule) => `- ${rule}`)] : []),
+      ...(practice ? ["", `>> ${practice.mode}`, practice.reason,
+        ...(practice.prompt ? ["", practice.prompt] : []), "", practice.check] : []),
       ...(hint ? ["", `>> DICA ${hint.level}`, text(hint.content)] : []),
       ...contentIdeas.filter((idea) => idea.id === "sha256" && selected.id === "sha256Hex").flatMap(videoTag),
       "", unit.track === "sql" ? "$ test  (suíte SQL da unidade)   $ check" : "$ check   $ hint <1-3>   $ cd ..",
@@ -173,7 +176,8 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
     const catalog = data.projects.find((entry) => projectSlug(entry.id) === item);
     if (milestone && project) return [milestone.title,
       `${marker(marks.includes(`${project.id}/${milestone.id}`))} ${project.name}`, "", milestone.evidence, "",
-      `$ cd /roteiro/${milestone.day}`, "$ check   $ uncheck   $ cd .."];
+      milestone.unitId ? `$ cd /unidade/${milestone.unitId}   Abrir prática em TypeScript` : `$ cd /roteiro/${milestone.day}`,
+      "$ check   $ uncheck   $ cd .."];
     if (catalog) return [catalog.title, ...(catalog.completed ? ["[x] Entrega concluída no seu progresso.", ""] : []), ...(project ? [project.description, "", ...project.milestones.map((entry) =>
       `${marker(marks.includes(`${project.id}/${entry.id}`))} ${entry.id.padEnd(10)} ${entry.title}`),
       "", "cd + Tab abre um marco."] : []), "$ cat README.md"];

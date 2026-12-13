@@ -49,7 +49,7 @@ export function Readings({ id, track }: { id: string; track?: string }) {
   return (
     <div className="readings">
       {data.entries.map((entry) => (
-        <section key={`${entry.book}-${entry.topic}`} className="readings-entry">
+        <section key={`${entry.book}-${entry.topic}-${entry.competency}`} className="readings-entry">
           <header>
             <strong>{entry.competency}</strong>
             <span className="readings-priority" data-priority={entry.priority}>
@@ -70,6 +70,8 @@ export function Readings({ id, track }: { id: string; track?: string }) {
                       slug: entry.book,
                       chapter: pointer.chapter,
                       section: pointer.section,
+                      originalSection: pointer.originalSection,
+                      page: pointer.page,
                     })
                   }
                 >
@@ -78,7 +80,7 @@ export function Readings({ id, track }: { id: string; track?: string }) {
                     Cap. {pointer.chapter} · {pointer.chapterTitle}
                     {pointer.section ? ` › ${pointer.section}` : ""}
                   </span>
-                  {pointer.page && <small>p. {pointer.page}</small>}
+                  {pointer.page && <small>PDF p. {pointer.page}</small>}
                   {pointer.status === "lido" && <Check size={14} aria-label="lido" />}
                   {pointer.status === "pulado" && (
                     <SkipForward size={14} aria-label="pulado" />

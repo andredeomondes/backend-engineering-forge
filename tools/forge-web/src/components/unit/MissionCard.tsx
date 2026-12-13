@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 
-import type { Exercise, Mission, TestResult, UnitDetail } from "../../types";
+import type { Exercise, Mission, MissionDetail, TestResult, UnitDetail } from "../../types";
 import {
   HINT_LIST_ID,
   STATUS_LABEL,
@@ -79,7 +79,7 @@ function RuleList({ items, warn = false }: { items: string[]; warn?: boolean }) 
   );
 }
 
-function CopyCommand({ command }: { command: string }) {
+function CopyCommand({ command, label = "comando" }: { command: string; label?: string }) {
   const [copied, setCopied] = useState<"" | "ok" | "fail">("");
 
   // The "Copiado" feedback fades back to "Copiar" after ~2s.
@@ -99,19 +99,36 @@ function CopyCommand({ command }: { command: string }) {
   }
 
   return (
-    <div className="mission-cmd">
+    <div className={`mission-cmd${label === "comando" ? "" : " mission-prompt"}`}>
       <code>{command}</code>
-      <button type="button" className="unit-btn is-small" onClick={copy}>
+      <button type="button" className="unit-btn is-small" onClick={copy} aria-label={`Copiar ${label}`}>
         {copied === "ok" ? "Copiado" : "Copiar"}
       </button>
       <span className="sr-only" role="status">
         {copied === "ok"
-          ? "Comando copiado."
+          ? `Copiado: ${label}.`
           : copied === "fail"
-            ? "Não foi possível copiar; selecione o comando."
+            ? "Não foi possível copiar. Selecione o texto para copiar."
             : ""}
       </span>
     </div>
+  );
+}
+
+export function MissionAIPolicy({ practice }: { practice?: MissionDetail["aiPractice"] }) {
+  if (!practice) return null;
+  return (
+    <section className="mission-sec" aria-label="Prática com IA">
+      <h4 className="unit-k">{practice.mode}</h4>
+      <p className="mission-note">{practice.reason}</p>
+      {practice.prompt && (
+        <details>
+          <summary>Prompt para a IA</summary>
+          <CopyCommand command={practice.prompt} label="prompt de estudo" />
+        </details>
+      )}
+      <p className="mission-note"><strong>Checagem de aprendizado</strong> {practice.check}</p>
+    </section>
   );
 }
 
@@ -214,6 +231,7 @@ export function MissionCard({
               <RuleList items={detail.pitfalls} warn />
             </div>
           </div>
+          <MissionAIPolicy practice={detail.aiPractice} />
         </>
       ) : (
         <div className="mission-sec">

@@ -24,7 +24,6 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { api } from "../../api";
-import { BooksOverlay } from "../BooksOverlay";
 import { openBook } from "../../lib/books";
 import { formatStudyDuration } from "../../lib/ide-status";
 import type {
@@ -131,12 +130,7 @@ export function DesktopRoot({
   }, [startup]);
 
   if (result?.data) {
-    return (
-      <>
-        {children(result.data)}
-        <BooksOverlay />
-      </>
-    );
+    return children(result.data);
   }
   const retry = (choose: boolean) => {
     setResult(undefined);

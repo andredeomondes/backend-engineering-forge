@@ -27,7 +27,8 @@ test("sete níveis seguem a ordem da trilha AI Engineer e cobrem cada fase uma v
   assert.deepEqual(levels.map((level) => level.id), ["lv1", "lv2", "lv3", "lv4", "lv5", "lv6", "lv7", "lv8"]);
   const studyOrder = levels.flatMap((level) => level.phases);
   assert.deepEqual([...studyOrder].sort((a, b) => a - b), phases);
-  assert.deepEqual(studyOrder.slice(0, 9), [0, 28, 1, 31, 8, 37, 29, 38, 39]);
+  assert.deepEqual(studyOrder.slice(0, 3), [6, 26, 31]);
+  assert.equal(node(loadTrailContent(), "f06").firstUnit, "ts-01");
   assert.ok(studyOrder.indexOf(34) < studyOrder.indexOf(35));
   assert.ok(studyOrder.indexOf(35) < studyOrder.indexOf(36));
   assert.deepEqual(levels.filter((level) => level.compact).map((level) => level.id), ["lv6", "lv7", "lv8"]);

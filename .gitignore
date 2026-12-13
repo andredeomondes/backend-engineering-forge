@@ -20,3 +20,6 @@ books/
 knowledge/private/
 __pycache__/
 *.pyc
+
+# Permissões locais do Claude Code em subpastas
+**/.claude/settings.local.json
