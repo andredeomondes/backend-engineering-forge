@@ -2,29 +2,29 @@
   {
     "index": 1,
     "id": "sql-ex-1",
-    "name": "customer_revenue(customer_id, customer_name, paid_orders,",
+    "name": "Receita por cliente, incluindo quem não comprou",
     "group": "Exercícios",
-    "summary": "customer_revenue(customer_id, customer_name, paid_orders,"
+    "summary": "Criar customer_revenue(customer_id, customer_name, paid_orders, revenue_cents) com todos os clientes, ignorando pedidos cancelados; Carla aparece com zeros."
   },
   {
     "index": 2,
     "id": "sql-ex-2",
-    "name": "products_without_sales(product_id, sku, name), considerando somente",
+    "name": "Produtos sem venda paga",
     "group": "Exercícios",
-    "summary": "products_without_sales(product_id, sku, name), considerando somente"
+    "summary": "Criar products_without_sales(product_id, sku, name) com os produtos que nunca apareceram num pedido pago."
   },
   {
     "index": 3,
     "id": "sql-ex-3",
-    "name": "product_ranking(sku, quantity_sold, sales_rank), usando DENSE_RANK e",
+    "name": "Ranking de produtos por quantidade vendida",
     "group": "Exercícios",
-    "summary": "product_ranking(sku, quantity_sold, sales_rank), usando DENSE_RANK e"
+    "summary": "Criar product_ranking(sku, quantity_sold, sales_rank) com DENSE_RANK por quantidade vendida em pedidos pagos."
   },
   {
     "index": 4,
     "id": "sql-ex-4",
-    "name": "daily_running_revenue(day, revenue_cents, running_revenue_cents),",
+    "name": "Receita diária acumulada",
     "group": "Exercícios",
-    "summary": "daily_running_revenue(day, revenue_cents, running_revenue_cents),"
+    "summary": "Criar daily_running_revenue(day, revenue_cents, running_revenue_cents), somando por dia antes da soma acumulada."
   }
 ]

@@ -1,0 +1,66 @@
+{
+  "sumWithSingleLoop": {
+    "input": "sumWithSingleLoop([1, 2, 3, 4])\nsumWithSingleLoop([])",
+    "output": "10\n0"
+  },
+  "countAllPairsNested": {
+    "input": "countAllPairsNested([1, 2, 3, 4])\ncountAllPairsNested([1])\ncountAllPairsNested([])",
+    "output": "6\n0\n0"
+  },
+  "hasDuplicateNestedLoop": {
+    "input": "hasDuplicateNestedLoop([1, 2, 3, 2])\nhasDuplicateNestedLoop([1, 2, 3])",
+    "output": "true\nfalse"
+  },
+  "getElementAtIndex": {
+    "input": "getElementAtIndex([10, 20, 30], 1)\ngetElementAtIndex([10, 20, 30], 5)\ngetElementAtIndex([10, 20, 30], -1)",
+    "output": "20\nundefined\nundefined"
+  },
+  "countHalvingSteps": {
+    "input": "countHalvingSteps(1)\ncountHalvingSteps(8)\ncountHalvingSteps(16)",
+    "output": "0\n3\n4"
+  },
+  "estimateOperations": {
+    "input": "estimateOperations(\"single-loop\", 5)\nestimateOperations(\"nested-loop\", 5)\nestimateOperations(\"halving\", 5)",
+    "output": "5\n25\n2"
+  },
+  "sumTwoSeparateLoops": {
+    "input": "sumTwoSeparateLoops([1, 2, 3], [10, 20])\nsumTwoSeparateLoops([], [])",
+    "output": "36\n0"
+  },
+  "sumMatrixNestedLoop": {
+    "input": "sumMatrixNestedLoop([\n  [1, 2],\n  [3, 4],\n  [5, 6],\n])",
+    "output": "21"
+  },
+  "hasDuplicateWithSet": {
+    "input": "hasDuplicateWithSet([1, 2, 3, 2])\nhasDuplicateWithSet([1, 2, 3])",
+    "output": "true\nfalse"
+  },
+  "classifyGrowthFromSamples": {
+    "input": "classifyGrowthFromSamples([\n  { n: 10, operations: 5 },\n  { n: 100, operations: 5 },\n])",
+    "output": "\"constant\""
+  },
+  "countNestedLoopIterations": {
+    "input": "countNestedLoopIterations(3, 4)\ncountNestedLoopIterations(0, 5)",
+    "output": "12\n0"
+  },
+  "compareComplexityLabels": {
+    "input": "compareComplexityLabels(\"O(1)\", \"O(n)\")\ncompareComplexityLabels(\"O(n^2)\", \"O(log n)\")\ncompareComplexityLabels(\"O(n)\", \"O(n)\")",
+    "output": "-1\n1\n0"
+  },
+  "fixAccidentalQuadraticLookup": {
+    "input": "const users = [\n  { id: 1, name: \"Ana\" },\n  { id: 2, name: \"Bruno\" },\n  { id: 3, name: \"Carla\" },\n];\nfixAccidentalQuadraticLookup(users, [3, 1, 99])",
+    "output": "[\n  { id: 3, name: \"Carla\" },\n  { id: 1, name: \"Ana\" },\n]"
+  },
+  "fixRedundantDoublePass": {
+    "input": "fixRedundantDoublePass([10])\nfixRedundantDoublePass([10, 20, 30])",
+    "output": "10\n20"
+  },
+  "refactorQuadraticToLinear": {
+    "input": "const orders = [\n  { customerId: \"a\", amount: 10 },\n  { customerId: \"b\", amount: 5 },\n  { customerId: \"a\", amount: 20 },\n  { customerId: \"c\", amount: 1 },\n];\nrefactorQuadraticToLinear(orders, [\"a\", \"b\", \"z\"])",
+    "output": "[30, 5, 0]"
+  },
+  "analyzeFunctionComplexity": {
+    "input": "function constantFn(n, tick) {\n  tick();\n}\nanalyzeFunctionComplexity(constantFn, [10, 100])",
+    "output": "\"constant\""
+  }
+}

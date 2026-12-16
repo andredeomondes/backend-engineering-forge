@@ -1,0 +1,66 @@
+{
+  "makeCounter": {
+    "input": "const counter = makeCounter(5);\ncounter()",
+    "output": "6"
+  },
+  "makeGreeter": {
+    "input": "const greetFormally = makeGreeter(\"Prezado(a)\");\ngreetFormally(\"Ana\")",
+    "output": "\"Prezado(a), Ana!\""
+  },
+  "createBankAccount": {
+    "input": "const account = createBankAccount(100);\naccount.deposit(50);\naccount.getBalance()",
+    "output": "150"
+  },
+  "onceFn": {
+    "input": "let calls = 0;\nconst wrapped = onceFn(() => {\n  calls += 1;\n  return calls;\n});\nwrapped()",
+    "output": "1"
+  },
+  "createToggle": {
+    "input": "const toggle = createToggle();\ntoggle()",
+    "output": "true"
+  },
+  "createAccumulator": {
+    "input": "const add = createAccumulator(10);\nadd(5)",
+    "output": "15"
+  },
+  "createStack": {
+    "input": "const stack = createStack();\nstack.size()",
+    "output": "0"
+  },
+  "rememberLastCall": {
+    "input": "const wrapped = rememberLastCall((a, b) => a + b);\nwrapped.getLastCall()",
+    "output": "null"
+  },
+  "createLoopClosuresFixed": {
+    "input": "const fns = createLoopClosuresFixed(3);\nfns.length",
+    "output": "3"
+  },
+  "memoize": {
+    "input": "let calls = 0;\nconst slowSquare = memoize((n) => {\n  calls += 1;\n  return n * n;\n});\nslowSquare(4)",
+    "output": "16"
+  },
+  "createEventEmitter": {
+    "input": "const emitter = createEventEmitter();\nemitter.on(\"greet\", (payload) => received.push(`a:${payload}`));\nemitter.on(\"greet\", (payload) => received.push(`b:${payload}`));\n[]",
+    "output": "[\"a:oi\", \"b:oi\"]"
+  },
+  "limitCalls": {
+    "input": "let calls = 0;\nconst wrapped = limitCalls(() => {\n  calls += 1;\n  return calls;\n}, 2);\nwrapped()",
+    "output": "1"
+  },
+  "createLoopClosuresBuggy": {
+    "input": "const fns = createLoopClosuresBuggy(3);\nfns[0]()",
+    "output": "0"
+  },
+  "createSharedCounterPair": {
+    "input": "const { increment, decrement } = createSharedCounterPair();\nincrement()",
+    "output": "1"
+  },
+  "refactorCreateValidator": {
+    "input": "const isValidAge = refactorCreateValidator(0, 120);\nisValidAge(30)",
+    "output": "true"
+  },
+  "createRateLimiter": {
+    "input": "const limiter = createRateLimiter(2);\nlimiter.attempt()",
+    "output": "true"
+  }
+}

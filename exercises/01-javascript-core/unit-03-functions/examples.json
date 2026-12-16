@@ -1,0 +1,66 @@
+{
+  "sum": {
+    "input": "sum(2, 3)\nsum(4)",
+    "output": "5\n4"
+  },
+  "greet": {
+    "input": "greet(\"Marina\")\ngreet()",
+    "output": "\"Olá, Marina!\"\n\"Olá, visitante!\""
+  },
+  "multiplyAll": {
+    "input": "multiplyAll(2, 3, 4)\nmultiplyAll()",
+    "output": "24\n1"
+  },
+  "isEven": {
+    "input": "isEven(4)\nisEven(7)\nisEven(0)",
+    "output": "true\nfalse\ntrue"
+  },
+  "makeAdder": {
+    "input": "const add5 = makeAdder(5);\nadd5(3)",
+    "output": "8"
+  },
+  "describePerson": {
+    "input": "describePerson({ name: \"Ana\", age: 30, city: \"Recife\" })\ndescribePerson({ name: \"Bruno\", age: 22 })",
+    "output": "\"Ana, 30 anos, mora em Recife\"\n\"Bruno, 22 anos, mora em cidade não informada\""
+  },
+  "applyDiscount": {
+    "input": "applyDiscount(100, 10)\napplyDiscount(200)\napplyDiscount(100, -5)",
+    "output": "90\n200\nlança erro RangeError"
+  },
+  "firstArgumentType": {
+    "input": "firstArgumentType(\"a\", 1, 2)\nfirstArgumentType(42)\nfirstArgumentType()",
+    "output": "\"string\"\n\"number\"\n\"none\""
+  },
+  "composeTwo": {
+    "input": "const double = (n) => n * 2;\nconst increment = (n) => n + 1;\nconst doubleThenIncrement = composeTwo(increment, double);\ndoubleThenIncrement(5)",
+    "output": "11"
+  },
+  "invokeNTimes": {
+    "input": "invokeNTimes((i) => i * i, 5)\ninvokeNTimes((i) => i, 0)",
+    "output": "[0, 1, 4, 9, 16]\n[]"
+  },
+  "curriedAdd": {
+    "input": "curriedAdd(1)(2)(3)\ncurriedAdd(-2)(5)(0)",
+    "output": "6\n3"
+  },
+  "formatPrice": {
+    "input": "formatPrice(10.5)\nformatPrice(10.5, \"USD\")\nformatPrice(3, \"EUR\")",
+    "output": "\"R$ 10.50\"\n\"$ 10.50\"\n\"€ 3.00\""
+  },
+  "averageOrZero": {
+    "input": "averageOrZero([2, 4, 6])\naverageOrZero([])\naverageOrZero()",
+    "output": "4\n0\n0"
+  },
+  "makeMultiplier": {
+    "input": "const triple = makeMultiplier(3);\ntriple(4)",
+    "output": "12"
+  },
+  "refactorOrderTotal": {
+    "input": "refactorOrderTotal({ price: 10, quantity: 3, discount: 0.1 })\nrefactorOrderTotal({ price: 10 })\nrefactorOrderTotal({ price: 10, quantity: 2, discount: 2 })",
+    "output": "27\n10\n0"
+  },
+  "buildOrderProcessor": {
+    "input": "const processOrders = buildOrderProcessor(0.1);\nprocessOrders([\n  { status: \"paid\", amount: 100 },\n  { status: \"cancelled\", amount: 50 },\n  { status: \"pending\", amount: 20 },\n])",
+    "output": "{ totalWithTax: 132, processedCount: 2 }"
+  }
+}

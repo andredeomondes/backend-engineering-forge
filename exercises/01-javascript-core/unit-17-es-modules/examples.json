@@ -1,0 +1,66 @@
+{
+  "createModule": {
+    "input": "createModule({ a: 1, b: 2 })",
+    "output": "{ a: 1, b: 2 }"
+  },
+  "defineNamedExports": {
+    "input": "defineNamedExports({ sum: 1, PI: 3.14 })",
+    "output": "{ sum: 1, PI: 3.14 }"
+  },
+  "defineDefaultExport": {
+    "input": "defineDefaultExport(42)",
+    "output": "{ default: 42 }"
+  },
+  "mergeNamespaceImport": {
+    "input": "mergeNamespaceImport({ a: 1, b: 2 }, { b: 3, c: 4 })",
+    "output": "{ a: 1, b: 3, c: 4 }"
+  },
+  "pickNamedImports": {
+    "input": "const mod = { a: 1, b: 2, c: 3 };\npickNamedImports(mod, [\"a\", \"c\"])",
+    "output": "{ a: 1, c: 3 }"
+  },
+  "renameImport": {
+    "input": "const mod = { sum: 1 };\nrenameImport(mod, \"sum\", \"total\")",
+    "output": "{ total: 1 }"
+  },
+  "createModuleRegistry": {
+    "input": "const registry = createModuleRegistry();\nlet calls = 0;\nregistry.define(\"a\", () => {\n  calls += 1;\n  return { value: 42 };\n});\nconst entry = registry.modules.get(\"a\");\ntypeof entry.factory",
+    "output": "\"function\""
+  },
+  "isDefaultOnly": {
+    "input": "isDefaultOnly({ default: 1 })\nisDefaultOnly({ default: 1, extra: 2 })\nisDefaultOnly({ a: 1 })",
+    "output": "true\nfalse\nfalse"
+  },
+  "reExportAll": {
+    "input": "const source = { a: 1, b: 2, default: 99 };\nreExportAll(source)",
+    "output": "{ a: 1, b: 2 }"
+  },
+  "reExportNamed": {
+    "input": "const source = { a: 1, b: 2, c: 3 };\nreExportNamed(source, { a: \"x\", b: \"b\" })",
+    "output": "{ x: 1, b: 2 }"
+  },
+  "detectCircularDependency": {
+    "input": "const depGraph = { a: [\"b\"], b: [\"c\"], c: [\"a\"] };\ndetectCircularDependency(depGraph, \"a\")",
+    "output": "true"
+  },
+  "flattenModuleGraph": {
+    "input": "const depGraph = { a: [\"b\", \"c\"], b: [\"d\"], c: [\"d\"], d: [] };\nflattenModuleGraph(\"a\", depGraph)",
+    "output": "[\"d\", \"b\", \"c\", \"a\"]"
+  },
+  "buildNamespaceObjectBuggy": {
+    "input": "const original = { a: 1, b: 2 };\nbuildNamespaceObjectBuggy(original)",
+    "output": "{ a: 1, b: 2 }"
+  },
+  "requireCachedBuggy": {
+    "input": "const registry = { modules: new Map() };\nregistry.modules.set(\"a\", {\n  factory: () => {\n    calls += 1;\n    return { value: calls };\n  },\n});\n0",
+    "output": "1"
+  },
+  "describeModuleShapeMessy": {
+    "input": "describeModuleShapeMessy({})\ndescribeModuleShapeMessy({ default: 1 })\ndescribeModuleShapeMessy({ a: 1, b: 2 })",
+    "output": "\"empty\"\n\"default only\"\n\"named only\""
+  },
+  "buildDependencyReport": {
+    "input": "const depGraph = {\n  a: [\"b\", \"c\"],\n  b: [\"c\"],\n  c: [],\n  x: [\"y\"],\n  y: [\"x\"],\n};\nconst report = buildDependencyReport(depGraph);\nreport.moduleCount",
+    "output": "5"
+  }
+}

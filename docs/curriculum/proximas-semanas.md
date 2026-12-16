@@ -3,7 +3,7 @@
 Comece pelo exercício atual de JS. Pratique funções e arrays até conseguir
 explicar e testar uma mudança pequena. Em `ts-01`, anote os tipos de entrada
 e saída de `sum` e `sumNumberArray`. Quando conseguir fazer uma variação
-dessas funções, abra o `ts-09` no nível **TypeScript com TicketAtlas**. Use as semanas
+dessas funções, abra o `ts-09` no nível **LV1 · JavaScript, TypeScript e TicketAtlas**. Use as semanas
 como ordem de prática e ajuste a duração à agenda. Cada bloco termina com
 um teste, uma hipótese registrada ou uma mudança que você consegue explicar.
 

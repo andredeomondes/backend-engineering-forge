@@ -43,6 +43,16 @@ import { runUnitTests } from "./test-runner.js";
 import { buildNodeItems, computeTrail } from "./trail.js";
 import { loadTrailContent } from "./trail-content.js";
 import { listAlgorithmAttempts, listAlgorithmDays } from "./algorithms.js";
+import { algorithmCalendar } from "./algorithm-calendar.js";
+
+// Progresso da trilha paralela de DSA, a partir das sessões concluídas.
+function trailAlgorithm() {
+  try {
+    return { calendar: algorithmCalendar, completedDays: listAlgorithmDays().map((entry) => entry.day) };
+  } catch {
+    return { calendar: algorithmCalendar, completedDays: [] };
+  }
+}
 
 function computeStreak(dates, today = localDateString()) {
   if (!dates.length) return 0;
@@ -177,6 +187,7 @@ function trailPhasePercents(units, currentUnitId) {
       units,
       checkedItemIds: listTopicChecks().map((check) => check.itemId),
       currentUnitId,
+      algorithm: trailAlgorithm(),
     });
   } catch (error) {
     console.error("[forge] trilha indisponível para o status das fases:", error);
@@ -444,6 +455,7 @@ export function getTrail() {
       new Map(listUnitProgress().map((row) => [row.unitId, row])),
       getSetting("current_unit", units[0]?.id || "js-01"),
     )?.id,
+    algorithm: trailAlgorithm(),
   });
 }
 

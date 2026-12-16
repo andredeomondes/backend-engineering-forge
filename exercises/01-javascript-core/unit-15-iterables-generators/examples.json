@@ -1,0 +1,66 @@
+{
+  "createRangeIterable": {
+    "input": "[...createRangeIterable(1, 5)]\n[...createRangeIterable(3, 3)]",
+    "output": "[1, 2, 3, 4, 5]\n[3]"
+  },
+  "isIterable": {
+    "input": "isIterable([1, 2, 3])\nisIterable(\"abc\")\nisIterable(new Set([1]))",
+    "output": "true\ntrue\ntrue"
+  },
+  "collectToArray": {
+    "input": "collectToArray(new Set([1, 2, 3]))\ncollectToArray(\"abc\")",
+    "output": "[1, 2, 3]\n[\"a\", \"b\", \"c\"]"
+  },
+  "countUpTo": {
+    "input": "[...countUpTo(4)]\n[...countUpTo(0)]",
+    "output": "[1, 2, 3, 4]\n[]"
+  },
+  "take": {
+    "input": "[...take(countUpTo(10), 3)]\n[...take(fibonacciGenerator(), 5)]",
+    "output": "[1, 2, 3]\n[0, 1, 1, 2, 3]"
+  },
+  "fibonacciGenerator": {
+    "input": "const gen = fibonacciGenerator();\nfor (let i = 0; i < 6; i++) {\n  first6.push(gen.next().value);\n}\n[]",
+    "output": "[0, 1, 1, 2, 3, 5]"
+  },
+  "sumFirstN": {
+    "input": "sumFirstN(fibonacciGenerator, 5)\nsumFirstN(() => countUpTo(100), 3)",
+    "output": "7\n6"
+  },
+  "createLinkedListIterable": {
+    "input": "const list = createLinkedListIterable();\nlist.append(1).append(2).append(3);\n[...list]",
+    "output": "[1, 2, 3]"
+  },
+  "mapGenerator": {
+    "input": "[...mapGenerator([1, 2, 3], (x) => x * 2)]",
+    "output": "[2, 4, 6]"
+  },
+  "filterGenerator": {
+    "input": "[...filterGenerator([1, 2, 3, 4, 5], (x) => x % 2 === 0)]",
+    "output": "[2, 4]"
+  },
+  "zipGenerators": {
+    "input": "[...zipGenerators([1, 2, 3], [\"a\", \"b\"])]",
+    "output": "[\n  [1, \"a\"],\n  [2, \"b\"],\n]"
+  },
+  "createPaginatedCollection": {
+    "input": "const collection = createPaginatedCollection([1, 2, 3, 4, 5], 2);\ncollection.totalPages()",
+    "output": "3"
+  },
+  "brokenRange": {
+    "input": "[...brokenRange(1, 5)]\n[...brokenRange(10, 10)]",
+    "output": "[1, 2, 3, 4, 5]\n[10]"
+  },
+  "brokenTakeEvery": {
+    "input": "[...brokenTakeEvery([\"a\", \"b\", \"c\", \"d\", \"e\"])]",
+    "output": "[\"a\", \"c\", \"e\"]"
+  },
+  "messyPipeline": {
+    "input": "[...messyPipeline([1, 2, 3, 4, 5, 6, 7, 8])]",
+    "output": "[2, 4, 6]"
+  },
+  "createTypedNumberGenerator": {
+    "input": "const gen = createTypedNumberGenerator([1, \"2\", \"abc\", 3, \"STOP\", 4]);\n[...gen()]",
+    "output": "[1, 2, 3]"
+  }
+}

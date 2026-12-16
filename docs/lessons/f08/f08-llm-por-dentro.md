@@ -57,3 +57,9 @@ texto ──tokenizar──▶ [ids] ──embeddings──▶ camadas de transf
 - LLM prevê o próximo token, repetidamente.
 - Tudo é medido em tokens: custo, latência, limite.
 - Sem memória própria; contexto é reenviado; saída precisa de validação.
+
+## Gabarito
+
+1. Porque o modelo gera um token por vez, cada um dependendo dos anteriores; o streaming só repassa cada token assim que sai.
+2. Recalcular a atenção dos tokens anteriores a cada novo token; ele guarda esses cálculos e só processa o token novo.
+3. Porque a janela é um limite total de tokens; o que entra no prompt ocupa o espaço que sobraria para a resposta.

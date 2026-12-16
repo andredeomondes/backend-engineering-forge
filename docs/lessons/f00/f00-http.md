@@ -131,3 +131,11 @@ Na biblioteca privada (skill `forge-knowledge`):
 ## Para registrar no seu resumo
 
 Monte uma "cola" sua com métodos × idempotência e as famílias de status. No mapa mental, parta de *pedido* e *resposta* e ligue cookies, CORS e JSON às partes onde atuam.
+
+## Gabarito
+
+1. Cada requisição é independente: o servidor não lembra da anterior. O cookie faz o navegador reenviar um identificador (sessão) em toda requisição, e o servidor reconhece quem é.
+2. `PUT` substitui o recurso por um estado dado: repetir dá o mesmo resultado. `POST` cria ou executa algo: repetir pode criar dois.
+3. `401`: não sei quem você é (falta autenticação ou ela é inválida). `403`: sei quem você é, mas você não tem permissão.
+4. Pergunta se o servidor aceita, vindo daquela origem, aquele método e aqueles cabeçalhos, antes de o navegador mandar a requisição de verdade.
+5. Porque `fetch` só rejeita em falha de rede. Respostas 404 ou 500 chegam como sucesso da promise, com `ok === false`.

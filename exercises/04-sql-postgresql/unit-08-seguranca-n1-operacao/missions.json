@@ -1,0 +1,59 @@
+{
+  "sql-ex-1": {
+    "objective": "Criar customer_order_totals com todos os clientes, quantidade de pedidos e valor total, numa consulta só, no lugar de uma consulta por cliente.",
+    "example": {
+      "input": "SELECT customer_id, order_count, total_cents FROM customer_order_totals WHERE customer_id = 1;",
+      "output": "1 | ... | 2000"
+    },
+    "rules": [
+      "LEFT JOIN + GROUP BY.",
+      "Clientes sem pedido aparecem com 0."
+    ],
+    "pitfalls": [
+      "N+1: 1 consulta para a lista + 1 por cliente. Com 1000 clientes são 1001 idas ao banco."
+    ]
+  },
+  "sql-ex-2": {
+    "objective": "Criar find_product_by_sku(input text) que devolve id, sku e name, tratando qualquer texto como SKU, inclusive tentativas de injection.",
+    "example": {
+      "input": "SELECT * FROM find_product_by_sku($$' OR '1'='1$$);",
+      "output": "0 linhas (o texto é só um SKU que não existe)"
+    },
+    "rules": [
+      "Função SQL com o parâmetro na comparação (WHERE sku = input).",
+      "Nada de EXECUTE com texto concatenado."
+    ],
+    "pitfalls": [
+      "format() ou || montando SQL dinâmico com a entrada reabre a injection."
+    ]
+  },
+  "sql-ex-3": {
+    "objective": "Criar a role forge_report_reader que pode conectar, usar o schema sql_08 e ler só customer_order_totals.",
+    "example": {
+      "input": "SELECT has_table_privilege('forge_report_reader', 'sql_08.products', 'SELECT');",
+      "output": "false (e true para customer_order_totals)"
+    },
+    "rules": [
+      "CREATE ROLE só se não existir.",
+      "GRANT CONNECT, USAGE e SELECT apenas na view."
+    ],
+    "pitfalls": [
+      "GRANT SELECT ON ALL TABLES dá acesso demais.",
+      "Ler pela view não exige permissão direta na tabela."
+    ]
+  },
+  "sql-ex-4": {
+    "objective": "Fazer pg_dump do schema, restaurar em forge_sql_restore e conferir que o relatório é igual.",
+    "example": {
+      "input": "pg_dump -n sql_08 -Fc ... > sql08.dump\npg_restore -d forge_sql_restore sql08.dump",
+      "output": "customer_order_totals igual nos dois bancos"
+    },
+    "rules": [
+      "Compare uma consulta nos dois bancos.",
+      "Anote tempo e tamanho do backup."
+    ],
+    "pitfalls": [
+      "Backup que nunca foi restaurado não é backup."
+    ]
+  }
+}

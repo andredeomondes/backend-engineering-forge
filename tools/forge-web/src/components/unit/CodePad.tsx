@@ -9,8 +9,10 @@ import { EditorView, keymap } from "@codemirror/view";
 import { tags } from "@lezer/highlight";
 import { basicSetup } from "codemirror";
 import { useEffect, useRef, useState } from "react";
-import type { ExerciseSource } from "../../types";
+import { api } from "../../api";
+import type { CodeRun, ExerciseSource } from "../../types";
 import { cSupport, formatOtherLanguage, pythonLint } from "./other-editor-languages";
+import { RunConsole, runLanguageOf } from "./RunConsole";
 import { formatScript, scriptEditorSupport } from "./script-editor";
 
 const readonly = new Compartment();
@@ -66,9 +68,13 @@ type Props = {
   onChange: (value: string) => void;
   onRun: () => void;
   onSave?: () => void;
+  /** Entrada inicial do console de execução. */
+  stdin?: string;
+  /** Desliga o console (o editor continua formatando). */
+  runnable?: boolean;
 };
 
-export function CodePad({ filename, initial, busy, autoFocus = false, appearance, context, onChange, onRun, onSave }: Props) {
+export function CodePad({ filename, initial, busy, autoFocus = false, appearance, context, onChange, onRun, onSave, stdin: initialStdin = "", runnable = true }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const instance = useRef<EditorView>(null);
   const initialCode = useRef(initial);
@@ -76,13 +82,45 @@ export function CodePad({ filename, initial, busy, autoFocus = false, appearance
   const isC = /\.(?:[ch]|cpp|cc|hpp)$/i.test(filename);
   const script = scriptSettings.test(filename);
   const typescript = /\.(?:[cm]?ts|tsx)$/i.test(filename);
-  const canFormat = script || isPython || isC;
-  const [indent, setIndent] = useState(isPython ? "4" : "2");
+  const isJava = /\.java$/i.test(filename);
+  const canFormat = script || isPython || isC || isJava;
+  const runLanguage = runnable ? runLanguageOf(filename) : null;
+  const [indent, setIndent] = useState(isPython || isJava ? "4" : "2");
   const [formatError, setFormatError] = useState("");
-  const actions = useRef({ onChange, onRun, onSave, context, formatCode });
+  const [consoleOpen, setConsoleOpen] = useState(false);
+  const [stdin, setStdin] = useState(initialStdin);
+  const [running, setRunning] = useState(false);
+  const [runResult, setRunResult] = useState<CodeRun>();
+  const [runError, setRunError] = useState("");
+  const actions = useRef({ onChange, onRun, onSave, context, formatCode, execute });
   useEffect(() => {
-    actions.current = { onChange, onRun, onSave, context, formatCode };
+    actions.current = { onChange, onRun, onSave, context, formatCode, execute };
   });
+
+  async function execute() {
+    const view = instance.current;
+    if (!view || !runLanguage || running) return;
+    setConsoleOpen(true);
+    const code = view.state.doc.toString();
+    if (runLanguage === "java" && !/static\s+void\s+main\s*\(/.test(code)) {
+      setRunResult(undefined);
+      setRunError("Para executar Java, o arquivo precisa de uma classe com public static void main(String[] args).");
+      return;
+    }
+    // Em exercícios, o trecho editável roda dentro do arquivo completo.
+    const full = context && (runLanguage === "javascript" || runLanguage === "typescript")
+      ? `${context.before}${code}${context.after}` : code;
+    setRunning(true);
+    setRunError("");
+    setRunResult(undefined);
+    try {
+      setRunResult(await api.runCode(full, runLanguage, stdin));
+    } catch (caught) {
+      setRunError(caught instanceof Error ? caught.message : "Não foi possível executar.");
+    } finally {
+      setRunning(false);
+    }
+  }
 
   useEffect(() => {
     const language = isPython ? python()
@@ -122,6 +160,7 @@ export function CodePad({ filename, initial, busy, autoFocus = false, appearance
               key: "Shift-Alt-f",
               run: () => { void actions.current.formatCode(); return true; },
             }] : []),
+            { key: "Mod-Shift-Enter", run: () => { void actions.current.execute(); return true; } },
             { key: "Mod-Enter", run: () => { actions.current.onRun(); return true; } },
             { key: "Mod-s", run: () => { actions.current.onSave?.(); return Boolean(actions.current.onSave); } },
           ]),
@@ -154,7 +193,7 @@ export function CodePad({ filename, initial, busy, autoFocus = false, appearance
     try {
       const { formatted, cursorOffset } = script
         ? await formatScript(state, typescript, indent, Boolean(context))
-        : await formatOtherLanguage(state, isPython ? "python" : "c", indent, filename);
+        : await formatOtherLanguage(state, isPython ? "python" : isJava ? "java" : "c", indent, filename);
       if (instance.current !== view || view.state.readOnly || view.state.doc !== state.doc) return;
       if (formatted !== state.doc.toString()) {
         view.dispatch({
@@ -184,7 +223,11 @@ export function CodePad({ filename, initial, busy, autoFocus = false, appearance
   }
 
   return <>
-    {(canFormat || appearance === "study") && <div className="study-editor-tools" aria-label="Ferramentas do editor">
+    {(canFormat || runLanguage || appearance === "study") && <div className="study-editor-tools" aria-label="Ferramentas do editor">
+      {runLanguage && <button type="button" disabled={busy || running} title="Ctrl + Shift + Enter"
+        aria-keyshortcuts="Control+Shift+Enter" onClick={() => void execute()}>{running ? "Executando…" : "▶ Executar"}</button>}
+      {runLanguage && <button type="button" aria-expanded={consoleOpen}
+        onClick={() => setConsoleOpen((open) => !open)}>{consoleOpen ? "Ocultar console" : "Console"}</button>}
       {canFormat && <button type="button" disabled={busy} title="Shift + Alt + F" aria-keyshortcuts="Shift+Alt+F"
         onClick={() => void formatCode()}>Formatar código</button>}
       {appearance === "study" && <>
@@ -198,5 +241,8 @@ export function CodePad({ filename, initial, busy, autoFocus = false, appearance
     </div>}
     {formatError && <p className="terminal-message" role="alert">{formatError}</p>}
     <div className="forge-code-pad" ref={host} />
+    {runLanguage && consoleOpen && <RunConsole stdin={stdin} onStdin={setStdin} busy={running} disabled={busy}
+      result={runResult} error={runError} onRun={() => void execute()}
+      onClear={() => { setRunResult(undefined); setRunError(""); }} />}
   </>;
 }

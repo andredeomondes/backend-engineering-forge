@@ -57,3 +57,9 @@ Antes de codar: me mostre o plano.
 - Spec → plano → teste → código → revisão.
 - Passos pequenos, commits pequenos.
 - Eu sou responsável por entender e aprovar cada mudança.
+
+## Gabarito
+
+1. O teste define o comportamento esperado de forma verificável; você confere o resultado da IA rodando o teste, não lendo e confiando.
+2. Objetivo, entradas e saídas com exemplos, regras e casos de borda, o que está fora do escopo e o critério de pronto.
+3. Mudar o teste para passar, ou devolver um valor fixo que só atende o caso testado (hardcode).

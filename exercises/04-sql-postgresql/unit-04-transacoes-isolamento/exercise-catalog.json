@@ -2,22 +2,22 @@
   {
     "index": 1,
     "id": "sql-ex-1",
-    "name": "em uma transação, transfira 200 centavos da conta 1 para a conta 2.",
+    "name": "Transferência atômica entre contas",
     "group": "Exercícios",
-    "summary": "em uma transação, transfira 200 centavos da conta 1 para a conta 2."
+    "summary": "Transferir 200 centavos da conta 1 para a conta 2 numa transação, mantendo a soma dos saldos em 1500."
   },
   {
     "index": 2,
     "id": "sql-ex-2",
-    "name": "em outra transação, crie ORD-TX-01 com total 2000, adicione duas",
+    "name": "Pedido e baixa de estoque na mesma transação",
     "group": "Exercícios",
-    "summary": "em outra transação, crie ORD-TX-01 com total 2000, adicione duas"
+    "summary": "Numa transação, criar ORD-TX-01 com total 2000, adicionar duas unidades do produto 1 e baixar o estoque de 5 para 3."
   },
   {
     "index": 3,
     "id": "sql-ex-3",
-    "name": "(manual): repita a criação com quantidade maior que o estoque, force",
+    "name": "(manual) Forçar a falha e ver o ROLLBACK",
     "group": "Exercícios",
-    "summary": "(manual): repita a criação com quantidade maior que o estoque, force"
+    "summary": "Repetir a criação do pedido com quantidade maior que o estoque, provocar o erro e confirmar que nada foi gravado."
   }
 ]

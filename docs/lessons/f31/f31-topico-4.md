@@ -61,3 +61,9 @@ import { nomeCompleto } from "./usuario";
 
 - `.d.ts` = só tipos; `declare` promete, não cria.
 - `import type` para tipos; procure `@types/*` primeiro.
+
+## Gabarito
+
+1. Contém só declarações de tipos (de funções, classes, módulos); não gera código nem implementação.
+2. É módulo quando tem `import` ou `export` no nível de topo; sem isso, as declarações vão para o escopo global.
+3. Importa só o tipo e é apagado na compilação, sem carregar o módulo na execução nem criar dependência circular.

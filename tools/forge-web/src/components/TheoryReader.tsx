@@ -35,6 +35,7 @@ import {
   type CalloutKind,
 } from "../lib/theory";
 import type { TheoryPage } from "../types";
+import { MermaidDiagram, mermaidSource } from "./MermaidDiagram";
 import { Readings } from "./Readings";
 import { TechIcon, techFor } from "./TechIcon";
 
@@ -147,7 +148,10 @@ function Article({ markdown }: { markdown: string }) {
       h1: ({ children }) => <h1>{children}</h1>,
       h2: heading("h2"),
       h3: heading("h3"),
-      pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
+      pre: ({ children }) => {
+        const diagram = mermaidSource(children);
+        return diagram ? <MermaidDiagram code={diagram} /> : <CodeBlock>{children}</CodeBlock>;
+      },
       table: ({ children }) => (
         <div className="theory-table">
           <table>{children}</table>
@@ -156,10 +160,22 @@ function Article({ markdown }: { markdown: string }) {
       blockquote: ({ children }) => <Quote lead={quotes++ === 0}>{children}</Quote>,
     };
   }, []);
+  // "## Gabarito" fica recolhido: a pessoa responde o "Teste-se" antes de conferir.
+  const [body, answers] = markdown.split(/\n## Gabarito[^\n]*\n/);
   return (
-    <Markdown remarkPlugins={[remarkGfm]} components={components}>
-      {markdown}
-    </Markdown>
+    <>
+      <Markdown remarkPlugins={[remarkGfm]} components={components}>
+        {body}
+      </Markdown>
+      {answers && (
+        <details className="theory-answers">
+          <summary>Ver gabarito do Teste-se</summary>
+          <Markdown remarkPlugins={[remarkGfm]} components={components}>
+            {answers}
+          </Markdown>
+        </details>
+      )}
+    </>
   );
 }
 

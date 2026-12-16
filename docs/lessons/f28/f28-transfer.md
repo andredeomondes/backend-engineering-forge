@@ -55,3 +55,9 @@ Siga um roteiro curto antes de escrever código:
 - Variação própria, uma mudança por vez.
 - Estado e eventos antes de código.
 - O que doeu aqui é o que o React resolve.
+
+## Gabarito
+
+1. Repetir é refazer o mesmo exercício; transferir é aplicar o conceito num problema novo, sem roteiro.
+2. Depende da sua variação: o estado são os dados que mudam (placar, lista, filtro) e os eventos são as ações que os mudam (clique, envio, tecla).
+3. Redesenhar a tela quando o estado muda: no React você muda o estado e ele atualiza o DOM.

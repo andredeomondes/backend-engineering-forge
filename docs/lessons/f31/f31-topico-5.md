@@ -68,3 +68,9 @@ async function carregar(): Promise<Usuario> {
 - `strict: true` sempre.
 - Fronteira = `unknown` + validação em runtime.
 - Schema como fonte única de tipo e validação.
+
+## Gabarito
+
+1. É só uma afirmação para o compilador; na execução nada é verificado e um dado errado passa.
+2. Usar valor que pode ser `null` ou `undefined` sem checar antes.
+3. Uma fonte da verdade: validação e tipo nunca divergem e mudam juntos.

@@ -1,0 +1,66 @@
+{
+  "fetchAllUsersAll": {
+    "input": "const fetchUserAsyncFn = async (id) => ({ id, name: `Usuário ${id}` });\nfetchAllUsersAll([1, 2, 3], fetchUserAsyncFn)",
+    "output": "[\n  { id: 1, name: \"Usuário 1\" },\n  { id: 2, name: \"Usuário 2\" },\n  { id: 3, name: \"Usuário 3\" },\n]"
+  },
+  "fetchAllUsersSettled": {
+    "input": "const fetchUserAsyncFn = async (id) => {\n  if (id === 2) throw new Error(\"usuário 2 não encontrado\");\n  return { id };\n};\nconst result = await fetchAllUsersSettled([1, 2, 3], fetchUserAsyncFn);\nresult.length",
+    "output": "3"
+  },
+  "firstToRespond": {
+    "input": "firstToRespond([delayValue(\"lento\", 40), delayValue(\"rápido\", 5)])\nfirstToRespond([delayReject(\"falhou rápido\", 5), delayValue(\"lento\", 40)])",
+    "output": "\"rápido\"\nrejeita /falhou rápido/"
+  },
+  "firstSuccessful": {
+    "input": "firstSuccessful([\n  delayReject(\"falhou rápido\", 5),\n  delayValue(\"sucesso\", 20),\n])",
+    "output": "\"sucesso\""
+  },
+  "summarizeSettled": {
+    "input": "const results = [\n  { status: \"fulfilled\", value: 1 },\n  { status: \"rejected\", reason: new Error(\"falhou\") },\n  { status: \"fulfilled\", value: 3 },\n];\nconst summary = summarizeSettled(results);\nsummary.fulfilled",
+    "output": "[1, 3]"
+  },
+  "allWithIndex": {
+    "input": "allWithIndex([\n  delayValue(\"a\", 10),\n  delayValue(\"b\", 0),\n  delayValue(\"c\", 5),\n])",
+    "output": "[\n  { index: 0, value: \"a\" },\n  { index: 1, value: \"b\" },\n  { index: 2, value: \"c\" },\n]"
+  },
+  "raceWithTimeout": {
+    "input": "raceWithTimeout(delayValue(\"ok\", 5), 50)\nraceWithTimeout(delayValue(\"tarde\", 100), 10)",
+    "output": "\"ok\"\nrejeita /timeout/i"
+  },
+  "anyWithFallback": {
+    "input": "anyWithFallback(\n  [delayReject(\"falhou\", 5), delayValue(\"sucesso\", 15)],\n  \"fallback\",\n)",
+    "output": "\"sucesso\""
+  },
+  "batchProcessAll": {
+    "input": "const active = [];\nlet maxConcurrent = 0;\nconst asyncFn = async (item) => {\n  active.push(item);\n  maxConcurrent = Math.max(maxConcurrent, active.length);\n  await delayValue(null, 10);\n  active.splice(active.indexOf(item), 1);\n  return item * 2;\n};\nbatchProcessAll([1, 2, 3, 4, 5], asyncFn, 2)",
+    "output": "[2, 4, 6, 8, 10]"
+  },
+  "allSettledPartitionErrors": {
+    "input": "const promises = [\n  Promise.resolve(\"ok1\"),\n  Promise.reject(new Error(\"falha1\")),\n  Promise.resolve(\"ok2\"),\n];\nconst result = await allSettledPartitionErrors(promises);\nresult.values",
+    "output": "[\"ok1\", \"ok2\"]"
+  },
+  "raceMultipleSources": {
+    "input": "const sources = [\"cache\", \"banco\", \"api\"];\nconst fetchFn = (source) => {\n  if (source === \"banco\") return delayValue(\"valor-do-banco\", 5);\n  if (source === \"cache\") return delayValue(\"valor-do-cache\", 40);\n  return delayValue(\"valor-da-api\", 60);\n};\nraceMultipleSources(sources, fetchFn)",
+    "output": "{ source: \"banco\", value: \"valor-do-banco\" }"
+  },
+  "anyOfValidations": {
+    "input": "const isEven = async (n) => n % 2 === 0;\nconst isNegative = async (n) => n < 0;\nanyOfValidations([isEven, isNegative], 4)",
+    "output": "true"
+  },
+  "fixPromiseAllFailFastBug": {
+    "input": "const fetchUserAsyncFn = async (id) => {\n  if (id === 2) throw new Error(\"usuário 2 não encontrado\");\n  return { id };\n};\nconst result = await fixPromiseAllFailFastBug([1, 2, 3], fetchUserAsyncFn);\nresult.length",
+    "output": "3"
+  },
+  "fixRaceWinnerIndexBug": {
+    "input": "const sources = [\n  () => delayValue(\"lento\", 40),\n  () => delayValue(\"rápido\", 5),\n  () => delayValue(\"médio\", 20),\n];\nfixRaceWinnerIndexBug(sources)",
+    "output": "{ value: \"rápido\", winnerIndex: 1 }"
+  },
+  "refactorSequentialToParallelAll": {
+    "input": "const asyncFn = async (item) => {\n  await delayValue(null, 10);\n  return item * 10;\n};\nrefactorSequentialToParallelAll([1, 2, 3], asyncFn)",
+    "output": "[10, 20, 30]"
+  },
+  "loadDashboardData": {
+    "input": "const api = {\n  fetchUser: async (id) => ({ id, name: \"Ana\" }),\n  fetchOrders: async () => [{ id: 1 }],\n  fetchNotifications: async () => [{ id: \"n1\" }],\n  fetchRecommendations: async () => [{ id: \"r1\" }],\n};\nloadDashboardData(1, api)",
+    "output": "{\n  user: { id: 1, name: \"Ana\" },\n  orders: [{ id: 1 }],\n  notifications: [{ id: \"n1\" }],\n  recommendations: [{ id: \"r1\" }],\n  errors: [],\n}"
+  }
+}

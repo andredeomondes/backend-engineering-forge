@@ -67,3 +67,9 @@ type Config = typeof config;   // { readonly porta: 3000; readonly modo: "dev" }
 
 - Generic = parâmetro de tipo que preserva informação.
 - `extends` limita; `keyof` lista chaves; `typeof` extrai tipo de valor.
+
+## Gabarito
+
+1. `boolean`.
+2. Porque `"idade"` não está em `keyof typeof usuario`; o constraint `K extends keyof T` recusa a chave.
+3. Quando o tipo deve acompanhar um valor existente (um objeto de configuração, uma constante), sem duplicar e sem divergir.

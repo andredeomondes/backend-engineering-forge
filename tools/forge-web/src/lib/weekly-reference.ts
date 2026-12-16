@@ -6,9 +6,9 @@ type Fronts = Record<StudyDomainId, string>;
 // sessions follow the Forge curriculum so the themes land with their prerequisites.
 export const weeklyReference = [
   {
-    from: 1, title: "TypeScript com TicketAtlas",
+    from: 1, title: "JavaScript, TypeScript e TicketAtlas",
     fronts: {
-      dsa: "Big O, arrays, strings e hashing",
+      dsa: "C++: entrada e saída, STL, complexidade e busca completa",
       "system-design": "Cliente/servidor, DNS e HTTP; depois SQL, cache e escala básica",
       backend: "Git, contratos REST, SQL, joins e transações",
       cloud: "Linux, portas e diagnóstico local",

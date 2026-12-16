@@ -116,3 +116,11 @@ git reflog                 # histórico de onde o HEAD já esteve — salva comm
 ## Para registrar no seu resumo
 
 Desenhe as três áreas (trabalho, preparação, repositório) com os comandos entre elas, e uma branch saindo da `main`. Anote seu padrão de mensagem de commit.
+
+## Gabarito
+
+1. `git add` coloca mudanças na área de preparação (staging). `git commit` grava o que está preparado como um ponto permanente no histórico.
+2. Um ponteiro com nome para um commit, que anda para a frente a cada commit novo feito nela.
+3. `revert` cria um commit que desfaz outro, sem reescrever o histórico: é o certo para o que já foi publicado. `reset` move o ponteiro e reescreve, só para mudanças locais.
+4. Rebase reescreve os commits (novos hashes). Quem já baseou trabalho nos antigos fica com um histórico divergente e conflitos difíceis.
+5. Criar a branch a partir da principal atualizada, commits pequenos, `push`, abrir o PR com descrição e testes, responder à revisão, CI verde, merge e apagar a branch.

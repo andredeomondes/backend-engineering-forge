@@ -1,0 +1,45 @@
+{
+  "sql-ex-1": {
+    "objective": "Transferir 200 centavos da conta 1 para a conta 2 numa transação, mantendo a soma dos saldos em 1500.",
+    "example": {
+      "input": "BEGIN; ... ; COMMIT;\nSELECT id, balance_cents FROM accounts ORDER BY id;",
+      "output": "1 | 800\n2 | 700\n(soma 1500)"
+    },
+    "rules": [
+      "BEGIN, os dois UPDATE e COMMIT.",
+      "Débito e crédito na mesma transação."
+    ],
+    "pitfalls": [
+      "Se o segundo UPDATE falhar sem transação, o dinheiro some.",
+      "Confira a soma antes e depois."
+    ]
+  },
+  "sql-ex-2": {
+    "objective": "Numa transação, criar ORD-TX-01 com total 2000, adicionar duas unidades do produto 1 e baixar o estoque de 5 para 3.",
+    "example": {
+      "input": "SELECT stock FROM products WHERE id = 1;\nSELECT reference FROM orders WHERE reference = 'ORD-TX-01';",
+      "output": "3\nORD-TX-01"
+    },
+    "rules": [
+      "Pedido, item e baixa entre BEGIN e COMMIT.",
+      "Use RETURNING id para pegar o id do pedido novo."
+    ],
+    "pitfalls": [
+      "Baixa de estoque fora da transação deixa pedido sem baixa (ou o contrário) se algo falhar."
+    ]
+  },
+  "sql-ex-3": {
+    "objective": "Repetir a criação do pedido com quantidade maior que o estoque, provocar o erro e confirmar que nada foi gravado.",
+    "example": {
+      "input": "BEGIN; INSERT pedido; UPDATE products SET stock = stock - 10 WHERE id = 1; -- erro do CHECK\nROLLBACK;",
+      "output": "ERROR: violates check constraint\nPedido não existe e estoque continua 3"
+    },
+    "rules": [
+      "Observe o estado antes e depois do ROLLBACK.",
+      "Registre o que viu no README da unidade."
+    ],
+    "pitfalls": [
+      "Depois de um erro, a transação fica abortada: só ROLLBACK resolve."
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "identity": {
+    "input": "identity(5)\nidentity(\"hello\")\nidentity([1, 2, 3])",
+    "output": "5\n\"hello\"\n[1, 2, 3]"
+  },
+  "firstOf": {
+    "input": "firstOf([1, 2, 3])\nfirstOf([\"a\", \"b\"])\nfirstOf([])",
+    "output": "1\n\"a\"\nundefined"
+  },
+  "lastOf": {
+    "input": "lastOf([1, 2, 3])\nlastOf([\"a\", \"b\"])\nlastOf([])",
+    "output": "3\n\"b\"\nundefined"
+  },
+  "wrapInArray": {
+    "input": "wrapInArray(5)\nwrapInArray(\"x\")",
+    "output": "[5]\n[\"x\"]"
+  },
+  "Box": {
+    "input": "createBox(42)\ncreateBox(\"hi\")",
+    "output": "{ value: 42 }\n{ value: \"hi\" }"
+  },
+  "pair": {
+    "input": "pair(1, \"a\")\npair(true, [1, 2])",
+    "output": "[1, \"a\"]\n[true, [1, 2]]"
+  },
+  "pluck": {
+    "input": "const obj = { name: \"Ana\", age: 30 };\npluck(obj, \"name\")",
+    "output": "\"Ana\""
+  },
+  "applyFn": {
+    "input": "applyFn(5, (x) => x * 2)\napplyFn(\"hello\", (x) => x.length)",
+    "output": "10\n5"
+  },
+  "mapArray": {
+    "input": "mapArray([1, 2, 3], (x) => x * 2)\nmapArray([\"a\", \"bb\"], (x) => x.length)\nmapArray([], (x) => x)",
+    "output": "[2, 4, 6]\n[1, 2]\n[]"
+  },
+  "findByKey": {
+    "input": "const items = [\n  { id: 1, name: \"Ana\" },\n  { id: 2, name: \"Bruno\" },\n];\nfindByKey(items, \"id\", 2)",
+    "output": "{ id: 2, name: \"Bruno\" }"
+  },
+  "Stack": {
+    "input": "const stack = createStack<number>();\nstack.size()",
+    "output": "0"
+  },
+  "doubleValue": {
+    "input": "doubleValue(3)\ndoubleValue(-5)\ndoubleValue(\"ab\")",
+    "output": "6\n-10\n\"abab\""
+  },
+  "combineValues": {
+    "input": "combineValues(2, 3)\ncombineValues(\"a\", \"b\")",
+    "output": "5\n\"ab\""
+  },
+  "mergeUnique": {
+    "input": "const a = [{ id: 1, name: \"a\" }];\nconst b = [\n  { id: 1, name: \"b\" },\n  { id: 2, name: \"c\" },\n];\nmergeUnique(a, b)",
+    "output": "[\n  { id: 1, name: \"a\" },\n  { id: 2, name: \"c\" },\n]"
+  },
+  "maxNumber": {
+    "input": "maxNumber([3, 7, 2])\nmaxNumber([-5, -1, -10])\nmaxNumber([4])",
+    "output": "7\n-1\n4"
+  },
+  "groupBy": {
+    "input": "const people = [\n  { name: \"Ana\", role: \"eng\" },\n  { name: \"Bruno\", role: \"design\" },\n  { name: \"Carla\", role: \"eng\" },\n];\ngroupBy(people, (p) => p.role)",
+    "output": "{\n  eng: [\n    { name: \"Ana\", role: \"eng\" },\n    { name: \"Carla\", role: \"eng\" },\n  ],\n  design: [{ name: \"Bruno\", role: \"design\" }],\n}"
+  }
+}

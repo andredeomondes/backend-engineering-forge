@@ -26,6 +26,86 @@ com `npm run test:unit -- ts-09`. Os testes de exercício começam falhando
 de propósito. O [contrato de mentoria](../../../LEARNING_CONTRACT.md) vale
 durante toda a prática.
 
+## Desenho da unidade
+
+Tudo vive em `exercises.ts`, como funções soltas de um módulo. No projeto
+completo, cada grupo vira uma pasta (veja o
+[passo a passo do TicketAtlas](../../../projects/11-ticketatlas/README.md)).
+
+```mermaid
+classDiagram
+  direction LR
+  class Status {
+    <<type>>
+    open
+    in_progress
+    closed
+  }
+  class TicketDraft {
+    <<type>>
+    +title: string
+  }
+  class Ticket {
+    <<type>>
+    +id: number
+    +title: string
+    +status: Status
+  }
+  class SummaryProvider {
+    <<type>>
+    +call(ticket) Promise~unknown~
+  }
+  class exercises_ts {
+    <<module>>
+    +parseTicketInput(input: unknown) TicketDraft
+    +listTickets(tickets, status?) Ticket[]
+    +assertOpenTickets(list) void
+    +summarizeTicket(ticket, generate) Promise~string~
+    +canChangeStatus(from, to) boolean
+    +handleTicketRequest(request, tickets) Promise~Response~
+  }
+  class server_ts {
+    <<node:http>>
+    -tickets: Ticket[]
+    +readBody(request) string
+  }
+  TicketDraft <|-- Ticket : acrescenta id e status
+  Ticket --> Status
+  exercises_ts ..> Ticket : usa
+  exercises_ts ..> SummaryProvider : missão 4
+  server_ts --> exercises_ts : chama handleTicketRequest
+  style Status fill:#fef9c3,stroke:#a16207,color:#422006
+  style TicketDraft fill:#fef9c3,stroke:#a16207,color:#422006
+  style Ticket fill:#fef9c3,stroke:#a16207,color:#422006
+  style SummaryProvider fill:#fef9c3,stroke:#a16207,color:#422006
+  style exercises_ts fill:#bfdbfe,stroke:#1d4ed8,color:#172554
+  style server_ts fill:#bfdbfe,stroke:#1d4ed8,color:#172554
+```
+
+```text
+unit-09-ticketatlas/
+├── README.md            este enunciado
+├── exercises.ts         onde você escreve as 6 missões (tipos + funções)
+├── exercises.test.ts    contrato de cada missão (node:test)
+├── server.ts            servidor node:http, sem framework, que chama handleTicketRequest
+├── missions.json        objetivo, regras e exemplo de cada missão
+├── examples.json        entradas e saídas tiradas dos testes (gerado)
+└── hints.md             pistas por nível
+```
+
+| Missão | Vira no projeto | Camada |
+|---|---|---|
+| `parseTicketInput` | `src/http/parse.ts` | entrada HTTP |
+| `listTickets` | `src/repositories/in-memory.ts` | repositório |
+| `assertOpenTickets` | `tests/` | testes |
+| `summarizeTicket` | `src/services/summary.ts` | serviço (marco 6) |
+| `canChangeStatus` | `src/domain/ticket.ts` | domínio |
+| `handleTicketRequest` | `src/http/routes.ts` | rotas |
+
+O `server.ts` já é um servidor **sem framework**: lê o corpo como stream, monta
+um `Request` e devolve o status. No LV2 você escreve o próprio roteador e a
+autenticação do zero, antes de usar Express.
+
 ## Missões
 
 1. **`parseTicketInput(input: unknown)`** — valide o JSON de entrada. Aceite um objeto com `title` textual de 1 a 80 caracteres após remover os espaços das pontas. Devolva apenas o título normalizado ou `null`.

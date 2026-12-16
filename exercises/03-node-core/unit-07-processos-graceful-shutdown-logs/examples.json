@@ -1,0 +1,66 @@
+{
+  "buildNodeEvalArgs": {
+    "input": "buildNodeEvalArgs(\"console.log(1)\")",
+    "output": "[\"-e\", \"console.log(1)\"]"
+  },
+  "runNodeScript": {
+    "input": "const { stdout, exitCode } = await runNodeScript(\"console.log('ola')\");\nstdout.trim()",
+    "output": "\"ola\""
+  },
+  "execNodeScript": {
+    "input": "const stdout = await execNodeScript(\"console.log('via execFile')\");\nstdout.trim()",
+    "output": "\"via execFile\""
+  },
+  "createEchoWorkerSource": {
+    "input": "const source = createEchoWorkerSource();\ntypeof source",
+    "output": "\"string\""
+  },
+  "runWorkerEcho": {
+    "input": "runWorkerEcho(\"oi\")",
+    "output": "\"echo:oi\""
+  },
+  "isLogLevel": {
+    "input": "isLogLevel(\"info\")\nisLogLevel(\"debug\")\nisLogLevel(\"warn\")",
+    "output": "true\ntrue\ntrue"
+  },
+  "formatLogLine": {
+    "input": "const line = formatLogLine(\"info\", \"servidor iniciado\", { port: 3000 });\nconst parsed: Record<string, unknown> = JSON.parse(line);\nparsed[\"level\"]",
+    "output": "\"info\""
+  },
+  "waitForSignal": {
+    "input": "const emitter = new EventEmitter();\nwaitForSignal(emitter, [\"SIGINT\", \"SIGTERM\"])",
+    "output": "\"SIGTERM\""
+  },
+  "createLogger": {
+    "input": "const logger = createLogger(\"warn\");\nlogger(\"debug\", \"ignorado\")",
+    "output": "null"
+  },
+  "createInFlightTracker": {
+    "input": "const tracker = createInFlightTracker();\ntracker.count()",
+    "output": "0"
+  },
+  "waitForInFlightToSettle": {
+    "input": "const scheduler: Scheduler = {\n  setTimeout: globalThis.setTimeout,\n  clearTimeout: globalThis.clearTimeout,\n};\nlet remaining = 2;\nconst count = (): number => remaining;\nconst settled = waitForInFlightToSettle(count, 10, scheduler);\nsettled.then(() => {\n  resolved = true;\n});\nfalse",
+    "output": "false"
+  },
+  "runWorkerBatch": {
+    "input": "runWorkerBatch([\"a\", \"b\", \"c\"])",
+    "output": "[\"echo:a\", \"echo:b\", \"echo:c\"]"
+  },
+  "fixRunNodeScriptIncomplete": {
+    "input": "const script =\n\"console.log('primeira'); setTimeout(() => console.log('segunda'), 20);\";\nconst { stdout, exitCode } = await fixRunNodeScriptIncomplete(script);\nstdout.includes(\"primeira\")",
+    "output": "true"
+  },
+  "fixGracefulShutdown": {
+    "input": "const emitter = new EventEmitter();\nlet idleCallback: (() => void) | null = null;\nlet currentCount = 1;\nconst tracker: InFlightTracker = {\n  increment: () => {\n    currentCount += 1;\n  },\n  decrement: () => {\n    currentCount -= 1;\n    if (currentCount <= 0 && idleCallback) {\n      idleCallback();\n    }\n  },\n  count: () => currentCount,\n  onIdle: (callback) => {\n    if (currentCount <= 0) {\n      callback();\n    } else {\n      idleCallback = callback;\n    }\n  },\n};\nconst shutdown = fixGracefulShutdown(emitter, tracker);\nshutdown.then(() => {\n  resolved = true;\n});\nfalse",
+    "output": "false"
+  },
+  "refactorLogPayload": {
+    "input": "const line = refactorLogPayload(\"info\", \"pronto\", { attempt: 1 });\nconst parsed: Record<string, unknown> = JSON.parse(line);\nparsed[\"level\"]",
+    "output": "\"info\""
+  },
+  "runGracefulWorkerJob": {
+    "input": "const emitter = new EventEmitter();\nlet currentCount = 0;\nlet idleCallback: (() => void) | null = null;\nconst tracker: InFlightTracker = {\n  increment: () => {\n    currentCount += 1;\n  },\n  decrement: () => {\n    currentCount -= 1;\n    if (currentCount <= 0 && idleCallback) {\n      idleCallback();\n    }\n  },\n  count: () => currentCount,\n  onIdle: (callback) => {\n    if (currentCount <= 0) {\n      callback();\n    } else {\n      idleCallback = callback;\n    }\n  },\n};\nconst { result, logs } = await runGracefulWorkerJob(\"job-1\", emitter, tracker);\nresult",
+    "output": "\"echo:job-1\""
+  }
+}

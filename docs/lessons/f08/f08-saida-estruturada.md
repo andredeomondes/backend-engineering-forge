@@ -61,3 +61,9 @@ function lerResumo(texto: string): Resumo {
 - Saída do modelo = dado externo.
 - Schema = tipo + validação.
 - Tentativas limitadas, depois erro claro.
+
+## Gabarito
+
+1. Porque o modelo pode errar o formato mesmo instruído; validar transforma texto incerto em dado confiável ou em erro tratável.
+2. O tipo TypeScript derivado do schema, sem escrever o tipo de novo nem deixá-lo divergir da validação.
+3. Uma ou duas, com a mensagem de erro de validação no pedido; depois disso, falhe de forma controlada para não gastar sem limite.

@@ -2,29 +2,29 @@
   {
     "index": 1,
     "id": "sql-ex-1",
-    "name": "customers",
+    "name": "Tabela customers com e-mail obrigatório e único",
     "group": "Exercícios",
-    "summary": "Modelar customers conforme requisitos do enunciado e validar com checks.sql."
+    "summary": "Criar a tabela de clientes com chave primária gerada, nome e e-mail obrigatórios, e e-mail único."
   },
   {
     "index": 2,
     "id": "sql-ex-2",
-    "name": "products",
+    "name": "Tabela products com SKU único e preço não negativo",
     "group": "Exercícios",
-    "summary": "Modelar products conforme requisitos do enunciado e validar com checks.sql."
+    "summary": "Criar a tabela de produtos com SKU único e preço em centavos que nunca seja negativo."
   },
   {
     "index": 3,
     "id": "sql-ex-3",
-    "name": "orders",
+    "name": "Tabela orders ligada ao cliente, com status controlado",
     "group": "Exercícios",
-    "summary": "Modelar orders conforme requisitos do enunciado e validar com checks.sql."
+    "summary": "Criar a tabela de pedidos com chave estrangeira para o cliente, status limitado a pending, paid e cancelled e data de criação automática."
   },
   {
     "index": 4,
     "id": "sql-ex-4",
-    "name": "order_items",
+    "name": "Tabela order_items com chave composta",
     "group": "Exercícios",
-    "summary": "Modelar order_items conforme requisitos do enunciado e validar com checks.sql."
+    "summary": "Criar os itens do pedido com chave primária (order_id, product_id), quantidade positiva e preço unitário copiado no momento da venda."
   }
 ]

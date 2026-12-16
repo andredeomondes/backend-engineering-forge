@@ -1,0 +1,26 @@
+{
+  "parseTicketInput": {
+    "input": "parseTicketInput({ title: \" Falha no login  \", status: \"closed\" })",
+    "output": "{\n  title: \"Falha no login\",\n}"
+  },
+  "listTickets": {
+    "input": "listTickets(tickets, \"open\")\nlistTickets(tickets, \"in_progress\")\nlistTickets(tickets)",
+    "output": "[openTicket]\n[]\ntickets"
+  },
+  "assertOpenTickets": {
+    "input": "assertOpenTickets(list)",
+    "output": "lança erro"
+  },
+  "summarizeTicket": {
+    "input": "summarizeTicket(openTicket, async () => ({ summary: \"  Revisar login \" }))",
+    "output": "\"Revisar login\""
+  },
+  "canChangeStatus": {
+    "input": "canChangeStatus(\"open\", \"in_progress\")\ncanChangeStatus(\"in_progress\", \"closed\")\ncanChangeStatus(\"open\", \"closed\")",
+    "output": "true\ntrue\nfalse"
+  },
+  "handleTicketRequest": {
+    "input": "const saved = [{ ...closedTicket }];\nconst created = await handleTicketRequest(post('{\"title\":\" Falha no login \",\"status\":\"closed\"}'), saved);\ncreated.status",
+    "output": "201"
+  }
+}

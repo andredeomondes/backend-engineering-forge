@@ -1,0 +1,66 @@
+{
+  "onceValue": {
+    "input": "const emitter = new EventEmitter();\nonceValue<string>(emitter, \"greeting\")",
+    "output": "\"olá\""
+  },
+  "countListenersFor": {
+    "input": "const emitter = new EventEmitter();\ncountListenersFor(emitter, \"tick\")",
+    "output": "0"
+  },
+  "addTemporaryListener": {
+    "input": "[]",
+    "output": "[\"other\", \"temp\"]"
+  },
+  "setListenerLimit": {
+    "input": "const emitter = new EventEmitter();\nsetListenerLimit(emitter, 20)",
+    "output": "20"
+  },
+  "guardAgainstUnhandledError": {
+    "input": "const emitter = new EventEmitter();\nguardAgainstUnhandledError(emitter, (err) => {\n  received = err;\n});\nnull",
+    "output": "boom"
+  },
+  "delay": {
+    "input": "const start = Date.now();\nDate.now() - start >= 4",
+    "output": "true"
+  },
+  "runOnNextTick": {
+    "input": "runOnNextTick(() => {\n  called = true;\n});\nfalse",
+    "output": "false"
+  },
+  "createRepeatingCounter": {
+    "input": "await new Promise<void>((resolve) => {\n  const stop = createRepeatingCounter(5, (count) => {\n    ticks.push(count);\n    if (count === 3) {\n      stop();\n      resolve();\n    }\n  });\n});\n[]",
+    "output": "[1, 2, 3]"
+  },
+  "TaskQueue": {
+    "input": "const queue = new TaskQueue();\nconst events: string[] = [];\nqueue.on(\"started\", (name) => events.push(`started:${name}`));\nqueue.on(\"completed\", (name, result) => events.push(`completed:${name}:${result}`));\nqueue.runTask(\"build\", async () => \"ok\")",
+    "output": "\"ok\""
+  },
+  "waitForCompletion": {
+    "input": "const queue = new TaskQueue();\nwaitForCompletion(queue)",
+    "output": "{ taskName: \"build\", result: \"ok\" }"
+  },
+  "debounce": {
+    "input": "0\n\"\"",
+    "output": "0\n\"terceira\""
+  },
+  "cancelableDelay": {
+    "input": "cancelableDelay(5)",
+    "output": "\"completed\""
+  },
+  "notifyOnFirstCompletion": {
+    "input": "const queue = new TaskQueue();\nnotifyOnFirstCompletion(queue, () => {\n  callCount += 1;\n});\n0",
+    "output": "1"
+  },
+  "scheduleOnce": {
+    "input": "0",
+    "output": "1"
+  },
+  "waitForEventArgs": {
+    "input": "const emitter = new EventEmitter();\nwaitForEventArgs(emitter, \"payload\")",
+    "output": "[\"a\", 2, true]"
+  },
+  "runTasksSequentially": {
+    "input": "const queue = new TaskQueue();\nconst startedOrder: string[] = [];\nqueue.on(\"started\", (name) => startedOrder.push(name));\nrunTasksSequentially(queue, [\n  { name: \"um\", work: async () => \"resultado-um\" },\n  {\n    name: \"dois\",\n    work: async () => {\n      throw new Error(\"erro-dois\");\n    },\n  },\n  { name: \"tres\", work: async () => \"resultado-tres\" },\n])",
+    "output": "[\n  { name: \"um\", status: \"completed\", detail: \"resultado-um\" },\n  { name: \"dois\", status: \"failed\", detail: \"erro-dois\" },\n  { name: \"tres\", status: \"completed\", detail: \"resultado-tres\" },\n]"
+  }
+}

@@ -1,18 +1,17 @@
 ---
 id: phase-04-sql-postgresql
-title: Fase 3 — SQL e PostgreSQL de verdade
+title: SQL e PostgreSQL de verdade
 phase: 3
 status: available
-unlockAfter: java-03
+unlockAfter: null
 estimatedHours: 64
 ---
 
-# Fase 3 — SQL e PostgreSQL de verdade
+# SQL e PostgreSQL de verdade
 
-Estado: `disponível`. Numerada como Fase 3 desde a cronologia Java-first (ADR 0002); era a antiga Fase 4.
+**Na trilha:** LV2, depois de Node e HTTP e antes da API do TicketAtlas (marco 2: persistência). O projeto **Marketplace Database Lab** fecha a fase, depois do `sql-08`.
 
-Esta fase ensina banco relacional antes de ORM. O material está preparado, mas
-não deve competir com a Unidade 5 atual.
+Esta fase ensina banco relacional antes de ORM. O material segue a ordem das unidades abaixo; cada uma tem modelo de dados (ER), exemplos e verificação automática.
 
 ## Unidades
 

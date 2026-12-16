@@ -28,6 +28,8 @@ import { formatStudyDuration } from "../../lib/ide-status";
 import { projectProgression } from "../../lib/project-progression";
 import type { DashboardData } from "../../types";
 import { ExerciseTabs } from "./ExerciseTabs";
+import { TodayOverview } from "./TodayOverview";
+import { RichMarkdown } from "../RichMarkdown";
 import { AlgorithmWorkbench } from "../AlgorithmWorkbench";
 import { projects } from "../ProjectsView";
 
@@ -101,17 +103,7 @@ export function DesktopPages({
     title = "Hoje";
     content = (
       <>
-        <button
-          type="button"
-          className="desktop-today"
-          onClick={() => onOpen(`/unidade/${data.currentUnit.id}`)}
-        >
-          <small>Próxima missão</small>
-          <strong>{data.currentUnit.title}</strong>
-          <span>
-            <BookOpen size={16} /> Continuar
-          </span>
-        </button>
+        <TodayOverview data={data} onOpen={onOpen} />
         <p className="desktop-page-meta">
           {data.stats.days} dias de estudo · {data.stats.completedUnits} unidades
           concluídas
@@ -119,13 +111,8 @@ export function DesktopPages({
         <StudyList
           onOpen={onOpen}
           rows={[
-            {
-              id: "algoritmos",
-              title: "DSA do dia",
-              description: "2 sessões em C++ por dia",
-              path: "/algoritmos",
-            },
-            { id: "semana", title: "Plano da semana", path: "/semana" },
+            { id: "trilha", title: "Trilha completa", description: "Níveis LV1 a LV7 e a trilha paralela de DSA", path: "/trilha" },
+            { id: "semana", title: "Plano da semana", description: "Metas por frente", path: "/semana" },
           ]}
         />
       </>
@@ -264,7 +251,7 @@ export function DesktopPages({
             />
           )}
           <div className="desktop-lesson-content">
-            <Markdown>{project.markdown.replace(/^# .*\r?\n+/, "")}</Markdown>
+            <RichMarkdown>{project.markdown.replace(/^# .*\r?\n+/, "")}</RichMarkdown>
           </div>
         </>
       );
@@ -294,26 +281,67 @@ export function DesktopPages({
       />
     );
   } else if (route.section === "trilha" && details?.trail && !route.exercise) {
-    const node = details.trail.nodes.find((entry) => entry.id === route.item);
-    content = (
-      <StudyList
-        onOpen={onOpen}
-        rows={
-          node
-            ? node.items.map((entry) => ({
-                id: entry.id,
-                title: entry.label,
-                path: entry.unitId ? "/unidade/" + entry.unitId : go(entry.id),
-                done: entry.done,
-              }))
-            : details.trail.nodes.map((entry) => ({
-                id: entry.id,
-                title: entry.title,
-                path: go(entry.id),
-                done: entry.state === "done",
-              }))
-        }
-      />
+    const trail = details.trail;
+    const node = trail.nodes.find((entry) => entry.id === route.item);
+    const nodeRow = (entry: (typeof trail.nodes)[number]) => ({
+      id: entry.id,
+      title: entry.title,
+      description: `${entry.shortTitle ?? ""} · ${entry.percent}%${entry.state === "current" ? " · atual" : ""}`,
+      path: go(entry.id),
+      done: entry.state === "done",
+    });
+    const phaseNode = (phase: number) =>
+      trail.nodes.find((entry) => entry.kind === "phase" && entry.phase === phase);
+    const dsaNodes = trail.nodes.filter((entry) => entry.kind === "dsa");
+    content = node ? (
+      <>
+        {node.who && <p className="desktop-page-meta">{node.becomes}</p>}
+        <StudyList
+          onOpen={onOpen}
+          rows={node.items.map((entry) => ({
+            id: entry.id,
+            title: entry.label,
+            description: entry.detail,
+            path: node.kind === "dsa" ? "/algoritmos"
+              : entry.project ? "/projetos/" + entry.project
+              : entry.unitId ? "/unidade/" + entry.unitId : go(entry.id),
+            done: entry.done,
+          }))}
+        />
+      </>
+    ) : (
+      <>
+        <p className="desktop-page-meta">
+          {trail.sheet.level.name} · trilha {trail.sheet.xpPercent}% · {trail.sheet.phasesDone} de {trail.sheet.phasesTotal} fases
+        </p>
+        {trail.levels.filter((level) => !level.parallel).map((level) => (
+          <section key={level.id}>
+            <h2>{level.name}</h2>
+            <StudyList
+              onOpen={onOpen}
+              rows={level.phases.flatMap((phase) => {
+                const entry = phaseNode(phase);
+                return entry ? [nodeRow(entry)] : [];
+              })}
+            />
+          </section>
+        ))}
+        <section>
+          <h2>Trilhas paralelas</h2>
+          <p className="desktop-page-meta">No seu ritmo, ao lado da trilha principal. Não contam no percentual do nível.</p>
+          <StudyList
+            onOpen={onOpen}
+            rows={[
+              ...trail.levels.filter((level) => level.parallel).flatMap((level) =>
+                level.phases.flatMap((phase) => {
+                  const entry = phaseNode(phase);
+                  return entry ? [{ ...nodeRow(entry), description: `${level.name} · ${entry.percent}%` }] : [];
+                })),
+              ...dsaNodes.map((entry) => ({ ...nodeRow(entry), title: "DSA em C++ · programação competitiva" })),
+            ]}
+          />
+        </section>
+      </>
     );
   } else if (route.section === "trilha" && details?.trail) {
     const node = details.trail.nodes.find((entry) => entry.id === route.item);
@@ -414,21 +442,13 @@ export function DesktopPages({
                 </details>
               )}
             </div>
-            {practice.url ? (
-              <a href={practice.url} target="_blank" rel="noreferrer">
-                Abrir exercício na plataforma
-              </a>
-            ) : (
-              practice.sampleInput !== undefined && (
-                <ExerciseTabs key={practice.id} exercise={"dsa/" + practice.id}>
-                  <AlgorithmWorkbench
-                    practiceId={practice.id}
-                    appearance="study"
-                    onSolved={onSolved}
-                  />
-                </ExerciseTabs>
-              )
-            )}
+            <ExerciseTabs key={practice.id} exercise={"dsa/" + practice.id}>
+              <AlgorithmWorkbench
+                practiceId={practice.id}
+                appearance="study"
+                onSolved={onSolved}
+              />
+            </ExerciseTabs>
           </div>
         </>
       );

@@ -2,29 +2,29 @@
   {
     "index": 1,
     "id": "sql-ex-1",
-    "name": "crie customer_order_totals retornando todos os clientes, quantidade",
+    "name": "Totais por cliente numa consulta (sem N+1)",
     "group": "Exercícios",
-    "summary": "crie customer_order_totals retornando todos os clientes, quantidade"
+    "summary": "Criar customer_order_totals com todos os clientes, quantidade de pedidos e valor total, numa consulta só, no lugar de uma consulta por cliente."
   },
   {
     "index": 2,
     "id": "sql-ex-2",
-    "name": "crie find_product_by_sku(input text) como função SQL parametrizada",
+    "name": "Busca parametrizada imune a SQL injection",
     "group": "Exercícios",
-    "summary": "crie find_product_by_sku(input text) como função SQL parametrizada"
+    "summary": "Criar find_product_by_sku(input text) que devolve id, sku e name, tratando qualquer texto como SKU, inclusive tentativas de injection."
   },
   {
     "index": 3,
     "id": "sql-ex-3",
-    "name": "crie a role forge_report_reader (se ainda não existir), conceda o",
+    "name": "Role de leitura com privilégio mínimo",
     "group": "Exercícios",
-    "summary": "crie a role forge_report_reader (se ainda não existir), conceda o"
+    "summary": "Criar a role forge_report_reader que pode conectar, usar o schema sql_08 e ler só customer_order_totals."
   },
   {
     "index": 4,
     "id": "sql-ex-4",
-    "name": "(manual): faça pg_dump deste schema, restaure em forge_sql_restore e",
+    "name": "(manual) Backup e restore",
     "group": "Exercícios",
-    "summary": "(manual): faça pg_dump deste schema, restaure em forge_sql_restore e"
+    "summary": "Fazer pg_dump do schema, restaurar em forge_sql_restore e conferir que o relatório é igual."
   }
 ]

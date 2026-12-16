@@ -7,64 +7,73 @@
 
 // test: node --test --test-name-pattern="cloneArray" exercises/01-javascript-core/unit-11-spread-rest/exercises.test.js
 export function cloneArray(arr) {
-  throw new Error("not implemented: cloneArray");
+  return [...arr];
 }
 
 // test: node --test --test-name-pattern="mergeArrays" exercises/01-javascript-core/unit-11-spread-rest/exercises.test.js
 export function mergeArrays(a, b) {
-  throw new Error("not implemented: mergeArrays");
+  return [...a, ...b];
 }
 
 // test: node --test --test-name-pattern="cloneObject" exercises/01-javascript-core/unit-11-spread-rest/exercises.test.js
 export function cloneObject(obj) {
-  throw new Error("not implemented: cloneObject");
+  const { a, b } = obj;
+  return { a, b };
 }
 
 // test: node --test --test-name-pattern="mergeObjectsWithOverride" exercises/01-javascript-core/unit-11-spread-rest/exercises.test.js
 export function mergeObjectsWithOverride(base, overrides) {
-  throw new Error("not implemented: mergeObjectsWithOverride");
+  return { ...base, ...overrides };
 }
 
 // test: node --test --test-name-pattern="sumAllArgs" exercises/01-javascript-core/unit-11-spread-rest/exercises.test.js
 export function sumAllArgs(...numbers) {
-  throw new Error("not implemented: sumAllArgs");
+  let total = 0;
+  for (const number of numbers) {
+    total += number;
+  }
+  return total;
 }
 
 // test: node --test --test-name-pattern="firstAndRest" exercises/01-javascript-core/unit-11-spread-rest/exercises.test.js
 export function firstAndRest(arr) {
-  throw new Error("not implemented: firstAndRest");
+  const [first, ...rest] = arr;
+  return { first, rest };
 }
 
 // test: node --test --test-name-pattern="spreadIntoCall" exercises/01-javascript-core/unit-11-spread-rest/exercises.test.js
 export function spreadIntoCall(numbers, fn) {
-  throw new Error("not implemented: spreadIntoCall");
+  return fn(...numbers);
 }
 
 // test: node --test --test-name-pattern="addProperty" exercises/01-javascript-core/unit-11-spread-rest/exercises.test.js
 export function addProperty(obj, key, value) {
-  throw new Error("not implemented: addProperty");
+  return { ...obj, [key]: value };
 }
 
 // --- Intermediários --------------------------------------------------------
 
 // test: node --test --test-name-pattern="describeMainAndExtras" exercises/01-javascript-core/unit-11-spread-rest/exercises.test.js
 export function describeMainAndExtras(first, second, ...rest) {
-  throw new Error("not implemented: describeMainAndExtras");
+  return `${first}, ${second} e mais ${rest.length}: ${rest.join(", ")}`;
 }
 
 // test: node --test --test-name-pattern="shallowMergeConfig" exercises/01-javascript-core/unit-11-spread-rest/exercises.test.js
 export function shallowMergeConfig(base, patch) {
-  throw new Error("not implemented: shallowMergeConfig");
+  return { ...base, ...patch };
 }
 
 // test: node --test --test-name-pattern="removeKey" exercises/01-javascript-core/unit-11-spread-rest/exercises.test.js
 export function removeKey(obj, keyToRemove) {
-  throw new Error("not implemented: removeKey");
+  const { [keyToRemove]: removed, ...rest } = obj;
+  return rest;
 }
 
 // test: node --test --test-name-pattern="combineArraysUnique" exercises/01-javascript-core/unit-11-spread-rest/exercises.test.js
 export function combineArraysUnique(...arrays) {
-  throw new Error("not implemented: combineArraysUnique");
+  const a = arrays.flat();
+  const list = new Set(a);
+  return [...list];
 }
 
 // --- Debugging --------------------------------------------------------------
@@ -78,8 +87,8 @@ export function fixSpreadMutationBug(cart, newItem) {
   // item adicionado, sem alterar o carrinho original. Mas testes que
   // checam o carrinho original depois de chamar a função mostram que
   // ele também foi alterado.
-  cart.push(newItem);
-  return cart;
+  const result = [...cart, newItem];
+  return result;
 }
 
 // test: node --test --test-name-pattern="fixRestParamsOrderBug" exercises/01-javascript-core/unit-11-spread-rest/exercises.test.js
@@ -87,7 +96,7 @@ export function fixRestParamsOrderBug(label, ...values) {
   // Sintoma relatado: o rótulo (`label`) está aparecendo duplicado
   // dentro da lista de valores no texto final, em vez de aparecer só
   // uma vez antes dos dois-pontos.
-  const all = [label, ...values];
+  const all = [...values];
   return `${label}: ${all.join(", ")}`;
 }
 
@@ -99,18 +108,16 @@ export function fixRestParamsOrderBug(label, ...values) {
 
 // test: node --test --test-name-pattern="refactorConcatViaPush" exercises/01-javascript-core/unit-11-spread-rest/exercises.test.js
 export function refactorConcatViaPush(arrays) {
-  const result = [];
-  for (let i = 0; i < arrays.length; i++) {
-    for (let j = 0; j < arrays[i].length; j++) {
-      result.push(arrays[i][j]);
-    }
-  }
-  return result;
+  const result = [...arrays].flat();
+  return result
+
 }
 
 // --- Desafio integrador -------------------------------------------------------
 
 // test: node --test --test-name-pattern="buildUpdatedOrder" exercises/01-javascript-core/unit-11-spread-rest/exercises.test.js
 export function buildUpdatedOrder(order, updates, extraItems) {
-  throw new Error("not implemented: buildUpdatedOrder");
+  const items = [...order.items, ...extraItems];
+  const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+  return { ...order, ...updates, items, total };
 }

@@ -11,6 +11,8 @@ prerequisites:
 
 # LedgerFlow — carteira digital
 
+**Arquivo (opcional):** projeto em Java, fora da trilha principal desde o [ADR 0007](../../docs/adr/0007-ai-engineer-ts-python.md). Faça se quiser praticar Java e Spring em paralelo.
+
 Projeto central do Forge (Fases 4–11). Um único sistema que cresce a cada fase:
 começa como API Spring Boot com contas e transferências e termina como uma
 plataforma financeira com front React, auditoria, mensageria e deploy GCP com
@@ -52,6 +54,194 @@ Invariantes que o sistema precisa garantir do M1 em diante:
 
 O front React (Fase 6) inclui: login, saldo, extrato com filtros e
 tela de transferência.
+
+## Guia do projeto
+
+### Casos de uso
+
+```mermaid
+flowchart LR
+  C([Cliente]) --> DP[Depositar]
+  C --> SQ[Sacar]
+  C --> TR[Transferir]
+  C --> EX[Ver extrato paginado]
+  TR --> K{Saldo suficiente?}
+  K -- não --> RJ[422 e nada muda]
+  A([Admin]) --> TF[Configurar tarifas]
+  A --> AU[Consultar auditoria]
+```
+
+### Modelo de domínio (UML de classes)
+
+```mermaid
+classDiagram
+  direction TB
+  class Customer {
+    -id: UUID
+    -name: String
+    -email: String
+    -passwordHash: String
+    -role: Role
+  }
+  class Account {
+    -id: UUID
+    -balanceCents: long
+    -version: long
+    +debit(long cents) void
+    +credit(long cents) void
+  }
+  class Transaction {
+    <<abstract>>
+    -id: UUID
+    -amountCents: long
+    -at: Instant
+    -idempotencyKey: String
+  }
+  class Deposit
+  class Withdrawal
+  class Transfer {
+    -fromAccount: UUID
+    -toAccount: UUID
+  }
+  class Fee {
+    <<interface>>
+    +apply(Transaction t) long
+  }
+  class FixedFee {
+    -cents: long
+  }
+  class PercentFee {
+    -rate: BigDecimal
+  }
+  class AuditLog {
+    -actor: String
+    -action: String
+    -at: Instant
+  }
+  Customer "1" --> "1..*" Account : possui
+  Account "1" --> "0..*" Transaction : movimentações
+  Transaction <|-- Deposit
+  Transaction <|-- Withdrawal
+  Transaction <|-- Transfer
+  Fee <|.. FixedFee
+  Fee <|.. PercentFee
+  Transaction ..> Fee : tarifa
+  Transaction "1" --> "1" AuditLog : registra
+  style Customer fill:#bbf7d0,stroke:#15803d,color:#052e16
+  style Account fill:#bbf7d0,stroke:#15803d,color:#052e16
+  style Transaction fill:#e5e7eb,stroke:#4b5563,color:#111827
+  style Deposit fill:#bbf7d0,stroke:#15803d,color:#052e16
+  style Withdrawal fill:#bbf7d0,stroke:#15803d,color:#052e16
+  style Transfer fill:#bbf7d0,stroke:#15803d,color:#052e16
+  style Fee fill:#e5e7eb,stroke:#4b5563,color:#111827
+  style FixedFee fill:#bbf7d0,stroke:#15803d,color:#052e16
+  style PercentFee fill:#bbf7d0,stroke:#15803d,color:#052e16
+  style AuditLog fill:#bbf7d0,stroke:#15803d,color:#052e16
+```
+
+### Transferência tudo-ou-nada
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor C as Cliente
+  participant API as TransferController
+  participant S as TransferService (@Transactional)
+  participant DB as PostgreSQL
+  C->>API: POST /transfers + Idempotency-Key
+  API->>S: transfer(from, to, cents, key)
+  S->>DB: chave já usada?
+  alt repetida
+    S-->>API: resposta original
+  else nova
+    S->>DB: SELECT contas FOR UPDATE (ordem por id, evita deadlock)
+    S->>S: from.debit(cents) e to.credit(cents)
+    S->>DB: UPDATE contas, INSERT transaction, INSERT audit, INSERT outbox
+    S-->>API: 201
+  end
+  API-->>C: resposta
+```
+
+### Banco de dados (ER)
+
+```mermaid
+erDiagram
+  CUSTOMERS ||--o{ ACCOUNTS : possui
+  ACCOUNTS ||--o{ TRANSACTIONS : origem
+  ACCOUNTS |o--o{ TRANSACTIONS : destino
+  TRANSACTIONS ||--|| AUDIT_LOG : registra
+  FEES |o--o{ TRANSACTIONS : tarifa
+  CUSTOMERS {
+    uuid id PK
+    text email UK
+    text password_hash "obrigatório"
+    text role "customer | admin"
+  }
+  ACCOUNTS {
+    uuid id PK
+    uuid customer_id FK
+    bigint balance_cents "CHECK >= 0"
+    bigint version "lock otimista"
+  }
+  TRANSACTIONS {
+    uuid id PK
+    text type "deposit | withdrawal | transfer"
+    uuid from_account FK
+    uuid to_account FK
+    bigint amount_cents "CHECK > 0"
+    text idempotency_key UK
+    timestamptz at
+  }
+  FEES {
+    int id PK
+    text kind "fixed | percent"
+    numeric value
+  }
+  AUDIT_LOG {
+    bigint id PK
+    uuid transaction_id FK
+    text actor
+    text action
+    timestamptz at
+  }
+```
+
+### Estrutura de pastas
+
+```text
+ledgerflow/
+├── api/src/main/java/dev/forge/ledger/
+│   ├── accounts/       Account, depósito, saque, extrato
+│   ├── transfers/      Transfer, idempotência, serviço transacional
+│   ├── fees/           Fee e implementações
+│   ├── security/       login, JWT, papéis
+│   ├── audit/          AuditLog
+│   └── shared/         ProblemDetail, config, outbox
+├── api/src/main/resources/db/migration/   Flyway
+├── web/                React + TypeScript + Vite
+├── notifier/           extensão NestJS (consumidor de eventos)
+└── compose.yaml
+```
+
+## Passo a passo
+
+### Passo 1 · Criar a API
+
+```sh
+mkdir ledgerflow && cd ledgerflow && git init
+curl https://start.spring.io/starter.zip -d javaVersion=21 -d groupId=dev.forge -d artifactId=api -d dependencies=web,data-jpa,validation,postgresql,flyway,security,actuator,testcontainers -o api.zip
+tar -xf api.zip -C api
+```
+
+### Passo 2 · M1 em detalhe
+
+1. `V1__accounts.sql` com `CHECK (balance_cents >= 0)`.
+2. Teste de integração: duas transferências concorrentes da mesma conta, saldo final correto.
+3. `Idempotency-Key` com tabela própria e índice único.
+4. Erros como `ProblemDetail` (422 saldo insuficiente, 409 chave reutilizada com corpo diferente).
+5. **Pronto quando:** Testcontainers verde e invariante 1 preservado sob concorrência.
+
+Os marcos M2 a M7 seguem a tabela de marcos acima.
 
 ## Stack-alvo
 

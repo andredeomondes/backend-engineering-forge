@@ -13,14 +13,27 @@ const { getTrail } = await import("./services.js");
 const flatten = (nodes) =>
   nodes.flatMap((node) => [node, ...flatten(node.children ?? [])]);
 
-test("o explorador recomenda fundamentos de TypeScript antes do TicketAtlas", () => {
+test("o explorador segue JavaScript, depois TypeScript e só então o TicketAtlas", () => {
   const items = flatten(buildExplorer(getTrail())).filter(({ kind }) => kind === "item");
-  assert.equal(items[0].unitId, "ts-01");
-  assert.equal(items[1].unitId, "ts-09");
-  assert.equal(items[0].state, "current");
+  const at = (unitId) => items.findIndex((item) => item.unitId === unitId);
+  assert.match(items[0].unitId, /^js-/);
+  assert.ok(at("js-12") < at("ts-01"));
+  assert.ok(at("ts-01") < at("ts-09"));
+  const current = items.find(({ state }) => state === "current");
+  assert.match(current.unitId, /^js-/);
 });
 
-test("explorer lists lv1…lv7 then DSA; o arquivo histórico (lv8) fica oculto", () => {
+test("a DSA em C++ mostra o progresso das sessões em cada etapa", () => {
+  const trail = getTrail();
+  assert.equal(trail.sheet.dsa.sessionsTotal > 600, true);
+  const dsa = buildExplorer(trail).find(({ id }) => id === "dsa");
+  const stages = flatten(dsa.children).filter(({ kind, label }) => kind === "item" && label.startsWith("Etapa"));
+  assert.ok(stages.length >= 7);
+  assert.ok(stages.every(({ label }) => /\d+\/\d+ sessões$/.test(label)));
+  assert.equal(stages.filter(({ state }) => state === "current").length, 1);
+});
+
+test("explorer lista lv1…lv6, depois as paralelas (lv7 e DSA); o arquivo (lv8) fica oculto", () => {
   const roots = buildExplorer(getTrail());
   assert.deepEqual(
     roots.map(({ id }) => id),
@@ -28,14 +41,15 @@ test("explorer lists lv1…lv7 then DSA; o arquivo histórico (lv8) fica oculto"
   );
   assert.deepEqual(
     roots.filter(({ dashed }) => dashed).map(({ id }) => id),
-    ["lv6", "lv7", "dsa"],
+    ["lv5", "lv6", "lv7", "dsa"],
   );
   assert.ok(roots.every(({ kind }) => kind === "level"));
 });
 
 test("only the first pending item of the first pending level is current", () => {
   const trail = getTrail();
-  const items = flatten(buildExplorer(trail)).filter(({ kind }) => kind === "item");
+  // A DSA paralela tem o próprio item atual; aqui vale só a trilha principal.
+  const items = flatten(buildExplorer(trail).filter(({ id }) => id !== "dsa")).filter(({ kind }) => kind === "item");
   const current = items.filter(({ state }) => state === "current");
   assert.equal(current.length, 1);
   const firstPending = trail.levels

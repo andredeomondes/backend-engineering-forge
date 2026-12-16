@@ -73,6 +73,31 @@ function extractExercises(markdown) {
   });
 }
 
+/** Exemplos gerados dos testes (tools/forge-core/derive-examples.js). */
+export function readExamples(directory) {
+  const examplesPath = path.join(directory, "examples.json");
+  if (!existsSync(examplesPath)) return {};
+  try {
+    return JSON.parse(readFileSync(examplesPath, "utf8"));
+  } catch {
+    return {};
+  }
+}
+
+/** Todo enunciado mostra Entrada e Saída: o exemplo escrito na missão ou o gerado dos testes. */
+export function withExamples(exercises, examples) {
+  return exercises.map((exercise) => {
+    const example = examples[exercise.id];
+    if (!example || exercise.detail?.example) return exercise;
+    return {
+      ...exercise,
+      detail: exercise.detail
+        ? { ...exercise.detail, example }
+        : { objective: exercise.summary || exercise.name, rules: [], pitfalls: [], example },
+    };
+  });
+}
+
 export function mergeMissions(exercises, missions, filePath) {
   if (!missions) return exercises.map((exercise) => ({ ...exercise, detail: null }));
   const ids = new Set(exercises.map((exercise) => exercise.id));
@@ -179,7 +204,7 @@ function readUnit(root, directoryName, track) {
     javaClass: javaFiles?.className ?? null,
     exercisePath,
     markdown: parsed.content,
-    exercises: mergeMissions(baseExercises, missions, missionsPath),
+    exercises: withExamples(mergeMissions(baseExercises, missions, missionsPath), readExamples(directory)),
     missionTestable: track !== "sql",
     hints: parseHints(hintsRaw),
   };

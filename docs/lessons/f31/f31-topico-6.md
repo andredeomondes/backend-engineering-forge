@@ -68,3 +68,9 @@ function pagar(p: Pedido): Pedido {
 - Modele estados válidos como variantes com discriminante.
 - `switch` + `never` = exaustividade.
 - Poucos estados, sem booleanos soltos.
+
+## Gabarito
+
+1. Combinações impossíveis ("carregando" com "erro" preenchido): cada estado declara só os campos que fazem sentido nele.
+2. No `default` do `switch`, atribuir o valor a uma variável `never`; se faltar um caso, o compilador acusa erro.
+3. `function fechar(t: EmAndamento): Fechado { return { ...t, status: "closed", fechadoEm: new Date() }; }`, que só aceita um chamado em andamento.

@@ -1,0 +1,63 @@
+{
+  "sql-ex-1": {
+    "objective": "Criar customer_revenue(customer_id, customer_name, paid_orders, revenue_cents) com todos os clientes, ignorando pedidos cancelados; Carla aparece com zeros.",
+    "example": {
+      "input": "SELECT customer_name, paid_orders, revenue_cents FROM customer_revenue ORDER BY customer_name;",
+      "output": "Ana   | ... | 2300\nBruno | ... | 1000\nCarla | 0   | 0"
+    },
+    "rules": [
+      "LEFT JOIN de customers para orders.",
+      "Filtro de status dentro do JOIN (ON), não no WHERE.",
+      "COALESCE(sum(...), 0)."
+    ],
+    "pitfalls": [
+      "Filtrar status no WHERE transforma o LEFT JOIN em INNER e a Carla some.",
+      "count(*) conta 1 para quem não tem pedido; use count(o.id)."
+    ]
+  },
+  "sql-ex-2": {
+    "objective": "Criar products_without_sales(product_id, sku, name) com os produtos que nunca apareceram num pedido pago.",
+    "example": {
+      "input": "SELECT sku FROM products_without_sales;",
+      "output": "BAG"
+    },
+    "rules": [
+      "NOT EXISTS com subconsulta de itens de pedidos pagos (ou LEFT JOIN ... IS NULL).",
+      "Só vendas pagas contam."
+    ],
+    "pitfalls": [
+      "NOT IN com subconsulta que tem NULL devolve vazio.",
+      "Produto vendido só em pedido cancelado continua \"sem venda\"."
+    ]
+  },
+  "sql-ex-3": {
+    "objective": "Criar product_ranking(sku, quantity_sold, sales_rank) com DENSE_RANK por quantidade vendida em pedidos pagos.",
+    "example": {
+      "input": "SELECT sku, quantity_sold, sales_rank FROM product_ranking WHERE sku = 'PEN';",
+      "output": "PEN | 8 | (posição no ranking)"
+    },
+    "rules": [
+      "Some quantity por produto antes do ranking.",
+      "DENSE_RANK() OVER (ORDER BY quantity_sold DESC)."
+    ],
+    "pitfalls": [
+      "RANK pula posições em empate; DENSE_RANK não.",
+      "Agregue primeiro (CTE), depois aplique a window function."
+    ]
+  },
+  "sql-ex-4": {
+    "objective": "Criar daily_running_revenue(day, revenue_cents, running_revenue_cents), somando por dia antes da soma acumulada.",
+    "example": {
+      "input": "SELECT max(running_revenue_cents) FROM daily_running_revenue;",
+      "output": "3300"
+    },
+    "rules": [
+      "Agrupe por date_trunc('day', created_at) numa CTE.",
+      "sum(revenue_cents) OVER (ORDER BY day)."
+    ],
+    "pitfalls": [
+      "Aplicar a window direto nos pedidos repete o dia várias vezes.",
+      "Só pedidos pagos entram."
+    ]
+  }
+}

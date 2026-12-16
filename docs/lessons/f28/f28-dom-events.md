@@ -63,3 +63,9 @@ function render() { resultado.textContent = `Cliques: ${cliques}`; }
 - DOM = árvore viva; JS a altera.
 - Evento → ouvinte → atualiza estado → `render()`.
 - `textContent` por padrão; `innerHTML` só com conteúdo confiável.
+
+## Gabarito
+
+1. `textContent` trata tudo como texto (seguro). `innerHTML` interpreta HTML, e com dado do usuário abre XSS.
+2. O evento sobe do elemento clicado até os ancestrais; um único ouvinte no pai atende todos os filhos, inclusive os criados depois.
+3. O estado é a fonte da verdade e a tela é desenhada a partir dele; assim a tela nunca diverge do dado e fica fácil testar.

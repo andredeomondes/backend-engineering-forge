@@ -1,0 +1,66 @@
+{
+  "toJsonString": {
+    "input": "toJsonString({ a: 1, b: \"x\" })\ntoJsonString([1, 2, 3])\ntoJsonString(null)",
+    "output": "'{\"a\":1,\"b\":\"x\"}'\n\"[1,2,3]\"\n\"null\""
+  },
+  "prettyJsonString": {
+    "input": "prettyJsonString({ a: 1 })",
+    "output": "'{\\n  \"a\": 1\\n}'"
+  },
+  "parseJsonOrDefault": {
+    "input": "parseJsonOrDefault('{\"a\":1}', {})",
+    "output": "{ a: 1 }"
+  },
+  "stripUndefinedFields": {
+    "input": "stripUndefinedFields({ a: 1, b: undefined, c: \"x\" })",
+    "output": "{\n  a: 1,\n  c: \"x\",\n}"
+  },
+  "roundTripEquality": {
+    "input": "roundTripEquality(42)\nroundTripEquality(\"hello\")\nroundTripEquality({ a: 1, b: [1, 2, 3] })",
+    "output": "true\ntrue\ntrue"
+  },
+  "deepCloneViaJson": {
+    "input": "const original = { user: { name: \"Ana\", tags: [\"a\", \"b\"] } };\nconst clone = deepCloneViaJson(original);\nclone.user.name = \"Bruno\";\nclone.user.tags.push(\"c\");\noriginal.user.name",
+    "output": "\"Ana\""
+  },
+  "jsonStringByteSize": {
+    "input": "jsonStringByteSize({ text: \"abc\" })",
+    "output": "Buffer.byteLength('{\"text\":\"abc\"}', \"utf8\")"
+  },
+  "isValidJson": {
+    "input": "isValidJson('{\"a\":1}')\nisValidJson(\"[1,2,3]\")\nisValidJson(\"{a:1}\")",
+    "output": "true\ntrue\nfalse"
+  },
+  "maskSensitiveFields": {
+    "input": "const obj = {\n  username: \"ana\",\n  password: \"hunter2\",\n  profile: { email: \"ana@example.com\", ssn: \"123-45-6789\" },\n};\nmaskSensitiveFields(obj, [\"password\", \"ssn\"])",
+    "output": "{\n  username: \"ana\",\n  password: \"***\",\n  profile: { email: \"ana@example.com\", ssn: \"***\" },\n}"
+  },
+  "reviveDates": {
+    "input": "const text = JSON.stringify({\n  createdAt: \"2024-01-15T10:30:00.000Z\",\n  label: \"not a date\",\n  nested: { updatedAt: \"2024-06-01T00:00:00.000Z\" },\n});\nconst result = reviveDates(text);\nresult.createdAt instanceof Date",
+    "output": "true"
+  },
+  "parseNdjson": {
+    "input": "const text = '{\"id\":1}\\n{\"id\":2}\\n\\n{\"id\":3}\\n';\nparseNdjson(text)",
+    "output": "[{ id: 1 }, { id: 2 }, { id: 3 }]"
+  },
+  "safeMerge": {
+    "input": "const base = { name: \"Ana\", age: 30 };\nsafeMerge(base, '{\"age\":31,\"city\":\"SP\"}')",
+    "output": "{ name: \"Ana\", age: 31, city: \"SP\" }"
+  },
+  "serializeUserProfileBuggy": {
+    "input": "const user = { id: 1, name: \"Ana\", passwordHash: \"abc123hash\" };\nconst json = serializeUserProfileBuggy(user);\n!json.includes(\"passwordHash\")",
+    "output": "true"
+  },
+  "parseConfigBuggy": {
+    "input": "parseConfigBuggy('{\"retries\":5}')\nparseConfigBuggy(\"{not valid json\")",
+    "output": "{ retries: 5, timeoutMs: 5000 }\n{ retries: 3, timeoutMs: 5000 }"
+  },
+  "refactorNormalizeApiResponse": {
+    "input": "refactorNormalizeApiResponse(\"{invalid\")",
+    "output": "{\n  ok: false,\n  error: \"invalid json\",\n  data: null,\n}"
+  },
+  "buildOrderReport": {
+    "input": "const ordersJsonText = JSON.stringify([\n  { id: 1, status: \"paid\", amount: 100 },\n  { id: 2, status: \"paid\", amount: 50 },\n  { id: 3, status: \"pending\", amount: 20 },\n  { id: 4, status: \"cancelled\", amount: 30 },\n]);\nconst reportText = buildOrderReport(ordersJsonText);\nJSON.parse(reportText)",
+    "output": "{\n  totalOrders: 4,\n  totalRevenue: 150,\n  byStatus: { paid: 2, pending: 1, cancelled: 1 },\n}"
+  }
+}

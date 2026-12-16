@@ -2,36 +2,36 @@
   {
     "index": 1,
     "id": "sql-ex-1",
-    "name": "crie a view active_products com produtos ativos ordenados por",
+    "name": "View active_products ordenada por preço e SKU",
     "group": "Exercícios",
-    "summary": "crie a view active_products com produtos ativos ordenados por"
+    "summary": "Criar a view active_products com os produtos ativos, ordenados por price_cents crescente e sku crescente como desempate."
   },
   {
     "index": 2,
     "id": "sql-ex-2",
-    "name": "crie a view paid_orders_over_1000 com pedidos pagos cujo total seja",
+    "name": "View paid_orders_over_1000, do mais recente ao mais antigo",
     "group": "Exercícios",
-    "summary": "crie a view paid_orders_over_1000 com pedidos pagos cujo total seja"
+    "summary": "Criar a view paid_orders_over_1000 com pedidos pagos de total maior que 1000, do mais recente para o mais antigo."
   },
   {
     "index": 3,
     "id": "sql-ex-3",
-    "name": "altere ORD-005 de pending para cancelled e use um filtro seguro.",
+    "name": "Cancelar ORD-005 com filtro seguro",
     "group": "Exercícios",
-    "summary": "altere ORD-005 de pending para cancelled e use um filtro seguro."
+    "summary": "Mudar o status de ORD-005 de pending para cancelled sem afetar nenhum outro pedido."
   },
   {
     "index": 4,
     "id": "sql-ex-4",
-    "name": "exclua apenas o produto inativo OLD-01.",
+    "name": "Excluir só o produto inativo OLD-01",
     "group": "Exercícios",
-    "summary": "exclua apenas o produto inativo OLD-01."
+    "summary": "Apagar o produto OLD-01 garantindo que só ele, e só se estiver inativo, seja removido."
   },
   {
     "index": 5,
     "id": "sql-ex-5",
-    "name": "insira NOTE-01, Notebook, 850 centavos, ativo. Faça o comando poder",
+    "name": "Inserir NOTE-01 de forma repetível",
     "group": "Exercícios",
-    "summary": "insira NOTE-01, Notebook, 850 centavos, ativo. Faça o comando poder"
+    "summary": "Inserir o produto NOTE-01 (Notebook, 850 centavos, ativo) de modo que rodar o comando de novo não duplique o SKU."
   }
 ]

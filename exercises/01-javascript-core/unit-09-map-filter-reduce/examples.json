@@ -1,0 +1,66 @@
+{
+  "doubleAll": {
+    "input": "doubleAll([1, 2, 3])\ndoubleAll([])",
+    "output": "[2, 4, 6]\n[]"
+  },
+  "keepEven": {
+    "input": "keepEven([1, 2, 3, 4, 5, 6])",
+    "output": "[2, 4, 6]"
+  },
+  "findFirstAbove": {
+    "input": "findFirstAbove([1, 5, 10, 3, 20], 8)\nfindFirstAbove([1, 2, 3], 100)",
+    "output": "10\nundefined"
+  },
+  "hasNegative": {
+    "input": "hasNegative([1, 2, -3])\nhasNegative([1, 2, 3])",
+    "output": "true\nfalse"
+  },
+  "allPositive": {
+    "input": "allPositive([1, 2, 3])\nallPositive([1, -2, 3])\nallPositive([])",
+    "output": "true\nfalse\ntrue"
+  },
+  "sumAll": {
+    "input": "sumAll([1, 2, 3, 4])\nsumAll([])",
+    "output": "10\n0"
+  },
+  "pluck": {
+    "input": "const users = [{ name: \"Ana\" }, { name: \"Bia\" }, { name: \"Caio\" }];\npluck(users, \"name\")",
+    "output": "[\"Ana\", \"Bia\", \"Caio\"]"
+  },
+  "countMatching": {
+    "input": "countMatching([1, 2, 3, 4, 5, 6], (n) => n % 2 === 0)\ncountMatching([], (n) => n > 0)",
+    "output": "3\n0"
+  },
+  "groupByKey": {
+    "input": "const animals = [\n  { name: \"cachorro\", type: \"mamífero\" },\n  { name: \"gato\", type: \"mamífero\" },\n  { name: \"jacaré\", type: \"réptil\" },\n];\ngroupByKey(animals, \"type\")",
+    "output": "{\n  mamífero: [\n    { name: \"cachorro\", type: \"mamífero\" },\n    { name: \"gato\", type: \"mamífero\" },\n  ],\n  réptil: [{ name: \"jacaré\", type: \"réptil\" }],\n}"
+  },
+  "maxBy": {
+    "input": "const products = [\n  { name: \"A\", price: 10 },\n  { name: \"B\", price: 50 },\n  { name: \"C\", price: 30 },\n];\nmaxBy(products, (p) => p.price)",
+    "output": "{ name: \"B\", price: 50 }"
+  },
+  "sumNested": {
+    "input": "sumNested([[1, 2], [3, 4, 5], []])",
+    "output": "15"
+  },
+  "uniqueBy": {
+    "input": "const items = [\n  { id: 1, name: \"a\" },\n  { id: 2, name: \"b\" },\n  { id: 1, name: \"a-duplicado\" },\n];\nuniqueBy(items, \"id\")",
+    "output": "[\n  { id: 1, name: \"a\" },\n  { id: 2, name: \"b\" },\n]"
+  },
+  "fixFilterThresholdBug": {
+    "input": "fixFilterThresholdBug([1, 5, 10, 10, 15], 10)",
+    "output": "[15]"
+  },
+  "fixReduceInitialValueBug": {
+    "input": "fixReduceInitialValueBug([10, 20, 30])\nfixReduceInitialValueBug([])",
+    "output": "60\n0"
+  },
+  "refactorImperativeTotal": {
+    "input": "const orders = [\n  { status: \"paid\", amount: 10, quantity: 2 },\n  { status: \"pending\", amount: 100, quantity: 1 },\n  { status: \"paid\", amount: 5, quantity: 3 },\n];\nrefactorImperativeTotal(orders)",
+    "output": "35"
+  },
+  "summarizeSalesByCategory": {
+    "input": "const transactions = [\n  { category: \"livros\", amount: 50 },\n  { category: \"eletrônicos\", amount: 200 },\n  { category: \"livros\", amount: 30 },\n  { category: \"eletrônicos\", amount: 100 },\n];\nsummarizeSalesByCategory(transactions)",
+    "output": "{\n  byCategory: { livros: 80, eletrônicos: 300 },\n  grandTotal: 380,\n}"
+  }
+}

@@ -1,0 +1,2361 @@
+{
+ "generatedAt": "2026-12-16",
+ "samples": {
+  "cses-1068": {
+   "source": "https://cses.fi/problemset/task/1068",
+   "cases": [
+    [
+     "3",
+     "3 10 5 16 8 4 2 1"
+    ]
+   ]
+  },
+  "cses-1069": {
+   "source": "https://cses.fi/problemset/task/1069",
+   "cases": [
+    [
+     "ATTCGGGA",
+     "3"
+    ]
+   ]
+  },
+  "cses-1070": {
+   "source": "https://cses.fi/problemset/task/1070",
+   "cases": [
+    [
+     "5",
+     "4 2 5 3 1"
+    ],
+    [
+     "3",
+     "NO SOLUTION"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1071": {
+   "source": "https://cses.fi/problemset/task/1071",
+   "cases": [
+    [
+     "3\n2 3\n1 1\n4 2",
+     "8\n1\n15"
+    ]
+   ]
+  },
+  "cses-1072": {
+   "source": "https://cses.fi/problemset/task/1072",
+   "cases": [
+    [
+     "8",
+     "0\n6\n28\n96\n252\n550\n1056\n1848"
+    ]
+   ]
+  },
+  "cses-1073": {
+   "source": "https://cses.fi/problemset/task/1073",
+   "cases": [
+    [
+     "5\n3 8 2 1 5",
+     "2"
+    ]
+   ]
+  },
+  "cses-1074": {
+   "source": "https://cses.fi/problemset/task/1074",
+   "cases": [
+    [
+     "5\n2 3 1 5 2",
+     "5"
+    ]
+   ]
+  },
+  "cses-1076": {
+   "source": "https://cses.fi/problemset/task/1076",
+   "cases": [
+    [
+     "8 3\n2 4 3 5 8 1 2 1",
+     "3 4 5 5 2 1"
+    ]
+   ]
+  },
+  "cses-1079": {
+   "source": "https://cses.fi/problemset/task/1079",
+   "cases": [
+    [
+     "3\n5 3\n8 1\n9 5",
+     "10\n8\n126"
+    ]
+   ]
+  },
+  "cses-1081": {
+   "source": "https://cses.fi/problemset/task/1081",
+   "cases": [
+    [
+     "5\n3 14 15 7 9",
+     "7"
+    ]
+   ]
+  },
+  "cses-1082": {
+   "source": "https://cses.fi/problemset/task/1082",
+   "cases": [
+    [
+     "5",
+     "21"
+    ]
+   ]
+  },
+  "cses-1083": {
+   "source": "https://cses.fi/problemset/task/1083",
+   "cases": [
+    [
+     "5\n2 3 1 5",
+     "4"
+    ]
+   ]
+  },
+  "cses-1084": {
+   "source": "https://cses.fi/problemset/task/1084",
+   "cases": [
+    [
+     "4 3 5\n60 45 80 60\n30 60 75",
+     "2"
+    ]
+   ]
+  },
+  "cses-1085": {
+   "source": "https://cses.fi/problemset/task/1085",
+   "cases": [
+    [
+     "5 3\n2 4 7 3 5",
+     "8"
+    ]
+   ]
+  },
+  "cses-1090": {
+   "source": "https://cses.fi/problemset/task/1090",
+   "cases": [
+    [
+     "4 10\n7 2 3 9",
+     "3"
+    ]
+   ]
+  },
+  "cses-1091": {
+   "source": "https://cses.fi/problemset/task/1091",
+   "cases": [
+    [
+     "5 3\n5 3 7 8 5\n4 8 3",
+     "3\n8\n-1"
+    ]
+   ]
+  },
+  "cses-1092": {
+   "source": "https://cses.fi/problemset/task/1092",
+   "cases": [
+    [
+     "7",
+     "YES\n4\n1 2 4 7\n3\n3 5 6"
+    ],
+    [
+     "6",
+     "NO"
+    ]
+   ]
+  },
+  "cses-1093": {
+   "source": "https://cses.fi/problemset/task/1093",
+   "cases": [
+    [
+     "7",
+     "4"
+    ]
+   ]
+  },
+  "cses-1094": {
+   "source": "https://cses.fi/problemset/task/1094",
+   "cases": [
+    [
+     "5\n3 2 5 1 7",
+     "5"
+    ]
+   ]
+  },
+  "cses-1095": {
+   "source": "https://cses.fi/problemset/task/1095",
+   "cases": [
+    [
+     "3\n3 4\n2 8\n123 123",
+     "81\n256\n921450052"
+    ]
+   ]
+  },
+  "cses-1096": {
+   "source": "https://cses.fi/problemset/task/1096",
+   "cases": [
+    [
+     "8",
+     "125"
+    ]
+   ]
+  },
+  "cses-1097": {
+   "source": "https://cses.fi/problemset/task/1097",
+   "cases": [
+    [
+     "4\n4 5 1 3",
+     "8"
+    ]
+   ]
+  },
+  "cses-1098": {
+   "source": "https://cses.fi/problemset/task/1098",
+   "cases": [
+    [
+     "3\n4\n5 7 2 5\n2\n4 1\n3\n4 4 4",
+     "first\nfirst\nsecond"
+    ]
+   ]
+  },
+  "cses-1099": {
+   "source": "https://cses.fi/problemset/task/1099",
+   "cases": [
+    [
+     "3\n3\n0 2 1\n4\n1 1 1 1\n2\n5 3",
+     "first\nsecond\nfirst"
+    ]
+   ]
+  },
+  "cses-1110": {
+   "source": "https://cses.fi/problemset/task/1110",
+   "cases": [
+    [
+     "acab",
+     "abac"
+    ]
+   ]
+  },
+  "cses-1111": {
+   "source": "https://cses.fi/problemset/task/1111",
+   "cases": [
+    [
+     "aybabtu",
+     "bab"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1130": {
+   "source": "https://cses.fi/problemset/task/1130",
+   "cases": [
+    [
+     "5\n1 2\n1 3\n3 4\n3 5",
+     "2"
+    ]
+   ]
+  },
+  "cses-1131": {
+   "source": "https://cses.fi/problemset/task/1131",
+   "cases": [
+    [
+     "5\n1 2\n1 3\n3 4\n3 5",
+     "3"
+    ]
+   ]
+  },
+  "cses-1132": {
+   "source": "https://cses.fi/problemset/task/1132",
+   "cases": [
+    [
+     "5\n1 2\n1 3\n3 4\n3 5",
+     "2 3 2 3 3"
+    ]
+   ]
+  },
+  "cses-1133": {
+   "source": "https://cses.fi/problemset/task/1133",
+   "cases": [
+    [
+     "5\n1 2\n1 3\n3 4\n3 5",
+     "6 9 5 8 8"
+    ]
+   ]
+  },
+  "cses-1135": {
+   "source": "https://cses.fi/problemset/task/1135",
+   "cases": [
+    [
+     "5 3\n1 2\n1 3\n3 4\n3 5\n1 3\n2 5\n1 4",
+     "1\n3\n2"
+    ]
+   ]
+  },
+  "cses-1136": {
+   "source": "https://cses.fi/problemset/task/1136",
+   "cases": [
+    [
+     "5 3\n1 2\n1 3\n3 4\n3 5\n1 3\n2 5\n1 4",
+     "3 1 3 1 1"
+    ]
+   ]
+  },
+  "cses-1137": {
+   "source": "https://cses.fi/problemset/task/1137",
+   "cases": [
+    [
+     "5 3\n4 2 5 2 1\n1 2\n1 3\n3 4\n3 5\n2 3\n1 5 3\n2 3",
+     "8\n10"
+    ]
+   ]
+  },
+  "cses-1138": {
+   "source": "https://cses.fi/problemset/task/1138",
+   "cases": [
+    [
+     "5 3\n4 2 5 2 1\n1 2\n1 3\n3 4\n3 5\n2 4\n1 3 2\n2 4",
+     "11\n8"
+    ]
+   ]
+  },
+  "cses-1139": {
+   "source": "https://cses.fi/problemset/task/1139",
+   "cases": [
+    [
+     "5\n2 3 2 2 1\n1 2\n1 3\n3 4\n3 5",
+     "3 1 2 1 1"
+    ]
+   ]
+  },
+  "cses-1140": {
+   "source": "https://cses.fi/problemset/task/1140",
+   "cases": [
+    [
+     "4\n2 4 4\n3 6 6\n6 8 2\n5 7 3",
+     "7"
+    ]
+   ]
+  },
+  "cses-1141": {
+   "source": "https://cses.fi/problemset/task/1141",
+   "cases": [
+    [
+     "8\n1 2 1 3 2 7 4 2",
+     "5"
+    ]
+   ]
+  },
+  "cses-1143": {
+   "source": "https://cses.fi/problemset/task/1143",
+   "cases": [
+    [
+     "8 5\n3 2 4 1 5 5 2 6\n4 4 7 1 1",
+     "3 5 0 1 1"
+    ]
+   ]
+  },
+  "cses-1144": {
+   "source": "https://cses.fi/problemset/task/1144",
+   "cases": [
+    [
+     "5 3\n3 7 2 2 5\n? 2 3\n! 3 6\n? 2 3",
+     "3\n2"
+    ]
+   ]
+  },
+  "cses-1145": {
+   "source": "https://cses.fi/problemset/task/1145",
+   "cases": [
+    [
+     "8\n7 3 5 3 6 2 9 8",
+     "4"
+    ]
+   ]
+  },
+  "cses-1158": {
+   "source": "https://cses.fi/problemset/task/1158",
+   "cases": [
+    [
+     "4 10\n4 8 5 3\n5 12 8 1",
+     "13"
+    ]
+   ]
+  },
+  "cses-1160": {
+   "source": "https://cses.fi/problemset/task/1160",
+   "cases": [
+    [
+     "5 3\n2 3 2 3 2\n1 2\n1 3\n1 4",
+     "1\n2\n-1"
+    ]
+   ]
+  },
+  "cses-1163": {
+   "source": "https://cses.fi/problemset/task/1163",
+   "cases": [
+    [
+     "8 3\n3 6 2",
+     "5 3 3"
+    ]
+   ]
+  },
+  "cses-1164": {
+   "source": "https://cses.fi/problemset/task/1164",
+   "cases": [
+    [
+     "3\n1 2\n2 4\n4 4",
+     "2\n1 2 1"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1190": {
+   "source": "https://cses.fi/problemset/task/1190",
+   "cases": [
+    [
+     "5 3\n1 2 -3 5 -1\n2 6\n3 1\n2 -2",
+     "9\n13\n6"
+    ]
+   ]
+  },
+  "cses-1192": {
+   "source": "https://cses.fi/problemset/task/1192",
+   "cases": [
+    [
+     "5 8\n########\n#..#...#\n####.#.#\n#..#...#\n########",
+     "3"
+    ]
+   ]
+  },
+  "cses-1193": {
+   "source": "https://cses.fi/problemset/task/1193",
+   "cases": [
+    [
+     "5 8\n########\n#.A#...#\n#.##.#B#\n#......#\n########",
+     "YES\n9\nLDDRRRRRU"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1194": {
+   "source": "https://cses.fi/problemset/task/1194",
+   "cases": [
+    [
+     "5 8\n########\n#M..A..#\n#.#.M#.#\n#M#..#..\n#.######",
+     "YES\n5\nRRDDR"
+    ]
+   ]
+  },
+  "cses-1195": {
+   "source": "https://cses.fi/problemset/task/1195",
+   "cases": [
+    [
+     "3 4\n1 2 3\n2 3 1\n1 3 7\n2 1 5",
+     "2"
+    ]
+   ]
+  },
+  "cses-1197": {
+   "source": "https://cses.fi/problemset/task/1197",
+   "cases": [
+    [
+     "4 5\n1 2 1\n2 4 1\n3 1 1\n4 1 -3\n4 3 -2",
+     "YES\n1 2 4 1"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1202": {
+   "source": "https://cses.fi/problemset/task/1202",
+   "cases": [
+    [
+     "4 5\n1 4 5\n1 2 4\n2 4 5\n1 3 2\n3 4 3",
+     "5 2 1 2"
+    ]
+   ]
+  },
+  "cses-1617": {
+   "source": "https://cses.fi/problemset/task/1617",
+   "cases": [
+    [
+     "3",
+     "8"
+    ]
+   ]
+  },
+  "cses-1618": {
+   "source": "https://cses.fi/problemset/task/1618",
+   "cases": [
+    [
+     "20",
+     "4"
+    ]
+   ]
+  },
+  "cses-1619": {
+   "source": "https://cses.fi/problemset/task/1619",
+   "cases": [
+    [
+     "3\n5 8\n2 4\n3 9",
+     "2"
+    ]
+   ]
+  },
+  "cses-1620": {
+   "source": "https://cses.fi/problemset/task/1620",
+   "cases": [
+    [
+     "3 7\n3 2 5",
+     "8"
+    ]
+   ]
+  },
+  "cses-1621": {
+   "source": "https://cses.fi/problemset/task/1621",
+   "cases": [
+    [
+     "5\n2 3 2 2 3",
+     "2"
+    ]
+   ]
+  },
+  "cses-1622": {
+   "source": "https://cses.fi/problemset/task/1622",
+   "cases": [
+    [
+     "aabac",
+     "20\naaabc\naaacb\naabac\naabca\naacab\naacba\nabaac\nabaca\nabcaa\nacaab\nacaba\nacbaa\nbaaac\nbaaca\nbacaa\nbcaaa\ncaaab\ncaaba\ncabaa\ncbaaa"
+    ]
+   ]
+  },
+  "cses-1623": {
+   "source": "https://cses.fi/problemset/task/1623",
+   "cases": [
+    [
+     "5\n3 2 7 4 1",
+     "1"
+    ]
+   ]
+  },
+  "cses-1624": {
+   "source": "https://cses.fi/problemset/task/1624",
+   "cases": [
+    [
+     "........\n........\n..*.....\n........\n........\n.....**.\n...*....\n........",
+     "65"
+    ]
+   ]
+  },
+  "cses-1625": {
+   "source": "https://cses.fi/problemset/task/1625",
+   "cases": [
+    [
+     "??????R??????U??????????????????????????LD????D?",
+     "201"
+    ]
+   ]
+  },
+  "cses-1628": {
+   "source": "https://cses.fi/problemset/task/1628",
+   "cases": [
+    [
+     "4 5\n1 2 3 2",
+     "3"
+    ]
+   ]
+  },
+  "cses-1629": {
+   "source": "https://cses.fi/problemset/task/1629",
+   "cases": [
+    [
+     "3\n3 5\n4 9\n5 8",
+     "2"
+    ]
+   ]
+  },
+  "cses-1630": {
+   "source": "https://cses.fi/problemset/task/1630",
+   "cases": [
+    [
+     "3\n6 10\n8 15\n5 12",
+     "2"
+    ]
+   ]
+  },
+  "cses-1631": {
+   "source": "https://cses.fi/problemset/task/1631",
+   "cases": [
+    [
+     "3\n2 8 3",
+     "16"
+    ]
+   ]
+  },
+  "cses-1633": {
+   "source": "https://cses.fi/problemset/task/1633",
+   "cases": [
+    [
+     "3",
+     "4"
+    ]
+   ]
+  },
+  "cses-1634": {
+   "source": "https://cses.fi/problemset/task/1634",
+   "cases": [
+    [
+     "3 11\n1 5 7",
+     "3"
+    ]
+   ]
+  },
+  "cses-1635": {
+   "source": "https://cses.fi/problemset/task/1635",
+   "cases": [
+    [
+     "3 9\n2 3 5",
+     "8"
+    ]
+   ]
+  },
+  "cses-1636": {
+   "source": "https://cses.fi/problemset/task/1636",
+   "cases": [
+    [
+     "3 9\n2 3 5",
+     "3"
+    ]
+   ]
+  },
+  "cses-1637": {
+   "source": "https://cses.fi/problemset/task/1637",
+   "cases": [
+    [
+     "27",
+     "5"
+    ]
+   ]
+  },
+  "cses-1638": {
+   "source": "https://cses.fi/problemset/task/1638",
+   "cases": [
+    [
+     "4\n....\n.*..\n...*\n*...",
+     "3"
+    ]
+   ]
+  },
+  "cses-1639": {
+   "source": "https://cses.fi/problemset/task/1639",
+   "cases": [
+    [
+     "LOVE\nMOVIE",
+     "2"
+    ]
+   ]
+  },
+  "cses-1640": {
+   "source": "https://cses.fi/problemset/task/1640",
+   "cases": [
+    [
+     "4 8\n2 7 5 1",
+     "2 4"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1641": {
+   "source": "https://cses.fi/problemset/task/1641",
+   "cases": [
+    [
+     "4 8\n2 7 5 1",
+     "1 3 4"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1643": {
+   "source": "https://cses.fi/problemset/task/1643",
+   "cases": [
+    [
+     "8\n-1 3 -2 5 3 -5 2 2",
+     "9"
+    ]
+   ]
+  },
+  "cses-1645": {
+   "source": "https://cses.fi/problemset/task/1645",
+   "cases": [
+    [
+     "8\n2 5 1 4 8 3 2 5",
+     "0 1 0 3 4 3 3 7"
+    ]
+   ]
+  },
+  "cses-1646": {
+   "source": "https://cses.fi/problemset/task/1646",
+   "cases": [
+    [
+     "8 4\n3 2 4 5 1 1 5 3\n2 4\n5 6\n1 8\n3 3",
+     "11\n2\n24\n4"
+    ]
+   ]
+  },
+  "cses-1647": {
+   "source": "https://cses.fi/problemset/task/1647",
+   "cases": [
+    [
+     "8 4\n3 2 4 5 1 1 5 3\n2 4\n5 6\n1 8\n3 3",
+     "2\n1\n1\n4"
+    ]
+   ]
+  },
+  "cses-1648": {
+   "source": "https://cses.fi/problemset/task/1648",
+   "cases": [
+    [
+     "8 4\n3 2 4 5 1 1 5 3\n2 1 4\n2 5 6\n1 3 1\n2 1 4",
+     "14\n2\n11"
+    ]
+   ]
+  },
+  "cses-1649": {
+   "source": "https://cses.fi/problemset/task/1649",
+   "cases": [
+    [
+     "8 4\n3 2 4 5 1 1 5 3\n2 1 4\n2 5 6\n1 2 3\n2 1 4",
+     "2\n1\n3"
+    ]
+   ]
+  },
+  "cses-1650": {
+   "source": "https://cses.fi/problemset/task/1650",
+   "cases": [
+    [
+     "8 4\n3 2 4 5 1 1 5 3\n2 4\n5 6\n1 8\n3 3",
+     "3\n0\n6\n4"
+    ]
+   ]
+  },
+  "cses-1651": {
+   "source": "https://cses.fi/problemset/task/1651",
+   "cases": [
+    [
+     "8 3\n3 2 4 5 1 1 5 3\n2 4\n1 2 5 1\n2 4",
+     "5\n6"
+    ]
+   ]
+  },
+  "cses-1652": {
+   "source": "https://cses.fi/problemset/task/1652",
+   "cases": [
+    [
+     "4 3\n.*..\n*.**\n**..\n****\n2 2 3 4\n3 1 3 1\n1 1 2 2",
+     "3\n1\n2"
+    ]
+   ]
+  },
+  "cses-1653": {
+   "source": "https://cses.fi/problemset/task/1653",
+   "cases": [
+    [
+     "4 10\n4 8 6 1",
+     "2"
+    ]
+   ]
+  },
+  "cses-1654": {
+   "source": "https://cses.fi/problemset/task/1654",
+   "cases": [
+    [
+     "5\n3 7 2 9 2",
+     "3 2 5\n4 1 5\n2 4 4\n1 1 3\n2 4 4"
+    ]
+   ]
+  },
+  "cses-1655": {
+   "source": "https://cses.fi/problemset/task/1655",
+   "cases": [
+    [
+     "4\n5 1 5 9",
+     "13"
+    ]
+   ]
+  },
+  "cses-1660": {
+   "source": "https://cses.fi/problemset/task/1660",
+   "cases": [
+    [
+     "5 7\n2 4 1 2 7",
+     "3"
+    ]
+   ]
+  },
+  "cses-1661": {
+   "source": "https://cses.fi/problemset/task/1661",
+   "cases": [
+    [
+     "5 7\n2 -1 3 5 -2",
+     "2"
+    ]
+   ]
+  },
+  "cses-1662": {
+   "source": "https://cses.fi/problemset/task/1662",
+   "cases": [
+    [
+     "5\n3 1 2 7 4",
+     "1"
+    ]
+   ]
+  },
+  "cses-1666": {
+   "source": "https://cses.fi/problemset/task/1666",
+   "cases": [
+    [
+     "4 2\n1 2\n3 4",
+     "1\n2 3"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1667": {
+   "source": "https://cses.fi/problemset/task/1667",
+   "cases": [
+    [
+     "5 5\n1 2\n1 3\n1 4\n2 3\n5 4",
+     "3\n1 4 5"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1668": {
+   "source": "https://cses.fi/problemset/task/1668",
+   "cases": [
+    [
+     "5 3\n1 2\n1 3\n4 5",
+     "1 2 2 1 2"
+    ]
+   ]
+  },
+  "cses-1669": {
+   "source": "https://cses.fi/problemset/task/1669",
+   "cases": [
+    [
+     "5 6\n1 3\n1 2\n5 3\n1 5\n2 4\n4 5",
+     "4\n3 5 1 3"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1671": {
+   "source": "https://cses.fi/problemset/task/1671",
+   "cases": [
+    [
+     "3 4\n1 2 6\n1 3 2\n3 2 3\n1 3 4",
+     "0 5 2"
+    ]
+   ]
+  },
+  "cses-1672": {
+   "source": "https://cses.fi/problemset/task/1672",
+   "cases": [
+    [
+     "4 3 5\n1 2 5\n1 3 9\n2 3 3\n1 2\n2 1\n1 3\n1 4\n3 2",
+     "5\n5\n8\n-1\n3"
+    ]
+   ]
+  },
+  "cses-1673": {
+   "source": "https://cses.fi/problemset/task/1673",
+   "cases": [
+    [
+     "4 5\n1 2 3\n2 4 -1\n1 3 -2\n3 4 7\n1 4 4",
+     "5"
+    ]
+   ]
+  },
+  "cses-1674": {
+   "source": "https://cses.fi/problemset/task/1674",
+   "cases": [
+    [
+     "5\n1 1 2 3",
+     "4 1 1 0 0"
+    ]
+   ]
+  },
+  "cses-1675": {
+   "source": "https://cses.fi/problemset/task/1675",
+   "cases": [
+    [
+     "5 6\n1 2 3\n2 3 5\n2 4 2\n3 4 8\n5 1 7\n5 4 4",
+     "14"
+    ]
+   ]
+  },
+  "cses-1676": {
+   "source": "https://cses.fi/problemset/task/1676",
+   "cases": [
+    [
+     "5 3\n1 2\n1 3\n4 5",
+     "4 2\n3 3\n2 3"
+    ]
+   ]
+  },
+  "cses-1678": {
+   "source": "https://cses.fi/problemset/task/1678",
+   "cases": [
+    [
+     "4 5\n1 3\n2 1\n2 4\n3 2\n3 4",
+     "4\n2 1 3 2"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1679": {
+   "source": "https://cses.fi/problemset/task/1679",
+   "cases": [
+    [
+     "5 3\n1 2\n3 1\n4 5",
+     "3 4 1 5 2"
+    ]
+   ]
+  },
+  "cses-1680": {
+   "source": "https://cses.fi/problemset/task/1680",
+   "cases": [
+    [
+     "5 5\n1 2\n2 5\n1 3\n3 4\n4 5",
+     "4\n1 3 4 5"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1681": {
+   "source": "https://cses.fi/problemset/task/1681",
+   "cases": [
+    [
+     "4 5\n1 2\n2 4\n1 3\n3 4\n1 4",
+     "3"
+    ]
+   ]
+  },
+  "cses-1682": {
+   "source": "https://cses.fi/problemset/task/1682",
+   "cases": [
+    [
+     "4 5\n1 2\n2 3\n3 1\n1 4\n3 4",
+     "NO\n4 2"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1683": {
+   "source": "https://cses.fi/problemset/task/1683",
+   "cases": [
+    [
+     "5 6\n1 2\n2 3\n3 1\n3 4\n4 5\n5 4",
+     "2\n1 1 1 2 2"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1684": {
+   "source": "https://cses.fi/problemset/task/1684",
+   "cases": [
+    [
+     "3 5\n+ 1 + 2\n- 1 + 3\n+ 4 - 2",
+     "- + + + -"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1686": {
+   "source": "https://cses.fi/problemset/task/1686",
+   "cases": [
+    [
+     "4 4\n4 5 2 7\n1 2\n2 1\n1 3\n2 4",
+     "16"
+    ]
+   ]
+  },
+  "cses-1687": {
+   "source": "https://cses.fi/problemset/task/1687",
+   "cases": [
+    [
+     "5 3\n1 1 3 3\n4 1\n4 2\n4 3",
+     "3\n1\n-1"
+    ]
+   ]
+  },
+  "cses-1688": {
+   "source": "https://cses.fi/problemset/task/1688",
+   "cases": [
+    [
+     "5 3\n1 1 3 3\n4 5\n2 5\n1 4",
+     "3\n1\n1"
+    ]
+   ]
+  },
+  "cses-1690": {
+   "source": "https://cses.fi/problemset/task/1690",
+   "cases": [
+    [
+     "4 6\n1 2\n1 3\n2 3\n3 2\n2 4\n3 4",
+     "2"
+    ]
+   ]
+  },
+  "cses-1691": {
+   "source": "https://cses.fi/problemset/task/1691",
+   "cases": [
+    [
+     "6 8\n1 2\n1 3\n2 3\n2 4\n2 6\n3 5\n3 6\n4 5",
+     "1 2 6 3 2 4 5 3 1"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1692": {
+   "source": "https://cses.fi/problemset/task/1692",
+   "cases": [
+    [
+     "2",
+     "00110"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1693": {
+   "source": "https://cses.fi/problemset/task/1693",
+   "cases": [
+    [
+     "5 6\n1 2\n1 3\n2 4\n2 5\n3 1\n4 2",
+     "1 3 1 2 4 2 5"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1694": {
+   "source": "https://cses.fi/problemset/task/1694",
+   "cases": [
+    [
+     "4 5\n1 2 3\n2 4 2\n1 3 4\n3 4 5\n4 1 3",
+     "6"
+    ]
+   ]
+  },
+  "cses-1695": {
+   "source": "https://cses.fi/problemset/task/1695",
+   "cases": [
+    [
+     "4 5\n1 2\n1 3\n2 3\n3 4\n1 4",
+     "2\n3 4\n1 4"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1696": {
+   "source": "https://cses.fi/problemset/task/1696",
+   "cases": [
+    [
+     "3 2 4\n1 1\n1 2\n2 1\n3 1",
+     "2\n1 2\n3 1"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1711": {
+   "source": "https://cses.fi/problemset/task/1711",
+   "cases": [
+    [
+     "6 7\n1 2\n1 3\n2 6\n3 4\n3 5\n4 6\n5 6",
+     "2\n3\n1 2 6\n4\n1 3 4 6"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-1712": {
+   "source": "https://cses.fi/problemset/task/1712",
+   "cases": [
+    [
+     "3\n3 7 1\n15 2 2\n3 4 5",
+     "2187\n50625\n763327764"
+    ]
+   ]
+  },
+  "cses-1713": {
+   "source": "https://cses.fi/problemset/task/1713",
+   "cases": [
+    [
+     "3\n16\n17\n18",
+     "5\n2\n6"
+    ]
+   ]
+  },
+  "cses-1715": {
+   "source": "https://cses.fi/problemset/task/1715",
+   "cases": [
+    [
+     "aabac",
+     "20"
+    ]
+   ]
+  },
+  "cses-1716": {
+   "source": "https://cses.fi/problemset/task/1716",
+   "cases": [
+    [
+     "3 2",
+     "6"
+    ]
+   ]
+  },
+  "cses-1717": {
+   "source": "https://cses.fi/problemset/task/1717",
+   "cases": [
+    [
+     "4",
+     "9"
+    ]
+   ]
+  },
+  "cses-1722": {
+   "source": "https://cses.fi/problemset/task/1722",
+   "cases": [
+    [
+     "10",
+     "55"
+    ]
+   ]
+  },
+  "cses-1723": {
+   "source": "https://cses.fi/problemset/task/1723",
+   "cases": [
+    [
+     "3 4 8\n1 2\n2 3\n3 1\n3 2",
+     "2"
+    ]
+   ]
+  },
+  "cses-1725": {
+   "source": "https://cses.fi/problemset/task/1725",
+   "cases": [
+    [
+     "2 9 10",
+     "0.194444"
+    ]
+   ]
+  },
+  "cses-1727": {
+   "source": "https://cses.fi/problemset/task/1727",
+   "cases": [
+    [
+     "2 3",
+     "2.444444"
+    ]
+   ]
+  },
+  "cses-1730": {
+   "source": "https://cses.fi/problemset/task/1730",
+   "cases": [
+    [
+     "3\n4\n5 7 2 5\n2\n4 1\n3\n3 5 6",
+     "first\nfirst\nsecond"
+    ]
+   ]
+  },
+  "cses-1731": {
+   "source": "https://cses.fi/problemset/task/1731",
+   "cases": [
+    [
+     "ababc\n4\nab\nabab\nc\ncb",
+     "2"
+    ]
+   ]
+  },
+  "cses-1732": {
+   "source": "https://cses.fi/problemset/task/1732",
+   "cases": [
+    [
+     "abcababcab",
+     "2 5"
+    ]
+   ]
+  },
+  "cses-1733": {
+   "source": "https://cses.fi/problemset/task/1733",
+   "cases": [
+    [
+     "abcabca",
+     "3 6 7"
+    ]
+   ]
+  },
+  "cses-1734": {
+   "source": "https://cses.fi/problemset/task/1734",
+   "cases": [
+    [
+     "5 3\n3 2 3 1 2\n1 3\n2 4\n1 5",
+     "2\n3\n3"
+    ]
+   ]
+  },
+  "cses-1735": {
+   "source": "https://cses.fi/problemset/task/1735",
+   "cases": [
+    [
+     "6 5\n2 3 1 1 5 3\n3 3 5\n1 2 4 2\n3 3 5\n2 2 4 5\n3 3 5",
+     "7\n11\n15"
+    ]
+   ]
+  },
+  "cses-1736": {
+   "source": "https://cses.fi/problemset/task/1736",
+   "cases": [
+    [
+     "5 3\n4 2 3 1 7\n2 1 5\n1 1 5\n2 1 5",
+     "17\n32"
+    ]
+   ]
+  },
+  "cses-1737": {
+   "source": "https://cses.fi/problemset/task/1737",
+   "cases": [
+    [
+     "5 6\n2 3 1 2 5\n3 1\n2 1 1 5\n2 2 1 5\n1 2 2 5\n2 1 1 5\n2 2 1 5",
+     "13\n13\n13\n15"
+    ]
+   ]
+  },
+  "cses-1741": {
+   "source": "https://cses.fi/problemset/task/1741",
+   "cases": [
+    [
+     "3\n1 3 4 5\n3 1 7 4\n5 3 8 6",
+     "24"
+    ]
+   ]
+  },
+  "cses-1744": {
+   "source": "https://cses.fi/problemset/task/1744",
+   "cases": [
+    [
+     "3 5",
+     "3"
+    ]
+   ]
+  },
+  "cses-1745": {
+   "source": "https://cses.fi/problemset/task/1745",
+   "cases": [
+    [
+     "4\n4 2 5 2",
+     "9\n2 4 5 6 7 8 9 11 13"
+    ]
+   ]
+  },
+  "cses-1746": {
+   "source": "https://cses.fi/problemset/task/1746",
+   "cases": [
+    [
+     "3 5\n2 0 2",
+     "3"
+    ]
+   ]
+  },
+  "cses-1749": {
+   "source": "https://cses.fi/problemset/task/1749",
+   "cases": [
+    [
+     "5\n2 6 1 4 2\n3 1 3 1 1",
+     "1 2 2 6 4"
+    ]
+   ]
+  },
+  "cses-1750": {
+   "source": "https://cses.fi/problemset/task/1750",
+   "cases": [
+    [
+     "4 3\n2 1 1 4\n1 2\n3 4\n4 1",
+     "1\n2\n4"
+    ]
+   ]
+  },
+  "cses-1751": {
+   "source": "https://cses.fi/problemset/task/1751",
+   "cases": [
+    [
+     "5\n2 4 3 1 4",
+     "3 3 1 3 4"
+    ]
+   ]
+  },
+  "cses-1753": {
+   "source": "https://cses.fi/problemset/task/1753",
+   "cases": [
+    [
+     "saippuakauppias\npp",
+     "2"
+    ]
+   ]
+  },
+  "cses-1754": {
+   "source": "https://cses.fi/problemset/task/1754",
+   "cases": [
+    [
+     "3\n2 1\n2 2\n3 3",
+     "YES\nNO\nYES"
+    ]
+   ]
+  },
+  "cses-1755": {
+   "source": "https://cses.fi/problemset/task/1755",
+   "cases": [
+    [
+     "AAAACACBA",
+     "AACABACAA"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-2072": {
+   "source": "https://cses.fi/problemset/task/2072",
+   "cases": [
+    [
+     "7 2\nAYBABTU\n3 5\n3 5",
+     "AYABTUB"
+    ]
+   ]
+  },
+  "cses-2074": {
+   "source": "https://cses.fi/problemset/task/2074",
+   "cases": [
+    [
+     "8 3\n2 1 3 4 5 3 4 4\n2 2 4\n1 3 6\n2 2 4",
+     "8\n9"
+    ]
+   ]
+  },
+  "cses-2076": {
+   "source": "https://cses.fi/problemset/task/2076",
+   "cases": [
+    [
+     "5 5\n1 2\n1 4\n2 4\n3 5\n4 5",
+     "2\n3 5\n4 5"
+    ]
+   ]
+  },
+  "cses-2077": {
+   "source": "https://cses.fi/problemset/task/2077",
+   "cases": [
+    [
+     "5 5\n1 2\n1 4\n2 4\n3 5\n4 5",
+     "2\n4 5"
+    ]
+   ]
+  },
+  "cses-2079": {
+   "source": "https://cses.fi/problemset/task/2079",
+   "cases": [
+    [
+     "5\n1 2\n2 3\n3 4\n3 5",
+     "3"
+    ]
+   ]
+  },
+  "cses-2080": {
+   "source": "https://cses.fi/problemset/task/2080",
+   "cases": [
+    [
+     "5 2\n1 2\n2 3\n3 4\n3 5",
+     "4"
+    ]
+   ]
+  },
+  "cses-2084": {
+   "source": "https://cses.fi/problemset/task/2084",
+   "cases": [
+    [
+     "5 100\n20 30 30 50 90\n90 60 20 20 10",
+     "4800"
+    ]
+   ]
+  },
+  "cses-2085": {
+   "source": "https://cses.fi/problemset/task/2085",
+   "cases": [
+    [
+     "5 100\n50 20 30 90 30\n60 20 20 10 90",
+     "2600"
+    ]
+   ]
+  },
+  "cses-2086": {
+   "source": "https://cses.fi/problemset/task/2086",
+   "cases": [
+    [
+     "8 3\n2 3 1 2 2 3 4 1",
+     "110"
+    ]
+   ]
+  },
+  "cses-2087": {
+   "source": "https://cses.fi/problemset/task/2087",
+   "cases": [
+    [
+     "6 2\n2 7 1 4 6 4",
+     "11"
+    ]
+   ]
+  },
+  "cses-2102": {
+   "source": "https://cses.fi/problemset/task/2102",
+   "cases": [
+    [
+     "aybabtu\n3\nbab\nabc\nayba",
+     "YES\nNO\nYES"
+    ]
+   ]
+  },
+  "cses-2105": {
+   "source": "https://cses.fi/problemset/task/2105",
+   "cases": [
+    [
+     "abaa",
+     "8"
+    ]
+   ]
+  },
+  "cses-2106": {
+   "source": "https://cses.fi/problemset/task/2106",
+   "cases": [
+    [
+     "cabababc",
+     "abab"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-2111": {
+   "source": "https://cses.fi/problemset/task/2111",
+   "cases": [
+    [
+     "5 3 4\n5 2 5\n4 3 2 3",
+     "0 0 1 2 1 2 4 2 0"
+    ]
+   ]
+  },
+  "cses-2112": {
+   "source": "https://cses.fi/problemset/task/2112",
+   "cases": [
+    [
+     "1001011010",
+     "1 2 3 0 2 1 0 1 0"
+    ]
+   ]
+  },
+  "cses-2133": {
+   "source": "https://cses.fi/problemset/task/2133",
+   "cases": [
+    [
+     "5 3 3\n1 4\n2 3\n3 5\n1 2 5\n2 3 5\n1 1 2",
+     "2 2 2 1"
+    ]
+   ]
+  },
+  "cses-2134": {
+   "source": "https://cses.fi/problemset/task/2134",
+   "cases": [
+    [
+     "5 3\n2 4 1 3 3\n1 2\n1 3\n2 4\n2 5\n2 3 5\n1 2 2\n2 3 5",
+     "4 3"
+    ]
+   ]
+  },
+  "cses-2136": {
+   "source": "https://cses.fi/problemset/task/2136",
+   "cases": [
+    [
+     "5 6\n110111\n001000\n100001\n101000\n101110",
+     "1"
+    ]
+   ]
+  },
+  "cses-2162": {
+   "source": "https://cses.fi/problemset/task/2162",
+   "cases": [
+    [
+     "7",
+     "2 4 6 1 5 3 7"
+    ]
+   ]
+  },
+  "cses-2165": {
+   "source": "https://cses.fi/problemset/task/2165",
+   "cases": [
+    [
+     "2",
+     "3\n1 2\n1 3\n2 3"
+    ]
+   ]
+  },
+  "cses-2166": {
+   "source": "https://cses.fi/problemset/task/2166",
+   "cases": [
+    [
+     "8 4\n1 2 -1 3 1 -5 1 4\n2 2 6\n1 4 -2\n2 2 6\n2 3 4",
+     "5\n2\n0"
+    ]
+   ]
+  },
+  "cses-2181": {
+   "source": "https://cses.fi/problemset/task/2181",
+   "cases": [
+    [
+     "4 7",
+     "781"
+    ]
+   ]
+  },
+  "cses-2182": {
+   "source": "https://cses.fi/problemset/task/2182",
+   "cases": [
+    [
+     "2\n2 2\n3 1",
+     "6 28 1728"
+    ]
+   ]
+  },
+  "cses-2183": {
+   "source": "https://cses.fi/problemset/task/2183",
+   "cases": [
+    [
+     "5\n2 9 1 2 7",
+     "6"
+    ]
+   ]
+  },
+  "cses-2185": {
+   "source": "https://cses.fi/problemset/task/2185",
+   "cases": [
+    [
+     "20 2\n2 5",
+     "12"
+    ]
+   ]
+  },
+  "cses-2189": {
+   "source": "https://cses.fi/problemset/task/2189",
+   "cases": [
+    [
+     "3\n1 1 5 3 2 3\n1 1 5 3 4 1\n1 1 5 3 3 2",
+     "LEFT\nRIGHT\nTOUCH"
+    ]
+   ]
+  },
+  "cses-2190": {
+   "source": "https://cses.fi/problemset/task/2190",
+   "cases": [
+    [
+     "5\n1 1 5 3 1 2 4 3\n1 1 5 3 1 1 4 3\n1 1 5 3 2 3 4 1\n1 1 5 3 2 4 4 1\n1 1 5 3 3 2 7 4",
+     "NO\nYES\nYES\nYES\nYES"
+    ]
+   ]
+  },
+  "cses-2191": {
+   "source": "https://cses.fi/problemset/task/2191",
+   "cases": [
+    [
+     "4\n1 1\n4 2\n3 5\n1 4",
+     "16"
+    ]
+   ]
+  },
+  "cses-2192": {
+   "source": "https://cses.fi/problemset/task/2192",
+   "cases": [
+    [
+     "4 3\n1 1\n4 2\n3 5\n1 4\n2 3\n3 1\n1 3",
+     "INSIDE\nOUTSIDE\nBOUNDARY"
+    ]
+   ]
+  },
+  "cses-2193": {
+   "source": "https://cses.fi/problemset/task/2193",
+   "cases": [
+    [
+     "4\n1 1\n5 3\n3 5\n1 4",
+     "6 8"
+    ]
+   ]
+  },
+  "cses-2194": {
+   "source": "https://cses.fi/problemset/task/2194",
+   "cases": [
+    [
+     "4\n2 1\n4 4\n1 2\n6 3",
+     "2"
+    ]
+   ]
+  },
+  "cses-2195": {
+   "source": "https://cses.fi/problemset/task/2195",
+   "cases": [
+    [
+     "6\n2 1\n2 5\n3 3\n4 3\n4 4\n6 3",
+     "4\n2 1\n2 5\n4 4\n6 3"
+    ]
+   ]
+  },
+  "cses-2205": {
+   "source": "https://cses.fi/problemset/task/2205",
+   "cases": [
+    [
+     "2",
+     "00\n01\n11\n10"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "cses-2207": {
+   "source": "https://cses.fi/problemset/task/2207",
+   "cases": [
+    [
+     "3\n6\n7\n8",
+     "first\nsecond\nfirst"
+    ]
+   ]
+  },
+  "cses-2216": {
+   "source": "https://cses.fi/problemset/task/2216",
+   "cases": [
+    [
+     "5\n4 2 1 5 3",
+     "3"
+    ]
+   ]
+  },
+  "cses-2220": {
+   "source": "https://cses.fi/problemset/task/2220",
+   "cases": [
+    [
+     "123 321",
+     "171"
+    ]
+   ]
+  },
+  "cses-2413": {
+   "source": "https://cses.fi/problemset/task/2413",
+   "cases": [
+    [
+     "3\n2\n6\n1337",
+     "8\n2864\n640403945"
+    ]
+   ]
+  },
+  "cses-2428": {
+   "source": "https://cses.fi/problemset/task/2428",
+   "cases": [
+    [
+     "5 2\n1 2 3 1 1",
+     "10"
+    ]
+   ]
+  },
+  "cses-2431": {
+   "source": "https://cses.fi/problemset/task/2431",
+   "cases": [
+    [
+     "3\n7\n19\n12",
+     "7\n4\n1"
+    ]
+   ]
+  },
+  "cses-3191": {
+   "source": "https://cses.fi/problemset/task/3191",
+   "cases": [
+    [
+     "4\n1 6 12 6",
+     "13"
+    ]
+   ]
+  },
+  "cses-3220": {
+   "source": "https://cses.fi/problemset/task/3220",
+   "cases": [
+    [
+     "8 5\n3 7 1 11",
+     "12"
+    ]
+   ]
+  },
+  "cses-3221": {
+   "source": "https://cses.fi/problemset/task/3221",
+   "cases": [
+    [
+     "8 5\n3 7 1 11",
+     "3"
+    ]
+   ]
+  },
+  "cses-3403": {
+   "source": "https://cses.fi/problemset/task/3403",
+   "cases": [
+    [
+     "8 6\n3 1 3 2 7 4 8 2\n6 5 1 2 3 4",
+     "3\n1 2 4"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "ufmg-atcoder-jp-contests-abc059-tasks-arc072-b": {
+   "source": "https://atcoder.jp/contests/abc059/tasks/arc072_b",
+   "cases": [
+    [
+     "2 1",
+     "Brown"
+    ],
+    [
+     "5 0",
+     "Alice"
+    ],
+    [
+     "0 0",
+     "Brown"
+    ],
+    [
+     "4 8",
+     "Alice"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-abc141-tasks-abc141-e": {
+   "source": "https://atcoder.jp/contests/abc141/tasks/abc141_e",
+   "cases": [
+    [
+     "5\nababa",
+     "2"
+    ],
+    [
+     "2\nxy",
+     "0"
+    ],
+    [
+     "13\nstrangeorange",
+     "5"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-abc192-tasks-abc192-e": {
+   "source": "https://atcoder.jp/contests/abc192/tasks/abc192_e",
+   "cases": [
+    [
+     "3 2 1 3\n1 2 2 3\n2 3 3 4",
+     "7"
+    ],
+    [
+     "3 2 3 1\n1 2 2 3\n2 3 3 4",
+     "5"
+    ],
+    [
+     "3 0 3 1",
+     "-1"
+    ],
+    [
+     "9 14 6 7\n3 1 4 1\n5 9 2 6\n5 3 5 8\n9 7 9 3\n2 3 8 4\n6 2 6 4\n3 8 3 2\n7 9 5 2\n8 4 1 9\n7 1 6 9\n3 9 9 3\n7 5 1 5\n8 2 9 7\n4 9 4 4",
+     "26"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-abc204-tasks-abc204-e": {
+   "source": "https://atcoder.jp/contests/abc204/tasks/abc204_e",
+   "cases": [
+    [
+     "2 1\n1 2 2 3",
+     "4"
+    ],
+    [
+     "2 3\n1 2 2 3\n1 2 2 1\n1 1 1 1",
+     "3"
+    ],
+    [
+     "4 2\n1 2 3 4\n3 4 5 6",
+     "-1"
+    ],
+    [
+     "6 9\n1 1 0 0\n1 3 1 2\n1 5 2 3\n5 2 16 5\n2 6 1 10\n3 4 3 4\n3 5 3 10\n5 6 1 100\n4 2 0 110",
+     "20"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-abc213-tasks-abc213-f": {
+   "source": "https://atcoder.jp/contests/abc213/tasks/abc213_f",
+   "cases": [
+    [
+     "3\nabb",
+     "3\n3\n2"
+    ],
+    [
+     "11\nmississippi",
+     "11\n16\n14\n12\n13\n11\n9\n7\n4\n3\n4"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-agc001-tasks-agc001-c": {
+   "source": "https://atcoder.jp/contests/agc001/tasks/agc001_c",
+   "cases": [
+    [
+     "6 2\n1 2\n3 2\n4 2\n1 6\n5 6",
+     "2"
+    ],
+    [
+     "6 5\n1 2\n3 2\n4 2\n1 6\n5 6",
+     "0"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-agc001-tasks-agc001-e": {
+   "source": "https://atcoder.jp/contests/agc001/tasks/agc001_e",
+   "cases": [
+    [
+     "3\n1 1\n1 1\n2 1",
+     "26"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-arc087-tasks-arc087-c": {
+   "source": "https://atcoder.jp/contests/arc087/tasks/arc087_c",
+   "cases": [
+    [
+     "2 2\n00\n01",
+     "Alice"
+    ],
+    [
+     "2 2\n00\n11",
+     "Bob"
+    ],
+    [
+     "3 3\n0\n10\n110",
+     "Alice"
+    ],
+    [
+     "2 1\n0\n1",
+     "Bob"
+    ],
+    [
+     "1 2\n11",
+     "Alice"
+    ],
+    [
+     "2 3\n101\n11",
+     "Bob"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-b": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_b",
+   "cases": [
+    [
+     "5 3\n10 30 40 50 20",
+     "30"
+    ],
+    [
+     "3 1\n10 20 10",
+     "20"
+    ],
+    [
+     "2 100\n10 10",
+     "0"
+    ],
+    [
+     "10 4\n40 10 20 70 80 10 20 70 80 60",
+     "40"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-c": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_c",
+   "cases": [
+    [
+     "3\n10 40 70\n20 50 80\n30 60 90",
+     "210"
+    ],
+    [
+     "1\n100 10 1",
+     "100"
+    ],
+    [
+     "7\n6 7 8\n8 8 3\n2 5 2\n7 8 6\n4 6 8\n2 3 4\n7 5 1",
+     "46"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-d": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_d",
+   "cases": [
+    [
+     "3 8\n3 30\n4 50\n5 60",
+     "90"
+    ],
+    [
+     "5 5\n1 1000000000\n1 1000000000\n1 1000000000\n1 1000000000\n1 1000000000",
+     "5000000000"
+    ],
+    [
+     "6 15\n6 5\n5 6\n6 4\n6 6\n3 5\n7 2",
+     "17"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-e": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_e",
+   "cases": [
+    [
+     "3 8\n3 30\n4 50\n5 60",
+     "90"
+    ],
+    [
+     "1 1000000000\n1000000000 10",
+     "10"
+    ],
+    [
+     "6 15\n6 5\n5 6\n6 4\n6 6\n3 5\n7 2",
+     "17"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-f": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_f",
+   "cases": [
+    [
+     "axyb\nabyxb",
+     "axb"
+    ],
+    [
+     "aa\nxayaz",
+     "aa"
+    ],
+    [
+     "a\nz",
+     ""
+    ],
+    [
+     "abracadabra\navadakedavra",
+     "aaadara"
+    ]
+   ],
+   "anyAnswer": true
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-h": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_h",
+   "cases": [
+    [
+     "3 4\n...#\n.#..\n....",
+     "3"
+    ],
+    [
+     "5 2\n..\n#.\n..\n.#\n..",
+     "0"
+    ],
+    [
+     "5 5\n..#..\n.....\n#...#\n.....\n..#..",
+     "24"
+    ],
+    [
+     "20 20\n....................\n....................\n....................\n....................\n....................\n....................\n....................\n....................\n....................\n....................\n....................\n....................\n....................\n....................\n....................\n....................\n....................\n....................\n....................\n....................",
+     "345263555"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-i": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_i",
+   "cases": [
+    [
+     "3\n0.30 0.60 0.80",
+     "0.612"
+    ],
+    [
+     "1\n0.50",
+     "0.5"
+    ],
+    [
+     "5\n0.42 0.01 0.42 0.99 0.42",
+     "0.3821815872"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-j": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_j",
+   "cases": [
+    [
+     "3\n1 1 1",
+     "5.5"
+    ],
+    [
+     "1\n3",
+     "3"
+    ],
+    [
+     "2\n1 2",
+     "4.5"
+    ],
+    [
+     "10\n1 3 2 3 3 2 3 2 1 3",
+     "54.48064457488221"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-k": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_k",
+   "cases": [
+    [
+     "2 4\n2 3",
+     "First"
+    ],
+    [
+     "2 5\n2 3",
+     "Second"
+    ],
+    [
+     "2 7\n2 3",
+     "First"
+    ],
+    [
+     "3 20\n1 2 3",
+     "Second"
+    ],
+    [
+     "3 21\n1 2 3",
+     "First"
+    ],
+    [
+     "1 100000\n1",
+     "Second"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-l": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_l",
+   "cases": [
+    [
+     "4\n10 80 90 30",
+     "10"
+    ],
+    [
+     "3\n10 100 10",
+     "-80"
+    ],
+    [
+     "1\n10",
+     "10"
+    ],
+    [
+     "10\n1000000000 1 1000000000 1 1000000000 1 1000000000 1 1000000000 1",
+     "4999999995"
+    ],
+    [
+     "6\n4 2 9 7 1 5",
+     "2"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-m": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_m",
+   "cases": [
+    [
+     "3 4\n1 2 3",
+     "5"
+    ],
+    [
+     "1 10\n9",
+     "0"
+    ],
+    [
+     "2 0\n0 0",
+     "1"
+    ],
+    [
+     "4 100000\n100000 100000 100000 100000",
+     "665683269"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-n": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_n",
+   "cases": [
+    [
+     "4\n10 20 30 40",
+     "190"
+    ],
+    [
+     "5\n10 10 10 10 10",
+     "120"
+    ],
+    [
+     "3\n1000000000 1000000000 1000000000",
+     "5000000000"
+    ],
+    [
+     "6\n7 6 8 6 1 1",
+     "68"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-o": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_o",
+   "cases": [
+    [
+     "3\n0 1 1\n1 0 1\n1 1 1",
+     "3"
+    ],
+    [
+     "4\n0 1 0 0\n0 0 0 1\n1 0 0 0\n0 0 1 0",
+     "1"
+    ],
+    [
+     "1\n0",
+     "0"
+    ],
+    [
+     "21\n0 0 0 0 0 0 0 1 1 0 1 1 1 1 0 0 0 1 0 0 1\n1 1 1 0 0 1 0 0 0 1 0 0 0 0 1 1 1 0 1 1 0\n0 0 1 1 1 1 0 1 1 0 0 1 0 0 1 1 0 0 0 1 1\n0 1 1 0 1 1 0 1 0 1 0 0 1 0 0 0 0 0 1 1 0\n1 1 0 0 1 0 1 0 0 1 1 1 1 0 0 0 0 0 0 0 0\n0 1 1 0 1 1 1 0 1 1 1 0 0 0 1 1 1 1 0 0 1\n0 1 0 0 0 1 0 1 0 0 0 1 1 1 0 0 1 1 0 1 0\n0 0 0 0 1 1 0 0 1 1 0 0 0 0 0 1 1 1 1 1 1\n0 0 1 0 0 1 0 0 1 0 1 1 0 0 1 0 1 0 1 1 1\n0 0 0 0 1 1 0 0 1 1 1 0 0 0 0 1 1 0 0 0 1\n0 1 1 0 1 1 0 0 1 1 0 0 0 1 1 1 1 0 1 1 0\n0 0 1 0 0 1 1 1 1 0 1 1 0 1 1 1 0 0 0 0 1\n0 1 1 0 0 1 1 1 1 0 0 0 1 0 1 1 0 1 0 1 1\n1 1 1 1 1 0 0 0 0 1 0 0 1 1 0 1 1 1 0 0 1\n0 0 0 1 1 0 1 1 1 1 0 0 0 0 0 0 1 1 1 1 1\n1 0 1 1 0 1 0 1 0 0 1 0 0 1 1 0 1 0 1 1 0\n0 0 1 1 0 0 1 1 0 0 1 1 0 0 1 1 1 1 0 0 1\n0 0 0 1 0 0 1 1 0 1 0 1 0 1 1 0 0 1 1 0 1\n0 0 0 0 1 1 1 0 1 0 1 1 1 0 1 1 0 0 1 1 0\n1 1 0 1 1 0 0 1 1 0 1 1 0 1 1 1 1 1 0 1 0\n1 0 0 1 1 0 1 1 1 1 1 0 1 0 1 1 0 0 0 0 0",
+     "102515160"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-p": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_p",
+   "cases": [
+    [
+     "3\n1 2\n2 3",
+     "5"
+    ],
+    [
+     "4\n1 2\n1 3\n1 4",
+     "9"
+    ],
+    [
+     "1",
+     "2"
+    ],
+    [
+     "10\n8 5\n10 8\n6 5\n1 5\n4 8\n2 10\n3 6\n9 2\n1 7",
+     "157"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-t": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_t",
+   "cases": [
+    [
+     "4\n<><",
+     "5"
+    ],
+    [
+     "5\n<<<<",
+     "1"
+    ],
+    [
+     "20\n>>>><>>><>><>>><<>>",
+     "217136290"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-u": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_u",
+   "cases": [
+    [
+     "3\n0 10 20\n10 0 -100\n20 -100 0",
+     "20"
+    ],
+    [
+     "2\n0 -10\n-10 0",
+     "0"
+    ],
+    [
+     "4\n0 1000000000 1000000000 1000000000\n1000000000 0 1000000000 1000000000\n1000000000 1000000000 0 -1\n1000000000 1000000000 -1 0",
+     "4999999999"
+    ],
+    [
+     "16\n0 5 -4 -5 -8 -4 7 2 -4 0 7 0 2 -3 7 7\n5 0 8 -9 3 5 2 -7 2 -7 0 -1 -4 1 -1 9\n-4 8 0 -9 8 9 3 1 4 9 6 6 -6 1 8 9\n-5 -9 -9 0 -7 6 4 -1 9 -3 -5 0 1 2 -4 1\n-8 3 8 -7 0 -5 -9 9 1 -9 -6 -3 -8 3 4 3\n-4 5 9 6 -5 0 -6 1 -2 2 0 -5 -2 3 1 2\n7 2 3 4 -9 -6 0 -2 -2 -9 -3 9 -2 9 2 -5\n2 -7 1 -1 9 1 -2 0 -6 0 -6 6 4 -1 -7 8\n-4 2 4 9 1 -2 -2 -6 0 8 -6 -2 -4 8 7 7\n0 -7 9 -3 -9 2 -9 0 8 0 0 1 -3 3 -6 -6\n7 0 6 -5 -6 0 -3 -6 -6 0 0 5 7 -1 -5 3\n0 -1 6 0 -3 -5 9 6 -2 1 5 0 -2 7 -8 0\n2 -4 -6 1 -8 -2 -2 4 -4 -3 7 -2 0 -9 7 1\n-3 1 1 2 3 3 9 -1 8 3 -1 7 -9 0 -6 -8\n7 -1 8 -4 4 1 2 -7 7 -6 -5 -8 7 -6 0 -9\n7 9 9 1 3 2 -5 8 7 -6 3 0 1 -8 -9 0",
+     "132"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-x": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_x",
+   "cases": [
+    [
+     "3\n2 2 20\n2 1 30\n3 1 40",
+     "50"
+    ],
+    [
+     "4\n1 2 10\n3 1 10\n2 4 10\n1 6 10",
+     "40"
+    ],
+    [
+     "5\n1 10000 1000000000\n1 10000 1000000000\n1 10000 1000000000\n1 10000 1000000000\n1 10000 1000000000",
+     "5000000000"
+    ],
+    [
+     "8\n9 5 7\n6 2 7\n5 7 3\n7 8 8\n1 9 6\n3 3 3\n4 1 7\n4 5 5",
+     "22"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-dp-tasks-dp-y": {
+   "source": "https://atcoder.jp/contests/dp/tasks/dp_y",
+   "cases": [
+    [
+     "3 4 2\n2 2\n1 4",
+     "3"
+    ],
+    [
+     "5 2 2\n2 1\n4 2",
+     "0"
+    ],
+    [
+     "5 5 4\n3 1\n3 5\n1 3\n5 3",
+     "24"
+    ],
+    [
+     "100000 100000 1\n50000 50000",
+     "123445622"
+    ]
+   ]
+  },
+  "ufmg-atcoder-jp-contests-tokiomarine2020-tasks-tokiomarine2020-d": {
+   "source": "https://atcoder.jp/contests/tokiomarine2020/tasks/tokiomarine2020_d",
+   "cases": [
+    [
+     "3\n1 2\n2 3\n3 4\n3\n1 1\n2 5\n3 5",
+     "0\n3\n3"
+    ],
+    [
+     "15\n123 119\n129 120\n132 112\n126 109\n118 103\n115 109\n102 100\n130 120\n105 105\n132 115\n104 102\n107 107\n127 116\n121 104\n121 115\n8\n8 234\n9 244\n10 226\n11 227\n12 240\n13 237\n14 206\n15 227",
+     "256\n255\n250\n247\n255\n259\n223\n253"
+    ]
+   ]
+  },
+  "ufmg-cses-fi-problemset-task-2103": {
+   "source": "https://cses.fi/problemset/task/2103",
+   "cases": [
+    [
+     "aybabtu\n3\nbab\nabc\na",
+     "1\n0\n2"
+    ]
+   ]
+  },
+  "ufmg-cses-fi-problemset-task-2108": {
+   "source": "https://cses.fi/problemset/task/2108",
+   "cases": [
+    [
+     "babaacbaab\n10",
+     "aba"
+    ]
+   ]
+  },
+  "ufmg-cses-fi-problemset-task-2109": {
+   "source": "https://cses.fi/problemset/task/2109",
+   "cases": [
+    [
+     "baabaa\n10",
+     "ab"
+    ]
+   ]
+  },
+  "ufmg-cses-fi-problemset-task-2169": {
+   "source": "https://cses.fi/problemset/task/2169",
+   "cases": [
+    [
+     "4\n1 6\n2 4\n4 8\n3 6",
+     "2 0 0 0\n0 1 0 1"
+    ]
+   ]
+  },
+  "ufmg-cses-fi-problemset-task-2417": {
+   "source": "https://cses.fi/problemset/task/2417",
+   "cases": [
+    [
+     "8\n5 4 20 1 16 17 5 15",
+     "19"
+    ]
+   ]
+  },
+  "ufmg-open-kattis-com-problems-almostunionfind": {
+   "source": "https://open.kattis.com/problems/almostunionfind",
+   "cases": [
+    [
+     "5 7\n1 1 2\n2 3 4\n1 3 5\n3 4\n2 4 1\n3 4\n3 3",
+     "3 12\n3 7\n2 8"
+    ]
+   ]
+  },
+  "ufmg-open-kattis-com-problems-artwork": {
+   "source": "https://open.kattis.com/problems/artwork",
+   "cases": [
+    [
+     "4 6 5\n2 2 2 6\n1 3 4 3\n2 5 3 5\n4 6 4 6\n1 6 4 6",
+     "1\n3\n3\n4\n3"
+    ]
+   ]
+  },
+  "ufmg-open-kattis-com-problems-blackout": {
+   "source": "https://open.kattis.com/problems/blackout",
+   "cases": [
+    [
+     "1\n\nMOVE 3 6 3 6\n\nMOVE 4 2 4 6\n\nMOVE 2 6 5 6\n\nMOVE 3 1 5 1\n\nMOVE 5 2 5 5\n\nGAME",
+     " \n2 1 2 4\n\n1 3 5 3\n\n4 1 4 6\n\n1 1 1 6\n\n3 2 3 5\n\n2 5 2 5"
+    ]
+   ]
+  },
+  "ufmg-open-kattis-com-problems-blazingnewtrails": {
+   "source": "https://open.kattis.com/problems/blazingnewtrails",
+   "cases": [
+    [
+     "3 3 1 2\n2\n1 2 2\n1 3 1\n2 3 3",
+     "5"
+    ],
+    [
+     "3 1 1 1\n2\n1 2 2",
+     "-1"
+    ]
+   ]
+  },
+  "ufmg-open-kattis-com-problems-convexhull": {
+   "source": "https://open.kattis.com/problems/convexhull",
+   "cases": [
+    [
+     "3\n0 0\n10 0\n0 10\n5\n41 -6\n-24 -74\n-51 -6\n73 17\n-30 -34\n2\n50 50\n50 50\n0",
+     "3\n0 0\n10 0\n0 10\n3\n-24 -74\n73 17\n-51 -6\n1\n50 50"
+    ]
+   ]
+  },
+  "ufmg-open-kattis-com-problems-fire2": {
+   "source": "https://open.kattis.com/problems/fire2",
+   "cases": [
+    [
+     "5\n4 3\n####\n#*@.\n####\n7 6\n###.###\n#*#.#*#\n#.....#\n#.....#\n#..@..#\n#######\n7 4\n###.###\n#....*#\n#@....#\n.######\n5 5\n.....\n.***.\n.*@*.\n.***.\n.....\n3 3\n###\n#@#\n###",
+     "2\n5\nIMPOSSIBLE\nIMPOSSIBLE\nIMPOSSIBLE"
+    ]
+   ]
+  },
+  "ufmg-open-kattis-com-problems-hotdogs": {
+   "source": "https://open.kattis.com/problems/hotdogs",
+   "cases": [
+    [
+     "3\n1 4 4\n0 1\n6 6 6\n0 0\n1 1\n2 2\n3 3\n4 4\n5 5\n2 8 3\n0 0\n7 0",
+     "4\n5\n3"
+    ]
+   ]
+  },
+  "ufmg-open-kattis-com-problems-numbersetshard": {
+   "source": "https://open.kattis.com/problems/numbersetshard",
+   "cases": [
+    [
+     "2\n10 20 5\n10 20 3",
+     "Case #1: 9\nCase #2: 7"
+    ]
+   ]
+  }
+ }
+}

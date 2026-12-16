@@ -1,0 +1,18 @@
+{
+  "sql-ex-1": {
+    "objective": "Implementar reserve_stock(product_id, quantity, reference): devolve true e cria a reserva quando há estoque; devolve false sem reservar quando não há. Decisão e baixa atômicas.",
+    "example": {
+      "input": "Estoque 1. Duas sessões ao mesmo tempo:\nSELECT reserve_stock(1, 1, 'A');\nSELECT reserve_stock(1, 1, 'B');",
+      "output": "Primeira: true\nSegunda: false\nEstoque final 0 e 1 reserva"
+    },
+    "rules": [
+      "Use FOR UPDATE ou UPDATE condicional (WHERE stock >= quantity).",
+      "Documente o trade-off escolhido no README.",
+      "Não remova a constraint de estoque."
+    ],
+    "pitfalls": [
+      "SELECT do estoque e UPDATE separados, sem lock, deixam as duas sessões passarem.",
+      "Teste com session-a.sql e session-b.sql em dois terminais."
+    ]
+  }
+}

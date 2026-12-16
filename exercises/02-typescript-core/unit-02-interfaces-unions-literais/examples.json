@@ -1,0 +1,66 @@
+{
+  "describeUser": {
+    "input": "describeUser({ name: \"Ana\", email: \"ana@example.com\" })\ndescribeUser({ name: \"Ana\", email: \"ana@example.com\", age: 30 })",
+    "output": "\"Ana <ana@example.com>\"\n\"Ana, 30 anos <ana@example.com>\""
+  },
+  "getFinalPrice": {
+    "input": "getFinalPrice({ name: \"Caneca\", price: 50 })\ngetFinalPrice({ name: \"Caneca\", price: 100, discountPercent: 10 })",
+    "output": "50\n90"
+  },
+  "formatAddress": {
+    "input": "formatAddress({ street: \"Rua A\", city: \"Recife\", zipCode: \"50000-000\" })",
+    "output": "\"Rua A, Recife - 50000-000\""
+  },
+  "rectangleArea": {
+    "input": "rectangleArea({ width: 3, height: 4 })",
+    "output": "12"
+  },
+  "describeMembership": {
+    "input": "describeMembership({ name: \"Ana\", tier: \"free\" })\ndescribeMembership({ name: \"Beto\", tier: \"premium\" })\ndescribeMembership({ name: \"Caio\", tier: \"enterprise\" })",
+    "output": "\"Ana: plano gratuito\"\n\"Beto: plano premium\"\n\"Caio: plano enterprise\""
+  },
+  "describeShape": {
+    "input": "describeShape({ kind: \"circle\", radius: 2 })\ndescribeShape({ kind: \"square\", side: 3 })\ndescribeShape({ kind: \"rectangle\", width: 3, height: 5 })",
+    "output": "`círculo com área ${(Math.PI * 4).toFixed(2)}`\n\"quadrado com área 9.00\"\n\"retângulo com área 15.00\""
+  },
+  "combineProfile": {
+    "input": "combineProfile(\n  { name: \"Ana\", birthYear: 1995 },\n  { email: \"ana@example.com\", phone: \"9999-0000\" },\n)",
+    "output": "{\n  name: \"Ana\",\n  birthYear: 1995,\n  email: \"ana@example.com\",\n  phone: \"9999-0000\",\n}"
+  },
+  "getStatusMessage": {
+    "input": "getStatusMessage(\"pending\")\ngetStatusMessage(\"active\")\ngetStatusMessage(\"cancelled\")",
+    "output": "\"Aguardando processamento\"\n\"Em andamento\"\n\"Cancelado\""
+  },
+  "sumReadonlyArray": {
+    "input": "const values: readonly number[] = [1, 2, 3];\nsumReadonlyArray(values)",
+    "output": "6"
+  },
+  "renameCityImmutable": {
+    "input": "const original: Readonly<{ street: string; city: string; zipCode: string }> = {\n  street: \"Rua A\",\n  city: \"Recife\",\n  zipCode: \"50000-000\",\n};\nconst updated = renameCityImmutable(original, \"Olinda\");\nupdated.city",
+    "output": "\"Olinda\""
+  },
+  "describePaymentMethod": {
+    "input": "describePaymentMethod({ cardNumber: \"4111111111111111\", expiry: \"12/28\" })\ndescribePaymentMethod({ iban: \"BR1234567890\", bankName: \"Banco X\" })",
+    "output": "\"Cartão terminado em 1111\"\n\"Transferência via Banco X\""
+  },
+  "mergeConfigs": {
+    "input": "mergeConfigs({ timeout: 1000, retries: 3 }, { retries: 5 })",
+    "output": "{\n  timeout: 1000,\n  retries: 5,\n}"
+  },
+  "fixDiscountCalculation": {
+    "input": "fixDiscountCalculation({ name: \"X\", price: 100, discountPercent: 10 })\nfixDiscountCalculation({ name: \"Y\", price: 50 })",
+    "output": "90\n50"
+  },
+  "fixShapeAreaBug": {
+    "input": "fixShapeAreaBug({ kind: \"circle\", radius: 2 })\nfixShapeAreaBug({ kind: \"square\", side: 3 })\nfixShapeAreaBug({ kind: \"rectangle\", width: 3, height: 5 })",
+    "output": "Math.PI * 4\n9\n15"
+  },
+  "refactorFormatAddress": {
+    "input": "refactorFormatAddress({ street: \"Rua A\", city: \"Recife\", zipCode: \"50000-000\" })",
+    "output": "\"Rua A, Recife - 50000-000\""
+  },
+  "summarizeOrder": {
+    "input": "summarizeOrder({\n  items: [\n    { name: \"Caneca\", price: 10, quantity: 2 },\n    { name: \"Notebook\", price: 3000, quantity: 1 },\n  ],\n  customer: { name: \"Ana\", email: \"ana@example.com\", age: 30 },\n  payment: { cardNumber: \"4111111111111111\", expiry: \"12/28\" },\n  status: \"active\",\n})",
+    "output": "{\n  total: 3020,\n  status: \"active\",\n  paymentDescription: \"Cartão terminado em 1111\",\n  customerLine: \"Ana, 30 anos <ana@example.com>\",\n}"
+  }
+}

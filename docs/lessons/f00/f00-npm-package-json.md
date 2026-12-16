@@ -100,3 +100,11 @@ Os prefixos no `package.json` dizem o quanto você aceita atualizar:
 ## Para registrar no seu resumo
 
 Monte uma tabela sua: os três arquivos e o papel de cada um, mais os três números da versão. No mapa mental, ligue *package.json → lock → node_modules* e *scripts → contrato do projeto*.
+
+## Gabarito
+
+1. O `package.json` declara as dependências e as faixas aceitas. O `package-lock.json` registra as versões exatas instaladas, para todos terem o mesmo.
+2. É grande, específico do sistema e pode ser recriado a partir do lock com `npm ci`.
+3. Aceita `>=2.3.4 <3.0.0`: correções e funcionalidades novas compatíveis. Recusa a 3.x, que pode quebrar.
+4. Quando a mudança quebra quem já usa: remover ou renomear algo público, mudar um formato ou um comportamento esperado.
+5. `npm install` resolve versões e pode atualizar o lock. `npm ci` instala exatamente o lock, do zero, e falha se lock e `package.json` divergirem: é o certo para o CI.

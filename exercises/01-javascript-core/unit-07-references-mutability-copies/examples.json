@@ -1,0 +1,66 @@
+{
+  "isPrimitiveValue": {
+    "input": "isPrimitiveValue(42)\nisPrimitiveValue(\"texto\")\nisPrimitiveValue(true)",
+    "output": "true\ntrue\ntrue"
+  },
+  "sameReference": {
+    "input": "const arr = [1, 2, 3];\nconst sameArr = arr;\nsameReference(arr, sameArr)",
+    "output": "true"
+  },
+  "shallowCopyArray": {
+    "input": "const original = [1, 2, 3];\nshallowCopyArray(original)",
+    "output": "[1, 2, 3]"
+  },
+  "shallowCopyObject": {
+    "input": "const original = { a: 1, b: 2 };\nshallowCopyObject(original)",
+    "output": "{ a: 1, b: 2 }"
+  },
+  "mutateInPlacePush": {
+    "input": "[1, 2]",
+    "output": "[1, 2, 3]"
+  },
+  "appendImmutable": {
+    "input": "const arr = [1, 2];\nappendImmutable(arr, 3)",
+    "output": "[1, 2, 3]"
+  },
+  "updateNestedPropertyMutating": {
+    "input": "const obj = { name: \"Ana\", age: 30 };\nobj.age",
+    "output": "31"
+  },
+  "updateNestedPropertyImmutable": {
+    "input": "const obj = { name: \"Ana\", age: 30 };\nupdateNestedPropertyImmutable(obj, \"age\", 31)",
+    "output": "{ name: \"Ana\", age: 31 }"
+  },
+  "shallowCopyKeepsNestedReference": {
+    "input": "const obj = { name: \"Ana\", nested: { city: \"SP\" } };\nconst { copy, sameNestedRef } = shallowCopyKeepsNestedReference(obj);\ncopy",
+    "output": "diferente de obj"
+  },
+  "deepCloneJSON": {
+    "input": "const original = { name: \"Ana\", scores: [1, 2, 3], address: { city: \"SP\" } };\ndeepCloneJSON(original)",
+    "output": "original"
+  },
+  "deepCloneManual": {
+    "input": "const original = { name: \"Ana\", scores: [1, 2, [3, 4]], address: { city: \"SP\" } };\ndeepCloneManual(original)",
+    "output": "original"
+  },
+  "hasSideEffect": {
+    "input": "const mutatingFn = (arr) => arr.push(\"novo\");\nhasSideEffect(mutatingFn, [1, 2, 3])",
+    "output": "true"
+  },
+  "fixMutatingSortBug": {
+    "input": "const products = [\n  { name: \"A\", price: 30 },\n  { name: \"B\", price: 10 },\n  { name: \"C\", price: 20 },\n  { name: \"D\", price: 40 },\n];\nconst cheapest = fixMutatingSortBug(products);\ncheapest.map((p) => p.name)",
+    "output": "[\"B\", \"C\", \"A\"]"
+  },
+  "fixSharedDefaultArrayBug": {
+    "input": "const userA = fixSharedDefaultArrayBug(\"Ana\");\nuserA.tags",
+    "output": "[\"sem-categoria\"]"
+  },
+  "refactorDeepUpdateChain": {
+    "input": "const state = { user: { name: \"Ana\", address: { city: \"SP\", zip: \"00000\" } } };\nconst result = refactorDeepUpdateChain(state, \"RJ\");\nresult.user.address.city",
+    "output": "\"RJ\""
+  },
+  "applyPatchImmutable": {
+    "input": "const state = { name: \"Ana\", profile: { age: 30, city: \"SP\" }, active: true };\nconst patch = { profile: { city: \"RJ\" }, active: false };\napplyPatchImmutable(state, patch)",
+    "output": "{\n  name: \"Ana\",\n  profile: { age: 30, city: \"RJ\" },\n  active: false,\n}"
+  }
+}

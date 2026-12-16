@@ -1,0 +1,66 @@
+{
+  "syncBeforeAsync": {
+    "input": "syncBeforeAsync()",
+    "output": "[\"sync-start\", \"sync-end\", \"microtask\", \"timeout\"]"
+  },
+  "multipleMicrotasksBeforeTimeout": {
+    "input": "multipleMicrotasksBeforeTimeout()",
+    "output": "[\"micro-1\", \"micro-2\", \"micro-3\", \"timeout\"]"
+  },
+  "demoAsyncSyncPortion": {
+    "input": "demoAsyncSyncPortion()",
+    "output": "[\"inner-start\", \"after-call\", \"inner-end\"]"
+  },
+  "delay": {
+    "input": "delay(5, \"ok\")",
+    "output": "\"ok\""
+  },
+  "queueMicrotaskOrder": {
+    "input": "queueMicrotaskOrder()",
+    "output": "[\"first\", \"second\"]"
+  },
+  "microtaskBeforeQueuedTimeout": {
+    "input": "microtaskBeforeQueuedTimeout()",
+    "output": "[\"qm\", \"promise\", \"timeout\"]"
+  },
+  "runTasksSequentially": {
+    "input": "const startedOrder = [];\nconst makeTask = (id, ms) => async () => {\n  startedOrder.push(`start-${id}`);\n  await delay(ms, null);\n  startedOrder.push(`end-${id}`);\n  return id;\n};\nconst tasks = [makeTask(\"a\", 5), makeTask(\"b\", 1), makeTask(\"c\", 1)];\nrunTasksSequentially(tasks)",
+    "output": "[\"a\", \"b\", \"c\"]"
+  },
+  "timeoutOrder": {
+    "input": "timeoutOrder([30, 5, 15])",
+    "output": "[1, 2, 0]"
+  },
+  "nextTickBeforeTimeout": {
+    "input": "nextTickBeforeTimeout()",
+    "output": "[\"next-tick\", \"timeout\"]"
+  },
+  "chainedThenOrder": {
+    "input": "chainedThenOrder()",
+    "output": "[\"then-1\", \"then-2\", \"then-3\", \"timeout\"]"
+  },
+  "timeoutFallback": {
+    "input": "timeoutFallback(delay(1, \"fast\"), 50, \"fallback\")",
+    "output": "\"fast\""
+  },
+  "batchMicrotaskFlood": {
+    "input": "batchMicrotaskFlood(5)",
+    "output": "[\n  \"micro-0\",\n  \"micro-1\",\n  \"micro-2\",\n  \"micro-3\",\n  \"micro-4\",\n  \"timeout\",\n]"
+  },
+  "raceAgainstTimeoutBuggy": {
+    "input": "const neverResolves = new Promise(() => {});\nraceAgainstTimeoutBuggy(neverResolves, 5)",
+    "output": "rejeita"
+  },
+  "flushOrderBuggy": {
+    "input": "flushOrderBuggy()",
+    "output": "[\"sync\", \"microtask\", \"timeout\"]"
+  },
+  "pollUntilReadyMessy": {
+    "input": "let calls = 0;\nconst checkFn = () => {\n  calls += 1;\n  return calls >= 3;\n};\npollUntilReadyMessy(checkFn, 1, 10)",
+    "output": "true"
+  },
+  "processQueueWithConcurrencyLimit": {
+    "input": "const items = [3, 1, 4, 1, 5, 9, 2];\nconst worker = async (n) => {\n  await delay(n % 3, null);\n  return n * 10;\n};\nprocessQueueWithConcurrencyLimit(items, worker, 2)",
+    "output": "[30, 10, 40, 10, 50, 90, 20]"
+  }
+}

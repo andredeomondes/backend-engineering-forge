@@ -57,3 +57,9 @@ test("não divide por zero ao calcular média de lista vazia", () => {
 
 - Reproduzir → hipótese → experimento → correção → regressão.
 - Reduza o caso; bisecte; um passo por vez.
+
+## Gabarito
+
+1. Sem reproduzir, você não sabe se a correção funcionou ou se o bug só se escondeu.
+2. Prever algo observável: "se a causa for X, ao registrar Y verei Z". Se a previsão falhar, a hipótese cai.
+3. Impedir que o bug volte: ele falha sem a correção e passa com ela.

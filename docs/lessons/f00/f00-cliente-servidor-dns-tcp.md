@@ -90,3 +90,11 @@ Todos os capítulos estão na biblioteca privada (use a skill `forge-knowledge`)
 ## Para registrar no seu resumo
 
 Redesenhe a linha do tempo: DNS → TCP (3 passos) → HTTP. Escreva, em uma frase cada, o que o DNS, o IP, a porta e o TCP respondem. No mapa mental, comece por *"digitei um endereço"* e abra uma ramificação por camada.
+
+## Gabarito
+
+1. O cliente inicia o pedido e o servidor escuta e responde. Um mesmo programa pode ser servidor para uns e cliente de outros (a API é cliente do banco).
+2. O DNS traduz o nome (`api.exemplo.com`) para um endereço IP. O TCP garante que os bytes chegam completos, na ordem e sem duplicação, reenviando o que se perde.
+3. Os dois lados combinam números de sequência e confirmam que conseguem se ouvir (SYN, SYN-ACK, ACK). O custo é uma ida e volta de rede antes do primeiro byte de dados, por isso conexões são reaproveitadas (keep-alive).
+4. Um processo pediu ao sistema operacional para receber as conexões que chegam naquela porta TCP daquele endereço. Só um processo por vez pode escutar a mesma porta e endereço.
+5. Do mais perto ao mais longe: o processo está rodando? Está escutando na porta e no endereço certos (`127.0.0.1` vs `0.0.0.0`)? O cliente aponta para o host e a porta certos? Há firewall ou container no meio?

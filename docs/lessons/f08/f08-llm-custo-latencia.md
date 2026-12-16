@@ -60,3 +60,9 @@ Para ver o efeito do cache, faça a **mesma** chamada duas vezes com um prefixo 
 - Custo = tokens × preço; meça via `usage`.
 - Latência = 1º token + geração.
 - Cache só ajuda com prefixo idêntico e estável.
+
+## Gabarito
+
+1. O tempo até o primeiro token (processar o prompt) e o tempo de geração (proporcional ao tamanho da resposta).
+2. Para aproveitar o cache de prompt: o provedor reaproveita o prefixo igual e cobra menos e responde mais rápido.
+3. Modelo, tokens de entrada, de saída e em cache, custo calculado, latência, usuário ou funcionalidade e resultado.

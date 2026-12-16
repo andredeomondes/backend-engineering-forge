@@ -135,7 +135,32 @@ export type ExerciseSource = ExerciseEdit & {
 export type CodeTestResponse = TestResponse & { source: ExerciseSource };
 export type AlgorithmRun = {
   compileError: string;
-  cases: Array<{ input: string; expected: string; actual: string; passed: boolean; error: string }>;
+  anyAnswer?: boolean;
+  cases: Array<{
+    input: string; expected: string; actual: string; passed: boolean; error: string;
+    origin?: string; stderr?: string; timeMs?: number;
+  }>;
+};
+
+export type AlgorithmCase = { input: string; expected: string; origin?: string };
+
+export type AlgorithmCases = {
+  cases: AlgorithmCase[];
+  anyAnswer: boolean;
+  note: string;
+  source: string;
+  templates: { cpp?: string };
+};
+
+export type RunLanguage = "cpp" | "c" | "python" | "java" | "javascript" | "typescript";
+
+export type CodeRun = {
+  compileError: string;
+  stdout: string;
+  stderr: string;
+  exitCode: number | null;
+  timeMs: number;
+  timedOut: boolean;
 };
 
 export type TrailLevelId = `lv${number}`;
@@ -148,6 +173,12 @@ export type TrailItem = {
   unitId?: string;
   /** Aparece na trilha, mas não conta para o percentual da fase. */
   optional: boolean;
+  /** DSA: sessões feitas nas etapas do item ("12/108 sessões"). */
+  detail?: string;
+  /** DSA: etapa da sessão atual. */
+  current?: boolean;
+  /** Item que é um projeto: abre /projetos/<slug>. */
+  project?: string;
 };
 
 export type TrailNode = {
@@ -178,9 +209,12 @@ export type TrailData = {
     currentUnitId: string;
     remainingInPhase: number;
     java: { percent: number };
-    dsa: { percent: number };
+    dsa: {
+      percent: number; sessionsDone?: number; sessionsTotal?: number;
+      currentDay?: number | null; stage?: string | null; practiceId?: string | null;
+    };
   };
-  levels: Array<{ id: TrailLevelId; name: string; phases: number[]; compact?: boolean }>;
+  levels: Array<{ id: TrailLevelId; name: string; phases: number[]; compact?: boolean; parallel?: boolean }>;
   nodes: TrailNode[];
 };
 

@@ -1,0 +1,66 @@
+{
+  "classifyValue": {
+    "input": "classifyValue(null)\nclassifyValue(undefined)\nclassifyValue(NaN)",
+    "output": "\"null\"\n\"undefined\"\n\"nan\""
+  },
+  "isTruthyManually": {
+    "input": "isTruthyManually(v)",
+    "output": "false"
+  },
+  "compareLooseAndStrict": {
+    "input": "compareLooseAndStrict(1, \"1\")",
+    "output": "{ loose: true, strict: false }"
+  },
+  "coerceToNumberManually": {
+    "input": "coerceToNumberManually(\"42\")\ncoerceToNumberManually(\"\")\ncoerceToNumberManually(true)",
+    "output": "42\n0\n1"
+  },
+  "sumOnlyNumbers": {
+    "input": "sumOnlyNumbers(1, \"2\", 3, null, 4)\nsumOnlyNumbers()",
+    "output": "8\n0"
+  },
+  "concatenateAsStrings": {
+    "input": "concatenateAsStrings(1, \"a\", true, null, undefined)",
+    "output": "\"1atruenullundefined\""
+  },
+  "clampNumber": {
+    "input": "clampNumber(5, 0, 10)\nclampNumber(-5, 0, 10)\nclampNumber(50, 0, 10)",
+    "output": "5\n0\n10"
+  },
+  "isSameValueZero": {
+    "input": "isSameValueZero(NaN, NaN)\nisSameValueZero(1, 1)\nisSameValueZero(1, \"1\")",
+    "output": "true\ntrue\nfalse"
+  },
+  "parsePercentageString": {
+    "input": "parsePercentageString(\"42%\")\nparsePercentageString(\"0%\")\nparsePercentageString(\"100%\")",
+    "output": "0.42\n0\n1"
+  },
+  "normalizeBooleanish": {
+    "input": "normalizeBooleanish(true)\nnormalizeBooleanish(\"true\")\nnormalizeBooleanish(\"YES\")",
+    "output": "true\ntrue\ntrue"
+  },
+  "safeDivide": {
+    "input": "safeDivide(10, 2)\nsafeDivide(10, 0)\nsafeDivide(\"10\", 2)",
+    "output": "5\nlança erro RangeError\nlança erro TypeError"
+  },
+  "deepTypeOf": {
+    "input": "deepTypeOf(null)\ndeepTypeOf([1])\ndeepTypeOf(new Date())",
+    "output": "\"null\"\n\"array\"\n\"date\""
+  },
+  "fixEqualityBug": {
+    "input": "const users = [\n  { id: 0, name: \"Ghost\" },\n  { id: 5, name: \"Real\" },\n];\nfixEqualityBug(users, \"\")",
+    "output": "undefined"
+  },
+  "fixCoercionBug": {
+    "input": "const cart = [{ price: \"10\" }, { price: 5 }, { price: \"2.5\" }];\nfixCoercionBug(cart)",
+    "output": "17.5"
+  },
+  "refactorDiscountTier": {
+    "input": "refactorDiscountTier(50)\nrefactorDiscountTier(100)\nrefactorDiscountTier(499)",
+    "output": "0\n0.05\n0.05"
+  },
+  "normalizeOrderInput": {
+    "input": "normalizeOrderInput({ price: \"9.90\", quantity: \"3\" })\nnormalizeOrderInput({ price: \"-5\", quantity: \"1\" })\nnormalizeOrderInput({ price: \"abc\", quantity: \"1\" })",
+    "output": "{ price: 9.9, quantity: 3, total: 29.7 }\nlança erro TypeError\nlança erro TypeError"
+  }
+}

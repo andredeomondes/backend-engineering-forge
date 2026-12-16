@@ -1,0 +1,66 @@
+{
+  "classifyTriangle": {
+    "input": "classifyTriangle(5, 5, 5)\nclassifyTriangle(5, 5, 8)\nclassifyTriangle(3, 4, 5)",
+    "output": "\"equilateral\"\n\"isosceles\"\n\"scalene\""
+  },
+  "fizzBuzzRange": {
+    "input": "fizzBuzzRange(1, 15)",
+    "output": "[\n  \"1\",\n  \"2\",\n  \"Fizz\",\n  \"4\",\n  \"Buzz\",\n  \"Fizz\",\n  \"7\",\n  \"8\",\n  \"Fizz\",\n  \"Buzz\",\n  \"11\",\n  \"Fizz\",\n  \"13\",\n  \"14\",\n  \"FizzBuzz\",\n]"
+  },
+  "countVowels": {
+    "input": "countVowels(\"Eloquent JavaScript\")\ncountVowels(\"xyz\")\ncountVowels(\"\")",
+    "output": "7\n0\n0"
+  },
+  "findFirstNegative": {
+    "input": "findFirstNegative([3, 7, -2, 9, -5])\nfindFirstNegative([1, 2, 3])",
+    "output": "-2\nundefined"
+  },
+  "sumUntilNegative": {
+    "input": "sumUntilNegative([1, 2, 3, -1, 100])\nsumUntilNegative([1, 2, 3])",
+    "output": "6\n6"
+  },
+  "daysInMonth": {
+    "input": "daysInMonth(1, 2026)\ndaysInMonth(4, 2026)\ndaysInMonth(2, 2024)",
+    "output": "31\n30\n29"
+  },
+  "gradeLabel": {
+    "input": "gradeLabel(95)\ngradeLabel(82)\ngradeLabel(71)",
+    "output": "\"A\"\n\"B\"\n\"C\""
+  },
+  "reverseStringLoop": {
+    "input": "reverseStringLoop(\"forge\")\nreverseStringLoop(\"\")\nreverseStringLoop(\"a\")",
+    "output": "\"egrof\"\n\"\"\n\"a\""
+  },
+  "flattenShallow": {
+    "input": "flattenShallow([[1, 2], [3], [], [4, 5, 6]])",
+    "output": "[1, 2, 3, 4, 5, 6]"
+  },
+  "findDuplicateLoop": {
+    "input": "findDuplicateLoop([1, 2, 3, 2, 4])\nfindDuplicateLoop([1, 2, 3])",
+    "output": "2\nnull"
+  },
+  "matrixDiagonalSum": {
+    "input": "matrixDiagonalSum([\n  [1, 2, 3],\n  [4, 5, 6],\n  [7, 8, 9],\n])",
+    "output": "15"
+  },
+  "safeGetNested": {
+    "input": "const obj = { user: { address: { city: \"São Paulo\" } } };\nsafeGetNested(obj, [\"user\", \"address\", \"city\"], null)",
+    "output": "\"São Paulo\""
+  },
+  "fixOffByOneLoop": {
+    "input": "fixOffByOneLoop([\"a\", \"bb\", \"ccc\"])\nfixOffByOneLoop([])",
+    "output": "6\n0"
+  },
+  "fixSwitchFallthroughBug": {
+    "input": "fixSwitchFallthroughBug(\"pending\")\nfixSwitchFallthroughBug(\"paid\")\nfixSwitchFallthroughBug(\"refunded\")",
+    "output": "\"Pendente\"\n\"Pago\"\n\"Reembolsado\""
+  },
+  "refactorNestedConditionals": {
+    "input": "refactorNestedConditionals(null)\nrefactorNestedConditionals({ active: false })\nrefactorNestedConditionals({ active: true, age: 16 })",
+    "output": "\"usuário inválido\"\n\"conta inativa\"\n\"menor de idade\""
+  },
+  "classifyAndSummarizeOrders": {
+    "input": "const orders = [\n  { status: \"pending\", amount: 50 },\n  { status: \"paid\", amount: 100 },\n  { status: \"paid\", amount: 200 },\n  { status: \"cancelled\", amount: 30 },\n  { status: \"refunded\", amount: 40 },\n];\nclassifyAndSummarizeOrders(orders)",
+    "output": "{\n  pending: 1,\n  paid: 2,\n  cancelled: 1,\n  refunded: 1,\n  totalRevenue: 260,\n}"
+  }
+}

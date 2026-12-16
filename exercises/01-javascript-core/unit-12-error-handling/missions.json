@@ -1,0 +1,98 @@
+{
+  "divideOrThrow": {
+    "objective": "Dividir a por b e recusar a divisão por zero com um erro, em vez de devolver Infinity.",
+    "uses": "throw",
+    "rules": ["Lance um Error cuja mensagem contenha \"divis\".", "Para b diferente de zero, devolva a / b normalmente."],
+    "pitfalls": ["Em JavaScript, 10 / 0 não lança: dá Infinity. A verificação é sua.", "Não confunda com 0 / 10, que é válido e dá 0."]
+  },
+  "parseIntStrict": {
+    "objective": "Converter um texto em inteiro só quando ele representa um inteiro válido; em qualquer outro caso, lançar erro.",
+    "uses": "throw e Number.isInteger",
+    "rules": ["Recuse texto vazio, com letras e decimal (\"3.14\").", "Devolva um número, não um texto."],
+    "pitfalls": ["parseInt(\"12abc\") devolve 12 sem reclamar: não serve sozinho.", "Number(\"\") é 0, não NaN.", "Pense em sinal negativo e espaços nas pontas."]
+  },
+  "tryParseJson": {
+    "objective": "Tentar interpretar um JSON e devolver o resultado num objeto, sem nunca deixar o erro escapar.",
+    "uses": "try/catch",
+    "rules": ["Sucesso: { ok: true, data }.", "Falha: { ok: false, error } com a mensagem do erro."],
+    "pitfalls": ["JSON.parse(\"null\") é válido e devolve null: ok é true.", "Guarde error.message, não o objeto Error inteiro."]
+  },
+  "validateAge": {
+    "objective": "Aceitar idades de 0 a 150, inclusive, e recusar o resto com o tipo de erro certo.",
+    "uses": "RangeError",
+    "rules": ["Lance RangeError, não Error genérico.", "Os limites 0 e 150 são válidos."],
+    "pitfalls": ["Erro clássico de fronteira: use >= e <=.", "Teste -1 e 151, não só valores longe do limite."]
+  },
+  "runWithFinally": {
+    "objective": "Executar fn e garantir que cleanup sempre rode, tenha fn funcionado ou falhado.",
+    "uses": "try/finally",
+    "rules": ["Devolva o resultado de fn.", "Se fn lançar, o erro continua subindo depois do cleanup."],
+    "pitfalls": ["Não capture o erro com catch para \"tratar\": ele precisa propagar.", "Não coloque return dentro do finally (veja a missão 14)."]
+  },
+  "ValidationError": {
+    "objective": "Entender a classe de erro própria que já vem pronta e quando usá-la no lugar de Error.",
+    "uses": "class extends Error",
+    "rules": ["Nada a implementar: leia a classe e use-a nas missões 7 e 11.", "O name precisa ser \"ValidationError\"."],
+    "pitfalls": ["instanceof ValidationError permite tratar validação diferente de outros erros: é para isso que ela existe."]
+  },
+  "validateNonEmpty": {
+    "objective": "Devolver o texto quando ele tem conteúdo e recusar vazio ou só espaços com ValidationError.",
+    "uses": "ValidationError e trim",
+    "rules": ["Lance new ValidationError(...) com mensagem clara.", "Devolva o texto original quando válido."],
+    "pitfalls": ["\"   \" parece não vazio, mas só tem espaços: trim antes de checar.", "Não devolva o texto aparado se o enunciado pede o original."]
+  },
+  "catchAndRewrap": {
+    "objective": "Acrescentar contexto a um erro sem perder a mensagem original.",
+    "uses": "try/catch e throw",
+    "rules": ["Mensagem nova no formato \"<context>: <mensagem original>\".", "Sem erro, devolva o resultado de fn."],
+    "pitfalls": ["Não engula o erro: o novo precisa ser lançado.", "Em código real, use new Error(msg, { cause: error }) para manter o erro original."]
+  },
+  "firstSuccessful": {
+    "objective": "Tentar funções em ordem e devolver o resultado da primeira que funcionar.",
+    "uses": "laço com try/catch",
+    "rules": ["Pare na primeira que não lançar.", "Se todas falharem, lance um erro que resuma a falha."],
+    "pitfalls": ["Lista vazia: decida e teste o comportamento (todas falharam).", "Uma função que devolve undefined funcionou: não é falha."]
+  },
+  "retryOperation": {
+    "objective": "Chamar fn até attempts vezes e devolver o primeiro sucesso.",
+    "uses": "laço com try/catch",
+    "rules": ["Pare assim que der certo.", "Se todas falharem, lance o erro da última tentativa."],
+    "pitfalls": ["Conte as tentativas com cuidado: attempts = 3 são 3 chamadas, não 4.", "Não espere entre tentativas aqui; o backoff vem nas lições de fila."]
+  },
+  "validateUserPayload": {
+    "objective": "Validar nome, e-mail e idade, juntando todos os problemas num único ValidationError.",
+    "uses": "lista de erros e ValidationError",
+    "rules": ["Colete todas as mensagens antes de lançar.", "Válido: devolva o próprio payload."],
+    "pitfalls": ["Parar no primeiro erro obriga a pessoa a corrigir um campo por vez.", "Idade \"30\" (texto) não é número.", "Idade 0 é válida."]
+  },
+  "safeJsonParseWithDefault": {
+    "objective": "Interpretar um JSON ou devolver um valor padrão quando ele é inválido.",
+    "uses": "try/catch",
+    "rules": ["Sucesso: os dados interpretados.", "Falha: defaultValue."],
+    "pitfalls": ["JSON válido com valor falsy (\"0\", \"false\", \"null\") não é falha: devolva o valor, não o padrão."]
+  },
+  "fixSwallowedErrorBug": {
+    "objective": "Corrigir um catch vazio que esconde erros de JSON inválido.",
+    "uses": "debugging",
+    "rules": ["Reproduza primeiro: chame com JSON inválido e observe que nada acontece.", "O erro precisa voltar a subir."],
+    "pitfalls": ["Um console.log no catch ainda engole o erro: quem chamou continua sem saber."]
+  },
+  "fixFinallyReturnBug": {
+    "objective": "Corrigir um return dentro do finally que apaga o resultado e o erro do try.",
+    "uses": "debugging",
+    "rules": ["Antes de mudar, escreva o que espera para sucesso e para erro, e compare com o que acontece.", "A limpeza continua no finally, sem return."],
+    "pitfalls": ["Um return no finally vence qualquer return ou throw do try: o erro desaparece."]
+  },
+  "refactorNestedTryCatch": {
+    "objective": "Trocar três try/catch aninhados por uma estrutura simples, sem mudar nenhuma mensagem observável.",
+    "uses": "refatoração",
+    "rules": ["Rode os testes antes: eles fixam o comportamento atual, inclusive a mensagem duplicada do valor negativo.", "Mude em passos pequenos, rodando os testes a cada passo."],
+    "pitfalls": ["Um throw dentro de try é recapturado pelo catch do mesmo bloco: é daí que vem a mensagem duplicada.", "\"Consertar\" a mensagem duplicada quebra o teste: a refatoração não muda comportamento."]
+  },
+  "processOrdersWithErrorReport": {
+    "objective": "Processar todos os pedidos, sem que a falha de um interrompa os outros, e separar sucessos de falhas.",
+    "uses": "try/catch por item e HOF",
+    "rules": ["Um try/catch para cada pedido.", "Devolva { successes: [{ order, result }], failures: [{ order, error }] } com error sendo a mensagem."],
+    "pitfalls": ["Um try/catch em volta do laço inteiro para no primeiro erro.", "Mantenha a ordem original dos pedidos nas duas listas."]
+  }
+}

@@ -109,3 +109,11 @@ chmod +x script.sh    # torna o script executável
 ## Para registrar no seu resumo
 
 Escreva com suas palavras: o que é o shell, o que é o `PATH`, o que o pipe faz e quando um processo "fica preso". O mapa mental pode ligar *shell → programa → processo → saída/código de saída*.
+
+## Gabarito
+
+1. Programa é o arquivo executável no disco. Processo é uma execução dele, com memória, PID e estado próprios.
+2. Liga a saída do primeiro comando à entrada do segundo: o `head` recebe o histórico e mostra só as 5 primeiras linhas.
+3. Dono: ler, escrever e executar. Grupo: ler e executar. Outros: só ler.
+4. Porque apaga pastas inteiras recursivamente, sem perguntar e sem lixeira. Um caminho errado apaga muita coisa.
+5. Que falhou: zero é sucesso e qualquer outro valor é erro. O script com `set -e` para, e o CI marca a etapa como falha.

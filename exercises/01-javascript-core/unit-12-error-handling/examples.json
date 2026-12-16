@@ -1,0 +1,66 @@
+{
+  "divideOrThrow": {
+    "input": "divideOrThrow(10, 2)\ndivideOrThrow(10, 0)",
+    "output": "5\nlança erro /divis/i"
+  },
+  "parseIntStrict": {
+    "input": "parseIntStrict(\"42\")\nparseIntStrict(\"-7\")\nparseIntStrict(\"42abc\")",
+    "output": "42\n-7\nlança erro"
+  },
+  "tryParseJson": {
+    "input": "tryParseJson('{\"a\":1}')",
+    "output": "{ ok: true, data: { a: 1 } }"
+  },
+  "validateAge": {
+    "input": "validateAge(30)\nvalidateAge(0)\nvalidateAge(-1)",
+    "output": "30\n0\nlança erro RangeError"
+  },
+  "runWithFinally": {
+    "input": "let cleaned = false;\nrunWithFinally(\n  () => \"resultado\",\n  () => {\n    cleaned = true;\n  },\n)",
+    "output": "\"resultado\""
+  },
+  "ValidationError": {
+    "input": "const error = new ValidationError(\"campo inválido\");\nerror instanceof Error",
+    "output": "true"
+  },
+  "validateNonEmpty": {
+    "input": "validateNonEmpty(\"olá\")\nvalidateNonEmpty(\"\")\nvalidateNonEmpty(\"   \")",
+    "output": "\"olá\"\nlança erro ValidationError\nlança erro ValidationError"
+  },
+  "catchAndRewrap": {
+    "input": "catchAndRewrap(() => 42, \"cálculo\")",
+    "output": "42"
+  },
+  "firstSuccessful": {
+    "input": "const fns = [\n  () => {\n    throw new Error(\"falhou 1\");\n  },\n  () => {\n    throw new Error(\"falhou 2\");\n  },\n  () => \"sucesso\",\n];\nfirstSuccessful(fns)",
+    "output": "\"sucesso\""
+  },
+  "retryOperation": {
+    "input": "let calls = 0;\nconst fn = () => {\n  calls += 1;\n  if (calls < 3) throw new Error(\"tenta de novo\");\n  return \"ok\";\n};\nretryOperation(fn, 5)",
+    "output": "\"ok\""
+  },
+  "validateUserPayload": {
+    "input": "const payload = { name: \"Ana\", email: \"ana@example.com\", age: 25 };\nvalidateUserPayload(payload)",
+    "output": "payload"
+  },
+  "safeJsonParseWithDefault": {
+    "input": "safeJsonParseWithDefault('{\"x\":1}', {})",
+    "output": "{ x: 1 }"
+  },
+  "fixSwallowedErrorBug": {
+    "input": "fixSwallowedErrorBug(\"{invalido\")\nfixSwallowedErrorBug('{\"a\":1}')",
+    "output": "lança erro\n{ a: 1 }"
+  },
+  "fixFinallyReturnBug": {
+    "input": "fixFinallyReturnBug(() => {\n  throw new Error(\"falha real\");\n})",
+    "output": "lança erro /falha real/"
+  },
+  "refactorNestedTryCatch": {
+    "input": "refactorNestedTryCatch(JSON.stringify({ value: 16 }))\nrefactorNestedTryCatch(\"not json\")\nrefactorNestedTryCatch(JSON.stringify({ value: \"x\" }))",
+    "output": "4\nlança erro /falha ao processar entrada:/\nlança erro /falha ao processar entrada: erro de validação: value deve ser número/"
+  },
+  "processOrdersWithErrorReport": {
+    "input": "const orders = [\n  { id: 1, amount: 100 },\n  { id: 2, amount: -50 },\n  { id: 3, amount: 200 },\n];\nconst processFn = (order) => {\n  if (order.amount < 0) {\n    throw new Error(`valor inválido para o pedido ${order.id}`);\n  }\n  return order.amount * 2;\n};\nconst report = processOrdersWithErrorReport(orders, processFn);\nreport.successes",
+    "output": "[\n  { order: orders[0], result: 200 },\n  { order: orders[2], result: 400 },\n]"
+  }
+}

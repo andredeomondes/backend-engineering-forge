@@ -1,0 +1,66 @@
+{
+  "joinSegments": {
+    "input": "joinSegments(\"a\", \"b\", \"c.txt\")\njoinSegments(\"a\", \"..\", \"b\")\njoinSegments(\"only\")",
+    "output": "join(\"a\", \"b\", \"c.txt\")\njoin(\"a\", \"..\", \"b\")\njoin(\"only\")"
+  },
+  "resolveAbsolutePath": {
+    "input": "resolveAbsolutePath(\"base\", \"a\", \"b.txt\")",
+    "output": "resolve(\"base\", \"a\", \"b.txt\")"
+  },
+  "getFileExtension": {
+    "input": "getFileExtension(\"foo/bar.txt\")\ngetFileExtension(\"foo/bar\")\ngetFileExtension(\"foo/bar.tar.gz\")",
+    "output": "\".txt\"\n\"\"\n\".gz\""
+  },
+  "getFileNameWithoutExtension": {
+    "input": "getFileNameWithoutExtension(\"foo/bar.txt\")\ngetFileNameWithoutExtension(\"foo/bar\")\ngetFileNameWithoutExtension(\"foo/bar.tar.gz\")",
+    "output": "\"bar\"\n\"bar\"\n\"bar.tar\""
+  },
+  "getDirectoryName": {
+    "input": "getDirectoryName(join(\"a\", \"b\", \"c.txt\"))",
+    "output": "join(\"a\", \"b\")"
+  },
+  "parsePathInfo": {
+    "input": "const filePath = join(\"a\", \"b\", \"c.txt\");\nparsePathInfo(filePath)",
+    "output": "{\n  dir: join(\"a\", \"b\"),\n  base: \"c.txt\",\n  name: \"c\",\n  ext: \".txt\",\n}"
+  },
+  "writeTextFile": {
+    "input": "content",
+    "output": "\"Olá mundo\""
+  },
+  "readTextFile": {
+    "input": "content",
+    "output": "\"conteúdo de teste\""
+  },
+  "listDirectoryEntries": {
+    "input": "const dir = await makeTempDir();\nlistDirectoryEntries(dir)",
+    "output": "[\"a.txt\", \"b.txt\", \"sub\"]"
+  },
+  "ensureDirectoryExists": {
+    "input": "info.isDirectory()",
+    "output": "true"
+  },
+  "pathExists": {
+    "input": "const dir = await makeTempDir();\npathExists(join(dir, \"exists.txt\"))",
+    "output": "true"
+  },
+  "resolveSafePath": {
+    "input": "const base = join(tmpdir(), \"base-fake\");\nresolveSafePath(base, join(\"sub\", \"file.txt\"))",
+    "output": "join(base, \"sub\", \"file.txt\")"
+  },
+  "fixListFilesFullPaths": {
+    "input": "const dir = await makeTempDir();\nfixListFilesFullPaths(dir)",
+    "output": "[\n  join(dir, \"a.txt\"),\n  join(dir, \"b.txt\"),\n]"
+  },
+  "fixSafeFileExists": {
+    "input": "const dir = await makeTempDir();\nfixSafeFileExists(join(dir, \"here.txt\"))",
+    "output": "true"
+  },
+  "refactorReadJsonFile": {
+    "input": "result",
+    "output": "{ ok: true, count: 3 }"
+  },
+  "mergeTextFiles": {
+    "input": "result.mergedFiles\nresult.totalBytes\nmerged",
+    "output": "[\"a.txt\", \"b.txt\"]\nBuffer.byteLength(\"Hello\\nWorld\")\n\"Hello\\nWorld\""
+  }
+}

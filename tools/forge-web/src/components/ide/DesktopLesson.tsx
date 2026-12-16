@@ -11,11 +11,11 @@ import {
   Play,
 } from "lucide-react";
 import { useState } from "react";
-import Markdown from "react-markdown";
 
 import type { UnitDetail, UnitSummary } from "../../types";
 import { Readings } from "../Readings";
 import { StudyNote } from "../TheoryReader";
+import { RichMarkdown } from "../RichMarkdown";
 import { TechIcon, techFor } from "../TechIcon";
 
 const tracks = {
@@ -160,10 +160,10 @@ export function DesktopLesson({
         id="study-tab-content"
         aria-labelledby={`study-tab-${tab}`}
       >
-        {tab === "Teoria" && <Markdown>{markdown}</Markdown>}
+        {tab === "Teoria" && <RichMarkdown>{markdown}</RichMarkdown>}
         {tab === "Exemplos" &&
           (examples ? (
-            <Markdown>{examples}</Markdown>
+            <RichMarkdown>{examples}</RichMarkdown>
           ) : (
             <p>Esta unidade não tem exemplos de código separados.</p>
           ))}

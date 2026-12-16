@@ -37,9 +37,16 @@ export const api = {
     request<import("./types").AlgorithmsData>("/api/algorithms/days", {
       method: "POST", body: JSON.stringify({ day, done }),
     }),
-  runAlgorithm: (practiceId: string, code: string, language: import("./lib/dsa-practice").PracticeLanguage = "cpp") =>
+  runAlgorithm: (practiceId: string, code: string, language: import("./lib/dsa-practice").PracticeLanguage = "cpp",
+    cases: import("./types").AlgorithmCase[] = []) =>
     request<import("./types").AlgorithmRun>(`/api/algorithms/${practiceId}/run`, {
-      method: "POST", body: JSON.stringify({ code, language }),
+      method: "POST", body: JSON.stringify({ code, language, cases }),
+    }),
+  algorithmCases: (practiceId: string) =>
+    request<import("./types").AlgorithmCases>(`/api/algorithms/${encodeURIComponent(practiceId)}/cases`),
+  runCode: (code: string, language: import("./types").RunLanguage, stdin = "") =>
+    request<import("./types").CodeRun>("/api/run", {
+      method: "POST", body: JSON.stringify({ code, language, stdin }),
     }),
   dashboard: () => request<import("./types").DashboardData>("/api/dashboard"),
   desktopAppearance: () => request<DesktopAppearance | null>("/api/desktop-appearance"),

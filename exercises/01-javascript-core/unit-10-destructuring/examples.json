@@ -1,0 +1,66 @@
+{
+  "extractFirstTwo": {
+    "input": "extractFirstTwo([1, 2, 3, 4])",
+    "output": "{ first: 1, second: 2 }"
+  },
+  "swapPair": {
+    "input": "swapPair([1, 2])\nswapPair([\"a\", \"b\"])",
+    "output": "[2, 1]\n[\"b\", \"a\"]"
+  },
+  "getNameAndAge": {
+    "input": "getNameAndAge({ name: \"Ana\", age: 30 })",
+    "output": "\"Ana, 30 anos\""
+  },
+  "extractWithDefault": {
+    "input": "extractWithDefault({})",
+    "output": "{ retries: 3, timeout: 1000 }"
+  },
+  "extractNestedCity": {
+    "input": "extractNestedCity({ address: { city: \"Recife\", state: \"PE\" } })",
+    "output": "\"Recife\""
+  },
+  "skipMiddleElement": {
+    "input": "skipMiddleElement([1, 2, 3])\nskipMiddleElement([\"a\", \"b\", \"c\"])",
+    "output": "[1, 3]\n[\"a\", \"c\"]"
+  },
+  "renameKeys": {
+    "input": "renameKeys({ id: 42, name: \"produto\" })",
+    "output": "{\n  identifier: 42,\n  label: \"produto\",\n}"
+  },
+  "describeProduct": {
+    "input": "describeProduct({ name: \"Teclado\", price: 250 })",
+    "output": "\"Teclado: $250\""
+  },
+  "swapMatrixRows": {
+    "input": "const matrix = [\n  [1, 2],\n  [3, 4],\n  [5, 6],\n];\nswapMatrixRows(matrix)",
+    "output": "[\n  [5, 6],\n  [3, 4],\n  [1, 2],\n]"
+  },
+  "describeMinMax": {
+    "input": "const getMinMax = (nums) => {\n  let min = nums[0];\n  let max = nums[0];\n  for (const n of nums) {\n    if (n < min) min = n;\n    if (n > max) max = n;\n  }\n  return [min, max];\n};\ndescribeMinMax(getMinMax, [5, 1, 9, 3])",
+    "output": "\"min=1, max=9\""
+  },
+  "describeShippingAddress": {
+    "input": "const order = {\n  customer: { name: \"Léo\" },\n  shipping: { address: { city: \"Porto Alegre\", zip: \"90000-000\" } },\n};\ndescribeShippingAddress(order)",
+    "output": "\"Léo - Porto Alegre (90000-000)\""
+  },
+  "entriesToLines": {
+    "input": "entriesToLines({ nome: \"Ana\", cidade: \"Recife\" })",
+    "output": "[\n  \"nome: Ana\",\n  \"cidade: Recife\",\n]"
+  },
+  "fixSwappedDestructureBug": {
+    "input": "fixSwappedDestructureBug({ width: 4, height: 9 })",
+    "output": "\"4x9\""
+  },
+  "fixNestedPathDestructureBug": {
+    "input": "const order = { customer: { address: { country: \"Brasil\" } } };\nfixNestedPathDestructureBug(order)",
+    "output": "\"Brasil\""
+  },
+  "refactorManualPropertyAccess": {
+    "input": "const user = {\n  name: \"Bia\",\n  age: 27,\n  address: { city: \"Salvador\", state: \"BA\" },\n  contact: { email: \"bia@example.com\" },\n};\nrefactorManualPropertyAccess(user)",
+    "output": "\"Bia (27) — Salvador/BA — bia@example.com\""
+  },
+  "parseConfigEntries": {
+    "input": "const entries = [\n  [\"debug\", \"true\"],\n  [\"retries\", \"3\"],\n  [\"mode\", \"production\"],\n  [\"verbose\", \"false\"],\n];\nparseConfigEntries(entries)",
+    "output": "{\n  debug: true,\n  retries: 3,\n  mode: \"production\",\n  verbose: false,\n}"
+  }
+}

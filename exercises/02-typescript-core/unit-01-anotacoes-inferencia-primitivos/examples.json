@@ -1,0 +1,66 @@
+{
+  "sum": {
+    "input": "sum(2, 3)\nsum(-2, 2)",
+    "output": "5\n0"
+  },
+  "repeatString": {
+    "input": "repeatString(\"ab\", 3)\nrepeatString(\"x\", 0)",
+    "output": "\"ababab\"\n\"\""
+  },
+  "isEven": {
+    "input": "isEven(4)\nisEven(7)\nisEven(0)",
+    "output": "true\nfalse\ntrue"
+  },
+  "formatPriceFromCents": {
+    "input": "formatPriceFromCents(1234)\nformatPriceFromCents(5)\nformatPriceFromCents(0)",
+    "output": "\"R$ 12.34\"\n\"R$ 0.05\"\n\"R$ 0.00\""
+  },
+  "sumNumberArray": {
+    "input": "sumNumberArray([1, 2, 3])\nsumNumberArray([])",
+    "output": "6\n0"
+  },
+  "joinWords": {
+    "input": "joinWords([\"a\", \"b\", \"c\"], \"-\")\njoinWords([\"only\"], \"-\")\njoinWords([], \"-\")",
+    "output": "\"a-b-c\"\n\"only\"\n\"\""
+  },
+  "getFirstAndLast": {
+    "input": "getFirstAndLast([\"a\", \"b\", \"c\"])\ngetFirstAndLast([\"only\"])\ngetFirstAndLast([])",
+    "output": "[\"a\", \"c\"]\n[\"only\", \"only\"]\nlança erro RangeError"
+  },
+  "createPoint": {
+    "input": "createPoint(3, 4)\ndistanceBetween([0, 0], [3, 4])\ndistanceBetween([1, 1], [1, 1])",
+    "output": "[3, 4]\n5\n0"
+  },
+  "Coordinates": {
+    "input": "const value: Coordinates = [0, 0];",
+    "output": "compila: é um Coordinates válido (usado em refactorPointDistance)"
+  },
+  "Product": {
+    "input": "describeProduct({ name: \"Caneca\", price: 19.9, inStock: true })\ndescribeProduct({ name: \"Caneca\", price: 19.9, inStock: false })",
+    "output": "\"Caneca: R$ 19.90 (disponível)\"\n\"Caneca: R$ 19.90 (indisponível)\""
+  },
+  "parseCoordinatePair": {
+    "input": "parseCoordinatePair(\"3,4\")\nparseCoordinatePair(\"-1,2.5\")\nparseCoordinatePair(\"abc\")",
+    "output": "[3, 4]\n[-1, 2.5]\nnull"
+  },
+  "mergeTuples": {
+    "input": "mergeTuples([\"b\", 2], [\"a\", 1])",
+    "output": "[\n  [\"a\", 1],\n  [\"b\", 2],\n]"
+  },
+  "fixAverageCalculation": {
+    "input": "fixAverageCalculation([10, 20, 30])\nfixAverageCalculation([5])\nfixAverageCalculation([])",
+    "output": "20\n5\nlança erro"
+  },
+  "fixTupleOrderBug": {
+    "input": "fixTupleOrderBug([\"erros\", 3])",
+    "output": "\"erros: 3\""
+  },
+  "refactorPointDistance": {
+    "input": "refactorPointDistance([0, 0], [3, 4])\nrefactorPointDistance([2, 2], [2, 2])",
+    "output": "5\n0"
+  },
+  "summarizeInventory": {
+    "input": "summarizeInventory([\n  { name: \"Caneca\", price: 10, quantity: 2 },\n  { name: \"Notebook\", price: 3000, quantity: 1 },\n  { name: \"Caderno\", price: 5, quantity: 4 },\n])",
+    "output": "{\n  totalItems: 7,\n  totalValue: 3040,\n  mostExpensive: \"Notebook\",\n}"
+  }
+}

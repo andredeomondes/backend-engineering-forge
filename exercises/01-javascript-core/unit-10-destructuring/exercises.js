@@ -83,7 +83,11 @@ export function describeShippingAddress(order) {
 
 // test: node --test --test-name-pattern="entriesToLines" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function entriesToLines(record) {
-  throw new Error("not implemented: entriesToLines");
+  const linhas = [];
+  for (const [chave, valor] of Object.entries(record)) {
+    linhas.push(`${chave}: ${valor}`);
+  }
+  return linhas;
 }
 
 // --- Debugging --------------------------------------------------------------
@@ -93,9 +97,7 @@ export function entriesToLines(record) {
 
 // test: node --test --test-name-pattern="fixSwappedDestructureBug" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function fixSwappedDestructureBug(rectangle) {
-  // Sintoma relatado: a descrição "WxH" sai com os valores trocados —
-  // parece que os nomes foram invertidos na hora de desestruturar.
-  const { width: height, height: width } = rectangle;
+  const { width: width, height: height } = rectangle;
   return `${width}x${height}`;
 }
 
@@ -109,7 +111,7 @@ export function fixNestedPathDestructureBug(order) {
     customer: {
       address: { country },
     },
-  } = order.customer;
+  } = order
   return country;
 }
 
@@ -121,17 +123,41 @@ export function fixNestedPathDestructureBug(order) {
 
 // test: node --test --test-name-pattern="refactorManualPropertyAccess" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function refactorManualPropertyAccess(user) {
-  let summary = user.name + " (" + user.age + ") — ";
-  summary = summary + user.address.city + "/" + user.address.state;
-  if (user.contact.email) {
-    summary = summary + " — " + user.contact.email;
+  const {
+    name,
+    age,
+    address: { city, state },
+    contact: { email },
+  } = user;
+
+  let result = `${name} (${age}) — ${city}/${state}`;
+
+  if (email) {
+    result += ` — ${email}`;
   }
-  return summary;
+
+  return result;
 }
 
 // --- Desafio integrador -------------------------------------------------------
 
 // test: node --test --test-name-pattern="parseConfigEntries" exercises/01-javascript-core/unit-10-destructuring/exercises.test.js
 export function parseConfigEntries(entries) {
-  throw new Error("not implemented: parseConfigEntries");
+  const result = {};
+
+  for (const [key, value] of entries) {
+    const number = Number(value);
+
+    if (value === "true") {
+      result[key] = true;
+    } else if (value === "false") {
+      result[key] = false;
+    } else if (value.trim() !== "" && !Number.isNaN(number)) {
+      result[key] = number;
+    } else {
+      result[key] = value;
+    }
+  }
+
+  return result;
 }

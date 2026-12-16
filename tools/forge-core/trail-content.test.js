@@ -6,12 +6,12 @@ import { loadTrailContent, validateTrailContent } from "./trail-content.js";
 const clone = () => structuredClone(loadTrailContent());
 const node = (c, id) => c.nodes.find((n) => n.id === id);
 
-test("trilha cobre fases 0–42, Java arquivado na Fase 2 e DSA paralela na 12", () => {
+test("trilha cobre fases 0–44, Java arquivado na Fase 2 e DSA paralela na 12", () => {
   const c = loadTrailContent();
   const phases = c.nodes.map((n) => n.phase).sort((a, b) => a - b);
   assert.deepEqual(
     phases,
-    Array.from({ length: 43 }, (_, i) => i),
+    Array.from({ length: 45 }, (_, i) => i),
   );
   assert.equal(node(c, "f02").units, true);
   assert.match(node(c, "f02").title, /Java/);
@@ -21,18 +21,35 @@ test("trilha cobre fases 0–42, Java arquivado na Fase 2 e DSA paralela na 12",
   );
 });
 
-test("sete níveis seguem a ordem da trilha AI Engineer e cobrem cada fase uma vez", () => {
+test("níveis seguem a ordem do TicketAtlas: aprende e aplica no projeto", () => {
   const { levels, nodes } = loadTrailContent();
   const phases = nodes.filter((node) => node.kind === "phase").map((node) => node.phase);
   assert.deepEqual(levels.map((level) => level.id), ["lv1", "lv2", "lv3", "lv4", "lv5", "lv6", "lv7", "lv8"]);
-  const studyOrder = levels.flatMap((level) => level.phases);
-  assert.deepEqual([...studyOrder].sort((a, b) => a - b), phases);
-  assert.deepEqual(studyOrder.slice(0, 3), [6, 26, 31]);
+  const all = levels.flatMap((level) => level.phases);
+  assert.deepEqual([...all].sort((a, b) => a - b), phases);
+  const order = levels.filter((level) => !level.parallel && !level.hidden).flatMap((level) => level.phases);
+  const at = (phase) => order.indexOf(phase);
+  // JS → TS (ts-09 é o marco 1) → Node e SQL → API do TicketAtlas.
+  assert.deepEqual(order.slice(0, 3), [1, 0, 6]);
+  assert.ok(at(6) < at(9) && at(9) < at(26) && at(3) < at(26));
+  // node:http (f09) → Express (f26) → NestJS (f44).
+  assert.ok(at(26) < at(44));
+  assert.ok(!node(loadTrailContent(), "f09").items.some((item) => /nest/i.test(item.label)));
+  // HTML/CSS → React (f43) só depois da API.
+  assert.ok(at(26) < at(28) && at(28) < at(43));
+  assert.ok(at(43) < at(8) && at(34) < at(35) && at(35) < at(36));
   assert.equal(node(loadTrailContent(), "f06").firstUnit, "ts-01");
-  assert.ok(studyOrder.indexOf(34) < studyOrder.indexOf(35));
-  assert.ok(studyOrder.indexOf(35) < studyOrder.indexOf(36));
-  assert.deepEqual(levels.filter((level) => level.compact).map((level) => level.id), ["lv6", "lv7", "lv8"]);
+  assert.deepEqual(levels.filter((level) => level.compact).map((level) => level.id), ["lv5", "lv6", "lv8"]);
+  assert.deepEqual(levels.filter((level) => level.parallel).map((level) => level.id), ["lv7"]);
+  assert.deepEqual(levels.find((level) => level.parallel).phases, [37, 29, 38, 39]);
   assert.deepEqual(levels.filter((level) => level.hidden).map((level) => level.id), ["lv8"]);
+});
+
+test("React fica na fase própria, fora de TypeScript e da API", () => {
+  const c = loadTrailContent();
+  assert.ok(!node(c, "f06").items.some((item) => /componentes|hooks/i.test(item.label)));
+  assert.ok(node(c, "f43").items.some((item) => item.id === "f06-componentes-props"));
+  assert.ok(node(c, "f43").items.some((item) => item.id === "f26-react-dados"));
 });
 
 test("fases com unidades são declaradas no conteúdo", () => {
@@ -99,7 +116,7 @@ test("validação recusa id de nó duplicado", () => {
 
 test("validação recusa id de item duplicado entre nós", () => {
   const c = clone();
-  node(c, "f06").items[0].id = node(c, "f05").items[0].id;
+  node(c, "f26").items[0].id = node(c, "f05").items[0].id;
   assert.throws(() => validateTrailContent(c), /id de item duplicado/);
 });
 

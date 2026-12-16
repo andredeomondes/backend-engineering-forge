@@ -61,3 +61,9 @@ HTML descreve **significado**, não aparência. Uma `<button>` não é "um retâ
 - Semântica = significado; aparência é com CSS.
 - Botão faz ação, link navega.
 - Todo controle precisa de nome acessível e deve funcionar pelo teclado.
+
+## Gabarito
+
+1. `<button>` já vem com foco pelo teclado, ativação com Enter e espaço e é anunciado como botão; a `div` precisa de tudo isso à mão.
+2. Faz o leitor de tela anunciar a mudança do resultado sem tirar o foco de onde a pessoa está.
+3. `<a href>` navega para outro endereço; `<button>` executa uma ação na página.

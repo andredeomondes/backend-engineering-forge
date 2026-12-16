@@ -1,0 +1,66 @@
+{
+  "isNonEmptyString": {
+    "input": "isNonEmptyString(\"olá\")\nisNonEmptyString(\"\")\nisNonEmptyString(42)",
+    "output": "true\nfalse\nfalse"
+  },
+  "describePrimitive": {
+    "input": "describePrimitive(\"abc\")\ndescribePrimitive(42)\ndescribePrimitive(true)",
+    "output": "'string: \"abc\"'\n\"number: 42\"\n\"boolean: true\""
+  },
+  "formatQuantity": {
+    "input": "formatQuantity(\"unlimited\")\nformatQuantity(5)\nformatQuantity(0)",
+    "output": "\"ilimitado\"\n\"5 unidades\"\n\"0 unidades\""
+  },
+  "greetUser": {
+    "input": "greetUser(\"Ana\")\ngreetUser(null)\ngreetUser(undefined)",
+    "output": "\"Olá, Ana!\"\n\"Olá, visitante!\"\n\"Olá, visitante!\""
+  },
+  "shapeArea": {
+    "input": "shapeArea({ kind: \"circle\", radius: 2 })\nshapeArea({ kind: \"square\", side: 3 })\nshapeArea({ kind: \"rectangle\", width: 4, height: 5 })",
+    "output": "Math.PI * 4\n9\n20"
+  },
+  "shapePerimeter": {
+    "input": "shapePerimeter({ kind: \"circle\", radius: 2 })\nshapePerimeter({ kind: \"square\", side: 3 })\nshapePerimeter({ kind: \"rectangle\", width: 4, height: 5 })",
+    "output": "2 * Math.PI * 2\n12\n18"
+  },
+  "computeFinalPrice": {
+    "input": "computeFinalPrice({ name: \"Caneca\", price: 20 })\ncomputeFinalPrice({ name: \"Caneca\", price: 20, discountPercent: 25 })",
+    "output": "20\n15"
+  },
+  "formatCaughtError": {
+    "input": "formatCaughtError(new ValidationError(\"campo obrigatório\"))\nformatCaughtError(new Error(\"falhou\"))\nformatCaughtError(\"boom\")",
+    "output": "\"Erro de validação: campo obrigatório\"\n\"Erro: falhou\"\n\"Erro desconhecido: boom\""
+  },
+  "unwrapResult": {
+    "input": "unwrapResult<number>({ ok: true, value: 42 })\nunwrapResult<number>({ ok: false, error: \"falhou feio\" })",
+    "output": "42\nlança erro /falhou feio/"
+  },
+  "isShape": {
+    "input": "isShape({ kind: \"circle\", radius: 1 })\nisShape({ kind: \"square\", side: 1 })\nisShape({ kind: \"rectangle\", width: 1, height: 2 })",
+    "output": "true\ntrue\ntrue"
+  },
+  "totalArea": {
+    "input": "const values: unknown[] = [\n  { kind: \"square\", side: 2 },\n  { kind: \"not-a-shape\" },\n  { kind: \"circle\", radius: 1 },\n  \"não é uma forma\",\n  { kind: \"rectangle\", width: 2, height: 3 },\n];\ntotalArea(values)",
+    "output": "4 + Math.PI + 6"
+  },
+  "describePaymentMethod": {
+    "input": "describePaymentMethod(\"CASH\")\ndescribePaymentMethod(\"CARD\")\ndescribePaymentMethod(\"PIX\")",
+    "output": "\"Dinheiro\"\n\"Cartão\"\n\"Pix\""
+  },
+  "fixShapeAreaBug": {
+    "input": "fixShapeAreaBug({ kind: \"rectangle\", width: 4, height: 5 })\nfixShapeAreaBug({ kind: \"square\", side: 3 })",
+    "output": "20\n9"
+  },
+  "fixIsPositiveNumberGuard": {
+    "input": "fixIsPositiveNumberGuard(5)\nfixIsPositiveNumberGuard(0)\nfixIsPositiveNumberGuard(-3)",
+    "output": "true\nfalse\nfalse"
+  },
+  "refactorDescribeInput": {
+    "input": "refactorDescribeInput(\"abc\")\nrefactorDescribeInput(42)\nrefactorDescribeInput(true)",
+    "output": "'string: \"abc\"'\n\"number: 42\"\n\"boolean: true\""
+  },
+  "summarizeShapes": {
+    "input": "const summary = summarizeShapes([\n  { kind: \"square\", side: 2 },\n  { kind: \"square\", side: 3 },\n  { kind: \"circle\", radius: 1 },\n]);\nsummary.totalArea",
+    "output": "4 + 9 + Math.PI"
+  }
+}

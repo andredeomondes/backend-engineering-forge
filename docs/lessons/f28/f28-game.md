@@ -68,3 +68,9 @@ export function jogar(estado, jogador, computador) {
 - Regra pura + estado + `render`.
 - Estado novo a cada jogada, sem mutar o antigo.
 - Aleatoriedade isolada para poder testar.
+
+## Gabarito
+
+1. Recebe as jogadas e devolve o resultado, sem ler nem mudar nada de fora e sempre igual para a mesma entrada.
+2. Voltando o estado ao inicial e redesenhando a tela a partir dele.
+3. Para testar a regra com jogadas fixas; o sorteio entra como parâmetro ou função injetada.

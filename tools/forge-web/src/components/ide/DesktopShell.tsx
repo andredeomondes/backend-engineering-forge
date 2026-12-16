@@ -353,9 +353,15 @@ export function DesktopInspector({
         <progress aria-label="Progresso da trilha" max={100} value={percent} />
         <p>
           {sheet
-            ? `${sheet.phasesDone} de ${sheet.phasesTotal} fases`
+            ? `${sheet.level.name} · ${sheet.phasesDone} de ${sheet.phasesTotal} fases`
             : "Lendo progresso…"}
         </p>
+        {sheet?.dsa.sessionsTotal ? (
+          <button type="button" className="desktop-goal" onClick={() => onOpen("/trilha/f12")}>
+            <span>DSA C++ · {sheet.dsa.sessionsDone} de {sheet.dsa.sessionsTotal} sessões</span>
+            <strong>{sheet.dsa.percent}%</strong>
+          </button>
+        ) : null}
       </section>
       <section>
         <h2>

@@ -1,0 +1,66 @@
+{
+  "applyOperation": {
+    "input": "applyOperation(3, 4, (a, b) => a + b)\napplyOperation(3, 4, (a, b) => a * b)",
+    "output": "7\n12"
+  },
+  "makeAdder": {
+    "input": "const add10 = makeAdder(10);\nadd10(5)",
+    "output": "15"
+  },
+  "makeMultiplier": {
+    "input": "const triple = makeMultiplier(3);\ntriple(4)",
+    "output": "12"
+  },
+  "invertPredicate": {
+    "input": "const isEven = (n) => n % 2 === 0;\nconst isOdd = invertPredicate(isEven);\nisOdd(3)",
+    "output": "true"
+  },
+  "repeatCall": {
+    "input": "repeatCall(4, (i) => i * i)\nrepeatCall(0, (i) => i)",
+    "output": "[0, 1, 4, 9]\n[]"
+  },
+  "pipeTwo": {
+    "input": "const addOne = (n) => n + 1;\nconst double = (n) => n * 2;\nconst addThenDouble = pipeTwo(addOne, double);\naddThenDouble(3)",
+    "output": "8"
+  },
+  "composeTwo": {
+    "input": "const addOne = (n) => n + 1;\nconst double = (n) => n * 2;\nconst composed = composeTwo(addOne, double);\ncomposed(3)",
+    "output": "7"
+  },
+  "once": {
+    "input": "let calls = 0;\nconst init = once(() => {\n  calls += 1;\n  return \"initialized\";\n});\ninit()",
+    "output": "\"initialized\""
+  },
+  "makeCounter": {
+    "input": "const counter = makeCounter(5);\ncounter.value()",
+    "output": "5"
+  },
+  "curry3": {
+    "input": "const sum3 = (a, b, c) => a + b + c;\nconst curried = curry3(sum3);\ncurried(1)(2)(3)",
+    "output": "6"
+  },
+  "memoize": {
+    "input": "let calls = 0;\nconst square = memoize((n) => {\n  calls += 1;\n  return n * n;\n});\nsquare(4)",
+    "output": "16"
+  },
+  "pipeAll": {
+    "input": "const addOne = (n) => n + 1;\nconst double = (n) => n * 2;\nconst square = (n) => n * n;\nconst pipeline = pipeAll(addOne, double, square);\npipeline(2)",
+    "output": "36"
+  },
+  "fixOnceBug": {
+    "input": "let calls = 0;\nconst setup = fixOnceBug(() => {\n  calls += 1;\n  return \"done\";\n});\nsetup()",
+    "output": "\"done\""
+  },
+  "fixCounterClosureBug": {
+    "input": "const increment = fixCounterClosureBug();\nincrement()",
+    "output": "1"
+  },
+  "refactorMessyPipeline": {
+    "input": "refactorMessyPipeline(0)\nrefactorMessyPipeline(1)",
+    "output": "7\n11"
+  },
+  "buildValidationPipeline": {
+    "input": "const rules = [\n  { test: (v) => typeof v === \"string\", message: \"deve ser string\" },\n  { test: (v) => v.length >= 3, message: \"deve ter ao menos 3 caracteres\" },\n  { test: (v) => v.trim() === v, message: \"não pode ter espaços nas bordas\" },\n];\nconst validate = buildValidationPipeline(rules);\nvalidate(\"ok\")",
+    "output": "[\"deve ter ao menos 3 caracteres\"]"
+  }
+}

@@ -26,7 +26,7 @@ import {
 import { getDatabase, getSetting, listAllStudySessions, readStudyTimer, setSetting, updateStudyTimer } from "../forge-core/database.js";
 import { getUnit } from "../forge-core/curriculum.js";
 import { getAlgorithms, markAlgorithmDay, recordAlgorithmAttempt } from "../forge-core/algorithms.js";
-import { runAlgorithmPractice } from "../forge-core/algorithm-runner.js";
+import { algorithmCases, runAlgorithmPractice, runCode } from "../forge-core/algorithm-runner.js";
 import { getExerciseSource, saveExerciseSource } from "../forge-core/exercise-source.js";
 import { getTheory, saveTheoryNote } from "../forge-core/theory.js";
 import {
@@ -127,7 +127,11 @@ app.get("/api/algorithms", api(() => getAlgorithms()));
 app.post("/api/algorithms/attempts", api((request) => recordAlgorithmAttempt(request.body)));
 app.post("/api/algorithms/days", api((request) => markAlgorithmDay(request.body)));
 app.post("/api/algorithms/:practiceId/run", requireLocalEditor, api((request) =>
-  withTestSlot(() => runAlgorithmPractice(request.params.practiceId, request.body?.code, request.body?.language)),
+  withTestSlot(() => runAlgorithmPractice(request.params.practiceId, request.body?.code, request.body?.language, request.body?.cases)),
+));
+app.get("/api/algorithms/:practiceId/cases", api((request) => algorithmCases(request.params.practiceId)));
+app.post("/api/run", requireLocalEditor, api((request) =>
+  withTestSlot(() => runCode(request.body?.code, request.body?.language, request.body?.stdin ?? "")),
 ));
 app.get(
   "/api/units/:unitId",

@@ -67,3 +67,9 @@ for (const caso of casos) {
 - Prompt = código: arquivo, versão, PR, casos de teste.
 - Uma mudança por vez; registrar versão por chamada.
 - Entrada do usuário delimitada, nunca misturada às instruções.
+
+## Gabarito
+
+1. Histórico de mudanças, revisão em PR, comparação entre versões e a possibilidade de voltar a uma que funcionava.
+2. Um conjunto de casos de avaliação (entradas e critérios), rodado a cada mudança do prompt.
+3. Para o texto do usuário não ser lido como instrução (prompt injection) e o prompt fixo poder ser cacheado e testado.

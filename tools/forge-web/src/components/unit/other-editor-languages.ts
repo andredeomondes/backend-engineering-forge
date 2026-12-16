@@ -70,7 +70,7 @@ export const pythonLint = [
   }, { delay: 600 }),
 ];
 
-export async function formatOtherLanguage(state: EditorState, language: "python" | "c", indentation: string, filename = "exercise.c") {
+export async function formatOtherLanguage(state: EditorState, language: "python" | "c" | "java", indentation: string, filename = "exercise.c") {
   const source = state.doc.toString();
   const tabWidth = indentation === "tab" ? (language === "python" ? 4 : 2) : Number(indentation);
   let formatted: string;
@@ -89,8 +89,11 @@ export async function formatOtherLanguage(state: EditorState, language: "python"
     const clang = await import("@wasm-fmt/clang-format/vite");
     await clang.default();
     const useTab = indentation === "tab" ? "ForIndentation" : "Never";
-    formatted = clang.format(source, /\.(?:cpp|cc|hpp)$/i.test(filename) ? "exercise.cpp" : "exercise.c",
-      `{BasedOnStyle: LLVM, IndentWidth: ${tabWidth}, TabWidth: ${tabWidth}, UseTab: ${useTab}, SortIncludes: Never}`);
+    // clang-format também formata Java; o nome do arquivo escolhe a linguagem.
+    const name = language === "java" ? "Main.java" : /\.(?:cpp|cc|cxx|hpp)$/i.test(filename) ? "exercise.cpp" : "exercise.c";
+    const base = language === "java" ? "Google, ColumnLimit: 100" : "LLVM";
+    formatted = clang.format(source, name,
+      `{BasedOnStyle: ${base}, IndentWidth: ${tabWidth}, ContinuationIndentWidth: ${tabWidth * 2}, TabWidth: ${tabWidth}, UseTab: ${useTab}, SortIncludes: Never}`);
   }
   const cursor = state.selection.main.head;
   const line = state.doc.lineAt(cursor);

@@ -61,3 +61,9 @@ async function comRetry<T>(fn: (sinal: AbortSignal) => Promise<T>, tentativas = 
 - Timeout + retry limitado + degradação.
 - Só erros transitórios; backoff com jitter; respeitar `retry-after`.
 - Log de cada tentativa.
+
+## Gabarito
+
+1. Retry para 429, 5xx, timeout e erro de rede. Sem retry para 400 (pedido inválido), 401 e 403: repetir não muda nada.
+2. Espalhar as novas tentativas no tempo, para clientes que falharam juntos não voltarem todos no mesmo instante.
+3. Um caminho degradado: o fluxo principal continua (o chamado é aberto), sem o resumo, com aviso, e a tarefa fica para depois.

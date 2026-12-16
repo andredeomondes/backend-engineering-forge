@@ -18,7 +18,8 @@ const input = {
 };
 
 test("algorithm attempts are durable, idempotent and independent of curriculum XP", () => {
-  const before = getTrail().sheet;
+  // O XP da trilha principal não muda; só o progresso paralelo de DSA.
+  const before = { ...getTrail().sheet, dsa: null };
   const first = recordAlgorithmAttempt(input);
   assert.equal(first.attempts.length, 1);
   assert.equal(first.practices[0].result, "attempted");
@@ -38,7 +39,7 @@ test("algorithm attempts are durable, idempotent and independent of curriculum X
   assert.equal(resolved.practices[0].result, "autonomous");
   assert.equal(resolved.currentId, "algo-01");
   assert.equal(markAlgorithmDay({ day: 1, done: true }).currentDay, 2);
-  assert.deepEqual(getTrail().sheet, before);
+  assert.deepEqual({ ...getTrail().sheet, dsa: null }, before);
 });
 
 test("backup restores algorithm attempts and older backups preserve them", () => {
@@ -179,7 +180,8 @@ test("other languages are rejected and a missing python is reported", async () =
 });
 
 test("session completion is independent from resolving problems and can be reopened", () => {
-  const before = getTrail().sheet;
+  // O XP da trilha principal não muda; só o progresso paralelo de DSA.
+  const before = { ...getTrail().sheet, dsa: null };
   markAlgorithmDay({ day: 2, done: true });
   markAlgorithmDay({ day: 2, done: true });
   assert.deepEqual(getAlgorithms().completedDays, [1, 2]);
@@ -189,7 +191,7 @@ test("session completion is independent from resolving problems and can be reope
   assert.equal(getAlgorithms().practices[0].result, "autonomous");
   assert.throws(() => markAlgorithmDay({ day: getAlgorithms().calendar.length + 1, done: true }), /inválida/);
   assert.throws(() => markAlgorithmDay({ day: 2, done: "yes" }), /inválida/);
-  assert.deepEqual(getTrail().sheet, before);
+  assert.deepEqual({ ...getTrail().sheet, dsa: null }, before);
 });
 
 test("attempt validation refuses unsupported or invalid data", () => {

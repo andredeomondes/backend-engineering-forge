@@ -76,3 +76,9 @@ tools: [{
 - Sem estado: reenviar `messages`.
 - `system` para instruções; `tools` para capacidades.
 - Modelo pede, o código executa e valida.
+
+## Gabarito
+
+1. A sua aplicação. O modelo só pede a ferramenta com os argumentos; você executa e devolve o resultado na próxima mensagem.
+2. Você reenvia o histórico (as mensagens anteriores) em cada chamada; o estado da conversa mora na sua aplicação.
+3. Porque os argumentos vêm do modelo, que pode errar ou ser induzido por prompt injection; sem validar, você executa algo inválido ou perigoso.

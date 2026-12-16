@@ -65,3 +65,9 @@ Todo elemento é uma **caixa** com quatro camadas: conteúdo, `padding`, `border
 - Caixa: conteúdo, padding, borda, margem.
 - `border-box` em tudo.
 - Flex para uma dimensão, Grid para duas; mobile primeiro.
+
+## Gabarito
+
+1. Sem `border-box`: 200 + 20 + 20 + 2 + 2 = 244 px. Com `border-box`: 200 px, e o conteúdo encolhe para caber o padding e a borda.
+2. Flexbox para alinhar itens numa direção (uma barra, uma linha de botões); Grid para layout em linhas e colunas ao mesmo tempo.
+3. Cria quantas colunas couberem, cada uma com pelo menos 16rem, dividindo o espaço que sobra igualmente; em telas estreitas vira uma coluna.

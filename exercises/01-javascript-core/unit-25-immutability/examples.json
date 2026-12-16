@@ -1,0 +1,66 @@
+{
+  "freezeConfig": {
+    "input": "const config = { retries: 3, timeoutMs: 1000 };\nconst frozen = freezeConfig(config);\nObject.isFrozen(frozen)",
+    "output": "true"
+  },
+  "safeAssign": {
+    "input": "const frozen = Object.freeze({ a: 1 });\nconst result = safeAssign(frozen, \"a\", 99);\nresult.success",
+    "output": "false"
+  },
+  "updateImmutable": {
+    "input": "const original = { name: \"Ana\", role: \"dev\" };\nupdateImmutable(original, \"role\", \"lead\")",
+    "output": "{ name: \"Ana\", role: \"lead\" }"
+  },
+  "addItemImmutable": {
+    "input": "const original = [1, 2, 3];\naddItemImmutable(original, 4)",
+    "output": "[1, 2, 3, 4]"
+  },
+  "removeItemImmutable": {
+    "input": "const original = [\"a\", \"b\", \"c\"];\nremoveItemImmutable(original, 1)",
+    "output": "[\"a\", \"c\"]"
+  },
+  "updateItemImmutable": {
+    "input": "const original = [{ qty: 1 }, { qty: 2 }, { qty: 3 }];\nupdateItemImmutable(original, 1, (item) => ({ qty: item.qty * 10 }))",
+    "output": "[{ qty: 1 }, { qty: 20 }, { qty: 3 }]"
+  },
+  "sortImmutable": {
+    "input": "const original = [3, 1, 2];\nsortImmutable(original, (a, b) => a - b)",
+    "output": "[1, 2, 3]"
+  },
+  "mergeObjectsImmutable": {
+    "input": "const base = { a: 1, b: 2 };\nconst overrides = { b: 20, c: 3 };\nmergeObjectsImmutable(base, overrides)",
+    "output": "{ a: 1, b: 20, c: 3 }"
+  },
+  "deepFreeze": {
+    "input": "const obj = { a: 1, nested: { b: 2, list: [1, 2, { c: 3 }] } };\nconst frozen = deepFreeze(obj);\nObject.isFrozen(frozen)",
+    "output": "true"
+  },
+  "updateNestedImmutable": {
+    "input": "const original = { user: { address: { city: \"São Paulo\" } }, other: { keep: true } };\nconst updated = updateNestedImmutable(\n  original,\n  [\"user\", \"address\", \"city\"],\n  \"Curitiba\",\n);\nupdated.user.address.city",
+    "output": "\"Curitiba\""
+  },
+  "toggleSetImmutable": {
+    "input": "const original = new Set([1, 2]);\nconst result = toggleSetImmutable(original, 3);\n[...result].sort()",
+    "output": "[1, 2, 3]"
+  },
+  "withoutKeysImmutable": {
+    "input": "const original = { a: 1, b: 2, c: 3 };\nwithoutKeysImmutable(original, [\"b\"])",
+    "output": "{ a: 1, c: 3 }"
+  },
+  "fixMutatingSort": {
+    "input": "const products = [\n  { name: \"B\", price: 20 },\n  { name: \"A\", price: 10 },\n  { name: \"C\", price: 30 },\n];\nconst sorted = fixMutatingSort(products);\nsorted.map((p) => p.name)",
+    "output": "[\"A\", \"B\", \"C\"]"
+  },
+  "fixFrozenIgnoredMutation": {
+    "input": "const state = Object.freeze({ theme: \"light\", locale: \"pt-BR\" });\nconst result = fixFrozenIgnoredMutation(state, \"theme\", \"dark\");\nresult.theme",
+    "output": "\"dark\""
+  },
+  "refactorMutatingCartOperations": {
+    "input": "const cart = { items: [{ sku: \"X1\", quantity: 1 }], itemCount: 1 };\nrefactorMutatingCartOperations(cart, {\n  type: \"add\",\n  sku: \"X2\",\n  quantity: 2,\n})",
+    "output": "{\n  items: [\n    { sku: \"X1\", quantity: 1 },\n    { sku: \"X2\", quantity: 2 },\n  ],\n  itemCount: 3,\n}"
+  },
+  "applyImmutablePatch": {
+    "input": "const initial = { user: { name: \"Ana\", age: 20 } };\nconst patches = [\n  { path: [\"user\", \"age\"], value: 21 },\n  { path: [\"user\", \"name\"], value: \"Ana Paula\" },\n];\nconst history = applyImmutablePatch(initial, patches);\nhistory.length",
+    "output": "3"
+  }
+}

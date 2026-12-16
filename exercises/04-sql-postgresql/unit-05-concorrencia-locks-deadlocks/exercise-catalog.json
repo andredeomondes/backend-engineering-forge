@@ -2,8 +2,8 @@
   {
     "index": 1,
     "id": "sql-ex-1",
-    "name": "implemente a função abaixo.",
+    "name": "Função reserve_stock atômica sob concorrência",
     "group": "Exercícios",
-    "summary": "implemente a função abaixo."
+    "summary": "Implementar reserve_stock(product_id, quantity, reference): devolve true e cria a reserva quando há estoque; devolve false sem reservar quando não há. Decisão e baixa atômicas."
   }
 ]

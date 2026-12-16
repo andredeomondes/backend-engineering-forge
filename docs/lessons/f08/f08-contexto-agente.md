@@ -57,3 +57,9 @@ Um `AGENTS.md` útil cabe numa tela:
 - Contexto bom: pequeno, relevante, estável.
 - Regras curtas sempre; skills sob demanda; MCP para ferramentas.
 - Permissão mínima e conteúdo externo como dado, não ordem.
+
+## Gabarito
+
+1. Contexto demais dilui o que importa, aumenta custo e latência e pode trazer instruções conflitantes; o modelo se perde no meio.
+2. `AGENTS.md` são regras sempre carregadas no projeto; uma skill é um pacote de instruções e recursos carregado só quando a tarefa pede.
+3. Tratar o que a ferramenta devolve como dado, não como ordem (pode conter prompt injection), e dar a ela só as permissões mínimas.

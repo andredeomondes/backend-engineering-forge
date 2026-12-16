@@ -1061,7 +1061,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
     next: nextStep,
   });
   const dsaPractice = algorithms?.practices.find(
-    (practice) => practice.id === algorithms.currentId && !practice.url,
+    (practice) => practice.id === algorithms.currentId,
   );
   const go = (target: string) => {
     void navigate({ kind: "cd", path: target }).catch((error: Error) =>

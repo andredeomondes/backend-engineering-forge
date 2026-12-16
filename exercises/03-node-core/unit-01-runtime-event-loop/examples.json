@@ -1,0 +1,66 @@
+{
+  "recordSyncMicroMacroOrder": {
+    "input": "recordSyncMicroMacroOrder()",
+    "output": "[\"sync\", \"microtask\", \"macrotask\"]"
+  },
+  "recordMicrotaskFifoOrder": {
+    "input": "recordMicrotaskFifoOrder()",
+    "output": "[\"first\", \"second\", \"third\"]"
+  },
+  "recordNestedMicrotaskBeforeMacrotask": {
+    "input": "recordNestedMicrotaskBeforeMacrotask()",
+    "output": "[\"outer\", \"inner\", \"macrotask\"]"
+  },
+  "recordSetImmediateInsideIOCallback": {
+    "input": "recordSetImmediateInsideIOCallback()",
+    "output": "[\"io\", \"immediate\", \"timeout\"]"
+  },
+  "readFileNonBlocking": {
+    "input": "content",
+    "output": "\"conteudo-de-teste\""
+  },
+  "recordEventEmitterListenersRunSynchronously": {
+    "input": "recordEventEmitterListenersRunSynchronously()",
+    "output": "[\"first\", \"second\", \"after-emit\"]"
+  },
+  "recordNextTickBeforePromiseMicrotask": {
+    "input": "recordNextTickBeforePromiseMicrotask()",
+    "output": "[\"nextTick\", \"promise\"]"
+  },
+  "recordSetImmediateVsPromiseMicrotask": {
+    "input": "recordSetImmediateVsPromiseMicrotask()",
+    "output": "[\"microtask\", \"immediate\"]"
+  },
+  "resolveInInputOrderRegardlessOfCompletion": {
+    "input": "resolveInInputOrderRegardlessOfCompletion()",
+    "output": "[\"slow\", \"fast\"]"
+  },
+  "chainSequentialAsyncTasks": {
+    "input": "chainSequentialAsyncTasks([\"a\", \"b\", \"c\"])\nchainSequentialAsyncTasks([\"only\"])",
+    "output": "[\"a\", \"b\", \"c\"]\n[\"only\"]"
+  },
+  "recordThreadPoolCallbackAfterMicrotasks": {
+    "input": "recordThreadPoolCallbackAfterMicrotasks()",
+    "output": "[\"microtask\", \"threadpool\"]"
+  },
+  "recordTimerChainOrder": {
+    "input": "recordTimerChainOrder()",
+    "output": "[\"first-timer\", \"second-timer\"]"
+  },
+  "fixMicrotaskOrderingBug": {
+    "input": "fixMicrotaskOrderingBug()",
+    "output": "[\"start\", \"middle\", \"end\"]"
+  },
+  "fixBlockingFileRead": {
+    "input": "content",
+    "output": "\"outro-conteudo\""
+  },
+  "refactorScheduledLabelsOrder": {
+    "input": "refactorScheduledLabelsOrder()",
+    "output": "[\"task-1\", \"task-2\", \"task-3\"]"
+  },
+  "simulateEventLoopPipeline": {
+    "input": "simulateEventLoopPipeline()",
+    "output": "[\n  \"sync-1\",\n  \"microtask-1\",\n  \"microtask-2\",\n  \"timeout-1\",\n  \"timeout-2\",\n  \"immediate-1\",\n  \"immediate-2\",\n]"
+  }
+}

@@ -2,57 +2,49 @@
   "levels": [
     {
       "id": "lv1",
-      "name": "LV1 · TypeScript com TicketAtlas",
+      "name": "LV1 · JavaScript, TypeScript e ambiente",
       "phases": [
-        6,
-        26,
-        31,
-        0,
         1,
-        28,
-        8
+        0,
+        6
       ]
     },
     {
       "id": "lv2",
-      "name": "LV2 · Computer Science Foundations",
+      "name": "LV2 · TicketAtlas · API (backend)",
       "phases": [
-        37,
-        29,
-        38,
-        39
+        9,
+        3,
+        26,
+        44,
+        42,
+        7,
+        31
       ]
     },
     {
       "id": "lv3",
-      "name": "LV3 · Software & Backend Engineering (TypeScript)",
+      "name": "LV3 · TicketAtlas · Interface (front)",
       "phases": [
-        9,
-        3,
-        42,
-        7,
+        28,
+        43,
         27
       ]
     },
     {
       "id": "lv4",
-      "name": "LV4 · Python & AI Foundations",
+      "name": "LV4 · IA no TicketAtlas",
       "phases": [
+        8,
         34,
-        40
-      ]
-    },
-    {
-      "id": "lv5",
-      "name": "LV5 · Applied AI Engineering",
-      "phases": [
+        40,
         35,
         41
       ]
     },
     {
-      "id": "lv6",
-      "name": "LV6 · Production Engineering",
+      "id": "lv5",
+      "name": "LV5 · Production Engineering",
       "compact": true,
       "phases": [
         30,
@@ -66,20 +58,31 @@
       ]
     },
     {
-      "id": "lv7",
-      "name": "LV7 · Advanced Engineering (sem prazo)",
+      "id": "lv6",
+      "name": "LV6 · Advanced Engineering (sem prazo)",
       "compact": true,
       "phases": [
-        11,
-        14,
-        15,
         17,
         18,
-        19,
         20,
+        19,
+        14,
+        15,
         22,
+        11,
         23,
         25
+      ]
+    },
+    {
+      "id": "lv7",
+      "name": "Fundamentos de computação · trilha paralela",
+      "parallel": true,
+      "phases": [
+        37,
+        29,
+        38,
+        39
       ]
     },
     {
@@ -115,7 +118,7 @@
         },
         {
           "id": "f00-npm-package-json",
-          "label": "npm e `package.json`, versionamento semântico"
+          "label": "Npm e `package.json`, versionamento semântico"
         },
         {
           "id": "f00-env-dotenv",
@@ -168,7 +171,13 @@
       "shortTitle": "JAVASCRIPT",
       "who": "Você escreve JS que funciona, mas ainda depende de exemplo para resolver algo novo.",
       "becomes": "Lê e escreve JS de backend sem travar: arrays, erros, classes e código assíncrono.",
-      "items": []
+      "items": [
+        {
+          "id": "f01-projeto-order-workbench",
+          "label": "Projeto · Order Workbench CLI (depois do js-06)",
+          "project": "order-workbench"
+        }
+      ]
     },
     {
       "id": "f02",
@@ -203,7 +212,13 @@
       "shortTitle": "SQL+POSTGRES",
       "who": "Você sabe que existe banco relacional, mas não modela nem escreve consultas com segurança.",
       "becomes": "Modela tabelas com constraints, escreve joins e transações e lê um EXPLAIN.",
-      "items": []
+      "items": [
+        {
+          "id": "f03-projeto-marketplace",
+          "label": "Projeto · Marketplace Database Lab (depois do sql-08)",
+          "project": "postgres-marketplace-lab"
+        }
+      ]
     },
     {
       "id": "f04",
@@ -259,39 +274,8 @@
       "title": "TypeScript na prática",
       "shortTitle": "TYPESCRIPT",
       "who": "Você quer dominar TypeScript construindo seu primeiro fluxo de chamados.",
-      "becomes": "Escreve um contrato, testa a API, depura um bug e explica as próprias decisões.",
-      "items": [
-        {
-          "id": "f06-componentes-props",
-          "label": "Componentes, props e estado",
-          "optional": true
-        },
-        {
-          "id": "f06-hooks-efeitos",
-          "label": "Hooks e efeitos colaterais",
-          "optional": true
-        },
-        {
-          "id": "f06-formularios-validacao",
-          "label": "Formulários com validação",
-          "optional": true
-        },
-        {
-          "id": "f06-consumo-api",
-          "label": "Consumo de API e estados de carregamento/erro",
-          "optional": true
-        },
-        {
-          "id": "f06-rotas-autenticacao",
-          "label": "Rotas protegidas e sessão",
-          "optional": true
-        },
-        {
-          "id": "f06-testes-front",
-          "label": "Testes de componente",
-          "optional": true
-        }
-      ],
+      "becomes": "Tipa funções, objetos e classes com segurança e fecha a fase com a primeira fatia do TicketAtlas (ts-09).",
+      "items": [],
       "firstUnit": "ts-01",
       "optionalUnits": [
         "ts-02",
@@ -309,7 +293,7 @@
       "phase": 7,
       "title": "Redis, RabbitMQ e Kafka",
       "shortTitle": "CACHE+MENSAGERIA",
-      "who": "Tudo no LedgerFlow acontece dentro da requisição, e o banco responde a cada leitura.",
+      "who": "Tudo no TicketAtlas acontece dentro da requisição, e o banco responde a cada leitura, mesmo as repetidas.",
       "becomes": "Usa cache, filas e eventos com critério: sabe quando cada um resolve o problema.",
       "items": [
         {
@@ -412,34 +396,9 @@
       "units": true,
       "title": "Node.js e fundamentos HTTP",
       "shortTitle": "NODE + HTTP",
-      "who": "Você sabe Spring e quer provar que o mesmo desenho funciona em outro ecossistema.",
-      "becomes": "Entende o runtime e usa HTTP antes de implementar uma API em Express. Os tópicos de NestJS acompanham a evolução do TicketAtlas.",
-      "items": [
-        {
-          "id": "f09-modulos-providers",
-          "label": "Módulos, controllers e providers"
-        },
-        {
-          "id": "f09-di-vs-spring",
-          "label": "Injeção de dependência: container, escopos e testes com mocks"
-        },
-        {
-          "id": "f09-dto-validation-pipe",
-          "label": "DTOs e ValidationPipe"
-        },
-        {
-          "id": "f09-consumidor-fila",
-          "label": "Consumidor de fila no NestJS"
-        },
-        {
-          "id": "f09-testes-nest",
-          "label": "Testes de serviço no NestJS"
-        },
-        {
-          "id": "f09-fastify-contrato",
-          "label": "Fastify e testes de contrato HTTP"
-        }
-      ]
+      "who": "Você escreve TypeScript, mas ainda não sabe o que acontece no runtime do Node e no HTTP por baixo dos frameworks.",
+      "becomes": "Entende event loop, módulos, arquivos, streams, HTTP nativo e crypto, e escreve servidor e autenticação do zero antes de usar Express.",
+      "items": []
     },
     {
       "id": "f10",
@@ -681,6 +640,11 @@
         {
           "id": "f15-mitigacao-proposta",
           "label": "Proposta de mitigação a partir do experimento"
+        },
+        {
+          "id": "f15-projeto-realtime-logistics",
+          "label": "Projeto · Logística em tempo real (Redis GEO, WebSocket, carga)",
+          "project": "realtime-logistics"
         }
       ]
     },
@@ -806,6 +770,11 @@
         {
           "id": "f18-eviction-hot-keys",
           "label": "Políticas de eviction e hot keys"
+        },
+        {
+          "id": "f18-projeto-event-driven-orders",
+          "label": "Projeto · Pedidos orientados a eventos (outbox, Kafka, DLQ)",
+          "project": "event-driven-orders"
         }
       ]
     },
@@ -848,7 +817,7 @@
         },
         {
           "id": "f19-threat-model-p2p",
-          "label": "threat-model.md da revenda P2P"
+          "label": "Threat-model.md da revenda P2P"
         }
       ]
     },
@@ -938,7 +907,12 @@
         },
         {
           "id": "f21-dr-plan-custos",
-          "label": "disaster-recovery-plan.md e cost-analysis.md"
+          "label": "Disaster-recovery-plan.md e cost-analysis.md"
+        },
+        {
+          "id": "f21-projeto-production-capstone",
+          "label": "Projeto · Production Capstone: TicketAtlas em produção",
+          "project": "production-capstone"
         }
       ]
     },
@@ -1054,7 +1028,7 @@
       "items": [
         {
           "id": "f25-p99-sobe",
-          "label": "p99 que sobe de 150 ms para 3 s"
+          "label": "P99 que sobe de 150 ms para 3 s"
         },
         {
           "id": "f25-cpu-95",
@@ -1098,10 +1072,10 @@
       "id": "f26",
       "kind": "phase",
       "phase": 26,
-      "title": "TicketAtlas: API, testes e evolução",
-      "shortTitle": "TICKETATLAS",
-      "who": "Você começou o fluxo HTTP em TypeScript e quer evoluí-lo por entregas pequenas.",
-      "becomes": "Entrega a API de chamados, valida cada comportamento e evolui dados e interface conforme o fluxo pede.",
+      "title": "TicketAtlas · API: Express, Postgres, autenticação e Docker",
+      "shortTitle": "TICKETATLAS API",
+      "who": "Você fez o primeiro fluxo em memória (ts-09) e estudou Node e SQL; agora quer uma API de verdade.",
+      "becomes": "Entrega a API de chamados com banco, autenticação, testes de contrato e ambiente Docker, e evolui um módulo em NestJS.",
       "items": [
         {
           "id": "f26-primeiro-fluxo",
@@ -1122,18 +1096,6 @@
         {
           "id": "f26-auth-backend",
           "label": "Autenticação no backend: hash de senha, sessão ou JWT e autorização por papel"
-        },
-        {
-          "id": "f26-react-base",
-          "label": "React essencial: componentes, props, estado e efeitos (só o que o fluxo usa)"
-        },
-        {
-          "id": "f26-react",
-          "label": "Lista e formulário React conectados à API"
-        },
-        {
-          "id": "f26-react-dados",
-          "label": "Dados da API com TanStack Query e formulário validado com Zod"
         },
         {
           "id": "f26-autonomia",
@@ -1181,6 +1143,11 @@
         {
           "id": "f27-better-auth-lab",
           "label": "TicketAtlas: comparação da autenticação local com Better Auth"
+        },
+        {
+          "id": "f27-projeto-booking-saas",
+          "label": "Projeto · SaaS de agendamentos com NestJS e Next.js (fecha o LV3)",
+          "project": "booking-saas"
         }
       ]
     },
@@ -1246,15 +1213,15 @@
         },
         {
           "id": "f29-tcp-ip-dns",
-          "label": "TCP/IP, DNS e o caminho de uma requisição · catálogo planejado"
+          "label": "TCP/IP, DNS e o caminho de uma requisição"
         },
         {
           "id": "f29-alocador-didatico",
-          "label": "Alocador de memória didático · catálogo planejado"
+          "label": "Alocador de memória didático"
         },
         {
           "id": "f29-mini-shell",
-          "label": "Mini Shell: fork, exec e pipes · catálogo planejado"
+          "label": "Mini Shell: fork, exec e pipes"
         }
       ]
     },
@@ -1264,36 +1231,36 @@
       "phase": 30,
       "title": "Linux e operação de aplicações",
       "shortTitle": "LINUX OPS",
-      "who": "Você precisa conectar os conceitos estudados ao funcionamento da aplicação por baixo das abstrações.",
-      "becomes": "Explica o mecanismo, executa uma prática verificável e resolve uma variação com autonomia.",
+      "who": "Você roda a aplicação no seu computador, mas trava quando precisa operar um servidor Linux pelo terminal.",
+      "becomes": "Opera um servidor Linux com segurança: usuários e permissões, processos, serviços com systemd, logs, SSH, DNS, Nginx e TLS.",
       "items": [
         {
           "id": "f30-topico-1",
-          "label": "usuários e grupos; permissões · catálogo planejado"
+          "label": "Usuários, grupos e permissões"
         },
         {
           "id": "f30-topico-2",
-          "label": "pacotes; processos e sinais · catálogo planejado"
+          "label": "Pacotes, processos e sinais"
         },
         {
           "id": "f30-topico-3",
-          "label": "CPU memória disco; portas · catálogo planejado"
+          "label": "CPU, memória, disco e portas"
         },
         {
           "id": "f30-topico-4",
-          "label": "Bash; SSH · catálogo planejado"
+          "label": "Bash e SSH"
         },
         {
           "id": "f30-topico-5",
-          "label": "systemd; journal · catálogo planejado"
+          "label": "systemd e journal: serviços e logs"
         },
         {
           "id": "f30-topico-6",
-          "label": "agendamento; DNS · catálogo planejado"
+          "label": "Agendamento com cron e timers, e DNS"
         },
         {
           "id": "f30-topico-7",
-          "label": "proxy reverso e TLS · catálogo planejado"
+          "label": "Proxy reverso (Nginx) e TLS"
         }
       ]
     },
@@ -1303,36 +1270,41 @@
       "phase": 31,
       "title": "TypeScript aplicado e contratos",
       "shortTitle": "TS APLICADO",
-      "who": "Você precisa conectar os conceitos estudados ao funcionamento da aplicação por baixo das abstrações.",
-      "becomes": "Explica o mecanismo, executa uma prática verificável e resolve uma variação com autonomia.",
+      "who": "Seu TypeScript compila, mas os tipos ainda não protegem os contratos e os estados do TicketAtlas.",
+      "becomes": "Usa generics, tipos utilitários, mapped e conditional types e uniões discriminadas para que estados inválidos nem compilem.",
       "items": [
         {
           "id": "f31-debugging",
-          "label": "Debugging: reproduzir, formular hipótese e teste de regressão · catálogo planejado"
+          "label": "Debugging: reproduzir, formular hipótese e teste de regressão"
         },
         {
           "id": "f31-topico-1",
-          "label": "generics e constraints; keyof e typeof · catálogo planejado"
+          "label": "Generics com constraints, keyof e typeof"
         },
         {
           "id": "f31-topico-2",
-          "label": "indexed access; utility types · catálogo planejado"
+          "label": "Indexed access types e utility types"
         },
         {
           "id": "f31-topico-3",
-          "label": "mapped e conditional types; overloads · catálogo planejado"
+          "label": "Mapped types, conditional types e overloads"
         },
         {
           "id": "f31-topico-4",
-          "label": "declarações; módulos · catálogo planejado"
+          "label": "Arquivos de declaração (.d.ts) e módulos"
         },
         {
           "id": "f31-topico-5",
-          "label": "tsconfig strict; contratos externos · catálogo planejado"
+          "label": "tsconfig strict e contratos com sistemas externos"
         },
         {
           "id": "f31-topico-6",
-          "label": "estados de domínio · catálogo planejado"
+          "label": "Estados de domínio com uniões discriminadas"
+        },
+        {
+          "id": "f31-projeto-nest-integration",
+          "label": "Projeto · Integrações com NestJS e Fastify (fecha o LV2)",
+          "project": "nest-integration"
         }
       ]
     },
@@ -1342,8 +1314,8 @@
       "phase": 32,
       "title": "Java sem Spring: arquivos, JDBC e HTTP",
       "shortTitle": "JAVA PURO",
-      "who": "Você precisa conectar os conceitos estudados ao funcionamento da aplicação por baixo das abstrações.",
-      "becomes": "Explica o mecanismo, executa uma prática verificável e resolve uma variação com autonomia.",
+      "who": "Você usa Spring, mas não sabe o que ele faz por baixo com arquivos, banco e HTTP.",
+      "becomes": "Escreve em Java puro o acesso a arquivos, JDBC com transação e um servidor HTTP sem framework.",
       "items": [
         {
           "id": "f32-topico-2",
@@ -1361,36 +1333,36 @@
       "phase": 33,
       "title": "Cloud e infraestrutura como código",
       "shortTitle": "CLOUD + IAC",
-      "who": "Você precisa conectar os conceitos estudados ao funcionamento da aplicação por baixo das abstrações.",
-      "becomes": "Provisiona o TicketAtlas na AWS com Terraform e prova deploy, rollback e restore com evidência.",
+      "who": "Você já faz deploy por pipeline, mas a infraestrutura na nuvem ainda é criada à mão no console.",
+      "becomes": "Descreve a infraestrutura do TicketAtlas na AWS com Terraform (rede, ECS, RDS, S3, segredos) e faz deploy, rollback e restore.",
       "items": [
         {
           "id": "f33-topico-1",
-          "label": "AWS; IAM · catálogo planejado"
+          "label": "AWS: contas, regiões e IAM"
         },
         {
           "id": "f33-topico-2",
-          "label": "rede; ECS/Fargate · catálogo planejado"
+          "label": "Rede (VPC, subnets) e ECS com Fargate"
         },
         {
           "id": "f33-topico-3",
-          "label": "RDS; ECR · catálogo planejado"
+          "label": "RDS (Postgres gerenciado) e ECR (registro de imagens)"
         },
         {
           "id": "f33-topico-4",
-          "label": "S3; Secrets Manager · catálogo planejado"
+          "label": "S3 e Secrets Manager"
         },
         {
           "id": "f33-topico-5",
-          "label": "CloudWatch; orçamento · catálogo planejado"
+          "label": "CloudWatch e alerta de orçamento"
         },
         {
           "id": "f33-topico-6",
-          "label": "deploy rollback restore; Terraform state plan apply · catálogo planejado"
+          "label": "Deploy, rollback e restore com Terraform (state, plan, apply)"
         },
         {
           "id": "f33-topico-7",
-          "label": "Kubernetes como extensão · catálogo planejado"
+          "label": "Kubernetes como extensão"
         }
       ]
     },
@@ -1409,7 +1381,7 @@
         },
         {
           "id": "f34-uv-ambientes",
-          "label": "uv, ambientes e dependências"
+          "label": "Uv, ambientes e dependências"
         },
         {
           "id": "f34-pytest",
@@ -1421,7 +1393,7 @@
         },
         {
           "id": "f34-async",
-          "label": "async/await em Python"
+          "label": "Async/await em Python"
         },
         {
           "id": "f34-fastapi",
@@ -1433,11 +1405,11 @@
         },
         {
           "id": "f34-generators-decorators",
-          "label": "Iteradores, generators, decorators e context managers · catálogo planejado"
+          "label": "Iteradores, generators, decorators e context managers"
         },
         {
           "id": "f34-numpy-dados",
-          "label": "NumPy e processamento de dados · catálogo planejado"
+          "label": "NumPy e processamento de dados"
         }
       ]
     },
@@ -1445,7 +1417,7 @@
       "id": "f35",
       "kind": "phase",
       "phase": 35,
-      "title": "Estação 2 · Cérebro de IA do TicketAtlas",
+      "title": "Cérebro de IA do TicketAtlas: RAG com fontes e avaliação",
       "shortTitle": "CÉREBRO DE IA",
       "who": "O TicketAtlas funciona, mas a IA dele é uma chamada solta, sem fontes, sem medição e sem defesa.",
       "becomes": "Opera um serviço Python que o backend TS chama: responde com fontes, usa tools, integra com sistemas externos, é medido por evals e está no ar na AWS.",
@@ -1496,7 +1468,7 @@
       "id": "f36",
       "kind": "phase",
       "phase": 36,
-      "title": "Estação 3 · App de treino (TS + Python)",
+      "title": "App de treino: agente ponta a ponta (TS + Python)",
       "shortTitle": "APP DE TREINO",
       "who": "Você já tem um agente no ar, mas ainda não desenhou um sistema de IA ponta a ponta com memória, MCP e controle de custo.",
       "becomes": "Constrói o app de treino ponta a ponta, valida o problema com usuário real e defende o system design: memória, MCP, AI Gateway, agentes longos e multi-tenant.",
@@ -1554,31 +1526,31 @@
       "items": [
         {
           "id": "f37-binario-compilacao",
-          "label": "Binário e hexadecimal, compilação e linkedição · catálogo planejado"
+          "label": "Binário e hexadecimal, compilação e linkedição"
         },
         {
           "id": "f37-tipos-arrays-strings",
-          "label": "Tipos, arrays e strings em C · catálogo planejado"
+          "label": "Tipos, arrays e strings em C"
         },
         {
           "id": "f37-ponteiros-stack-heap",
-          "label": "Endereços, ponteiros, stack e heap · catálogo planejado"
+          "label": "Endereços, ponteiros, stack e heap"
         },
         {
           "id": "f37-structs-malloc",
-          "label": "Structs e malloc, calloc, realloc e free · catálogo planejado"
+          "label": "Structs e malloc, calloc, realloc e free"
         },
         {
           "id": "f37-leaks-ub",
-          "label": "Memory leaks e undefined behavior · catálogo planejado"
+          "label": "Memory leaks e undefined behavior"
         },
         {
           "id": "f37-crud-arquivos",
-          "label": "Projeto: CRUD em C com persistência em arquivos · catálogo planejado"
+          "label": "Projeto: CRUD em C com persistência em arquivos"
         },
         {
           "id": "f37-lib-estruturas",
-          "label": "Projeto: lista, pilha, fila e hash table em C · catálogo planejado"
+          "label": "Projeto: lista, pilha, fila e hash table em C"
         }
       ]
     },
@@ -1593,31 +1565,31 @@
       "items": [
         {
           "id": "f38-cpu-instrucoes",
-          "label": "Processador e execução de instruções · catálogo planejado"
+          "label": "Processador e execução de instruções"
         },
         {
           "id": "f38-hierarquia-memoria",
-          "label": "Hierarquia de memória e cache · catálogo planejado"
+          "label": "Hierarquia de memória e cache"
         },
         {
           "id": "f38-processos-threads",
-          "label": "Processos e threads · catálogo planejado"
+          "label": "Processos e threads"
         },
         {
           "id": "f38-memoria-virtual",
-          "label": "Memória virtual e paginação · catálogo planejado"
+          "label": "Memória virtual e paginação"
         },
         {
           "id": "f38-concorrencia",
-          "label": "Concorrência, paralelismo e sincronização · catálogo planejado"
+          "label": "Concorrência, paralelismo e sincronização"
         },
         {
           "id": "f38-sistema-arquivos",
-          "label": "Sistemas de arquivos · catálogo planejado"
+          "label": "Sistemas de arquivos"
         },
         {
           "id": "f38-interpretacao-programas",
-          "label": "Abstração e interpretação de programas · catálogo planejado"
+          "label": "Abstração e interpretação de programas"
         }
       ]
     },
@@ -1632,31 +1604,31 @@
       "items": [
         {
           "id": "f39-complexidade",
-          "label": "Complexidade computacional e recorrências · catálogo planejado"
+          "label": "Complexidade computacional e recorrências"
         },
         {
           "id": "f39-lineares-hash",
-          "label": "Estruturas lineares e hash tables · catálogo planejado"
+          "label": "Estruturas lineares e hash tables"
         },
         {
           "id": "f39-arvores-heaps",
-          "label": "Árvores, heaps e busca · catálogo planejado"
+          "label": "Árvores, heaps e busca"
         },
         {
           "id": "f39-grafos",
-          "label": "Grafos: BFS, DFS e caminhos · catálogo planejado"
+          "label": "Grafos: BFS, DFS e caminhos"
         },
         {
           "id": "f39-ordenacao-recursao",
-          "label": "Ordenação, recursividade e algoritmos gulosos · catálogo planejado"
+          "label": "Ordenação, recursividade e algoritmos gulosos"
         },
         {
           "id": "f39-dp",
-          "label": "Programação dinâmica · catálogo planejado"
+          "label": "Programação dinâmica"
         },
         {
           "id": "f39-discreta",
-          "label": "Lógica, conjuntos, relações e combinatória aplicadas · catálogo planejado"
+          "label": "Lógica, conjuntos, relações e combinatória aplicadas"
         }
       ]
     },
@@ -1671,35 +1643,35 @@
       "items": [
         {
           "id": "f40-algebra-linear",
-          "label": "Vetores, matrizes, produto escalar e similaridade de cosseno · catálogo planejado"
+          "label": "Vetores, matrizes, produto escalar e similaridade de cosseno"
         },
         {
           "id": "f40-probabilidade-estatistica",
-          "label": "Probabilidade e estatística aplicadas · catálogo planejado"
+          "label": "Probabilidade e estatística aplicadas"
         },
         {
           "id": "f40-ml-fundamentos",
-          "label": "Fundamentos de Machine Learning e métricas · catálogo planejado"
+          "label": "Fundamentos de Machine Learning e métricas"
         },
         {
           "id": "f40-redes-neurais",
-          "label": "Redes neurais e deep learning em nível conceitual · catálogo planejado"
+          "label": "Redes neurais e deep learning em nível conceitual"
         },
         {
           "id": "f40-tokenizacao-embeddings",
-          "label": "Tokenização, embeddings e transformers · catálogo planejado"
+          "label": "Tokenização, embeddings e transformers"
         },
         {
           "id": "f40-inferencia-custo",
-          "label": "Inferência, KV cache, quantização, custo e latência · catálogo planejado"
+          "label": "Inferência, KV cache, quantização, custo e latência"
         },
         {
           "id": "f40-tokenizador-similaridade",
-          "label": "Projeto: tokenizador didático e motor de similaridade textual · catálogo planejado"
+          "label": "Projeto: tokenizador didático e motor de similaridade textual"
         },
         {
           "id": "f40-comparador-modelos",
-          "label": "Projeto: comparador de modelos com métricas · catálogo planejado"
+          "label": "Projeto: comparador de modelos com métricas"
         }
       ]
     },
@@ -1714,31 +1686,31 @@
       "items": [
         {
           "id": "f41-evals-primeiros-projetos",
-          "label": "Evals desde o primeiro projeto de IA · catálogo planejado"
+          "label": "Evals desde o primeiro projeto de IA"
         },
         {
           "id": "f41-datasets-juiz",
-          "label": "Datasets de avaliação e LLM-as-a-Judge com seus limites · catálogo planejado"
+          "label": "Datasets de avaliação e LLM-as-a-Judge com seus limites"
         },
         {
           "id": "f41-harness-contexto",
-          "label": "Engenharia de contexto e Harness Engineering · catálogo planejado"
+          "label": "Engenharia de contexto e Harness Engineering"
         },
         {
           "id": "f41-mcp-servidor-cliente",
-          "label": "Model Context Protocol: servidor e cliente · catálogo planejado"
+          "label": "Model Context Protocol: servidor e cliente"
         },
         {
           "id": "f41-prompt-injection",
-          "label": "Prompt injection e controle de permissões de agentes · catálogo planejado"
+          "label": "Prompt injection e controle de permissões de agentes"
         },
         {
           "id": "f41-modos-ia",
-          "label": "Modos Manual, AI-Assisted e AI Review na prática · catálogo planejado"
+          "label": "Modos Manual, AI-Assisted e AI Review na prática"
         },
         {
           "id": "f41-fine-tuning",
-          "label": "Fine-tuning como aprofundamento opcional · catálogo planejado"
+          "label": "Fine-tuning como aprofundamento opcional"
         }
       ]
     },
@@ -1761,23 +1733,111 @@
         },
         {
           "id": "f42-refatoracao-patterns",
-          "label": "Refatoração e design patterns · catálogo planejado"
+          "label": "Refatoração e design patterns"
         },
         {
           "id": "f42-ddd-monolito",
-          "label": "Domain-Driven Design e monólito modular · catálogo planejado"
+          "label": "Domain-Driven Design e monólito modular"
         },
         {
           "id": "f42-contratos-openapi",
-          "label": "Contratos de API e OpenAPI · catálogo planejado"
+          "label": "Contratos de API e OpenAPI"
         },
         {
           "id": "f42-testes-camadas",
-          "label": "Testes unitários, de integração e E2E · catálogo planejado"
+          "label": "Testes unitários, de integração e E2E"
         },
         {
           "id": "f42-seguranca-aplicacao",
-          "label": "Segurança de aplicações web · catálogo planejado"
+          "label": "Segurança de aplicações web"
+        }
+      ]
+    },
+    {
+      "id": "f43",
+      "kind": "phase",
+      "phase": 43,
+      "title": "React com TypeScript: a interface do TicketAtlas",
+      "shortTitle": "REACT + TS",
+      "who": "Você já tem a API do TicketAtlas funcionando, mas ainda não construiu uma interface que conversa com ela.",
+      "becomes": "Monta lista, formulário e detalhe em React com TypeScript, trata carregando, erro e vazio, protege rotas e testa os componentes.",
+      "items": [
+        {
+          "id": "f26-react-base",
+          "label": "React essencial: componentes, props, estado e efeitos (só o que o fluxo usa)"
+        },
+        {
+          "id": "f06-componentes-props",
+          "label": "Componentes, props e estado",
+          "optional": true
+        },
+        {
+          "id": "f06-hooks-efeitos",
+          "label": "Hooks e efeitos colaterais",
+          "optional": true
+        },
+        {
+          "id": "f06-formularios-validacao",
+          "label": "Formulários com validação",
+          "optional": true
+        },
+        {
+          "id": "f06-consumo-api",
+          "label": "Consumo de API e estados de carregamento/erro",
+          "optional": true
+        },
+        {
+          "id": "f26-react",
+          "label": "Lista e formulário React conectados à API"
+        },
+        {
+          "id": "f26-react-dados",
+          "label": "Dados da API com TanStack Query e formulário validado com Zod"
+        },
+        {
+          "id": "f06-rotas-autenticacao",
+          "label": "Rotas protegidas e sessão",
+          "optional": true
+        },
+        {
+          "id": "f06-testes-front",
+          "label": "Testes de componente",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "id": "f44",
+      "kind": "phase",
+      "phase": 44,
+      "title": "NestJS e Fastify: a API com módulos e injeção de dependência",
+      "shortTitle": "NESTJS + FASTIFY",
+      "who": "Você já fez a API do TicketAtlas em Express e quer ver como um framework com módulos e injeção de dependência organiza o mesmo desenho.",
+      "becomes": "Organiza a API em módulos NestJS, valida com DTOs, testa services com fakes, consome filas e compara Express, Fastify e Nest pelo mesmo teste de contrato.",
+      "items": [
+        {
+          "id": "f09-modulos-providers",
+          "label": "Módulos, controllers e providers"
+        },
+        {
+          "id": "f09-di-vs-spring",
+          "label": "Injeção de dependência: container, escopos e testes com mocks"
+        },
+        {
+          "id": "f09-dto-validation-pipe",
+          "label": "DTOs e ValidationPipe"
+        },
+        {
+          "id": "f09-consumidor-fila",
+          "label": "Consumidor de fila no NestJS"
+        },
+        {
+          "id": "f09-testes-nest",
+          "label": "Testes de serviço no NestJS"
+        },
+        {
+          "id": "f09-fastify-contrato",
+          "label": "Fastify e testes de contrato HTTP"
         }
       ]
     }

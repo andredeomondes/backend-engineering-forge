@@ -94,3 +94,11 @@ O `.env.example` documenta quais variáveis o projeto exige: quem clona copia pa
 ## Para registrar no seu resumo
 
 Anote a regra "código ≠ configuração" e o trio `.env` / `.env.example` / `.gitignore`. No mapa mental, ligue *sistema → processo → `process.env`* e *segredo → fora do Git*.
+
+## Gabarito
+
+1. Porque o que muda entre ambientes (URL do banco, chaves, portas) fica fora do código, em variáveis de ambiente lidas na partida.
+2. É sempre `string` (ou `undefined`). `"3000" + 1` vira `"30001"`; é preciso converter e validar antes de usar.
+3. Ele documenta quais variáveis existem e um valor de exemplo, sem segredos, para quem clona saber o que configurar.
+4. Considerar a chave vazada: revogar e gerar outra no provedor imediatamente. Apagar do histórico não basta, porque alguém pode já ter copiado.
+5. Para falhar logo, com mensagem clara, em vez de quebrar minutos depois no meio de uma requisição por um valor ausente ou inválido.

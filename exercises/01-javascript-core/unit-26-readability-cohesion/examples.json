@@ -1,0 +1,66 @@
+{
+  "calcTotalPriceMessy": {
+    "input": "const items = [\n  { price: 10, qty: 2 },\n  { price: 5, qty: 1 },\n];\ncalcTotalPriceMessy(items)",
+    "output": "27.5"
+  },
+  "formatUserNameMessy": {
+    "input": "formatUserNameMessy({ first: \" Ana \", last: \" Silva \" })\nformatUserNameMessy({ first: \"Ana\" })\nformatUserNameMessy({ last: \"Silva\" })",
+    "output": "\"Ana Silva\"\n\"Ana\"\n\"Silva\""
+  },
+  "logAndCheckPositiveMessy": {
+    "input": "const log = [];\nlogAndCheckPositiveMessy(5, log)",
+    "output": "true"
+  },
+  "sumArrayWeirdMessy": {
+    "input": "sumArrayWeirdMessy([1, 2, 3, 4])\nsumArrayWeirdMessy([])",
+    "output": "10\n0"
+  },
+  "parseCsvLineMessy": {
+    "input": "parseCsvLineMessy(\" a , b,, c \")",
+    "output": "[\"a\", \"b\", \"c\"]"
+  },
+  "getDiscountLabelMessy": {
+    "input": "getDiscountLabelMessy(1500)\ngetDiscountLabelMessy(600)\ngetDiscountLabelMessy(150)",
+    "output": "\"platinum\"\n\"gold\"\n\"silver\""
+  },
+  "processOrderMessy": {
+    "input": "const order = {\n  customer: { name: \"Ana\" },\n  items: [{ price: 100, qty: 2 }],\n  couponPercent: 10,\n};\nprocessOrderMessy(order)",
+    "output": "\"Ana: subtotal R$200, desconto R$20, total R$198\""
+  },
+  "buildUserReportMessy": {
+    "input": "const users = [\n  { name: \"Carlos\", active: true, score: 10 },\n  { name: \"Ana\", active: true, score: 20 },\n  { name: \"Bruno\", active: false, score: 30 },\n];\nbuildUserReportMessy(users)",
+    "output": "\"Relatório de usuários ativos:\\nAna (20 pts)\\nCarlos (10 pts)\""
+  },
+  "updateInventoryMessy": {
+    "input": "const inventory = { a: 5, b: 2 };\nupdateInventoryMessy(inventory, [\n  { sku: \"a\", delta: -2 },\n  { sku: \"b\", delta: -10 },\n  { sku: \"c\", delta: 5 },\n])",
+    "output": "{ a: 3, b: 0 }"
+  },
+  "computeStatsMessy": {
+    "input": "computeStatsMessy([4, 1, 7, 3])",
+    "output": "{\n  sum: 15,\n  min: 1,\n  max: 7,\n  avg: 3.75,\n}"
+  },
+  "fixShadowedVariableBug": {
+    "input": "const records = [\n  { items: [{ amount: 10 }, { amount: 5 }] },\n  { items: [{ amount: 3 }] },\n];\nfixShadowedVariableBug(records)",
+    "output": "18"
+  },
+  "fixCopyPasteBug": {
+    "input": "const cart = {\n  electronics: [{ price: 100, qty: 1 }],\n  clothing: [{ price: 30, qty: 2 }],\n};\nfixCopyPasteBug(cart)",
+    "output": "{\n  electronicsSubtotal: 100,\n  clothingSubtotal: 60,\n  total: 160,\n}"
+  },
+  "refactorGodFunctionOrderPipeline": {
+    "input": "const rawOrder = { items: [{ price: 50, qty: 2 }], couponCode: \"PROMO10\" };\nrefactorGodFunctionOrderPipeline(rawOrder)",
+    "output": "{\n  subtotal: 100,\n  discount: 10,\n  tax: 7.2,\n  grandTotal: 97.2,\n}"
+  },
+  "refactorSideEffectHeavyLogger": {
+    "input": "const events = [\n  { type: \"click\" },\n  { type: \"view\" },\n  { type: \"click\" },\n  { type: \"click\" },\n];\nrefactorSideEffectHeavyLogger(events)",
+    "output": "{ click: 3, view: 1 }"
+  },
+  "refactorAndExtendReportModuleMessy": {
+    "input": "const transactions = [\n  { type: \"credit\", amount: 100 },\n  { type: \"debit\", amount: 40 },\n  { type: \"credit\", amount: -5 }, // inválido: negativo\n  { type: \"debit\", amount: \"10\" }, // inválido: não é number\n  { type: \"credit\", amount: 20 },\n];\nrefactorAndExtendReportModuleMessy(transactions)",
+    "output": "{\n  totalCredit: 120,\n  totalDebit: 40,\n  balance: 80,\n  validCount: 3,\n}"
+  },
+  "refactorMessyValidationPipeline": {
+    "input": "refactorMessyValidationPipeline({ name: \"Ana\", email: \"ana@example.com\", age: 30 })\nrefactorMessyValidationPipeline({ name: \"\", email: \"invalido\", age: -1 })",
+    "output": "[]\n[\"nome é obrigatório\", \"email inválido\", \"idade inválida\"]"
+  }
+}

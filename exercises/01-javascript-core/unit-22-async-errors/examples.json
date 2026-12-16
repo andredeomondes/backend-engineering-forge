@@ -1,0 +1,66 @@
+{
+  "propagateRejection": {
+    "input": "propagateRejection(Promise.resolve(42))\npropagateRejection(Promise.reject(new Error(\"falha original\")))",
+    "output": "42\nrejeita /falha original/"
+  },
+  "catchAndRecover": {
+    "input": "catchAndRecover(Promise.resolve(\"ok\"), \"default\")\ncatchAndRecover(Promise.reject(new Error(\"falhou\")), \"default\")",
+    "output": "\"ok\"\n\"default\""
+  },
+  "ValidationError": {
+    "input": "const err = new ValidationError(\"idade inválida\");\nerr instanceof Error",
+    "output": "true"
+  },
+  "validateAgeAsync": {
+    "input": "validateAgeAsync(30)\nvalidateAgeAsync(-1)\nvalidateAgeAsync(200)",
+    "output": "30\nrejeita ValidationError\nrejeita ValidationError"
+  },
+  "wrapAsyncErrors": {
+    "input": "const risky = async (n) => n * 2;\nconst wrapped = wrapAsyncErrors(risky);\nwrapped(5)",
+    "output": "{ ok: true, value: 10 }"
+  },
+  "asyncErrorChain": {
+    "input": "const steps = [async (v) => v + 1, async (v) => v * 2, async (v) => v - 3];\nasyncErrorChain(steps, 5)",
+    "output": "{ ok: true, value: 9 }"
+  },
+  "isRetryableError": {
+    "input": "const err = new Error(\"timeout de rede\");\nerr.retryable = true;\nisRetryableError(err)",
+    "output": "true"
+  },
+  "retryOnRetryableError": {
+    "input": "let attempts = 0;\nconst flaky = async () => {\n  attempts += 1;\n  if (attempts < 3) {\n    const err = new Error(\"tente de novo\");\n    err.retryable = true;\n    throw err;\n  }\n  return \"sucesso\";\n};\nretryOnRetryableError(flaky, 5)",
+    "output": "\"sucesso\""
+  },
+  "asyncFinallyAlwaysRuns": {
+    "input": "let cleaned = false;\nasyncFinallyAlwaysRuns(\n  async () => \"valor\",\n  async () => {\n    cleaned = true;\n  },\n)",
+    "output": "\"valor\""
+  },
+  "errorBoundaryAsync": {
+    "input": "errorBoundaryAsync(\n  async () => \"ok\",\n  () => \"fallback\",\n)",
+    "output": "\"ok\""
+  },
+  "validateThenSaveAsync": {
+    "input": "const validateAsyncFn = async (input) => {\n  if (input.amount <= 0) throw new ValidationError(\"valor inválido\");\n  return input;\n};\nconst saveAsyncFn = async (input) => ({ ...input, status: \"saved\" });\nvalidateThenSaveAsync(\n  { amount: 10 },\n  validateAsyncFn,\n  saveAsyncFn,\n)",
+    "output": "{ ok: true, value: { amount: 10, status: \"saved\" } }"
+  },
+  "safeAsyncMap": {
+    "input": "const asyncFn = async (n) => {\n  if (n === 2) throw new Error(\"erro no item 2\");\n  return n * 10;\n};\nsafeAsyncMap([1, 2, 3], asyncFn)",
+    "output": "[\n  { item: 1, ok: true, value: 10 },\n  { item: 2, ok: false, error: \"erro no item 2\" },\n  { item: 3, ok: true, value: 30 },\n]"
+  },
+  "fixUnhandledRejectionBug": {
+    "input": "const riskyAsyncFn = async (item) => item * 2;\nfixUnhandledRejectionBug([1, 2, 3], riskyAsyncFn)",
+    "output": "[2, 4, 6]"
+  },
+  "fixErrorSwallowedInAsyncCatch": {
+    "input": "fixErrorSwallowedInAsyncCatch(Promise.resolve(\"valor\"))",
+    "output": "{ ok: true, value: \"valor\" }"
+  },
+  "refactorErrorHandlingDuplication": {
+    "input": "const steps = [\n  async () => \"resultado 0\",\n  async () => {\n    throw new Error(\"falha na etapa 1\");\n  },\n  async () => \"resultado 2\",\n];\nrefactorErrorHandlingDuplication(steps)",
+    "output": "[\n  { step: 0, ok: true, value: \"resultado 0\" },\n  { step: 1, ok: false, error: \"falha na etapa 1\" },\n  { step: 2, ok: true, value: \"resultado 2\" },\n]"
+  },
+  "runPipelineWithErrorReport": {
+    "input": "const orders = [\n  { id: 1, amount: 100 },\n  { id: 2, amount: -10 },\n  { id: 3, amount: 50 },\n];\nconst steps = [\n  async (order) => {\n    if (order.amount <= 0) throw new ValidationError(\"valor inválido\");\n    return order;\n  },\n  async (order) => ({ ...order, status: \"saved\" }),\n];\nconst result = await runPipelineWithErrorReport(orders, steps);\nresult.succeeded",
+    "output": "[\n  { id: 1, amount: 100, status: \"saved\" },\n  { id: 3, amount: 50, status: \"saved\" },\n]"
+  }
+}

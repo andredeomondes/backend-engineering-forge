@@ -1,0 +1,66 @@
+{
+  "getProperty": {
+    "input": "const product = { name: \"Caneca\", price: 19.9 };\ngetProperty(product, \"name\")",
+    "output": "\"Caneca\""
+  },
+  "getPropertyNames": {
+    "input": "getPropertyNames({ a: 1, b: 2 })\ngetPropertyNames({})",
+    "output": "[\"a\", \"b\"]\n[]"
+  },
+  "pick": {
+    "input": "const product = { name: \"Caneca\", price: 19.9, inStock: true };\npick(product, [\"name\", \"price\"])",
+    "output": "{\n  name: \"Caneca\",\n  price: 19.9,\n}"
+  },
+  "omit": {
+    "input": "const product = { name: \"Caneca\", price: 19.9, inStock: true };\nomit(product, [\"inStock\"])",
+    "output": "{\n  name: \"Caneca\",\n  price: 19.9,\n}"
+  },
+  "ScoreBoard": {
+    "input": "sumRecordValues({ ana: 10, bruno: 20, carla: 5 })\nsumRecordValues({})",
+    "output": "35\n0"
+  },
+  "makeReadonly": {
+    "input": "const original = { name: \"Ana\", age: 30 };\nmakeReadonly(original)",
+    "output": "{ name: \"Ana\", age: 30 }"
+  },
+  "HTTP_STATUS": {
+    "input": "describeStatus(HTTP_STATUS.OK)\ndescribeStatus(HTTP_STATUS.CREATED)\ndescribeStatus(HTTP_STATUS.NOT_FOUND)",
+    "output": "\"OK\"\n\"Created\"\n\"Not Found\""
+  },
+  "applyPatch": {
+    "input": "const original = { name: \"Ana\", age: 30 };\napplyPatch(original, { age: 31 })",
+    "output": "{\n  name: \"Ana\",\n  age: 31,\n}"
+  },
+  "Nullable": {
+    "input": "const user = { name: \"Ana\", age: 30, city: \"SP\" };\nnullifyFields(user, [\"age\"])",
+    "output": "{\n  name: \"Ana\",\n  age: null,\n  city: \"SP\",\n}"
+  },
+  "DraftOrder": {
+    "input": "finalizeOrder(\n  { id: \"o1\" },\n  { id: \"fallback-id\", total: 0, status: \"pending\" },\n)",
+    "output": "{ id: \"o1\", total: 0, status: \"pending\" }"
+  },
+  "Present": {
+    "input": "assertPresent(5)\nassertPresent(\"ok\")\nassertPresent(null)",
+    "output": "5\n\"ok\"\nlança erro TypeError"
+  },
+  "Address": {
+    "input": "const user = {\n  name: \"Ana\",\n  address: { street: \"Rua A\", city: \"São Paulo\", zipCode: \"00000-000\" },\n};\ngetCity(user)",
+    "output": "\"São Paulo\""
+  },
+  "applyProfileUpdate": {
+    "input": "const current = { name: \"Ana\", email: \"ana@example.com\" };\napplyProfileUpdate(current, { email: \"nova@example.com\" })",
+    "output": "{ name: \"Ana\", email: \"nova@example.com\" }"
+  },
+  "sumFieldValues": {
+    "input": "const scores = { math: 10, physics: 20, art: 100 };\nsumFieldValues(scores, [\"math\", \"physics\"])",
+    "output": "30"
+  },
+  "buildUserVariants": {
+    "input": "const user = { name: \"Ana\", email: \"ana@example.com\", age: 30 };\nconst variants = buildUserVariants(user);\nvariants.draft",
+    "output": "user"
+  },
+  "ROLE": {
+    "input": "buildPermissionMatrix({})",
+    "output": "{\n  [ROLE.ADMIN]: { read: true, write: true, delete: true },\n  [ROLE.EDITOR]: { read: true, write: true, delete: false },\n  [ROLE.VIEWER]: { read: true, write: false, delete: false },\n}"
+  }
+}

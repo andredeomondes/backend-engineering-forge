@@ -1,0 +1,64 @@
+{
+  "sql-ex-1": {
+    "objective": "Criar a tabela de clientes com chave primária gerada, nome e e-mail obrigatórios, e e-mail único.",
+    "example": {
+      "input": "INSERT INTO customers (name, email) VALUES ('Ana', 'ana@x.dev');\nINSERT INTO customers (name, email) VALUES ('Ana 2', 'ana@x.dev');",
+      "output": "1ª: INSERT 0 1\n2ª: ERROR: duplicate key value violates unique constraint"
+    },
+    "rules": [
+      "email NOT NULL e UNIQUE.",
+      "id gerado pelo banco (GENERATED ALWAYS AS IDENTITY)."
+    ],
+    "pitfalls": [
+      "UNIQUE sozinho aceita vários NULL: por isso o NOT NULL também.",
+      "Não use o e-mail como chave primária: ele pode mudar."
+    ]
+  },
+  "sql-ex-2": {
+    "objective": "Criar a tabela de produtos com SKU único e preço em centavos que nunca seja negativo.",
+    "example": {
+      "input": "INSERT INTO products (sku, name, price_cents) VALUES ('X', 'Teste', -1);",
+      "output": "ERROR: new row violates check constraint (preço negativo recusado)"
+    },
+    "rules": [
+      "price_cents inteiro com CHECK (price_cents >= 0).",
+      "sku UNIQUE."
+    ],
+    "pitfalls": [
+      "Dinheiro em centavos inteiros, nunca em float.",
+      "Preço 0 é válido (brinde)."
+    ]
+  },
+  "sql-ex-3": {
+    "objective": "Criar a tabela de pedidos com chave estrangeira para o cliente, status limitado a pending, paid e cancelled e data de criação automática.",
+    "example": {
+      "input": "INSERT INTO orders (customer_id, status) VALUES (1, 'shipped');",
+      "output": "ERROR: violates check constraint (status fora da lista)"
+    },
+    "rules": [
+      "customer_id NOT NULL REFERENCES customers(id).",
+      "CHECK (status IN ('pending', 'paid', 'cancelled')).",
+      "created_at com DEFAULT."
+    ],
+    "pitfalls": [
+      "Sem NOT NULL na FK, dá para criar pedido sem cliente.",
+      "Pedido de cliente inexistente deve falhar pela FK."
+    ]
+  },
+  "sql-ex-4": {
+    "objective": "Criar os itens do pedido com chave primária (order_id, product_id), quantidade positiva e preço unitário copiado no momento da venda.",
+    "example": {
+      "input": "INSERT INTO order_items VALUES (1, 1, 0, 500);",
+      "output": "ERROR: violates check constraint (quantidade deve ser > 0)"
+    },
+    "rules": [
+      "PRIMARY KEY (order_id, product_id).",
+      "CHECK (quantity > 0) e CHECK (unit_price_cents >= 0).",
+      "Duas FKs: orders e products."
+    ],
+    "pitfalls": [
+      "Guarde o preço do item: o preço do produto muda depois e o pedido não pode mudar junto.",
+      "A chave composta impede o mesmo produto duas vezes no pedido."
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "sql-ex-1": {
+    "objective": "Criar idx_orders_customer_created em (customer_id, created_at DESC) para listar os pedidos recentes de um cliente.",
+    "example": {
+      "input": "EXPLAIN SELECT * FROM orders WHERE customer_id = 7 ORDER BY created_at DESC LIMIT 20;",
+      "output": "Index Scan using idx_orders_customer_created (sem Sort)"
+    },
+    "rules": [
+      "Ordem das colunas: primeiro o filtro de igualdade, depois a ordenação.",
+      "Compare o EXPLAIN antes e depois."
+    ],
+    "pitfalls": [
+      "(created_at, customer_id) não serve bem para essa consulta.",
+      "Em tabela pequena o planner pode preferir Seq Scan: use dados suficientes."
+    ]
+  },
+  "sql-ex-2": {
+    "objective": "Criar idx_orders_pending_created em created_at DESC só para status = 'pending'.",
+    "example": {
+      "input": "EXPLAIN SELECT * FROM orders WHERE status = 'pending' ORDER BY created_at DESC;",
+      "output": "Index Scan using idx_orders_pending_created"
+    },
+    "rules": [
+      "CREATE INDEX ... WHERE status = 'pending'.",
+      "A consulta precisa ter o mesmo filtro para usar o índice."
+    ],
+    "pitfalls": [
+      "Índice parcial é menor e mais rápido, mas só vale para consultas com aquele WHERE."
+    ]
+  },
+  "sql-ex-3": {
+    "objective": "Criar o índice único idx_orders_external_id para impedir pedidos duplicados vindos de outro sistema.",
+    "example": {
+      "input": "INSERT dois pedidos com o mesmo external_id",
+      "output": "2º: ERROR: duplicate key value violates unique constraint"
+    },
+    "rules": [
+      "CREATE UNIQUE INDEX idx_orders_external_id ON orders (external_id)."
+    ],
+    "pitfalls": [
+      "Índice único também é regra de negócio: garante idempotência de importações."
+    ]
+  }
+}

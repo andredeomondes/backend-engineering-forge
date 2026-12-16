@@ -1,0 +1,66 @@
+{
+  "isString": {
+    "input": "isString(\"hello\")\nisString(\"\")\nisString(42)",
+    "output": "true\ntrue\nfalse"
+  },
+  "isFiniteNumber": {
+    "input": "isFiniteNumber(0)\nisFiniteNumber(-3.5)\nisFiniteNumber(NaN)",
+    "output": "true\ntrue\nfalse"
+  },
+  "isNonEmptyString": {
+    "input": "isNonEmptyString(\"ok\")\nisNonEmptyString(\"  ok  \")\nisNonEmptyString(\"\")",
+    "output": "true\ntrue\nfalse"
+  },
+  "isStringArray": {
+    "input": "isStringArray([\"a\", \"b\"])\nisStringArray([])\nisStringArray([\"a\", 2])",
+    "output": "true\ntrue\nfalse"
+  },
+  "describeUnknown": {
+    "input": "describeUnknown(\"x\")\ndescribeUnknown(1)\ndescribeUnknown(true)",
+    "output": "\"string\"\n\"number\"\n\"boolean\""
+  },
+  "assertNever": {
+    "input": "assertNever(\"valor-inesperado\" as never)",
+    "output": "lança erro /valor-inesperado/"
+  },
+  "throwNotImplemented": {
+    "input": "throwNotImplemented(\"exportar-relatorio\")",
+    "output": "lança erro /exportar-relatorio/"
+  },
+  "parseJsonOrThrow": {
+    "input": "parseJsonOrThrow('{\"a\":1}')\nparseJsonOrThrow(\"[1,2,3]\")\nparseJsonOrThrow(\"{not-json\")",
+    "output": "{ a: 1 }\n[1, 2, 3]\nlança erro /\\{not-json/"
+  },
+  "UserPayload": {
+    "input": "parseUserPayload({\n  id: \"u1\",\n  email: \"a@b.com\",\n  age: 30,\n})",
+    "output": "{ id: \"u1\", email: \"a@b.com\", age: 30 }"
+  },
+  "isFeatureEnabled": {
+    "input": "isFeatureEnabled(\"beta\")\nisFeatureEnabled(\"legacy\")\nisFeatureEnabled(\"inexistente\")",
+    "output": "false\nfalse\nfalse"
+  },
+  "sumUnknownArray": {
+    "input": "sumUnknownArray([1, 2, 3])\nsumUnknownArray([])\nsumUnknownArray([1, \"2\", 3])",
+    "output": "6\n0\nlança erro /1/"
+  },
+  "Shape": {
+    "input": "shapeLabel(\"circle\")\nshapeLabel(\"square\")\nshapeLabel(\"triangle\")",
+    "output": "\"Círculo\"\n\"Quadrado\"\n\"Triângulo\""
+  },
+  "parseAgeUnknown": {
+    "input": "parseAgeUnknown(25)\nparseAgeUnknown(0)\nparseAgeUnknown(\"25\")",
+    "output": "25\n0\nlança erro"
+  },
+  "isValidEmailUnknown": {
+    "input": "isValidEmailUnknown(\"a@b.com\")\nisValidEmailUnknown(\"naoehemail\")\nisValidEmailUnknown(\"@semUsuario\")",
+    "output": "true\nfalse\nfalse"
+  },
+  "refactorDescribeUnknownRecord": {
+    "input": "refactorDescribeUnknownRecord({ id: \"1\", name: \"Ana\" })\nrefactorDescribeUnknownRecord({ id: 2 })\nrefactorDescribeUnknownRecord(null)",
+    "output": "\"1: Ana\"\n\"2: sem nome\"\nlança erro TypeError"
+  },
+  "OrderStatus": {
+    "input": "validateAndSummarizeOrders([\n  { id: \"o1\", status: \"pending\", total: 10 },\n  { id: \"o2\", status: \"shipped\", total: 20 },\n  { id: \"o3\", status: \"pending\", total: 5 },\n])",
+    "output": "{\n  totalOrders: 3,\n  totalValue: 35,\n  countByStatus: { pending: 2, shipped: 1, delivered: 0, cancelled: 0 },\n}"
+  }
+}

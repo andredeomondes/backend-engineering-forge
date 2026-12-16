@@ -1,0 +1,66 @@
+{
+  "isValidEmailSimple": {
+    "input": "isValidEmailSimple(\"ana@example.com\")\nisValidEmailSimple(\"ana@example\")\nisValidEmailSimple(\"ana example.com\")",
+    "output": "true\nfalse\nfalse"
+  },
+  "extractNumbers": {
+    "input": "extractNumbers(\"Sala 42, Andar 3, construído em 1998\")\nextractNumbers(\"sem números aqui\")",
+    "output": "[42, 3, 1998]\n[]"
+  },
+  "maskCreditCard": {
+    "input": "maskCreditCard(\"1234567812345678\")\nmaskCreditCard(\"Cartão: 1234567812345678 aprovado\")",
+    "output": "\"************5678\"\n\"Cartão: ************5678 aprovado\""
+  },
+  "countWordOccurrences": {
+    "input": "countWordOccurrences(\"The cat sat on the mat. THE cat ran.\", \"the\")\ncountWordOccurrences(\"cats category catalog\", \"cat\")",
+    "output": "3\n0"
+  },
+  "slugify": {
+    "input": "slugify(\"Hello, World!\")\nslugify(\"  Multiple   Spaces  \")\nslugify(\"JavaScript & Node.js\")",
+    "output": "\"hello-world\"\n\"multiple-spaces\"\n\"javascript-node-js\""
+  },
+  "extractHashtags": {
+    "input": "extractHashtags(\"Amando #JavaScript e #Node.js hoje! #100DaysOfCode\")\nextractHashtags(\"sem hashtags aqui\")",
+    "output": "[\"JavaScript\", \"Node\", \"100DaysOfCode\"]\n[]"
+  },
+  "isStrongPassword": {
+    "input": "isStrongPassword(\"Abcdef1!\")\nisStrongPassword(\"abcdefgh\")\nisStrongPassword(\"Short1!\")",
+    "output": "true\nfalse\nfalse"
+  },
+  "normalizeWhitespace": {
+    "input": "normalizeWhitespace(\"  Hello   world\\n\\tfoo  \")",
+    "output": "\"Hello world foo\""
+  },
+  "parseQueryString": {
+    "input": "parseQueryString(\"a=1&b=2&c=hello\")\nparseQueryString(\"\")",
+    "output": "{ a: \"1\", b: \"2\", c: \"hello\" }\n{}"
+  },
+  "extractDateParts": {
+    "input": "extractDateParts(\"2026-07-24\")\nextractDateParts(\"24/07/2026\")",
+    "output": "{ year: 2026, month: 7, day: 24 }\nnull"
+  },
+  "replaceTemplateVars": {
+    "input": "replaceTemplateVars(\"Olá {{name}}, você tem {{count}} itens\", {\n  name: \"Ana\",\n  count: 3,\n})",
+    "output": "\"Olá Ana, você tem 3 itens\""
+  },
+  "splitOnMultipleDelimiters": {
+    "input": "splitOnMultipleDelimiters(\"a, b; c|d ,e\")",
+    "output": "[\"a\", \"b\", \"c\", \"d\", \"e\"]"
+  },
+  "isValidPhoneNumber": {
+    "input": "isValidPhoneNumber(\"123-456-7890\")\nisValidPhoneNumber(\"abc123-456-7890xyz\")\nisValidPhoneNumber(\"123-45-6789\")",
+    "output": "true\nfalse\nfalse"
+  },
+  "extractAllPrices": {
+    "input": "extractAllPrices(\"Item A: R$10,00, Item B: R$25,50 e Item C: R$5\")",
+    "output": "[\n  \"R$10,00\",\n  \"R$25,50\",\n  \"R$5\",\n]"
+  },
+  "messyValidateUsername": {
+    "input": "messyValidateUsername(\"abc_123\")\nmessyValidateUsername(\"ab\")\nmessyValidateUsername(\"1abc\")",
+    "output": "true\nfalse\nfalse"
+  },
+  "parseLogLine": {
+    "input": "parseLogLine(\"[2026-07-24 10:15:00] ERROR: Payment failed for order #4521\")",
+    "output": "{\n  timestamp: \"2026-07-24 10:15:00\",\n  level: \"ERROR\",\n  message: \"Payment failed for order\",\n  orderId: \"4521\",\n}"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "sql-ex-1": {
+    "objective": "Criar orders(id identity PK, reference unique, status, created_at) e registrar version = 1 em schema_migrations.",
+    "example": {
+      "input": "SELECT version FROM schema_migrations ORDER BY version;",
+      "output": "1"
+    },
+    "rules": [
+      "A migration cria a tabela e registra a versão.",
+      "Não edite a 001 depois de aplicada."
+    ],
+    "pitfalls": [
+      "Migration sem registro de versão roda de novo e falha (ou duplica)."
+    ]
+  },
+  "sql-ex-2": {
+    "objective": "Adicionar public_id, preencher os registros existentes, aplicar NOT NULL e UNIQUE e registrar version = 2.",
+    "example": {
+      "input": "SELECT version FROM schema_migrations; \\d orders",
+      "output": "1, 2\npublic_id text NOT NULL, único"
+    },
+    "rules": [
+      "Ordem segura: adicionar coluna nula → preencher → NOT NULL → UNIQUE.",
+      "Registrar version = 2."
+    ],
+    "pitfalls": [
+      "ADD COLUMN ... NOT NULL direto falha se já houver linhas sem valor."
+    ]
+  },
+  "sql-ex-3": {
+    "objective": "Inserir seis pedidos com datas fixas, incluindo um empate de created_at, sem duplicar ao rodar de novo.",
+    "example": {
+      "input": "Rodar o seed duas vezes; SELECT count(*) FROM orders;",
+      "output": "6"
+    },
+    "rules": [
+      "Valores fixos (sem now() nem random()).",
+      "ON CONFLICT para reexecutar sem duplicar."
+    ],
+    "pitfalls": [
+      "O empate de created_at é de propósito: testa o desempate da paginação."
+    ]
+  },
+  "sql-ex-4": {
+    "objective": "Criar page_after_cursor com no máximo três pedidos posteriores ao cursor ('2026-01-02T10:00:00Z', 'PUB-002'), ordenados por (created_at, public_id).",
+    "example": {
+      "input": "SELECT created_at, public_id FROM page_after_cursor;",
+      "output": "1 a 3 linhas, todas depois de (2026-01-02T10:00:00Z, PUB-002)"
+    },
+    "rules": [
+      "WHERE (created_at, public_id) > ('2026-01-02T10:00:00Z', 'PUB-002').",
+      "ORDER BY created_at, public_id LIMIT 3."
+    ],
+    "pitfalls": [
+      "Cursor só por created_at pula ou repete registros com a mesma data.",
+      "OFFSET fica lento e instável em páginas grandes."
+    ]
+  }
+}

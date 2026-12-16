@@ -59,3 +59,9 @@ const y = ler(21);    // number
 
 - Mapped = percorre chaves; conditional = escolhe tipo; `infer` extrai.
 - Use com moderação; legibilidade vence esperteza.
+
+## Gabarito
+
+1. Um mapped type: o mesmo objeto com todo campo aceitando também `null`.
+2. Extrai o tipo que a Promise resolve: para `Promise<string>` dá `string`.
+3. Quando o tipo de retorno depende do tipo do argumento e uma união faria o retorno ficar genérico demais.

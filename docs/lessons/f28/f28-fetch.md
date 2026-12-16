@@ -62,3 +62,9 @@ async function carregarChamados() {
 - Carregando, erro, vazio, pronto.
 - Checar `response.ok`.
 - Mensagem de erro útil e botão para tentar de novo.
+
+## Gabarito
+
+1. Rejeita só em falha de rede ou cancelamento. Respostas 404 ou 500 resolvem normalmente, com `ok === false`.
+2. Carregando, erro, vazio e com dados.
+3. Cancelar uma requisição em andamento, ao sair da tela, ao trocar de filtro ou quando a pessoa clica em parar.

@@ -1,0 +1,66 @@
+{
+  "delayAsync": {
+    "input": "delayAsync(10, \"ok\")",
+    "output": "\"ok\""
+  },
+  "safeDivideAsync": {
+    "input": "safeDivideAsync(10, 2)\nsafeDivideAsync(10, 0)",
+    "output": "5\nrejeita /zero/i"
+  },
+  "fetchUserByIdAsync": {
+    "input": "const users = [\n  { id: 1, name: \"Ana\" },\n  { id: 2, name: \"Bruno\" },\n];\nfetchUserByIdAsync(2, users)",
+    "output": "{ id: 2, name: \"Bruno\" }"
+  },
+  "sumAsyncValues": {
+    "input": "const promises = [Promise.resolve(1), Promise.resolve(2), Promise.resolve(3)];\nsumAsyncValues(promises)",
+    "output": "6"
+  },
+  "tryCatchDivide": {
+    "input": "tryCatchDivide(10, 5)",
+    "output": "{ ok: true, value: 2 }"
+  },
+  "convertThenChainToAsync": {
+    "input": "convertThenChainToAsync(Promise.resolve(3))",
+    "output": "36"
+  },
+  "fetchWithRetryAsync": {
+    "input": "let attempts = 0;\nconst flaky = async () => {\n  attempts += 1;\n  if (attempts < 3) throw new Error(\"tente de novo\");\n  return \"sucesso\";\n};\nfetchWithRetryAsync(flaky, 5)",
+    "output": "\"sucesso\""
+  },
+  "sequentialAsyncMap": {
+    "input": "const order = [];\nconst double = async (item) => {\n  await delayAsyncHelper(0);\n  order.push(item);\n  return item * 2;\n};\nsequentialAsyncMap([1, 2, 3], double)",
+    "output": "[2, 4, 6]"
+  },
+  "asyncPipeline": {
+    "input": "const fetchUserAsyncFn = async (id) => ({ id, name: \"Ana\" });\nconst fetchOrdersAsyncFn = async (userId) => [{ id: 1, userId }];\nasyncPipeline(7, fetchUserAsyncFn, fetchOrdersAsyncFn)",
+    "output": "{\n  user: { id: 7, name: \"Ana\" },\n  orders: [{ id: 1, userId: 7 }],\n}"
+  },
+  "asyncTimeout": {
+    "input": "const fast = delayAsyncHelper(5).then(() => \"rápido\");\nasyncTimeout(fast, 50)",
+    "output": "\"rápido\""
+  },
+  "asyncReduceTotal": {
+    "input": "const getAmount = async (order) => order.amount;\nasyncReduceTotal(\n  [{ amount: 10 }, { amount: 20 }, { amount: 30 }],\n  getAmount,\n)",
+    "output": "60"
+  },
+  "safeAsyncWrapper": {
+    "input": "const risky = async (n) => {\n  if (n < 0) throw new Error(\"negativo\");\n  return n * 2;\n};\nconst wrapped = safeAsyncWrapper(risky);\nwrapped(5)",
+    "output": "{ ok: true, value: 10 }"
+  },
+  "fixMissingAwaitBug": {
+    "input": "const users = [{ id: 1, name: \"Ana\" }];\nconst result = await fixMissingAwaitBug(1, users);\nresult.user.name",
+    "output": "\"Ana\""
+  },
+  "fixTryCatchScopeBug": {
+    "input": "fixTryCatchScopeBug(10, 0)\nfixTryCatchScopeBug(10, 2)",
+    "output": "{ ok: false, error: \"divisão por zero\" }\n{ ok: true, value: 5 }"
+  },
+  "refactorPromiseChainToAsync": {
+    "input": "const api = {\n  fetchUser: (id) => Promise.resolve({ id, name: \"Ana\" }),\n  fetchOrders: (userId) => Promise.resolve([{ id: 1, userId }]),\n};\nrefactorPromiseChainToAsync(1, api)",
+    "output": "{\n  user: { id: 1, name: \"Ana\" },\n  orders: [{ id: 1, userId: 1 }],\n}"
+  },
+  "processOrdersAsync": {
+    "input": "const orders = [\n  { id: 1, amount: 100 },\n  { id: 2, amount: -10 },\n  { id: 3, amount: 50 },\n];\nconst validateAsyncFn = async (order) => order.amount > 0;\nconst saveAsyncFn = async (order) => ({ ...order, status: \"saved\" });\nprocessOrdersAsync(orders, validateAsyncFn, saveAsyncFn)",
+    "output": "{\n  saved: [\n    { id: 1, amount: 100, status: \"saved\" },\n    { id: 3, amount: 50, status: \"saved\" },\n  ],\n  invalid: [2],\n  totalRevenue: 150,\n}"
+  }
+}

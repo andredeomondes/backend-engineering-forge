@@ -1,0 +1,77 @@
+{
+  "sql-ex-1": {
+    "objective": "Criar a view active_products com os produtos ativos, ordenados por price_cents crescente e sku crescente como desempate.",
+    "example": {
+      "input": "SELECT sku FROM active_products;",
+      "output": "MUG-01\nPEN-01\nNOTE-01\nBOOK-01"
+    },
+    "rules": [
+      "Filtre active = true.",
+      "ORDER BY price_cents, sku."
+    ],
+    "pitfalls": [
+      "MUG-01 e PEN-01 custam o mesmo: sem o desempate por sku a ordem não é garantida.",
+      "OLD-01 está inativo e não aparece."
+    ]
+  },
+  "sql-ex-2": {
+    "objective": "Criar a view paid_orders_over_1000 com pedidos pagos de total maior que 1000, do mais recente para o mais antigo.",
+    "example": {
+      "input": "SELECT reference FROM paid_orders_over_1000;",
+      "output": "ORD-003\nORD-001"
+    },
+    "rules": [
+      "status = 'paid' AND total_cents > 1000.",
+      "ORDER BY created_at DESC."
+    ],
+    "pitfalls": [
+      "Maior que 1000, não maior ou igual.",
+      "ORD-001 tem 1200 e entra; ORD-002 está pendente e não entra."
+    ]
+  },
+  "sql-ex-3": {
+    "objective": "Mudar o status de ORD-005 de pending para cancelled sem afetar nenhum outro pedido.",
+    "example": {
+      "input": "UPDATE ... ; SELECT status FROM orders WHERE reference = 'ORD-005';",
+      "output": "UPDATE 1\ncancelled"
+    },
+    "rules": [
+      "Filtre pela referência e pelo status atual (WHERE reference = 'ORD-005' AND status = 'pending').",
+      "Confira que afetou exatamente 1 linha."
+    ],
+    "pitfalls": [
+      "UPDATE sem WHERE muda a tabela inteira.",
+      "Rode antes um SELECT com o mesmo WHERE para ver o que será alterado."
+    ]
+  },
+  "sql-ex-4": {
+    "objective": "Apagar o produto OLD-01 garantindo que só ele, e só se estiver inativo, seja removido.",
+    "example": {
+      "input": "DELETE ... ; SELECT count(*) FROM products WHERE sku = 'OLD-01';",
+      "output": "DELETE 1\n0"
+    },
+    "rules": [
+      "WHERE sku = 'OLD-01' AND active = false.",
+      "Use RETURNING para ver o que saiu."
+    ],
+    "pitfalls": [
+      "Excluir por nome em vez de SKU pode pegar outro produto.",
+      "Produto com pedidos pode ser bloqueado pela FK: aqui não há."
+    ]
+  },
+  "sql-ex-5": {
+    "objective": "Inserir o produto NOTE-01 (Notebook, 850 centavos, ativo) de modo que rodar o comando de novo não duplique o SKU.",
+    "example": {
+      "input": "Rodar o mesmo INSERT duas vezes; SELECT count(*) FROM products WHERE sku = 'NOTE-01';",
+      "output": "1"
+    },
+    "rules": [
+      "Use ON CONFLICT (sku) DO NOTHING (ou DO UPDATE).",
+      "Depende do UNIQUE em sku."
+    ],
+    "pitfalls": [
+      "Sem a restrição única, ON CONFLICT não tem em que se apoiar.",
+      "NOTE-01 aparece na view active_products (missão 1)."
+    ]
+  }
+}

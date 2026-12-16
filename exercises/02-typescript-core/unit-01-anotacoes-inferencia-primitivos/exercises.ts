@@ -17,12 +17,16 @@ export type Product = {
 
 // test: node --test --test-name-pattern="sum" exercises/02-typescript-core/unit-01-anotacoes-inferencia-primitivos/exercises.test.ts
 export function sum(a: number, b: number): number {
-  throw new Error("not implemented: sum");
+  return a + b;
 }
 
 // test: node --test --test-name-pattern="repeatString" exercises/02-typescript-core/unit-01-anotacoes-inferencia-primitivos/exercises.test.ts
 export function repeatString(str: string, times: number): string {
-  throw new Error("not implemented: repeatString");
+  let result = "";
+  for (let i = 0; i < times; i++) {
+    result += str;
+  }
+  return str;
 }
 
 // test: node --test --test-name-pattern="isEven" exercises/02-typescript-core/unit-01-anotacoes-inferencia-primitivos/exercises.test.ts

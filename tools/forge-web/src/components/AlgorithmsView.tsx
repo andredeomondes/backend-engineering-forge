@@ -115,7 +115,8 @@ export function AlgorithmsView() {
   const history = data.attempts.filter((attempt) => attempt.practiceId === selected);
   const session = data.calendar[selectedDay - 1];
   const stages = [...new Set(data.calendar.map((entry) => entry.stage))];
-  const runsLocally = !practice.source && practice.sampleInput !== undefined;
+  // Toda prática tem editor, console e casos (oficiais, do Forge ou seus).
+  const runsLocally = true;
 
   return (
     <section className="algorithms-view">

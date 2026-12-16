@@ -1,0 +1,66 @@
+{
+  "delayPromise": {
+    "input": "delayPromise(10, \"ok\")",
+    "output": "\"ok\""
+  },
+  "safeDividePromise": {
+    "input": "safeDividePromise(10, 2)\nsafeDividePromise(10, 0)",
+    "output": "5\nrejeita /zero/i"
+  },
+  "fetchUserByIdPromise": {
+    "input": "const users = [\n  { id: 1, name: \"Ana\" },\n  { id: 2, name: \"Bruno\" },\n];\nfetchUserByIdPromise(2, users)",
+    "output": "{ id: 2, name: \"Bruno\" }"
+  },
+  "resolveOrDefault": {
+    "input": "resolveOrDefault(Promise.resolve(42), 0)\nresolveOrDefault(42, 0)\nresolveOrDefault(Promise.reject(new Error(\"falhou\")), \"default\")",
+    "output": "42\n42\n\"default\""
+  },
+  "chainDoubleThenSquare": {
+    "input": "chainDoubleThenSquare(Promise.resolve(3))",
+    "output": "36"
+  },
+  "tapPromise": {
+    "input": "const seen = [];\ntapPromise(Promise.resolve(10), (value) => seen.push(value))",
+    "output": "10"
+  },
+  "finallyCleanup": {
+    "input": "let cleaned = false;\nfinallyCleanup(Promise.resolve(\"valor\"), () => {\n  cleaned = true;\n})",
+    "output": "\"valor\""
+  },
+  "promiseFromCallback": {
+    "input": "const readValue = (value, cb) => setTimeout(() => cb(null, value), 5);\npromiseFromCallback(readValue, \"convertido\")",
+    "output": "\"convertido\""
+  },
+  "chainUserThenOrders": {
+    "input": "const fetchUserPromiseFn = (id) => Promise.resolve({ id, name: \"Ana\" });\nconst fetchOrdersPromiseFn = (userId) => Promise.resolve([{ id: 1, userId }]);\nchainUserThenOrders(fetchUserPromiseFn, fetchOrdersPromiseFn, 7)",
+    "output": "{\n  user: { id: 7, name: \"Ana\" },\n  orders: [{ id: 1, userId: 7 }],\n}"
+  },
+  "retryPromise": {
+    "input": "let attempts = 0;\nconst flaky = () => {\n  attempts += 1;\n  return attempts < 3\n    ? Promise.reject(new Error(\"tente de novo\"))\n    : Promise.resolve(\"sucesso\");\n};\nretryPromise(flaky, 5)",
+    "output": "\"sucesso\""
+  },
+  "timeoutPromise": {
+    "input": "const fast = new Promise((resolve) => setTimeout(() => resolve(\"rápido\"), 5));\ntimeoutPromise(fast, 50)",
+    "output": "\"rápido\""
+  },
+  "sequentialReduce": {
+    "input": "const order = [];\nconst double = (item) =>\nnew Promise((resolve) =>\n  setTimeout(() => {\n    order.push(item);\n    resolve(item * 2);\n  }, 0),\n);\nsequentialReduce([1, 2, 3], double)",
+    "output": "[2, 4, 6]"
+  },
+  "fixMissingReturnInChain": {
+    "input": "const api = {\n  fetchUser: (id) => Promise.resolve({ id, name: \"Ana\" }),\n  fetchOrders: (userId) =>\n    new Promise((resolve) => setTimeout(() => resolve([{ id: 1, userId }]), 20)),\n};\nfixMissingReturnInChain(1, api)",
+    "output": "{\n  user: { id: 1, name: \"Ana\" },\n  orders: [{ id: 1, userId: 1 }],\n}"
+  },
+  "fixUnhandledRejectionSwallow": {
+    "input": "fixUnhandledRejectionSwallow(Promise.reject(new Error(\"erro original\")))\nfixUnhandledRejectionSwallow(Promise.resolve(\"ok\"))",
+    "output": "rejeita /erro original/\n\"ok\""
+  },
+  "refactorPromiseHell": {
+    "input": "const api = {\n  fetchUser: (id) => Promise.resolve({ id, name: \"Ana\" }),\n  fetchOrders: (userId) => Promise.resolve([{ id: 100, userId }]),\n  fetchOrderItems: (orderId) => Promise.resolve([{ sku: \"abc\", orderId }]),\n};\nrefactorPromiseHell(1, api)",
+    "output": "{\n  user: { id: 1, name: \"Ana\" },\n  orders: [{ id: 100, userId: 1 }],\n  items: [{ sku: \"abc\", orderId: 100 }],\n}"
+  },
+  "processOrdersPromise": {
+    "input": "const orders = [\n  { id: 1, amount: 100 },\n  { id: 2, amount: -10 },\n  { id: 3, amount: 50 },\n];\nconst validateFn = (order) => order.amount > 0;\nconst savePromiseFn = (order) => Promise.resolve({ ...order, status: \"saved\" });\nprocessOrdersPromise(orders, validateFn, savePromiseFn)",
+    "output": "{\n  saved: [\n    { id: 1, amount: 100, status: \"saved\" },\n    { id: 3, amount: 50, status: \"saved\" },\n  ],\n  invalid: [2],\n  totalRevenue: 150,\n}"
+  }
+}

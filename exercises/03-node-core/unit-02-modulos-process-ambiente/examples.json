@@ -1,0 +1,66 @@
+{
+  "parseArgvFlag": {
+    "input": "parseArgvFlag([\"node\", \"script.js\", \"--env=production\"], \"env\")\nparseArgvFlag([\"node\", \"script.js\"], \"env\")\nparseArgvFlag([\"--port=3000\", \"--env=dev\"], \"port\")",
+    "output": "\"production\"\nnull\n\"3000\""
+  },
+  "getEnvOrDefault": {
+    "input": "getEnvOrDefault({ PORT: \"8080\" }, \"PORT\", \"3000\")\ngetEnvOrDefault({}, \"PORT\", \"3000\")\ngetEnvOrDefault({ PORT: undefined }, \"PORT\", \"3000\")",
+    "output": "\"8080\"\n\"3000\"\n\"3000\""
+  },
+  "isEnvTruthy": {
+    "input": "isEnvTruthy({ DEBUG: \"true\" }, \"DEBUG\")\nisEnvTruthy({ DEBUG: \"TRUE\" }, \"DEBUG\")\nisEnvTruthy({ DEBUG: \"1\" }, \"DEBUG\")",
+    "output": "true\ntrue\ntrue"
+  },
+  "requireEnvVar": {
+    "input": "requireEnvVar({ API_KEY: \"abc123\" }, \"API_KEY\")\nrequireEnvVar({}, \"API_KEY\")\nrequireEnvVar({ API_KEY: \"\" }, \"API_KEY\")",
+    "output": "\"abc123\"\nlança erro\nlança erro"
+  },
+  "parseIntEnv": {
+    "input": "parseIntEnv({ PORT: \"3000\" }, \"PORT\", 8080)\nparseIntEnv({}, \"PORT\", 8080)\nparseIntEnv({ PORT: \"abc\" }, \"PORT\", 8080)",
+    "output": "3000\n8080\n8080"
+  },
+  "formatExitMessage": {
+    "input": "formatExitMessage(0)\nformatExitMessage(1)\nformatExitMessage(2)",
+    "output": "\"Processo finalizado com sucesso (code 0)\"\n\"Processo finalizado com erro (code 1)\"\n\"Processo finalizado com erro (code 2)\""
+  },
+  "normalizeInteropDefault": {
+    "input": "normalizeInteropDefault({ default: \"valor\" })\nnormalizeInteropDefault(\"direto\")\nnormalizeInteropDefault({ default: { a: 1 } })",
+    "output": "\"valor\"\n\"direto\"\n{ a: 1 }"
+  },
+  "buildShutdownSignalMessage": {
+    "input": "buildShutdownSignalMessage(\"SIGINT\")\nbuildShutdownSignalMessage(\"SIGTERM\")",
+    "output": "\"Sinal recebido: SIGINT. Encerrando graciosamente...\"\n\"Sinal recebido: SIGTERM. Encerrando graciosamente...\""
+  },
+  "parseDotEnv": {
+    "input": "const content = [\n  \"# comentário\",\n  \"\",\n  \"PORT=3000\",\n  'NAME=\"Minha App\"',\n  \"DEBUG=true\",\n  \"  SPACED = valor  \",\n].join(\"\\n\");\nparseDotEnv(content)",
+    "output": "{\n  PORT: \"3000\",\n  NAME: \"Minha App\",\n  DEBUG: \"true\",\n  SPACED: \"valor\",\n}"
+  },
+  "mergeEnvWithDefaults": {
+    "input": "mergeEnvWithDefaults(\n  { PORT: \"8080\" },\n  { PORT: \"3000\", HOST: \"localhost\" },\n)",
+    "output": "{ PORT: \"8080\", HOST: \"localhost\" }"
+  },
+  "validateRequiredEnvVars": {
+    "input": "validateRequiredEnvVars({ A: \"1\", B: \"2\" }, [\"A\", \"B\"])\nvalidateRequiredEnvVars({ A: \"1\", B: \"\" }, [\"A\", \"B\", \"C\"])",
+    "output": "{ missing: [], valid: true }\n{ missing: [\"B\", \"C\"], valid: false }"
+  },
+  "createGracefulShutdown": {
+    "input": "[]",
+    "output": "[\"cleanup\", \"exit:0\"]"
+  },
+  "fixParseDotEnvLine": {
+    "input": "fixParseDotEnvLine(\n  \"DATABASE_URL=postgres://user:pass@host/db?ssl=true\",\n)",
+    "output": "[\"DATABASE_URL\", \"postgres://user:pass@host/db?ssl=true\"]"
+  },
+  "fixExitCodeFromError": {
+    "input": "fixExitCodeFromError(new Error(\"boom\"))\nfixExitCodeFromError(null)\nfixExitCodeFromError(undefined)",
+    "output": "1\n0\n0"
+  },
+  "refactorBuildEnvSummary": {
+    "input": "refactorBuildEnvSummary(\n  { PORT: \"3000\", HOST: \"localhost\" },\n  [\"PORT\", \"HOST\", \"MISSING\"],\n)",
+    "output": "\"PORT=3000; HOST=localhost\""
+  },
+  "bootstrapApp": {
+    "input": "const registered: Array<{ event: string; listener: SignalListener }> = [];\nconst fakeSignalTarget = {\n  on(event: \"SIGINT\" | \"SIGTERM\", listener: SignalListener) {\n    registered.push({ event, listener });\n    return undefined;\n  },\n};\nconst calls: string[] = [];\nconst result = bootstrapApp({\n  dotEnvContent: \"PORT=4000\\nHOST=fromdotenv\",\n  processEnv: { PORT: \"9000\" },\n  required: [\"PORT\", \"HOST\", \"API_KEY\"],\n  defaults: { HOST: \"localhost\", API_KEY: \"\" },\n  signalTarget: fakeSignalTarget,\n  cleanup: () => calls.push(\"cleanup\"),\n  exit: (code: number) => calls.push(`exit:${code}`),\n});\nresult.config.PORT",
+    "output": "\"9000\""
+  }
+}

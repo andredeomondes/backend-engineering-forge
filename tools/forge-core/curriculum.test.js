@@ -84,10 +84,13 @@ test("unidade expõe conteúdo, exercícios e três níveis de dica", () => {
   );
 });
 
-test("currículo inclui projeto progressivo", () => {
-  const projects = listProjects();
-  assert.equal(projects[0].id, "project-11-ticketatlas");
-  assert.deepEqual(projects.map((project) => project.id), ["project-11-ticketatlas", "project-12-app-treino"]);
+test("currículo inclui os projetos da trilha; os de Java ficam no arquivo", () => {
+  const ids = listProjects().map((project) => project.id).sort();
+  assert.deepEqual(ids, [
+    "project-01-order-workbench", "project-04-postgres-marketplace-lab", "project-06-booking-saas",
+    "project-07-nest-integration", "project-08-event-driven-orders", "project-09-realtime-logistics",
+    "project-10-production-capstone", "project-11-ticketatlas", "project-12-app-treino",
+  ]);
 });
 
 test("roadmap expõe as fases 0–33 do catálogo", () => {
@@ -146,11 +149,33 @@ test("missões de JS-09 têm conteúdo estruturado", () => {
 });
 
 test("toda missão de JS-09…11 tem detalhe; demais caem no resumo", () => {
-  for (const id of ["js-09", "js-10", "js-11"])
-    assert.ok(getUnit(id).exercises.every((e) => e.detail?.objective));
-  const js12 = getUnit("js-12").exercises[0];
-  assert.equal(js12.detail, null);
-  assert.ok(js12.summary.length > 10);
+  for (const id of ["js-09", "js-10", "js-11", "js-12"])
+    assert.ok(getUnit(id).exercises.every((e) => e.detail?.objective && e.detail.rules.length));
+  // Sem missions.json, o objetivo é o resumo do README e o exemplo vem dos testes.
+  const js13 = getUnit("js-13").exercises[0];
+  assert.equal(js13.detail.objective, js13.summary);
+  assert.ok(js13.summary.length > 10);
+  assert.ok(js13.detail.example.input.includes(js13.id));
+});
+
+test("toda missão de SQL tem enunciado completo, regras e Entrada e Saída", () => {
+  const units = listUnits().filter((unit) => unit.track === "sql");
+  assert.equal(units.length, 8);
+  for (const unit of units)
+    for (const exercise of getUnit(unit.id).exercises) {
+      assert.ok(exercise.detail?.example?.input && exercise.detail.example.output, `${unit.id} ${exercise.id}`);
+      assert.ok(exercise.detail.rules.length && exercise.detail.pitfalls.length, `${unit.id} ${exercise.id}`);
+      assert.ok(!/ (por|e|de|com|como|em|duas|o|a|registre|aplique|ordenados)$/.test(exercise.name), `nome cortado: ${exercise.name}`);
+    }
+});
+
+test("todo enunciado de JS, TS e Node mostra Entrada e Saída esperada", () => {
+  const missing = listUnits()
+    .filter((unit) => ["javascript", "typescript", "node"].includes(unit.track))
+    .flatMap((unit) => unit.exercises
+      .filter((exercise) => !exercise.detail?.example?.input || !exercise.detail.example.output)
+      .map((exercise) => `${unit.id}/${exercise.id}`));
+  assert.deepEqual(missing, [], "Rode npm run docs:examples depois de mudar os testes.");
 });
 
 test("summary é o texto do item do README, em uma linha só", () => {

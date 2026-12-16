@@ -6,11 +6,11 @@ import { useTempDatabase } from "./test-helpers.js";
 useTempDatabase();
 const services = await import("./services.js");
 
-test("XP pesa fases igualmente e ignora a Fase 12", () => {
+test("XP pesa fases igualmente e ignora a Fase 12 e as trilhas paralelas", () => {
   services.markTrailNode("f00");
   const t = services.getTrail();
-  assert.equal(t.sheet.phasesTotal, 38);
-  assert.equal(t.sheet.xpPercent, Math.round(100 / 38));
+  assert.equal(t.sheet.phasesTotal, 36);
+  assert.equal(t.sheet.xpPercent, Math.round(100 / 36));
   assert.equal(t.sheet.phasesDone, 1);
 });
 
@@ -31,7 +31,7 @@ test("fase 1 lista unidades e nível LV1", () => {
   const t = services.getTrail();
   assert.equal(t.nodes.find((n) => n.id === "f01").items[0].kind, "unit");
   assert.equal(t.sheet.level.id, "lv1");
-  assert.equal(t.sheet.nextLevel.firstPhase, 37);
+  assert.equal(t.sheet.nextLevel.firstPhase, 9);
   assert.equal(t.sheet.nextLevel.id, "lv2");
   assert.equal(t.nodes.find((n) => n.id === "f01").state, "current");
 });
@@ -74,8 +74,10 @@ test("unidades opcionais aparecem, mas não contam no percentual da fase", () =>
   const js10 = f01.items.find((item) => item.id === "js-10");
   assert.equal(js10.optional, true);
   assert.equal(f01.items.find((item) => item.id === "js-09").optional, false);
-  for (const item of f01.items.filter((i) => !i.optional))
-    services.markAllMissions(item.unitId);
+  for (const item of f01.items.filter((i) => !i.optional)) {
+    if (item.unitId) services.markAllMissions(item.unitId);
+    else services.setTrailItem(item.id, true); // projeto da fase (Order Workbench)
+  }
   assert.equal(services.getTrail().nodes.find((n) => n.id === "f01").percent, 100);
 });
 

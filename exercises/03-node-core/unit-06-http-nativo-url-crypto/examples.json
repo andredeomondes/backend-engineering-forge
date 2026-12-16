@@ -1,0 +1,66 @@
+{
+  "sha256Hex": {
+    "input": "sha256Hex(\"\")\nsha256Hex(\"abc\")",
+    "output": "\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n\"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\""
+  },
+  "hmacSign": {
+    "input": "hmacSign(\"secret\", \"mensagem\")\nhmacSign(\"secret-a\", \"mensagem\")",
+    "output": "\"1529ca64c265bd927feb8f7ac71aba707b8daea2d9b0c713fe6c373a6deb194\"\ndiferente de hmacSign(\"secret-b\", \"mensagem\")"
+  },
+  "randomToken": {
+    "input": "const token = randomToken(16);\ntoken.length",
+    "output": "32"
+  },
+  "generateRequestId": {
+    "input": "generateRequestId()",
+    "output": "combina com /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i"
+  },
+  "constantTimeEqual": {
+    "input": "constantTimeEqual(\"abc123\", \"abc123\")\nconstantTimeEqual(\"abc123\", \"abc124\")\nconstantTimeEqual(\"abc\", \"abcdef\")",
+    "output": "true\nfalse\nfalse"
+  },
+  "parseQueryParams": {
+    "input": "parseQueryParams(\"a=1&b=2\")",
+    "output": "{ a: \"1\", b: \"2\" }"
+  },
+  "parseUrlPath": {
+    "input": "parseUrlPath(\"/users?active=true\")\nparseUrlPath(\"http://example.com/orders/42\")\nparseUrlPath(\"/\")",
+    "output": "\"/users\"\n\"/orders/42\"\n\"/\""
+  },
+  "sendJson": {
+    "input": "response.status\nresponse.headers.get(\"content-type\")\nresponse.json()",
+    "output": "201\n\"application/json\"\n{ ok: true, value: 42 }"
+  },
+  "hmacVerify": {
+    "input": "const signature = hmacSign(\"segredo\", \"conteudo\");\nhmacVerify(\"segredo\", \"conteudo\", signature)",
+    "output": "true"
+  },
+  "readRequestBody": {
+    "input": "payload.received",
+    "output": "\"olá mundo\""
+  },
+  "parseTypedQuery": {
+    "input": "parseTypedQuery(\"/busca?termo=node&pagina=2\")",
+    "output": "{\n  pathname: \"/busca\",\n  query: { termo: \"node\", pagina: \"2\" },\n}"
+  },
+  "createServer": {
+    "input": "pingResponse.status\npingResponse.json()\nechoResponse.status",
+    "output": "200\n{ pong: true }\n201"
+  },
+  "matchPath": {
+    "input": "matchPath(\"/users\", \"/users\")\nmatchPath(\"/users\", \"/users/\")\nmatchPath(\"/\", \"/\")",
+    "output": "true\ntrue\ntrue"
+  },
+  "fixHmacVerification": {
+    "input": "const secret = \"segredo\";\nconst message = \"conteudo\";\nconst correct = hmacSign(secret, message);\nfixHmacVerification(secret, message, correct)",
+    "output": "true"
+  },
+  "refactorParseQuery": {
+    "input": "refactorParseQuery(\"a=1&b=2\")",
+    "output": "{ a: \"1\", b: \"2\" }"
+  },
+  "createTokenServer": {
+    "input": "createResponse.status\ntypeof token\ntoken.startsWith(\"user-123.\")",
+    "output": "201\n\"string\"\ntrue"
+  }
+}

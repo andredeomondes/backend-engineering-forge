@@ -1,0 +1,66 @@
+{
+  "Point": {
+    "input": "const a = new Point(0, 0);\nconst b = new Point(3, 4);\na.distanceTo(b)",
+    "output": "5"
+  },
+  "BankAccount": {
+    "input": "const acc = new BankAccount(\"Ana\", 100);\nacc.getBalance()",
+    "output": "100"
+  },
+  "Shape": {
+    "input": "const rect = new Rectangle(3, 4);\nrect.area()",
+    "output": "12"
+  },
+  "Circle": {
+    "input": "const circle = new Circle(2);\nMath.abs(circle.area() - Math.PI * 2 * 2) < 1e-9",
+    "output": "true"
+  },
+  "Employee": {
+    "input": "const value: Employee[] = employees;",
+    "output": "compila: é um Employee válido (usado em describeWorkforce)"
+  },
+  "Manager": {
+    "input": "const manager = new Manager(\"Ana\", 3000, 4);\nmanager.calculateSalary()",
+    "output": "3800"
+  },
+  "SeniorityLevel": {
+    "input": "new Developer(\"Bruno\", 4000, \"junior\").calculateSalary()\nnew Developer(\"Bruno\", 4000, \"pleno\").calculateSalary()\nnew Developer(\"Bruno\", 4000, \"senior\").calculateSalary()",
+    "output": "4000\n5200\n6400"
+  },
+  "Temperature": {
+    "input": "new Temperature(0).toFahrenheit()\nnew Temperature(100).toFahrenheit()\nTemperature.fromFahrenheit(32).celsius",
+    "output": "32\n212\n0"
+  },
+  "Logger": {
+    "input": "const logs: string[] = [];\nconst logger: Logger = { log: (message: string) => logs.push(message) };\nconst processor = new OrderProcessor(logger);\nprocessor.process(\"A1\", 99.9)",
+    "output": "\"Pedido A1 confirmado\""
+  },
+  "ShoppingCart": {
+    "input": "const cart = new ShoppingCart();\ncart.addItem(\"Caneca\", 10, 2);\ncart.addItem(\"Notebook\", 3000, 1);\ncart.getTotal()",
+    "output": "3020"
+  },
+  "ShuffleStrategy": {
+    "input": "const reverseStrategy: ShuffleStrategy = {\n  shuffle: (songs: string[]) => [...songs].reverse(),\n};\nconst playlist = new Playlist([\"a\", \"b\", \"c\"], reverseStrategy);\nplaylist.play()",
+    "output": "[\"c\", \"b\", \"a\"]"
+  },
+  "Library": {
+    "input": "const library = new Library();\nlibrary.addBook(\"Clean Code\", \"Robert Martin\");\nlibrary.addBook(\"Refactoring\", \"Martin Fowler\");\nlibrary.addBook(\"Effective Java\", \"Joshua Bloch\");\nlibrary.findByAuthor(\"Martin Fowler\")",
+    "output": "[\"Refactoring\"]"
+  },
+  "Wallet": {
+    "input": "const wallet = new Wallet(100);\nwallet.getBalance()",
+    "output": "100"
+  },
+  "ClearanceItem": {
+    "input": "const item = new ClearanceItem(100, 20);\nitem.finalPrice()",
+    "output": "80"
+  },
+  "RobotDog": {
+    "input": "const dog = new RobotDog();\ndog.bark()",
+    "output": "\"Robot dog says: bip-bip\""
+  },
+  "describeWorkforce": {
+    "input": "const employees = [\n  new Manager(\"Ana\", 3000, 4),\n  new Developer(\"Bruno\", 4000, \"pleno\"),\n  new Developer(\"Carla\", 2000, \"senior\"),\n];\ndescribeWorkforce(employees)",
+    "output": "{\n  totalPayroll: 12200,\n  highestPaid: \"Bruno\",\n}"
+  }
+}

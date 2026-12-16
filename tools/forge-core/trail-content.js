@@ -73,6 +73,7 @@ export function validateTrailContent(raw) {
       requireString(item.label, `${item.id}.label`);
       if (item.optional !== undefined && typeof item.optional !== "boolean")
         fail(`${item.id}.optional deve ser booleano`);
+      if (item.project !== undefined) requireString(item.project, `${item.id}.project`);
       if (itemIds.has(item.id)) fail(`id de item duplicado: ${item.id}`);
       itemIds.add(item.id);
     }
@@ -93,6 +94,8 @@ export function validateTrailContent(raw) {
       fail(`${level.id}.compact deve ser booleano`);
     if (level.hidden !== undefined && typeof level.hidden !== "boolean")
       fail(`${level.id}.hidden deve ser booleano`);
+    if (level.parallel !== undefined && typeof level.parallel !== "boolean")
+      fail(`${level.id}.parallel deve ser booleano`);
     if (!Array.isArray(level.phases)) fail(`${level.id}.phases deve ser lista`);
     for (const phase of level.phases) {
       if (!phases.has(phase)) fail(`${level.id} referencia fase desconhecida: ${phase}`);

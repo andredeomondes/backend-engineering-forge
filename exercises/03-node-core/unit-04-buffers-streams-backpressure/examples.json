@@ -1,0 +1,66 @@
+{
+  "createBufferFromString": {
+    "input": "const buf = createBufferFromString(\"olá\");\nBuffer.isBuffer(buf)",
+    "output": "true"
+  },
+  "bufferToString": {
+    "input": "bufferToString(Buffer.from(\"olá\", \"utf8\"))",
+    "output": "\"olá\""
+  },
+  "concatenateBuffers": {
+    "input": "const result = concatenateBuffers([\n  Buffer.from(\"ab\"),\n  Buffer.from(\"cd\"),\n  Buffer.from(\"ef\"),\n]);\nresult.toString(\"utf8\")",
+    "output": "\"abcdef\""
+  },
+  "sliceBuffer": {
+    "input": "const buf = Buffer.from(\"abcdefgh\");\nsliceBuffer(buf, 2, 5).toString(\"utf8\")",
+    "output": "\"cde\""
+  },
+  "buffersAreEqual": {
+    "input": "buffersAreEqual(Buffer.from(\"abc\"), Buffer.from(\"abc\"))\nbuffersAreEqual(Buffer.from(\"abc\"), Buffer.from(\"abd\"))\nbuffersAreEqual(Buffer.from(\"ab\"), Buffer.from(\"abc\"))",
+    "output": "true\nfalse\nfalse"
+  },
+  "encodeHex": {
+    "input": "encodeHex(Buffer.from([0, 255, 16]))",
+    "output": "\"00ff10\""
+  },
+  "decodeHex": {
+    "input": "decodeHex(\"00ff10\")",
+    "output": "Buffer.from([0, 255, 16])"
+  },
+  "utf8ByteLength": {
+    "input": "utf8ByteLength(\"abc\")\nutf8ByteLength(\"á\")",
+    "output": "3\n2"
+  },
+  "parseChunkedMessage": {
+    "input": "const message = \"mensagem de teste\";\nconst header = Buffer.alloc(4);\nheader.writeUInt32BE(Buffer.byteLength(message, \"utf8\"), 0);\nconst full = Buffer.concat([header, Buffer.from(message, \"utf8\")]);\nconst chunks = [full.subarray(0, 3), full.subarray(3, 10), full.subarray(10)];\nconst parsed = parseChunkedMessage(chunks);\nparsed.length",
+    "output": "Buffer.byteLength(message, \"utf8\")"
+  },
+  "createUppercaseTransform": {
+    "input": "const transform = createUppercaseTransform();\nconst source = arrayReadable([\"ola \", \"mundo\"]);\ncollectViaPipeline(source, transform)",
+    "output": "\"OLA MUNDO\""
+  },
+  "collectViaPipeline": {
+    "input": "const source = arrayReadable([\"a\", \"b\", \"c\"]);\ncollectViaPipeline(source, createUppercaseTransform())",
+    "output": "\"ABC\""
+  },
+  "writeAllRespectingBackpressure": {
+    "input": "const sinkChunks: Buffer[] = [];\nBuffer.concat(sinkChunks).toString(\"utf8\")",
+    "output": "\"aaaabbbbccccdddd\""
+  },
+  "readSinkBeforePipelineFinishes": {
+    "input": "readSinkBeforePipelineFinishes([\"um\", \"dois\", \"tres\"])",
+    "output": "\"umdoistres\""
+  },
+  "writeAllIgnoringBackpressure": {
+    "input": "const sinkChunks: Buffer[] = [];\nBuffer.concat(sinkChunks).toString(\"utf8\")",
+    "output": "\"aabbcc\""
+  },
+  "joinBuffersUgly": {
+    "input": "const result = joinBuffersUgly([\n  Buffer.from(\"foo\"),\n  Buffer.from(\"bar\"),\n  Buffer.from(\"baz\"),\n]);\nresult.toString(\"utf8\")",
+    "output": "\"foobarbaz\""
+  },
+  "processLogLines": {
+    "input": "const source = arrayReadable([\"ola mun\", \"do\\nteste\\nfim\"]);\nprocessLogLines(source)",
+    "output": "[\"OLA MUNDO\", \"TESTE\", \"FIM\"]"
+  }
+}

@@ -17,7 +17,10 @@ const glyph = { done: "✓", current: "●", pending: "○" } as const;
 
 export function explorerPath(node: ExplorerNode) {
   if (node.unitId) return `/unidade/${node.unitId}`;
+  if (node.project) return `/projetos/${node.project}`;
   if (node.kind === "level") return node.id === "dsa" ? "/algoritmos" : "/trilha";
+  // Etapas de DSA abrem a sessão do dia; a etapa inteira fica em /trilha/f12.
+  if (node.kind === "item" && node.id.startsWith("f12/")) return "/algoritmos";
   return `/trilha/${node.id}`;
 }
 

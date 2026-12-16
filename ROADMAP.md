@@ -8,18 +8,26 @@
 
 ## Sequência recomendada
 
-| Nível | Escopo |
-| --- | --- |
-| `lv1` | TypeScript com TicketAtlas. Comece com tipos básicos em funções de JavaScript conhecidas. Aplique em seguida no contrato, nos testes e no debugging da API em memória. |
-| `lv2` | Ciência da computação. Pratique estruturas de dados e complexidade com exemplos do projeto. C serve de laboratório de memória. |
-| `lv3` | Backend em TypeScript. Evolua para Node, Postgres, segurança, testes de integração e mensageria conforme houver necessidade. |
-| `lv4` | Python e fundamentos de IA ligados a uma tarefa concreta de avaliação ou dados. |
-| `lv5` | IA aplicada. Evolua o TicketAtlas com avaliação de respostas e busca de fontes. |
-| `lv6` | Operação, observabilidade e produção. |
-| `lv7` | Engenharia avançada. |
-| `lv8` | Arquivo da formação histórica. |
+| Nível | O que estuda (em ordem) | Projeto que aplica |
+| --- | --- | --- |
+| `lv1` | JavaScript → Git, terminal e HTTP → TypeScript | **Order Workbench CLI** (depois do `js-06`) e **TicketAtlas marco 1** (`ts-09`) |
+| `lv2` | Node e HTTP do zero → SQL e Postgres → API do TicketAtlas (Express, auth, Docker) → design e testes → cache e mensageria → TS aplicado | **Marketplace Database Lab** (depois do `sql-08`), **TicketAtlas marcos 1.5 a 4 e 7**, **Integrações com NestJS** (fecha o nível) |
+| `lv3` | HTML, CSS e DOM → React com TypeScript → qualidade web | **TicketAtlas marco 5** e **SaaS de agendamentos** (NestJS + Next.js, fecha o nível) |
+| `lv4` | Fundamentos de IA → Python → matemática e ML → cérebro de IA (RAG) → agentes e evals | **TicketAtlas marco 6 e Estação 2** |
+| `lv5` | Linux → CI/CD → IaC → observabilidade → performance → DR e FinOps → App de treino → confiabilidade | **Production Capstone** (TicketAtlas em produção) e **App de treino** |
+| `lv6` | Postgres avançado → mensageria avançada → APIs sem downtime → segurança → capacidade → caos e SRE → system design → arquitetura e portfólio → liderança → gates finais | **Pedidos orientados a eventos** e **Logística em tempo real** |
+| `lv7` | **Trilha paralela:** fundamentos de computação (C, redes e sockets, SO, algoritmos e matemática discreta). No seu ritmo, fora do percentual. | — |
+| `lv8` | Arquivo: Java e Spring (LedgerFlow, Estoque em Java, API Comercial). Opcional. | — |
 
-DSA e inglês complementam a prática, conforme o tempo e a necessidade do projeto.
+Cada nível segue o mesmo ritmo: **estuda a fase → aplica no projeto → o
+projeto pede a fase seguinte**. No LV6, os dados e a mensageria vêm antes de
+zero-downtime e segurança, porque esses dependem deles; capacidade vem antes de
+caos; system design, portfólio e liderança fecham, quando já há projetos para
+defender.
+
+A ordem segue os marcos do TicketAtlas: cada nível ensina o que o próximo marco
+do projeto usa. DSA em C++ e fundamentos de computação correm em paralelo; inglês
+complementa a prática.
 A seção abaixo é referência para aprofundamento. O [roteiro de 540 dias](docs/curriculum/study-sessions.md)
 preserva o histórico.
 

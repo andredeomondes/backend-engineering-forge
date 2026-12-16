@@ -2,29 +2,29 @@
   {
     "index": 1,
     "id": "sql-ex-1",
-    "name": "-- crie orders(id identity PK, reference unique, status, created_at) e registre",
+    "name": "Migration 001: tabela orders",
     "group": "Exercícios",
-    "summary": "-- crie orders(id identity PK, reference unique, status, created_at) e registre"
+    "summary": "Criar orders(id identity PK, reference unique, status, created_at) e registrar version = 1 em schema_migrations."
   },
   {
     "index": 2,
     "id": "sql-ex-2",
-    "name": "-- adicione public_id text, preencha registros existentes quando houver, aplique",
+    "name": "Migration 002: public_id obrigatório e único",
     "group": "Exercícios",
-    "summary": "-- adicione public_id text, preencha registros existentes quando houver, aplique"
+    "summary": "Adicionar public_id, preencher os registros existentes, aplicar NOT NULL e UNIQUE e registrar version = 2."
   },
   {
     "index": 3,
     "id": "sql-ex-3",
-    "name": "-- insira seis pedidos determinísticos com datas, incluindo empate de created_at.",
+    "name": "Seed determinístico e repetível",
     "group": "Exercícios",
-    "summary": "-- insira seis pedidos determinísticos com datas, incluindo empate de created_at."
+    "summary": "Inserir seis pedidos com datas fixas, incluindo um empate de created_at, sem duplicar ao rodar de novo."
   },
   {
     "index": 4,
     "id": "sql-ex-4",
-    "name": "-- crie page_after_cursor com no máximo três pedidos posteriores ao cursor",
+    "name": "Paginação por cursor composto",
     "group": "Exercícios",
-    "summary": "-- crie page_after_cursor com no máximo três pedidos posteriores ao cursor"
+    "summary": "Criar page_after_cursor com no máximo três pedidos posteriores ao cursor ('2026-01-02T10:00:00Z', 'PUB-002'), ordenados por (created_at, public_id)."
   }
 ]

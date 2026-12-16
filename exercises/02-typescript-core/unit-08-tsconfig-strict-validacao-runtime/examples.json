@@ -1,0 +1,66 @@
+{
+  "validateAge": {
+    "input": "validateAge(-1)\nvalidateAge(121)\ne instanceof ValidationError",
+    "output": "lança erro ValidationError\nlança erro ValidationError\ntrue"
+  },
+  "findUserOrThrow": {
+    "input": "findUserOrThrow(\"2\", users)\ne instanceof NotFoundError\n(e as NotFoundError).resourceId",
+    "output": "{ id: \"2\", name: \"Bruno\" }\ntrue\n\"999\""
+  },
+  "describeCaughtError": {
+    "input": "describeCaughtError(new ValidationError(\"age\", \"idade inválida\"))\ndescribeCaughtError(new Error(\"falhou\"))\ndescribeCaughtError(\"boom\")",
+    "output": "\"campo inválido (age): idade inválida\"\n\"erro: falhou\"\n\"valor lançado não é um Error: boom\""
+  },
+  "safeJsonParse": {
+    "input": "safeJsonParse('{\"a\":1}')",
+    "output": "{ ok: true, value: { a: 1 } }"
+  },
+  "parsePositiveInteger": {
+    "input": "parsePositiveInteger(\"5\")\nparsePositiveInteger(\"-3\").ok\nparsePositiveInteger(\"3.5\").ok",
+    "output": "{ ok: true, value: 5 }\nfalse\nfalse"
+  },
+  "divide": {
+    "input": "divide(10, 2)\ndivide(1, 0)",
+    "output": "{ ok: true, value: 5 }\n{ ok: false, error: \"divisão por zero\" }"
+  },
+  "isUserShape": {
+    "input": "isUserShape({ name: \"Ana\", age: 30 })\nisUserShape({ name: \"Ana\" })\nisUserShape(null)",
+    "output": "true\nfalse\nfalse"
+  },
+  "parseUserPayload": {
+    "input": "parseUserPayload({ name: \"Ana\", age: 30 })",
+    "output": "{\n  ok: true,\n  value: { name: \"Ana\", age: 30 },\n}"
+  },
+  "unwrapOrThrow": {
+    "input": "unwrapOrThrow({ ok: true, value: 5 })\nunwrapOrThrow({ ok: false, error: \"falhou\" })",
+    "output": "5\nlança erro /falhou/"
+  },
+  "mapResult": {
+    "input": "mapResult({ ok: true, value: 2 }, (x: number) => x * 10)\nmapResult({ ok: false, error: \"e\" }, (x: number) => x * 10)",
+    "output": "{ ok: true, value: 20 }\n{ ok: false, error: \"e\" }"
+  },
+  "chainValidations": {
+    "input": "chainValidations({ name: \"Ana\", age: 30 })",
+    "output": "{\n  ok: true,\n  value: { name: \"Ana\", age: 30 },\n}"
+  },
+  "parseConfigFromEnv": {
+    "input": "parseConfigFromEnv({ PORT: \"3000\", HOST: \"localhost\" })\nparseConfigFromEnv({ HOST: \"localhost\" }).ok\nparseConfigFromEnv({ PORT: \"3000\" }).ok",
+    "output": "{ ok: true, value: { port: 3000, host: \"localhost\" } }\nfalse\nfalse"
+  },
+  "divideSafe": {
+    "input": "divideSafe(10, 2)",
+    "output": "{ ok: true, value: 5 }"
+  },
+  "describeThrownValue": {
+    "input": "describeThrownValue(() => {\n  throw new Error(\"oops\");\n})",
+    "output": "\"erro: oops\""
+  },
+  "parseIntOrThrow": {
+    "input": "parseIntOrThrow(\"42\")\nparseIntOrThrow(\"\")\nparseIntOrThrow(\"4.5\")",
+    "output": "42\nlança erro TypeError\nlança erro TypeError"
+  },
+  "processBatch": {
+    "input": "const result = processBatch([\"3\", \"abc\", \"10\", 5, \"-1\", \"0\"]);\nresult.successes",
+    "output": "[3, 10]"
+  }
+}

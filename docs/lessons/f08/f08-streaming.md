@@ -63,3 +63,9 @@ No cliente, `EventSource` ou `fetch` com leitura do corpo (`response.body.getRea
 - Streaming = menor espera percebida, mesmo custo.
 - SSE: conexão aberta com eventos.
 - Cancele ao desconectar; trate erro no meio.
+
+## Gabarito
+
+1. O tempo até o primeiro conteúdo: a pessoa começa a ler antes. O tempo total quase não muda.
+2. Pelo fechamento da conexão (`close`) ou por um sinal de cancelamento, que deve abortar a chamada ao provedor.
+3. Porque o JSON só fica válido quando termina; valide no fim, ou use um parser incremental próprio para isso.

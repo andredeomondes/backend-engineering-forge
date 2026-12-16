@@ -1,0 +1,66 @@
+{
+  "createRectangleClass": {
+    "input": "const Rectangle = createRectangleClass();\nconst r = new Rectangle(3, 4);\nr.area()",
+    "output": "12"
+  },
+  "createStackClass": {
+    "input": "const Stack = createStackClass();\nconst s = new Stack();\ns.isEmpty()",
+    "output": "true"
+  },
+  "createCounterClass": {
+    "input": "const Counter = createCounterClass();\nconst c = new Counter(5);\nc.increment()",
+    "output": "6"
+  },
+  "createAnimalAndDogClasses": {
+    "input": "const { Animal, Dog } = createAnimalAndDogClasses();\nconst d = new Dog(\"Rex\");\nd.speak()",
+    "output": "\"Rex faz Au au\""
+  },
+  "getPrototypeChain": {
+    "input": "class Base {}\nclass Mid extends Base {}\nclass Leaf extends Mid {}\ngetPrototypeChain(new Leaf())",
+    "output": "[\"Leaf\", \"Mid\", \"Base\", \"Object\"]"
+  },
+  "createTemperatureClass": {
+    "input": "const Temperature = createTemperatureClass();\nconst t = new Temperature(0);\nt.fahrenheit",
+    "output": "32"
+  },
+  "createIdGeneratorClass": {
+    "input": "const IdGenerator = createIdGeneratorClass();\nIdGenerator.reset();\nIdGenerator.next()",
+    "output": "1"
+  },
+  "withTimestamps": {
+    "input": "class Plain {\n  constructor(x) {\n    this.x = x;\n  }\n}\nconst Timestamped = withTimestamps(Plain);\nconst inst = new Timestamped(5);\ninst.x",
+    "output": "5"
+  },
+  "createShapeClasses": {
+    "input": "const { Shape, Circle, Square, totalArea } = createShapeClasses();\nnew Shape().area()",
+    "output": "lança erro"
+  },
+  "createEventEmitterClass": {
+    "input": "[]",
+    "output": "[1, 2]"
+  },
+  "definePrototypeMethod": {
+    "input": "class Empty {}\ndefinePrototypeMethod(Empty, \"greet\", function () {\n  return \"oi \" + this.constructor.name;\n});\nconst instance = new Empty();\ninstance.greet()",
+    "output": "\"oi Empty\""
+  },
+  "createLinkedListClass": {
+    "input": "const LinkedList = createLinkedListClass();\nconst list = new LinkedList();\nlist.append(1).append(2).append(3);\nlist.toArray()",
+    "output": "[1, 2, 3]"
+  },
+  "ShoppingCart": {
+    "input": "const cart = new ShoppingCart();\ncart.addItem({ name: \"teclado\", price: 150 });\ncart.addItem({ name: \"mouse\", price: 50 });\ncart.items.length",
+    "output": "2"
+  },
+  "Vector": {
+    "input": "const a = new Vector(1, 2);\nconst b = new Vector(3, 4);\nconst result = a.add(b);\nresult.x",
+    "output": "4"
+  },
+  "Order": {
+    "input": "new Order(\"pending\", 50).summary()\nnew Order(\"pending\", 150).summary()\nnew Order(\"paid\", 80).summary()",
+    "output": "\"Pedido pendente: R$50\"\n\"Pedido pendente de alto valor: R$150\"\n\"Pedido pago: R$80\""
+  },
+  "createInventoryClass": {
+    "input": "const Inventory = createInventoryClass();\nconst inventory = new Inventory();\ninventory.addProduct({ id: 1, name: \"Mouse\", price: 50, category: \"perifericos\" });\ninventory.addProduct({ id: 2, name: \"Teclado\", price: 150, category: \"perifericos\" });\ninventory.addProduct({ id: 3, name: \"Monitor\", price: 800, category: \"video\" });\ninventory.totalValue()",
+    "output": "1000"
+  }
+}

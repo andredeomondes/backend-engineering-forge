@@ -64,3 +64,9 @@ echo $?    # 0 se deu certo
 - CLI = entrada, prompt, chamada, validação, saída.
 - stdout só o resultado; erros no stderr com código ≠ 0.
 - Cliente injetável para testar sem rede.
+
+## Gabarito
+
+1. stdout é o resultado que outro programa pode consumir (`| jq`); stderr é para erros e logs, sem sujar a saída útil.
+2. Injetando um provedor falso que devolve respostas fixas, inclusive erros, e verificando saída e código de saída.
+3. Arquivo ausente ou vazio, provedor fora do ar ou lento, resposta em formato inválido e chave de API ausente.

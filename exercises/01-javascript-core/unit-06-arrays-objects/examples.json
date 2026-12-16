@@ -1,0 +1,66 @@
+{
+  "buildRangeArray": {
+    "input": "buildRangeArray(1, 5)\nbuildRangeArray(3, 3)",
+    "output": "[1, 2, 3, 4, 5]\n[3]"
+  },
+  "pushAndSlice": {
+    "input": "const items = [1, 2, 3];\npushAndSlice(items, 4, 3)",
+    "output": "[2, 3, 4]"
+  },
+  "joinNames": {
+    "input": "joinNames([{ name: \"Ana\" }, { name: \"Bruno\" }, { name: \"Caio\" }])\njoinNames([])",
+    "output": "\"Ana, Bruno, Caio\"\n\"\""
+  },
+  "findProductById": {
+    "input": "const products = [\n  { id: 1, name: \"Teclado\" },\n  { id: 2, name: \"Mouse\" },\n];\nfindProductById(products, 2)",
+    "output": "{ id: 2, name: \"Mouse\" }"
+  },
+  "countByKey": {
+    "input": "countByKey([{ status: \"ok\" }, { status: \"fail\" }, { status: \"ok\" }], \"status\")\ncountByKey([], \"status\")",
+    "output": "{ ok: 2, fail: 1 }\n{}"
+  },
+  "buildUserObject": {
+    "input": "buildUserObject(1, \"Ana\", \"ana@example.com\")",
+    "output": "{\n  id: 1,\n  name: \"Ana\",\n  email: \"ana@example.com\",\n}"
+  },
+  "listObjectKeysSorted": {
+    "input": "listObjectKeysSorted({ zeta: 1, alpha: 2, mu: 3 })",
+    "output": "[\n  \"alpha\",\n  \"mu\",\n  \"zeta\",\n]"
+  },
+  "mergeObjectsShallow": {
+    "input": "const base = { a: 1, b: 2 };\nconst overrides = { b: 20, c: 30 };\nmergeObjectsShallow(base, overrides)",
+    "output": "{ a: 1, b: 20, c: 30 }"
+  },
+  "groupByStatus": {
+    "input": "const orders = [\n  { status: \"paid\", id: 1 },\n  { status: \"pending\", id: 2 },\n  { status: \"paid\", id: 3 },\n];\ngroupByStatus(orders)",
+    "output": "{\n  paid: [\n    { status: \"paid\", id: 1 },\n    { status: \"paid\", id: 3 },\n  ],\n  pending: [{ status: \"pending\", id: 2 }],\n}"
+  },
+  "invertObject": {
+    "input": "invertObject({ a: 1, b: 2 })",
+    "output": "{ 1: \"a\", 2: \"b\" }"
+  },
+  "removeDuplicatesByKey": {
+    "input": "const items = [\n  { id: 1, name: \"a\" },\n  { id: 2, name: \"b\" },\n  { id: 1, name: \"a-duplicado\" },\n];\nremoveDuplicatesByKey(items, \"id\")",
+    "output": "[\n  { id: 1, name: \"a\" },\n  { id: 2, name: \"b\" },\n]"
+  },
+  "buildFrequencyTable": {
+    "input": "buildFrequencyTable([\"a\", \"b\", \"a\", \"c\", \"b\", \"a\"])",
+    "output": "{\n  a: 3,\n  b: 2,\n  c: 1,\n}"
+  },
+  "sumPricesBuggy": {
+    "input": "sumPricesBuggy([{ price: 10 }, { price: 20 }, { price: 30 }])\nsumPricesBuggy([])",
+    "output": "60\n0"
+  },
+  "addTagBuggy": {
+    "input": "const sharedTags = [\"javascript\"];\nconst article = { title: \"Post A\", tags: sharedTags };\nconst result = addTagBuggy(article, \"backend\");\nresult.tags",
+    "output": "[\"javascript\", \"backend\"]"
+  },
+  "refactorActiveUserNames": {
+    "input": "const users = [\n  { name: \"Ana\", active: true },\n  { name: \"Bruno\", active: false },\n  { name: \"Caio\", active: true },\n];\nrefactorActiveUserNames(users)",
+    "output": "[\"Ana\", \"Caio\"]"
+  },
+  "buildInventoryReport": {
+    "input": "const products = [\n  { name: \"Teclado\", category: \"periféricos\", price: 100, quantity: 2 },\n  { name: \"Mouse\", category: \"periféricos\", price: 50, quantity: 3 },\n  { name: \"Monitor\", category: \"telas\", price: 800, quantity: 1 },\n];\nbuildInventoryReport(products)",
+    "output": "{\n  totalProducts: 3,\n  totalValue: 1150,\n  byCategory: { periféricos: 2, telas: 1 },\n}"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "delayCallback": {
+    "input": "promisify(delayCallback)(10, \"ok\")",
+    "output": "\"ok\""
+  },
+  "safeDivideCallback": {
+    "input": "promisify(safeDivideCallback)(10, 2)\npromisify(safeDivideCallback)(10, 0)",
+    "output": "5\nrejeita /zero/i"
+  },
+  "fetchUserByIdCallback": {
+    "input": "const users = [\n  { id: 1, name: \"Ana\" },\n  { id: 2, name: \"Bruno\" },\n];\npromisify(fetchUserByIdCallback)(2, users)",
+    "output": "{ id: 2, name: \"Bruno\" }"
+  },
+  "validatePositiveCallback": {
+    "input": "promisify(validatePositiveCallback)(5)\npromisify(validatePositiveCallback)(0)\npromisify(validatePositiveCallback)(-3)",
+    "output": "5\nrejeita Error\nrejeita Error"
+  },
+  "mapSeriesCallback": {
+    "input": "const order = [];\nconst double = (item, cb) => {\n  setTimeout(() => {\n    order.push(item);\n    cb(null, item * 2);\n  }, 0);\n};\npromisify(mapSeriesCallback)([1, 2, 3], double)",
+    "output": "[2, 4, 6]"
+  },
+  "parallelCallback": {
+    "input": "const task = (value, ms) => (cb) => setTimeout(() => cb(null, value), ms);\nconst tasks = [task(\"a\", 30), task(\"b\", 5), task(\"c\", 15)];\npromisify(parallelCallback)(tasks)",
+    "output": "[\"a\", \"b\", \"c\"]"
+  },
+  "waterfallCallback": {
+    "input": "const tasks = [\n  (cb) => cb(null, 2),\n  (prev, cb) => cb(null, prev + 3),\n  (prev, cb) => cb(null, prev * 10),\n];\npromisify(waterfallCallback)(tasks)",
+    "output": "50"
+  },
+  "retryCallback": {
+    "input": "let attempts = 0;\nconst flaky = (cb) => {\n  attempts += 1;\n  if (attempts < 3) {\n    cb(new Error(\"tente de novo\"));\n  } else {\n    cb(null, \"sucesso\");\n  }\n};\npromisify(retryCallback)(flaky, 5)",
+    "output": "\"sucesso\""
+  },
+  "timeoutCallback": {
+    "input": "const fast = (cb) => setTimeout(() => cb(null, \"rápido\"), 5);\npromisify(timeoutCallback)(fast, 50)",
+    "output": "\"rápido\""
+  },
+  "cacheCallback": {
+    "input": "let calls = 0;\nconst fn = (key, cb) => {\n  calls += 1;\n  setTimeout(() => cb(null, `valor-${key}`), 5);\n};\nconst cached = cacheCallback(fn);\nconst cachedAsync = promisify(cached);\ncachedAsync(\"x\")",
+    "output": "\"valor-x\""
+  },
+  "seriesUntilCallback": {
+    "input": "const isEven = (item, cb) => setTimeout(() => cb(null, item % 2 === 0), 0);\npromisify(seriesUntilCallback)([1, 3, 4, 5], isEven)",
+    "output": "4"
+  },
+  "composeUserOrdersCallback": {
+    "input": "const fetchUserCb = (id, cb) => setTimeout(() => cb(null, { id, name: \"Ana\" }), 0);\nconst fetchOrdersCb = (userId, cb) =>\nsetTimeout(() => cb(null, [{ id: 1, userId }]), 0);\npromisify(composeUserOrdersCallback)(\n  fetchUserCb,\n  fetchOrdersCb,\n  7,\n)",
+    "output": "{\n  user: { id: 7, name: \"Ana\" },\n  orders: [{ id: 1, userId: 7 }],\n}"
+  },
+  "fixDoubleCallbackBug": {
+    "input": "promisify(fixDoubleCallbackBug)(4)\nerr instanceof Error\nresult",
+    "output": "8\ntrue\nundefined"
+  },
+  "fixSwallowedErrorCallback": {
+    "input": "const users = [{ id: 1, name: \"Ana\" }];\npromisify(fixSwallowedErrorCallback)(1, users)",
+    "output": "{ id: 1, name: \"Ana\" }"
+  },
+  "refactorCallbackPyramid": {
+    "input": "const api = {\n  fetchUser: (id, cb) => setTimeout(() => cb(null, { id, name: \"Ana\" }), 0),\n  fetchOrders: (userId, cb) => setTimeout(() => cb(null, [{ id: 100, userId }]), 0),\n  fetchOrderItems: (orderId, cb) =>\n    setTimeout(() => cb(null, [{ sku: \"abc\", orderId }]), 0),\n};\npromisify(refactorCallbackPyramid)(1, api)",
+    "output": "{\n  user: { id: 1, name: \"Ana\" },\n  orders: [{ id: 100, userId: 1 }],\n  items: [{ sku: \"abc\", orderId: 100 }],\n}"
+  },
+  "processOrdersCallback": {
+    "input": "const orders = [\n  { id: 1, amount: 100 },\n  { id: 2, amount: -10 },\n  { id: 3, amount: 50 },\n];\nconst validateCb = (order, cb) => setTimeout(() => cb(null, order.amount > 0), 0);\nconst saveCb = (order, cb) =>\nsetTimeout(() => cb(null, { ...order, status: \"saved\" }), 0);\npromisify(processOrdersCallback)(orders, validateCb, saveCb)",
+    "output": "{\n  saved: [\n    { id: 1, amount: 100, status: \"saved\" },\n    { id: 3, amount: 50, status: \"saved\" },\n  ],\n  invalid: [2],\n  totalRevenue: 150,\n}"
+  }
+}

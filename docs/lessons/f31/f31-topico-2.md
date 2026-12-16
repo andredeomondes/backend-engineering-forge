@@ -63,3 +63,9 @@ type Criado = ReturnType<typeof criarUsuario>;       // { id: string; nome: stri
 - Derive, não copie.
 - `Pick/Omit/Partial/Record/ReturnType` e `T["campo"]`.
 - Tipos somem em tempo de execução.
+
+## Gabarito
+
+1. Com indexed access: `Usuario["email"]`.
+2. `Pick` escolhe as chaves que entram; `Omit` escolhe as que saem.
+3. Porque tipos somem na execução; o objeto ainda pode ter o campo. É preciso montar o objeto de resposta (ou um DTO) sem o campo.

@@ -1,0 +1,66 @@
+{
+  "whatIsThisUnbound": {
+    "input": "whatIsThisUnbound()",
+    "output": "true"
+  },
+  "createPerson": {
+    "input": "const person = createPerson(\"Ana\");\nperson.greet()",
+    "output": "\"Oi, eu sou Ana\""
+  },
+  "extractAndCallLoosely": {
+    "input": "const person = createPerson(\"Ana\");\nconst result = extractAndCallLoosely(person, \"greet\");\ntypeof result",
+    "output": "\"string\""
+  },
+  "bindMethodToObject": {
+    "input": "const person = createPerson(\"Bob\");\nconst bound = bindMethodToObject(person, \"greet\");\nbound()",
+    "output": "\"Oi, eu sou Bob\""
+  },
+  "sumWithCall": {
+    "input": "function sum(a, b) {\n  return this.base + a + b;\n}\nsumWithCall(sum, { base: 10 }, 1, 2)",
+    "output": "13"
+  },
+  "sumWithApply": {
+    "input": "function sum(a, b) {\n  return this.base + a + b;\n}\nsumWithApply(sum, { base: 100 }, [1, 2])",
+    "output": "103"
+  },
+  "createArrowCounter": {
+    "input": "const counter = createArrowCounter();\ncounter.incrementLater()",
+    "output": "1"
+  },
+  "bindAllMethods": {
+    "input": "const obj = {\n  count: 0,\n  inc() {\n    this.count++;\n    return this.count;\n  },\n};\nconst bound = bindAllMethods(obj);\nconst incAlone = bound.inc;\nincAlone()",
+    "output": "1"
+  },
+  "createChainableCalculator": {
+    "input": "const calc = createChainableCalculator(10);\ncalc.add(5).subtract(3).result()",
+    "output": "12"
+  },
+  "partialWithBind": {
+    "input": "function add3(a, b, c) {\n  return a + b + c;\n}\nconst add10 = partialWithBind(add3, 10);\nadd10(5, 5)",
+    "output": "20"
+  },
+  "borrowArrayMethod": {
+    "input": "const result = borrowArrayMethod({ 0: \"a\", 1: \"b\", length: 2 });\nArray.isArray(result)",
+    "output": "true"
+  },
+  "createEventBus": {
+    "input": "const bus = createEventBus();\nbus.on(\"x\", function (value) {\n  received.push(this === bus ? `bus:${value}` : `other:${value}`);\n});\n[]",
+    "output": "[\"bus:5\"]"
+  },
+  "sumArrayWithContext": {
+    "input": "const obj = { total: 0, numbers: [1, 2, 3, 4] };\nsumArrayWithContext(obj)",
+    "output": "10"
+  },
+  "BuggyCounter": {
+    "input": "const counter = new BuggyCounter();\nconst inc = counter.getIncrementFunction();\ninc()",
+    "output": "1"
+  },
+  "Widget": {
+    "input": "const widget = new Widget(\"botao-salvar\");\nconst click = widget.handleClick;\nclick()",
+    "output": "1"
+  },
+  "createRateLimiter": {
+    "input": "const limiter = createRateLimiter(2);\nlimiter.attempt()",
+    "output": "true"
+  }
+}

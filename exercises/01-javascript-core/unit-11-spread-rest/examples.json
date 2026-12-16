@@ -1,0 +1,66 @@
+{
+  "cloneArray": {
+    "input": "const original = [1, 2, 3];\ncloneArray(original)",
+    "output": "[1, 2, 3]"
+  },
+  "mergeArrays": {
+    "input": "mergeArrays([1, 2], [3, 4])\nmergeArrays([], [1])",
+    "output": "[1, 2, 3, 4]\n[1]"
+  },
+  "cloneObject": {
+    "input": "const original = { a: 1, b: 2 };\ncloneObject(original)",
+    "output": "{ a: 1, b: 2 }"
+  },
+  "mergeObjectsWithOverride": {
+    "input": "const base = { name: \"produto\", price: 10, stock: 5 };\nconst overrides = { price: 15 };\nmergeObjectsWithOverride(base, overrides)",
+    "output": "{\n  name: \"produto\",\n  price: 15,\n  stock: 5,\n}"
+  },
+  "sumAllArgs": {
+    "input": "sumAllArgs(1, 2, 3)\nsumAllArgs()\nsumAllArgs(5)",
+    "output": "6\n0\n5"
+  },
+  "firstAndRest": {
+    "input": "firstAndRest([1, 2, 3, 4])\nfirstAndRest([9])",
+    "output": "{ first: 1, rest: [2, 3, 4] }\n{ first: 9, rest: [] }"
+  },
+  "spreadIntoCall": {
+    "input": "spreadIntoCall([1, 2, 3], (a, b, c) => a + b + c)\nspreadIntoCall([4, 5], Math.max)",
+    "output": "6\n5"
+  },
+  "addProperty": {
+    "input": "const original = { a: 1 };\naddProperty(original, \"b\", 2)",
+    "output": "{ a: 1, b: 2 }"
+  },
+  "describeMainAndExtras": {
+    "input": "describeMainAndExtras(\"Ana\", \"Bia\", \"Caio\", \"Duda\")\ndescribeMainAndExtras(\"Ana\", \"Bia\")",
+    "output": "\"Ana, Bia e mais 2: Caio, Duda\"\n\"Ana, Bia e mais 0: \""
+  },
+  "shallowMergeConfig": {
+    "input": "const base = { env: \"dev\", server: { port: 3000, host: \"localhost\" } };\nconst patch = { env: \"prod\", server: { port: 8080 } };\nshallowMergeConfig(base, patch)",
+    "output": "{\n  env: \"prod\",\n  server: { port: 8080 },\n}"
+  },
+  "removeKey": {
+    "input": "const original = { id: 1, name: \"x\", secret: \"shh\" };\nremoveKey(original, \"secret\")",
+    "output": "{ id: 1, name: \"x\" }"
+  },
+  "combineArraysUnique": {
+    "input": "combineArraysUnique([1, 2], [2, 3], [3, 4])\ncombineArraysUnique()",
+    "output": "[1, 2, 3, 4]\n[]"
+  },
+  "fixSpreadMutationBug": {
+    "input": "const cart = [\"camisa\", \"calça\"];\nfixSpreadMutationBug(cart, \"boné\")",
+    "output": "[\"camisa\", \"calça\", \"boné\"]"
+  },
+  "fixRestParamsOrderBug": {
+    "input": "fixRestParamsOrderBug(\"cores\", \"azul\", \"verde\")",
+    "output": "\"cores: azul, verde\""
+  },
+  "refactorConcatViaPush": {
+    "input": "refactorConcatViaPush([[1, 2], [3], [], [4, 5]])",
+    "output": "[1, 2, 3, 4, 5]"
+  },
+  "buildUpdatedOrder": {
+    "input": "const order = {\n  id: 1,\n  status: \"pending\",\n  items: [\n    { name: \"Camisa\", price: 50, qty: 2 },\n    { name: \"Calça\", price: 100, qty: 1 },\n  ],\n  total: 200,\n};\nconst updates = { status: \"paid\" };\nconst extraItems = [{ name: \"Brinde\", price: 0, qty: 1 }];\nconst result = buildUpdatedOrder(order, updates, extraItems);\nresult.status",
+    "output": "\"paid\""
+  }
+}

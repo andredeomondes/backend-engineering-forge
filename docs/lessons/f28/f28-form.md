@@ -64,3 +64,9 @@ form.addEventListener("submit", (event) => {
 - Todo dado externo é suspeito; o servidor valida sempre.
 - Label em todo campo; erro junto do campo e acionável.
 - `preventDefault` no submit para controlar o fluxo.
+
+## Gabarito
+
+1. Porque pode ser desligada ou contornada (requisição direta); o servidor sempre valida de novo.
+2. Clicar no rótulo foca o campo, e o leitor de tela anuncia o nome do campo.
+3. Ler todos os campos do formulário de uma vez, pelos `name`, sem buscar cada um no DOM.
