@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 
 import { TRAIL_PATH } from "./paths.js";
 
@@ -7,7 +7,9 @@ const NODE_KINDS = ["phase", "dsa"];
 const MIN_ITEMS = 5;
 const MAX_ITEMS = 10;
 
+// Releitura quando trilha.json muda: editar a trilha não exige reiniciar o app.
 let cached = null;
+let cachedStamp = -1;
 
 function fail(message) {
   throw new Error(`trilha.json inválido: ${message}`);
@@ -106,7 +108,10 @@ export function validateTrailContent(raw) {
 }
 
 export function loadTrailContent() {
-  if (!cached)
+  const stamp = statSync(TRAIL_PATH).mtimeMs;
+  if (!cached || stamp !== cachedStamp) {
     cached = validateTrailContent(JSON.parse(readFileSync(TRAIL_PATH, "utf8")));
+    cachedStamp = stamp;
+  }
   return cached;
 }

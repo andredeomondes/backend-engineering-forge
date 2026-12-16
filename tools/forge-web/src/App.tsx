@@ -221,6 +221,25 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
   const [timerError, setTimerError] = useState("");
   const [now, setNow] = useState(() => new Date());
   const endBoot = useCallback(() => setBooting(false), []);
+  // Recarrega painel e tela atual ao voltar para a janela (conteúdo ou progresso
+  // podem ter mudado fora do app) e ao trocar de seção (Hoje, Trilha, Projetos...).
+  const [refresh, setRefresh] = useState(0);
+  const lastRefresh = useRef(0);
+  useEffect(() => {
+    const bump = () => {
+      if (document.visibilityState !== "visible") return;
+      const at = Date.now();
+      if (at - lastRefresh.current < 1500) return;
+      lastRefresh.current = at;
+      setRefresh((value) => value + 1);
+    };
+    window.addEventListener("focus", bump);
+    document.addEventListener("visibilitychange", bump);
+    return () => {
+      window.removeEventListener("focus", bump);
+      document.removeEventListener("visibilitychange", bump);
+    };
+  }, []);
   const activeEditor = editor?.path === path ? editor : undefined;
   const details = loaded?.path === path ? loaded.details : undefined;
   const codeUnit =
@@ -246,6 +265,25 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
     };
   }, [desktopDashboard]);
 
+  const section = route.section;
+  const firstSync = useRef(true);
+  useEffect(() => {
+    if (firstSync.current) {
+      firstSync.current = false;
+      return;
+    }
+    let active = true;
+    api
+      .dashboard()
+      .then((result) => {
+        if (active) setData(result);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [refresh, section]);
+
   useEffect(() => {
     let active = true;
     loadDetails(path, desktop)
@@ -258,7 +296,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
     return () => {
       active = false;
     };
-  }, [path, desktop]);
+  }, [path, desktop, refresh]);
 
   const lastScreen = useRef(path);
   useEffect(() => {
