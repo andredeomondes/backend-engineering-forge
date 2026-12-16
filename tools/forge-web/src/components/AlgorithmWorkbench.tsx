@@ -10,6 +10,28 @@ import "./unit/run-console.css";
 const InkConsole = lazy(async () => ({ default: (await import("./unit/InkConsole")).InkConsole }));
 
 const customKey = (practiceId: string) => `forge-algorithm-cases-v1:${practiceId}`;
+const submissionsKey = (practiceId: string) => `forge-algorithm-submissions-v1:${practiceId}`;
+
+type Verdict = "Aceito" | "Resposta errada" | "Tempo limite excedido" | "Erro de execução" | "Erro de compilação";
+type Submission = { at: string; language: PracticeLanguage; verdict: Verdict; passed: number; total: number; timeMs: number; failedCase?: number };
+
+function verdictOf(run: AlgorithmRun): { verdict: Verdict; failedCase?: number } {
+  if (run.compileError) return { verdict: "Erro de compilação" };
+  const index = run.cases.findIndex((item) => !item.passed);
+  if (index < 0) return { verdict: "Aceito" };
+  const failed = run.cases[index];
+  const verdict = /tempo limite/i.test(failed.error) ? "Tempo limite excedido" : failed.error ? "Erro de execução" : "Resposta errada";
+  return { verdict, failedCase: index + 1 };
+}
+
+function readSubmissions(practiceId: string): Submission[] {
+  try {
+    const saved = JSON.parse(localStorage.getItem(submissionsKey(practiceId)) ?? "[]");
+    return Array.isArray(saved) ? saved.filter((item) => typeof item?.verdict === "string") : [];
+  } catch {
+    return [];
+  }
+}
 
 function readCustom(practiceId: string): AlgorithmCase[] {
   try {
@@ -39,7 +61,9 @@ export function AlgorithmWorkbench({ practiceId, onSolved, appearance }: { pract
   const [result, setResult] = useState<AlgorithmRun>();
   const [custom, setCustom] = useState<AlgorithmCase[]>(() => readCustom(practiceId));
   const [draftCase, setDraftCase] = useState({ input: "", expected: "" });
-  const [panel, setPanel] = useState<"tests" | "mine">("tests");
+  const [panel, setPanel] = useState<"tests" | "mine" | "subs">("tests");
+  const [submissions, setSubmissions] = useState<Submission[]>(() => readSubmissions(practiceId));
+  const [lastSubmission, setLastSubmission] = useState<Submission>();
 
   useEffect(() => {
     let active = true;
@@ -95,14 +119,54 @@ export function AlgorithmWorkbench({ practiceId, onSolved, appearance }: { pract
     try {
       const run = await api.runAlgorithm(practiceId, code, language, custom);
       setResult(run);
+      setLastSubmission(undefined);
       setPanel("tests");
-      if (run.cases.length && run.cases.every((item) => item.passed)) onSolved?.(practiceId);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Não foi possível executar.");
     } finally {
       setBusy(false);
     }
   }
+
+  // Submissão: roda todos os casos, registra o veredito e só o Aceito marca o problema como resolvido.
+  async function submit() {
+    if (busy) return;
+    if (!info?.cases.length && !custom.length) {
+      setPanel("mine");
+      setError("Para enviar, o problema precisa de pelo menos um caso. Cole o exemplo do enunciado em Meus casos.");
+      return;
+    }
+    setBusy(true);
+    setError("");
+    setResult(undefined);
+    try {
+      const run = await api.runAlgorithm(practiceId, code, language, custom);
+      const { verdict, failedCase } = verdictOf(run);
+      const entry: Submission = {
+        at: new Date().toISOString(),
+        language,
+        verdict,
+        passed: run.cases.filter((item) => item.passed).length,
+        total: (info?.cases.length ?? 0) + custom.length,
+        timeMs: Math.max(0, ...run.cases.map((item) => item.timeMs ?? 0)),
+        failedCase,
+      };
+      const next = [entry, ...submissions].slice(0, 30);
+      setSubmissions(next);
+      try { localStorage.setItem(submissionsKey(practiceId), JSON.stringify(next)); } catch { /* histórico é opcional */ }
+      setResult(run);
+      setLastSubmission(entry);
+      setPanel("tests");
+      if (verdict === "Aceito") onSolved?.(practiceId);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "Não foi possível enviar.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const judgeUrl = info?.source && /^https?:\/\//.test(info.source) ? info.source : "";
+  const openJudge = () => { void navigator.clipboard.writeText(code).catch(() => undefined); };
 
   const builtIn = info?.cases ?? [];
   const total = builtIn.length + custom.length;
@@ -128,15 +192,25 @@ export function AlgorithmWorkbench({ practiceId, onSolved, appearance }: { pract
         </button>)}
       </div>
       <CodePad key={`${language}:${editorVersion}:${firstInput ? 1 : 0}`} appearance={appearance} filename={filename} initial={code}
-        busy={busy} stdin={firstInput} onChange={change} onRun={() => void run()} />
+        busy={busy} stdin={firstInput} onChange={change} onRun={() => void run()} onSubmit={() => void submit()} />
       <div className="forge-terminal-controls">
-        <button className="unit-btn is-primary" type="button" disabled={busy || !info} onClick={() => void run()}>
+        <button className="unit-btn" type="button" disabled={busy || !info} onClick={() => void run()}>
           {busy ? "Executando…" : `Rodar casos de teste${total ? ` (${total})` : ""}`}
         </button>
+        <button className="unit-btn is-primary" type="button" disabled={busy || !info} title="Ctrl + '" aria-keyshortcuts="Control+'" onClick={() => void submit()}>
+          {busy ? "Avaliando…" : "Enviar submissão"}
+        </button>
+        {judgeUrl && <a className="unit-btn" href={judgeUrl} target="_blank" rel="noreferrer" onClick={openJudge}
+          title="Copia seu código e abre a página do problema no juiz oficial">Copiar código e abrir o juiz oficial</a>}
         <p className="terminal-keys">
-          <kbd>Ctrl</kbd> + <kbd>Enter</kbd> roda os casos · <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd> executa no console. Seu rascunho é salvo neste dispositivo.
+          <kbd>Ctrl</kbd> + <kbd>Enter</kbd> roda os casos · <kbd>Ctrl</kbd> + <kbd>'</kbd> envia a submissão · <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd> executa no console. Seu rascunho é salvo neste dispositivo.
         </p>
       </div>
+      {lastSubmission ? <div className={`algo-verdict ${lastSubmission.verdict === "Aceito" ? "is-ok" : "is-bad"}`} role="status">
+        <strong>{lastSubmission.verdict}</strong>
+        <span>{lastSubmission.failedCase ? `no caso ${lastSubmission.failedCase} · ` : ""}{lastSubmission.passed}/{lastSubmission.total} casos · {lastSubmission.timeMs} ms · {practiceLanguageLabels[lastSubmission.language]}</span>
+        {lastSubmission.verdict === "Aceito" && judgeUrl ? <a href={judgeUrl} target="_blank" rel="noreferrer" onClick={openJudge}>Enviar também no juiz oficial (código copiado)</a> : null}
+      </div> : null}
       {info?.note ? <p className="terminal-message">{info.note}</p> : null}
       {info?.anyAnswer ? <p className="terminal-message">Este problema aceita mais de uma resposta correta. Se um caso “falhar” com uma resposta válida, confira à mão.</p> : null}
 
@@ -146,7 +220,22 @@ export function AlgorithmWorkbench({ practiceId, onSolved, appearance }: { pract
             onClick={() => setPanel("tests")}>Testes ({builtIn.length})</button>
           <button type="button" role="tab" aria-selected={panel === "mine"} className={panel === "mine" ? "is-active" : ""}
             onClick={() => setPanel("mine")}>Meus casos ({custom.length})</button>
+          <button type="button" role="tab" aria-selected={panel === "subs"} className={panel === "subs" ? "is-active" : ""}
+            onClick={() => setPanel("subs")}>Submissões ({submissions.length})</button>
         </div>
+        {panel === "subs" && <div role="tabpanel">
+          {!submissions.length ? <p>Nenhuma submissão ainda. Use <strong>Enviar submissão</strong> quando achar que resolveu.</p>
+            : <table className="algo-submissions">
+              <thead><tr><th>Quando</th><th>Veredito</th><th>Casos</th><th>Tempo</th><th>Linguagem</th></tr></thead>
+              <tbody>{submissions.map((item) => <tr key={item.at} className={item.verdict === "Aceito" ? "is-ok" : "is-bad"}>
+                <td>{new Date(item.at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}</td>
+                <td>{item.verdict}{item.failedCase ? ` (caso ${item.failedCase})` : ""}</td>
+                <td>{item.passed}/{item.total}</td>
+                <td>{item.timeMs} ms</td>
+                <td>{practiceLanguageLabels[item.language]}</td>
+              </tr>)}</tbody>
+            </table>}
+        </div>}
         {panel === "tests" && <div role="tabpanel">
           {!info ? <p role="status">Carregando casos…</p>
             : !builtIn.length ? <p>

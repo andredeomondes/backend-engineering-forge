@@ -30,3 +30,19 @@
 .algo-new-case { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; }
 .algo-new-case label { display: grid; gap: 4px; font-size: 12px; }
 .algo-link { padding: 0; color: var(--green, #9ad); background: none; border: 0; text-decoration: underline; cursor: pointer; font: inherit; }
+
+/* Veredito da submissão (DSA) */
+.algo-verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 8px 0; padding: 10px 12px; border: 1px solid var(--line); border-left-width: 4px; border-radius: 6px; }
+.algo-verdict strong { font-size: 15px; }
+.algo-verdict span { color: var(--muted); font-family: var(--desktop-mono, monospace); font-size: 12px; }
+.algo-verdict a { margin-left: auto; }
+.algo-verdict.is-ok { border-left-color: #1a7f37; }
+.algo-verdict.is-ok strong { color: #1a7f37; }
+.algo-verdict.is-bad { border-left-color: var(--danger, #b42318); }
+.algo-verdict.is-bad strong { color: var(--danger, #b42318); }
+.algo-submissions { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.algo-submissions :is(th, td) { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.algo-submissions th { color: var(--muted); font-weight: 600; }
+.algo-submissions tr.is-ok td:nth-child(2) { color: #1a7f37; font-weight: 600; }
+.algo-submissions tr.is-bad td:nth-child(2) { color: var(--danger, #b42318); font-weight: 600; }
+a.unit-btn { display: inline-flex; align-items: center; text-decoration: none; }

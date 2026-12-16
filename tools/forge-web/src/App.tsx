@@ -198,7 +198,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
     const saved = readLocal<DesktopAccent>(accentKey, "neutral");
     return Object.hasOwn(accents, saved) ? saved : "neutral";
   });
-  const [light, setLight] = useState(() => readLocal(themeKey, false));
+  const [light, setLight] = useState(() => readLocal(themeKey, true));
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ path: string; text: string }>();
   const [, reread] = useState(0);
@@ -468,7 +468,9 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
     }
     if (route.section === "algoritmos" && details?.algorithms) {
       const algorithms = details.algorithms;
-      const day = Number(route.item ?? algorithms.currentDay ?? algorithms.calendar.length);
+      const day = Number(
+        route.item ?? algorithms.currentDay ?? algorithms.calendar.length,
+      );
       const { practice } = dsaSelection(algorithms, day, route.exercise);
       if (practice && !practice.url && practice.sampleInput !== undefined) {
         const language =
@@ -908,7 +910,11 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
       }
       if (route.section === "algoritmos" && details?.algorithms) {
         if (command.argument) return "Use check ou uncheck nesta sessão.";
-        const day = Number(route.item ?? details.algorithms.currentDay ?? details.algorithms.calendar.length);
+        const day = Number(
+          route.item ??
+            details.algorithms.currentDay ??
+            details.algorithms.calendar.length,
+        );
         const algorithms = await api.algorithmDay(day, checked);
         setLoaded({ path, details: { algorithms } });
         return `Sessão de algoritmos ${day}: ${checked ? "[x]" : "[ ]"}.`;
@@ -1174,7 +1180,22 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
           Ir para o conteúdo
         </a>
       )}
-      {desktop && <DesktopContextMenu onOpen={go} back={workspace.previousPath} />}
+      {desktop && (
+        <DesktopContextMenu
+          onOpen={go}
+          back={workspace.previousPath}
+          app={{
+            palette: () => setPalette(true),
+            refresh: () => setRefresh((value) => value + 1),
+            toggleTheme: () => changeAppearance({ accent, light: !light }),
+            shortcuts: () => setShortcutsOpen(true),
+            focus: canFocusExercise
+              ? () => setExerciseFocus((value) => !value)
+              : undefined,
+            light,
+          }}
+        />
+      )}
       {desktop && <TitleBar>{appearanceError || undefined}</TitleBar>}
       {booting ? (
         <BootScreen
@@ -1437,6 +1458,13 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
           accent={accent}
           onAccent={(color) => changeAppearance({ accent: color, light })}
           level={currentLevel?.label}
+          mode={
+            menus.find(
+              (menu) =>
+                (menu.path === "/" ? path === "/" : path.startsWith(menu.path)) ||
+                menu.match.some((prefix) => path.startsWith(prefix)),
+            )?.label
+          }
           clock={now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })}
         />
       )}

@@ -39,6 +39,7 @@ type LinkRow = {
   description?: string;
   path: string;
   done?: boolean;
+  current?: boolean;
 };
 
 function StudyList({
@@ -51,9 +52,9 @@ function StudyList({
   if (!rows.length) return null;
   return (
     <ul className="desktop-study-list">
-      {rows.map(({ id, title, description, path, done }) => (
-        <li key={id}>
-          <button type="button" onClick={() => onOpen(path)}>
+      {rows.map(({ id, title, description, path, done, current }) => (
+        <li key={id} className={current ? "is-current" : done ? "is-done" : undefined}>
+          <button type="button" data-path={path} onClick={() => onOpen(path)}>
             {done ? (
               <Check size={17} className="desktop-complete" />
             ) : (
@@ -64,6 +65,7 @@ function StudyList({
               {description && <small>{description}</small>}
               {done && <small className="sr-only">Concluído</small>}
             </span>
+            {current && <span className="desktop-study-badge">continuar</span>}
             <ChevronRight size={16} />
           </button>
         </li>
@@ -111,8 +113,18 @@ export function DesktopPages({
         <StudyList
           onOpen={onOpen}
           rows={[
-            { id: "trilha", title: "Trilha completa", description: "Níveis LV1 a LV7 e a trilha paralela de DSA", path: "/trilha" },
-            { id: "semana", title: "Plano da semana", description: "Metas por frente", path: "/semana" },
+            {
+              id: "trilha",
+              title: "Trilha completa",
+              description: "Níveis LV1 a LV7 e a trilha paralela de DSA",
+              path: "/trilha",
+            },
+            {
+              id: "semana",
+              title: "Plano da semana",
+              description: "Metas por frente",
+              path: "/semana",
+            },
           ]}
         />
       </>
@@ -268,9 +280,17 @@ export function DesktopPages({
                 .map((entry) => ({
                   id: entry.id,
                   title: entry.title,
-                  description: `${entry.exerciseCount} exercícios`,
+                  description: [
+                    `${entry.exerciseCount} exercícios`,
+                    `~${entry.estimatedHours}h`,
+                    entry.testsPassed ? `${entry.testsPassed} testes passando` : "",
+                    entry.status === "completed" ? "concluída" : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" · "),
                   path: go(entry.id),
                   done: entry.status === "completed",
+                  current: entry.id === data.currentUnit?.id,
                 }))
             : Object.entries(unitTracks).map(([id, label]) => ({
                 id,
@@ -286,9 +306,10 @@ export function DesktopPages({
     const nodeRow = (entry: (typeof trail.nodes)[number]) => ({
       id: entry.id,
       title: entry.title,
-      description: `${entry.shortTitle ?? ""} · ${entry.percent}%${entry.state === "current" ? " · atual" : ""}`,
+      description: `${entry.shortTitle ?? ""} · ${entry.percent}%`,
       path: go(entry.id),
       done: entry.state === "done",
+      current: entry.state === "current",
     });
     const phaseNode = (phase: number) =>
       trail.nodes.find((entry) => entry.kind === "phase" && entry.phase === phase);
@@ -302,9 +323,14 @@ export function DesktopPages({
             id: entry.id,
             title: entry.label,
             description: entry.detail,
-            path: node.kind === "dsa" ? "/algoritmos"
-              : entry.project ? "/projetos/" + entry.project
-              : entry.unitId ? "/unidade/" + entry.unitId : go(entry.id),
+            path:
+              node.kind === "dsa"
+                ? "/algoritmos"
+                : entry.project
+                  ? "/projetos/" + entry.project
+                  : entry.unitId
+                    ? "/unidade/" + entry.unitId
+                    : go(entry.id),
             done: entry.done,
           }))}
         />
@@ -312,32 +338,50 @@ export function DesktopPages({
     ) : (
       <>
         <p className="desktop-page-meta">
-          {trail.sheet.level.name} · trilha {trail.sheet.xpPercent}% · {trail.sheet.phasesDone} de {trail.sheet.phasesTotal} fases
+          {trail.sheet.level.name} · trilha {trail.sheet.xpPercent}% ·{" "}
+          {trail.sheet.phasesDone} de {trail.sheet.phasesTotal} fases
         </p>
-        {trail.levels.filter((level) => !level.parallel).map((level) => (
-          <section key={level.id}>
-            <h2>{level.name}</h2>
-            <StudyList
-              onOpen={onOpen}
-              rows={level.phases.flatMap((phase) => {
-                const entry = phaseNode(phase);
-                return entry ? [nodeRow(entry)] : [];
-              })}
-            />
-          </section>
-        ))}
+        {trail.levels
+          .filter((level) => !level.parallel)
+          .map((level) => (
+            <section key={level.id}>
+              <h2>{level.name}</h2>
+              <StudyList
+                onOpen={onOpen}
+                rows={level.phases.flatMap((phase) => {
+                  const entry = phaseNode(phase);
+                  return entry ? [nodeRow(entry)] : [];
+                })}
+              />
+            </section>
+          ))}
         <section>
           <h2>Trilhas paralelas</h2>
-          <p className="desktop-page-meta">No seu ritmo, ao lado da trilha principal. Não contam no percentual do nível.</p>
+          <p className="desktop-page-meta">
+            No seu ritmo, ao lado da trilha principal. Não contam no percentual do nível.
+          </p>
           <StudyList
             onOpen={onOpen}
             rows={[
-              ...trail.levels.filter((level) => level.parallel).flatMap((level) =>
-                level.phases.flatMap((phase) => {
-                  const entry = phaseNode(phase);
-                  return entry ? [{ ...nodeRow(entry), description: `${level.name} · ${entry.percent}%` }] : [];
-                })),
-              ...dsaNodes.map((entry) => ({ ...nodeRow(entry), title: "DSA em C++ · programação competitiva" })),
+              ...trail.levels
+                .filter((level) => level.parallel)
+                .flatMap((level) =>
+                  level.phases.flatMap((phase) => {
+                    const entry = phaseNode(phase);
+                    return entry
+                      ? [
+                          {
+                            ...nodeRow(entry),
+                            description: `${level.name} · ${entry.percent}%`,
+                          },
+                        ]
+                      : [];
+                  }),
+                ),
+              ...dsaNodes.map((entry) => ({
+                ...nodeRow(entry),
+                title: "DSA em C++ · programação competitiva",
+              })),
             ]}
           />
         </section>
@@ -357,7 +401,9 @@ export function DesktopPages({
       />
     );
   } else if (route.section === "algoritmos" && details?.algorithms) {
-    const day = Number(route.item ?? details.algorithms.currentDay ?? details.algorithms.calendar.length);
+    const day = Number(
+      route.item ?? details.algorithms.currentDay ?? details.algorithms.calendar.length,
+    );
     const { session, practice } = dsaSelection(details.algorithms, day, route.exercise);
     if (!route.item || !route.exercise || !practice) {
       content = (
@@ -403,7 +449,11 @@ export function DesktopPages({
                     {session.lesson.exercises && (
                       <>
                         {" · "}
-                        <a href={session.lesson.exercises} target="_blank" rel="noreferrer">
+                        <a
+                          href={session.lesson.exercises}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
                           lista de exercícios da aula
                         </a>
                       </>

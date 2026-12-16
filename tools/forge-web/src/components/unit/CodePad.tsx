@@ -12,6 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { api } from "../../api";
 import type { CodeRun, ExerciseSource } from "../../types";
 import { cSupport, formatOtherLanguage, pythonLint } from "./other-editor-languages";
+import { editorActions } from "./editor-actions";
 import { RunConsole, runLanguageOf } from "./RunConsole";
 import { formatScript, scriptEditorSupport } from "./script-editor";
 
@@ -31,7 +32,7 @@ const terminalSyntax = HighlightStyle.define([
 ]);
 const terminalTheme = EditorView.theme({
   "&": { color: "#f5f5f5", backgroundColor: "#111" },
-  ".cm-content": { caretColor: "#fff", fontFamily: "var(--font-read)" },
+  ".cm-content": { caretColor: "#fff", fontFamily: "var(--desktop-mono, var(--font-read))" },
   ".cm-gutters": { color: "#b0b0b0", backgroundColor: "#171717", borderRight: "1px solid #434343" },
   ".cm-activeLine, .cm-activeLineGutter": { backgroundColor: "#242424" },
   ".cm-cursor, .cm-dropCursor": { borderLeftColor: "#fff" },
@@ -40,7 +41,7 @@ const terminalTheme = EditorView.theme({
 
 const studyTheme = EditorView.theme({
   "&": { color: "var(--foreground)", backgroundColor: "transparent" },
-  ".cm-content": { caretColor: "var(--green)", fontFamily: "var(--font-read)" },
+  ".cm-content": { caretColor: "var(--green)", fontFamily: "var(--desktop-mono, var(--font-read))" },
   ".cm-gutters": { color: "var(--muted)", backgroundColor: "transparent", borderRight: "1px solid var(--line)" },
   ".cm-activeLine, .cm-activeLineGutter": { backgroundColor: "var(--desktop-accent)" },
   ".cm-cursor, .cm-dropCursor": { borderLeftColor: "var(--green)" },
@@ -68,13 +69,15 @@ type Props = {
   onChange: (value: string) => void;
   onRun: () => void;
   onSave?: () => void;
+  /** Envia a submissão (DSA): roda todos os casos e dá o veredito. */
+  onSubmit?: () => void;
   /** Entrada inicial do console de execução. */
   stdin?: string;
   /** Desliga o console (o editor continua formatando). */
   runnable?: boolean;
 };
 
-export function CodePad({ filename, initial, busy, autoFocus = false, appearance, context, onChange, onRun, onSave, stdin: initialStdin = "", runnable = true }: Props) {
+export function CodePad({ filename, initial, busy, autoFocus = false, appearance, context, onChange, onRun, onSave, onSubmit, stdin: initialStdin = "", runnable = true }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const instance = useRef<EditorView>(null);
   const initialCode = useRef(initial);
@@ -92,9 +95,9 @@ export function CodePad({ filename, initial, busy, autoFocus = false, appearance
   const [running, setRunning] = useState(false);
   const [runResult, setRunResult] = useState<CodeRun>();
   const [runError, setRunError] = useState("");
-  const actions = useRef({ onChange, onRun, onSave, context, formatCode, execute });
+  const actions = useRef({ onChange, onRun, onSave, onSubmit, context, formatCode, execute, runLanguage, canFormat });
   useEffect(() => {
-    actions.current = { onChange, onRun, onSave, context, formatCode, execute };
+    actions.current = { onChange, onRun, onSave, onSubmit, context, formatCode, execute, runLanguage, canFormat };
   });
 
   async function execute() {
@@ -163,11 +166,20 @@ export function CodePad({ filename, initial, busy, autoFocus = false, appearance
             { key: "Mod-Shift-Enter", run: () => { void actions.current.execute(); return true; } },
             { key: "Mod-Enter", run: () => { actions.current.onRun(); return true; } },
             { key: "Mod-s", run: () => { actions.current.onSave?.(); return Boolean(actions.current.onSave); } },
+            { key: "Mod-'", run: () => { actions.current.onSubmit?.(); return Boolean(actions.current.onSubmit); } },
           ]),
         ],
       }),
     });
     instance.current = view;
+    // O menu de contexto aciona estas ações pelo elemento do editor.
+    editorActions.set(view.dom, {
+      get format() { return actions.current.canFormat ? () => void actions.current.formatCode() : undefined; },
+      get execute() { return actions.current.runLanguage ? () => void actions.current.execute() : undefined; },
+      test: () => actions.current.onRun(),
+      get submit() { return actions.current.onSubmit; },
+      get save() { return actions.current.onSave; },
+    });
     if (autoFocus) view.focus();
     return () => {
       instance.current = null;

@@ -38,7 +38,7 @@ import "./desktop.css";
 
 const version = `v${__FORGE_VERSION__}`;
 export const accents = {
-  neutral: "Matte Black",
+  neutral: "Focus / Matte Black",
   emerald: "Everforest",
   glacier: "Tokyo Night",
   amethyst: "Catppuccin",
@@ -357,8 +357,14 @@ export function DesktopInspector({
             : "Lendo progresso…"}
         </p>
         {sheet?.dsa.sessionsTotal ? (
-          <button type="button" className="desktop-goal" onClick={() => onOpen("/trilha/f12")}>
-            <span>DSA C++ · {sheet.dsa.sessionsDone} de {sheet.dsa.sessionsTotal} sessões</span>
+          <button
+            type="button"
+            className="desktop-goal"
+            onClick={() => onOpen("/trilha/f12")}
+          >
+            <span>
+              DSA C++ · {sheet.dsa.sessionsDone} de {sheet.dsa.sessionsTotal} sessões
+            </span>
             <strong>{sheet.dsa.percent}%</strong>
           </button>
         ) : null}
@@ -425,7 +431,9 @@ export function DesktopStatus({
   clock,
   accent,
   onAccent,
+  mode,
 }: {
+  mode?: string;
   level?: string;
   clock: string;
   accent: DesktopAccent;
@@ -433,6 +441,7 @@ export function DesktopStatus({
 }) {
   return (
     <footer className="desktop-status">
+      <span className="desktop-status-mode">{(mode ?? "ForgeOS").toUpperCase()}</span>
       <span>
         <Boxes /> ForgeOS
       </span>
