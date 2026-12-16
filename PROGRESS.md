@@ -100,12 +100,16 @@ Status: 8 unidades TS prontas em `exercises/02-typescript-core`, nenhuma iniciad
 
 Status: 7 unidades Node prontas em `exercises/03-node-core`, nenhuma iniciada.
 
-## Fase 12 — DSA em paralelo
+## Fase 12 — DSA em paralelo (programação competitiva em C++)
 
-Status: sessão 01 entregue, aguardando tentativa. Combinado: 2x/semana, em
-Java no ciclo paralelo de 60 sessões; a unidade DSA anterior permanece disponível.
+Status: trilha nova pronta, nenhuma sessão registrada. Desde a
+[ADR 0010](docs/adr/0010-dsa-programacao-competitiva-cpp.md), a trilha paralela é
+programação competitiva em C++: 644 sessões em 14 etapas, com as aulas e as listas
+de exercícios da Maratona UFMG. Guia: [`algorithm-practice.md`](docs/curriculum/algorithm-practice.md).
+Próximo passo: sessão 1 no painel Algoritmos (DSA), em C++.
 
-- [ ] Sessão 01 — Big O básico + arrays (`exercises/12-dsa-algorithms/session-01-big-o-arrays`)
+- [ ] Etapa 1 — Fundamentos em C++ (sessões 1–60)
+- [ ] Sessão 01 da unidade antiga — Big O básico + arrays (`exercises/12-dsa-algorithms/session-01-big-o-arrays`), opcional como apoio
 
 ## Trilhas opcionais
 
@@ -127,15 +131,21 @@ Atualizar este arquivo a cada `PROXIMA_UNIDADE`, `AVALIAR_FASE` e
 
 ## Algoritmos em paralelo
 
-Painel disponível com três práticas locais de entrada/saída, condicionais e
-laços. Nenhuma tentativa foi registrada automaticamente. Java é a linguagem
-inicial sugerida e a rotina é de 20–30 minutos, com progresso próprio.
-A Fase 12 e o roteiro profissional permanecem como fontes de DSA aplicado.
+Painel Algoritmos (DSA) com 644 sessões em 14 etapas, do básico ao nível de
+maratona. C++ é a linguagem padrão do editor e do executor (`g++ -std=gnu++17 -O2`;
+o `g++` 16.1 do WinLibs já está no PATH deste PC). As práticas locais rodam os
+casos no painel; as outras abrem no juiz original (CSES, Codeforces, AtCoder,
+SPOJ, beecrowd e outros).
 
-O ciclo paralelo agora tem 60 sessões, incluindo 14 problemas online verificados
-e as três práticas locais anteriores. Temas futuros ficam em objetivos, com
-material aprofundado preparado conforme o avanço. Os dias da formação principal
-continuam com a sequência já registrada.
+- Etapas 2 a 12: problemas do CSES em ordem de técnica, cada etapa fechada por
+  contest com relógio e revisão.
+- 25 aulas do canal Maratona UFMG ligadas às sessões, com a lista de exercícios
+  de cada aula.
+- 456 problemas das listas da Maratona UFMG: níveis 1 e 2 como sessões, nível 3
+  como desafio no guia.
+- As 60 primeiras sessões mantêm números e IDs; nenhuma tentativa foi registrada.
+
+Os dias da formação principal continuam com a sequência já registrada.
 
 ## Atualização curricular — 22/11/2026
 

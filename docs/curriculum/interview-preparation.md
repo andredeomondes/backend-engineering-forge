@@ -1,5 +1,11 @@
 # 34. Trilha de Estruturas de Dados e Algoritmos para Entrevistas Internacionais
 
+> **Atualização 2026-12-16 (ADR 0010):** a prática de algoritmos do painel virou
+> [programação competitiva em C++](algorithm-practice.md), do básico ao nível de
+> maratona. Este documento continua valendo para entrevistas: os padrões são os
+> mesmos, e na entrevista você pode resolver em TypeScript ou Python. As notas de
+> linguagem abaixo (Java, TypeScript) são históricas.
+
 > **Atualização 2026-11-13 (ADR 0002):** DSA é praticado em JavaScript até a
 > Fase 2 e depois em Java, a linguagem das entrevistas-alvo. Onde este texto
 > diz "sempre em TypeScript", leia "em Java". Renumeração Java-first em

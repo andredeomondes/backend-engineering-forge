@@ -538,7 +538,31 @@
       "items": [
         {
           "id": "f12-python-dsa",
-          "label": "C++ para competição: STL, entrada rápida, complexidade e testes simples"
+          "label": "Etapas 1 e 2 · Fundamentos em C++, STL, complexidade e busca completa"
+        },
+        {
+          "id": "f12-cp-busca-guloso",
+          "label": "Etapa 3 · Ordenação, busca binária, dois ponteiros e guloso"
+        },
+        {
+          "id": "f12-cp-grafos-dp",
+          "label": "Etapas 4 e 5 · Grafos I (DFS, BFS, Dijkstra, DSU, MST) e programação dinâmica"
+        },
+        {
+          "id": "f12-cp-matematica-intervalos",
+          "label": "Etapas 6 e 7 · Matemática e estruturas para intervalos (Fenwick, segment tree)"
+        },
+        {
+          "id": "f12-cp-arvores-strings",
+          "label": "Etapas 8 e 9 · Árvores (LCA, HLD, centroide) e strings (KMP, hashing, suffix array)"
+        },
+        {
+          "id": "f12-cp-fluxo-geometria",
+          "label": "Etapas 10 e 11 · Grafos avançados, fluxos e geometria computacional"
+        },
+        {
+          "id": "f12-cp-avancado-maratona",
+          "label": "Etapas 12 a 14 · Técnicas avançadas, tópicos da Maratona UFMG e simulados SBC"
         }
       ],
       "units": true

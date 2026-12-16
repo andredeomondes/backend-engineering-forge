@@ -59,7 +59,7 @@ function displayWeek(data: DashboardData, item?: string, front?: string): Screen
         ...(unit.testsFailed > 0 ? [`    ${unit.status === "completed" ? "Concluída. " : ""}Última suíte falhou. Rode test para revisar.`]
           : unit.task && outstanding(unit) ? [`    ${unit.task}`] : []),
       ])] : []),
-      ...(goal.id === "dsa" ? ["", "$ cd /algoritmos   Exercícios em Python, com testes na plataforma"] : []),
+      ...(goal.id === "dsa" ? ["", "$ cd /algoritmos   Programação competitiva em C++, com testes na plataforma"] : []),
       ...(goal.id === "projects" ? ["", ...projectLines] : []),
       ...(goal.module ? ["", `Módulo da matriz · $ cd /competencias/${goal.id}/${goal.module}`] : []),
       "", "$ check   $ uncheck   $ cd .."];

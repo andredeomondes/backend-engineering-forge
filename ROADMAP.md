@@ -77,7 +77,7 @@ TicketAtlas (26) antes de Java e qualidade do fluxo web (27) depois.
 | 9    | Node.js e fundamentos HTTP | ⚪ disponível · 7 unidades Node prontas |
 | 10   | AWS, CI/CD e observabilidade                | ⚪ disponível · LedgerFlow M6         |
 | 11   | Arquitetura, portfólio e entrevistas        | ⚪ disponível · LedgerFlow M7         |
-| 12   | Estruturas de dados e algoritmos (paralelo) | 🟡 sessão 01 entregue, aguardando tentativa |
+| 12   | Estruturas de dados e algoritmos (paralelo) | 🟡 programação competitiva em C++, 644 sessões ([ADR 0010](docs/adr/0010-dsa-programacao-competitiva-cpp.md)) |
 
 ## Fases 13–25 · Engenharia avançada
 

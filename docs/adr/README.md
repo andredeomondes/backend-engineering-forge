@@ -30,3 +30,6 @@ estão no [ADR 0003](0003-competency-levels-and-gcp.md).
 - [`0009-sete-niveis-c-ts-python.md`](0009-sete-niveis-c-ts-python.md)
   — sete níveis (LV1–LV7), C + TypeScript + Python, biblioteca técnica e domínio
   por evidência. Complementa a 0007 e a 0008; Java e LedgerFlow viram histórico.
+- [`0010-dsa-programacao-competitiva-cpp.md`](0010-dsa-programacao-competitiva-cpp.md)
+  — trilha paralela de algoritmos vira programação competitiva em C++, com 644
+  sessões em 14 etapas e as aulas e listas da Maratona UFMG. Ajusta a 0009.

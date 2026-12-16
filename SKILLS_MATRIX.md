@@ -22,7 +22,7 @@
 | AWS e Terraform | 2–3 | Deploy reproduzível e alarme de gasto |
 | System design de sistemas com LLM | contínuo | Doc com ADRs do App de treino |
 | **FDE:** discovery, escopo, demo, integração com sistemas do cliente | contínuo (freelas) | Doc de problema/métrica/custo por estação; demo gravada |
-| DSA em Python | paralelo | ~15 problemas por padrão sem consulta |
+| DSA e programação competitiva em C++ | paralelo | Etapa concluída no painel + contest com relógio por etapa; rating do Codeforces como termômetro |
 
 
 > Formação atual: [60 módulos](docs/curriculum/formation-map.md), [540 dias](docs/curriculum/study-sessions.md) e [auditoria dos exercícios](docs/curriculum/module-audit.md). Núcleo: 498 sessões / 1.067 h; aprofundamento: 42 / 90 h; inglês: 20 min/dia. Novos laboratórios são planejados; unidades existentes e progresso foram preservados.
@@ -91,11 +91,25 @@ Spring Boot + JPA (4), Spring Security + Docker (5), TypeScript + React (6),
 Redis/RabbitMQ/Kafka (7), automação e RAG em TypeScript (8), NestJS (9), GCP + CI/CD +
 observabilidade (10), arquitetura e entrevistas (11).
 
-## Fase 12 — DSA
+## Fase 12 — DSA e programação competitiva (C++)
 
-| Habilidade | Estado | Última revisão |
-|---|---|---|
-| Big O | NÃO INICIADO | — |
+Trilha da [ADR 0010](docs/adr/0010-dsa-programacao-competitiva-cpp.md). Evidência
+de cada linha: etapa concluída no painel e contest da etapa registrado.
+
+| Habilidade | Etapa | Estado | Última revisão |
+|---|---|---|---|
+| C++ de competição, Big O e busca completa | 1–2 | NÃO INICIADO | — |
+| Ordenação, busca binária, dois ponteiros e guloso | 3 | NÃO INICIADO | — |
+| Grafos: DFS, BFS, Dijkstra, DSU, MST e ordem topológica | 4 | NÃO INICIADO | — |
+| Programação dinâmica (clássica, bitmask, dígitos, perfil) | 5 | NÃO INICIADO | — |
+| Matemática: números, combinatória, matrizes, probabilidade e jogos | 6 | NÃO INICIADO | — |
+| Fenwick, segment tree, lazy e persistência | 7 | NÃO INICIADO | — |
+| Árvores: LCA, Euler tour, HLD e centroide | 8 | NÃO INICIADO | — |
+| Strings: KMP, Z, hashing, trie, suffix array e Aho-Corasick | 9 | NÃO INICIADO | — |
+| SCC, 2-SAT, caminhos eulerianos, fluxo e matching | 10 | NÃO INICIADO | — |
+| Geometria computacional | 11 | NÃO INICIADO | — |
+| Técnicas avançadas (MITM, CHT, D&C DP, FFT, treap, Mo) | 12–13 | NÃO INICIADO | — |
+| Simulados completos da Maratona SBC | 14 | NÃO INICIADO | — |
 
 ---
 

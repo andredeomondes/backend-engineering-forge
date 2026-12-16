@@ -11,7 +11,7 @@ export function homeMenu(series: readonly Series[]): string[] {
     ">> TRILHA AI ENGINEER",
     "$ cd /trilha             Níveis, estações e progresso",
     "$ cd /semana             Metas semanais por frente",
-    "$ cd /algoritmos         DSA · 2 exercícios por dia, testes aqui",
+    "$ cd /algoritmos         DSA · C++ competitivo, 2 sessões por dia",
     "$ cd /competencias       Módulos, tópicos e evidências por frente", "",
     ">> SÉRIES DE AULAS E CARROSSÉIS",
     "Cada série acompanha a trilha e reaproveita o que você estuda.", "",

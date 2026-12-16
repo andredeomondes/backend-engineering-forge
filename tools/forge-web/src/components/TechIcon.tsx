@@ -2,6 +2,7 @@ import { BookOpen, Globe, Network } from "lucide-react";
 import type { ComponentType } from "react";
 import {
   siC,
+  siCplusplus,
   siClaude,
   siCss,
   siDotenv,
@@ -23,6 +24,7 @@ const brand: Record<string, SimpleIcon> = {
   claude: siClaude,
   bash: siGnubash,
   c: siC,
+  cpp: siCplusplus,
   css: siCss,
   dotenv: siDotenv,
   git: siGit,
@@ -53,7 +55,7 @@ const byTopic: Record<string, string> = {
   typescript: "typescript",
   node: "node",
   sql: "sql",
-  dsa: "python",
+  dsa: "cpp",
 };
 
 /** Cores de marca muito escuras somem no tema escuro; nesses casos usa a cor do texto. */

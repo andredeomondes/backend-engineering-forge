@@ -122,7 +122,7 @@ export function DesktopPages({
             {
               id: "algoritmos",
               title: "DSA do dia",
-              description: "2 exercícios em Python",
+              description: "2 sessões em C++ por dia",
               path: "/algoritmos",
             },
             { id: "semana", title: "Plano da semana", path: "/semana" },

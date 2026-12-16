@@ -7,7 +7,7 @@ export const screenMap = {
   projetos: ["/projetos", "Projetos", "Catálogo, marcos e critérios de entrega."],
   unidade: ["/unidade", "Unidades", "Linguagens, unidades, exercícios e editor."],
   roteiro: ["/roteiro", "Roteiro", "Sessões por dia e ponto de retomada."],
-  algoritmos: ["/algoritmos", "DSA", "Duas práticas por sessão. Editor e testes na plataforma, em Python."],
+  algoritmos: ["/algoritmos", "DSA", "Programação competitiva em C++, 644 sessões. Editor e testes na plataforma."],
   trilha: ["/trilha", "Trilha", "Fases, tópicos, unidades e XP."],
   progresso: ["/progresso", "Progresso", "Horas, dias estudados e sessões registradas."],
   dashboard: ["/dashboard", "Dashboard", "Unidade em foco e atalhos de estudo."],

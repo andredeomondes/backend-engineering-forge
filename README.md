@@ -40,7 +40,7 @@ e registra o progresso.
 
 Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e o próximo
 passo em [`PROGRESS.md`](PROGRESS.md). Ritmo: 10 h/semana em sessões de 2 h,
-com DSA diário em Python e 20 minutos de inglês. São 38 fases em 7 níveis,
+com programação competitiva em C++ em paralelo e 20 minutos de inglês. São 38 fases em 7 níveis,
 puxadas pelos projetos. Linguagens: C (base de computação), TypeScript (produto)
 e Python (IA, algoritmos e automação).
 
@@ -72,7 +72,7 @@ Se este bloco divergir, valem essas fontes.
 | `lv3` SQL | Disponível: 8 unidades e ambiente Docker; `sql-01` concluída, suíte a revisar (SQL passou do `lv1` para o `lv3`, sem perder progresso) |
 | `lv1` Git e TS | Git no fluxo profissional (branch, commit pequeno, PR) é o próximo passo; 8 unidades de TS preparadas |
 | `lv2` C e CS | Catalogado (C, SO, redes, algoritmos, discreta); aulas e exercícios entram perto do bloco |
-| DSA em paralelo | 2 exercícios/dia em Python no terminal de algoritmos |
+| DSA em paralelo | Programação competitiva em C++: 644 sessões em 14 etapas, com aulas e listas da Maratona UFMG ([guia](docs/curriculum/algorithm-practice.md)) |
 | `lv3`–`lv7` | Planejados; 7 unidades de Node preparadas no `lv3` |
 
 Suíte de sistema: 142/142 testes (`npm run test:system`).
@@ -230,7 +230,7 @@ Mapa detalhado em [`docs/REPOSITORY_MAP.md`](docs/REPOSITORY_MAP.md).
 | --- | --- |
 | Desktop | Tauri 2 e Rust, com o Node como sidecar |
 | Runtime | Node.js 24, ES Modules |
-| Linguagens dos exercícios | JavaScript, TypeScript, SQL e Python (DSA e IA) |
+| Linguagens dos exercícios | JavaScript, TypeScript, SQL, Python (IA) e C++ (algoritmos) |
 | Testes | `node --test` (JS/TS) e testes de Python |
 | API | Express 5 |
 | Interface | React 19, Vite 8, Tailwind CSS 4, Radix UI, lucide-react |
