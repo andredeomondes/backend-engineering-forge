@@ -533,12 +533,12 @@
       "phase": 12,
       "title": "Estruturas de dados e algoritmos (paralelo)",
       "shortTitle": "DSA",
-      "who": "Você resolve problemas por tentativa e erro, sem medir o custo da solução. Trilha própria, fora das 10 h: 2 exercícios por dia, em Python, no terminal de algoritmos.",
-      "becomes": "Reconhece o padrão certo (hash map, janela, BFS/DFS, heap, busca binária) e liga cada um a um uso em IA: top-k no RAG, grafo no LangGraph, LRU no cache.",
+      "who": "Você resolve problemas por tentativa e erro, sem medir o custo da solução. Trilha própria, fora das 10 h: programação competitiva em C++, do básico ao nível de maratona, com aulas da Maratona UFMG e problemas do CSES, Codeforces e AtCoder.",
+      "becomes": "Reconhece o padrão certo (guloso, busca binária, grafos, DP, segment tree, strings, matemática) pelos limites do problema, implementa em C++ sob relógio e compete em contests e simulados da Maratona SBC.",
       "items": [
         {
           "id": "f12-python-dsa",
-          "label": "Python para DSA: sintaxe, list/dict/set, funções e testes simples"
+          "label": "C++ para competição: STL, entrada rápida, complexidade e testes simples"
         }
       ],
       "units": true

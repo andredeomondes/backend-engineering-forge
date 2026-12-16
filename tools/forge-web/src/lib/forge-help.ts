@@ -80,7 +80,7 @@ export function contextActions(
     case "algoritmos": return [
       ...(!item ? ["cd + Tab escolhe uma sessão", "cd 1 abre a primeira sessão"]
         : !exercise ? ["cd 1 abre o primeiro exercício", "cd 2 abre o segundo exercício"]
-        : localAlgorithm ? [...(!lesson ? ["cd + Tab escolhe Python, Java ou JavaScript"] : []),
+        : localAlgorithm ? [...(!lesson ? ["cd + Tab escolhe C++, Python, Java ou JavaScript"] : []),
           "ide abre o exercício", "test executa os casos"] : ["Veja o enunciado e a referência na tela"]),
       "check | uncheck atualiza a sessão",
     ];

@@ -2,7 +2,7 @@ import formation from "../../../../docs/curriculum/formation-plan.json";
 import { projects } from "../components/ProjectsView";
 import { contentIdeas } from "./content-ideas";
 import { contentLesson, contentSeries, frontLessons, plansAt, seriesLessons } from "./content-series";
-import { dsaSelection, practiceLanguages } from "./dsa-practice";
+import { algorithmSessionCount, dsaSelection, practiceLanguages } from "./dsa-practice";
 import { routes } from "./forge-commands";
 import { studyDomains } from "./study-domains";
 import { linuxLabs } from "./linux-guide";
@@ -53,7 +53,7 @@ export function validateDirectory(path: string, data: DashboardData, trail?: Tra
   const { section, item, exercise, track, lesson } = directory;
   const segments = path.split("/").filter(Boolean).length;
   if (section === "algoritmos") {
-    const valid = segments <= 4 && (!item || matchesNumber(item, 60)) &&
+    const valid = segments <= 4 && (!item || matchesNumber(item, algorithmSessionCount)) &&
       (!exercise || ["1", "2"].includes(exercise)) &&
       (!lesson || practiceLanguages.some((language) => language === lesson));
     if (!valid) throw new Error(`cd: diretório inexistente: ${path}`);
@@ -75,7 +75,7 @@ export function validateDirectory(path: string, data: DashboardData, trail?: Tra
     (content && (item === "trilhas" ? !exercise || studyDomains.some((front) => front.id === exercise) &&
       (!lesson || Boolean(contentLesson(item, exercise, lesson)))
       : exercise ? Boolean(content.episode || contentLesson(item, exercise) ||
-      (item === "algoritmos" && matchesNumber(exercise, 60)) ||
+      (item === "algoritmos" && matchesNumber(exercise, algorithmSessionCount)) ||
       (item === "unidades" && data.units.some((unit) => unit.id === exercise)))
       : Boolean(content.series || content.legacy || ["estudo", "unidades", "fila", "algoritmos"].includes(item)))) ||
     (section === "trilha" && trail?.nodes.some((node) =>
@@ -106,7 +106,7 @@ export function listDirectory(path: string, data: DashboardData, { unit, trail, 
     : studyWeeks.map((week) => week.number + "/");
   if (section === "roteiro" && !item) return formation.days.map((day) => day.number + "/");
   if (section === "algoritmos") {
-    if (!item) return Array.from({ length: 60 }, (_, index) => index + 1 + "/");
+    if (!item) return Array.from({ length: algorithmSessionCount }, (_, index) => index + 1 + "/");
     if (!exercise) return ["1/", "2/"];
     const practice = algorithms && dsaSelection(algorithms, Number(item), exercise).practice;
     return !lesson && practice && !practice.url ? practiceLanguages.map((language) => language + "/") : [];
@@ -127,7 +127,7 @@ export function listDirectory(path: string, data: DashboardData, { unit, trail, 
     if (!item) return ["trilhas/", ...contentSeries.map((series) => series.id + "/"), "fila/", "unidades/", "estudo/", "algoritmos/", ...contentIdeas.map((idea) => idea.id + "/")];
     if (item === "estudo") return formation.days.map((day) => day.number + "/");
     if (item === "unidades") return data.units.map((unit) => unit.id + "/");
-    if (item === "algoritmos") return Array.from({ length: 60 }, (_, index) => index + 1 + "/");
+    if (item === "algoritmos") return Array.from({ length: algorithmSessionCount }, (_, index) => index + 1 + "/");
     return [...(plansAt(item).series?.episodes.map((episode) => episode.id + "/") ?? []),
       ...seriesLessons(item).map(({ number }) => number + "/")];
   }

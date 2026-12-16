@@ -37,7 +37,7 @@ export const api = {
     request<import("./types").AlgorithmsData>("/api/algorithms/days", {
       method: "POST", body: JSON.stringify({ day, done }),
     }),
-  runAlgorithm: (practiceId: string, code: string, language: import("./lib/dsa-practice").PracticeLanguage = "python") =>
+  runAlgorithm: (practiceId: string, code: string, language: import("./lib/dsa-practice").PracticeLanguage = "cpp") =>
     request<import("./types").AlgorithmRun>(`/api/algorithms/${practiceId}/run`, {
       method: "POST", body: JSON.stringify({ code, language }),
     }),

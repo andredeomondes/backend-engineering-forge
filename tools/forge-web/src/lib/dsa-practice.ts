@@ -1,8 +1,12 @@
+import { algorithmCalendar } from "../../../forge-core/algorithm-calendar.js";
 import companions from "../../../forge-core/algorithm-companions.json";
 import type { AlgorithmsData } from "../types";
 
-export const practiceLanguages = ["python", "java", "javascript"] as const;
+export const practiceLanguages = ["cpp", "python", "java", "javascript"] as const;
 export type PracticeLanguage = typeof practiceLanguages[number];
+
+/** Número de sessões do roteiro de algoritmos, para validar caminhos do terminal. */
+export const algorithmSessionCount = algorithmCalendar.length;
 
 export const companionByDay = new Map(companions.map(({ day, id }) => [day, id]));
 
@@ -12,7 +16,25 @@ export function dsaSelection(data: AlgorithmsData, day: number, slot?: string) {
   return { session, practice: data.practices.find((entry) => entry.id === id) };
 }
 
+export const practiceLanguageLabels: Record<PracticeLanguage, string> = {
+  cpp: "C++", python: "Python", java: "Java", javascript: "JavaScript",
+};
+
 export const practiceFiles: Record<PracticeLanguage, { filename: string; command: string; template: string }> = {
+  cpp: {
+    filename: "solution.cpp",
+    command: "g++ -std=gnu++17 -O2 solution.cpp && ./a.out",
+    template: `#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    // Escreva sua tentativa aqui.
+    return 0;
+}
+`,
+  },
   python: {
     filename: "solution.py",
     command: "python solution.py",

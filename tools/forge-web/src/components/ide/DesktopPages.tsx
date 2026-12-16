@@ -329,8 +329,8 @@ export function DesktopPages({
       />
     );
   } else if (route.section === "algoritmos" && details?.algorithms) {
-    const day = Number(route.item ?? details.algorithms.currentDay ?? 60);
-    const { practice } = dsaSelection(details.algorithms, day, route.exercise);
+    const day = Number(route.item ?? details.algorithms.currentDay ?? details.algorithms.calendar.length);
+    const { session, practice } = dsaSelection(details.algorithms, day, route.exercise);
     if (!route.item || !route.exercise || !practice) {
       content = (
         <StudyList
@@ -366,7 +366,30 @@ export function DesktopPages({
           <div className="desktop-dsa-layout">
             <div className="desktop-dsa-statement">
               <div className="desktop-lesson-content">
+                {session?.lesson && (
+                  <p>
+                    Aula da sessão:{" "}
+                    <a href={session.lesson.url} target="_blank" rel="noreferrer">
+                      {session.lesson.title}
+                    </a>
+                    {session.lesson.exercises && (
+                      <>
+                        {" · "}
+                        <a href={session.lesson.exercises} target="_blank" rel="noreferrer">
+                          lista de exercícios da aula
+                        </a>
+                      </>
+                    )}
+                  </p>
+                )}
                 <Markdown>{practice.statement}</Markdown>
+                {practice.url && (
+                  <p>
+                    <a href={practice.url} target="_blank" rel="noreferrer">
+                      Abrir enunciado original ({practice.source})
+                    </a>
+                  </p>
+                )}
               </div>
               {practice.sampleInput !== undefined && (
                 <dl className="desktop-exercise-example">

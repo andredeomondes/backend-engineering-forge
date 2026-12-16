@@ -12,6 +12,7 @@
     "test:system": "node --test tools/forge-cli/lib/state.test.js tools/forge-cli/lib/commands/log.test.js tools/forge-core/*.test.js tools/forge-sql/*.test.js",
     "test:unit": "node tools/forge-core/run-unit-tests.js",
     "test:dsa": "node tools/forge-core/run-unit-tests.js dsa-01",
+    "docs:algorithms": "node tools/forge-core/render-algorithm-practice.js",
     "test:project-01": "node --test projects/01-order-workbench-cli/tests/order-workbench.test.js",
     "test:all": "node --test",
     "lint": "eslint .",

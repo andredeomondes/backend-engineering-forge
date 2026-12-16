@@ -1,6 +1,6 @@
 # Índice do currículo
 
-- [Algoritmos em paralelo](algorithm-practice.md) — prática local com progresso independente;
+- [Algoritmos em paralelo](algorithm-practice.md) — programação competitiva em C++, do básico ao nível de maratona, com progresso independente;
 - [Plano de estudos por domínio](study-by-domain.md) — prioridades, entregas semanais e PDI do próximo ciclo;
 
 Cronologia atual: Java-first (ADR 0002). Ordem e numeração em

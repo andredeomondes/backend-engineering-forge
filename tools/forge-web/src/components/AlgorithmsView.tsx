@@ -114,7 +114,7 @@ export function AlgorithmsView() {
   const practice = data.practices.find((item) => item.id === selected)!;
   const history = data.attempts.filter((attempt) => attempt.practiceId === selected);
   const session = data.calendar[selectedDay - 1];
-  const blocks = [...new Set(data.calendar.map((entry) => entry.block))];
+  const stages = [...new Set(data.calendar.map((entry) => entry.stage))];
   const runsLocally = !practice.source && practice.sampleInput !== undefined;
 
   return (
@@ -125,7 +125,7 @@ export function AlgorithmsView() {
           20–30 minutos por tentativa. Continue o problema anterior ou revise uma solução
           sua.
         </p>
-        <p>Comece em Java. A formação principal continua com seu próprio progresso.</p>
+        <p>Trilha em C++, do básico até nível de maratona, com aulas da Maratona UFMG. A formação principal continua com seu próprio progresso.</p>
         <p>
           {data.practices.filter((item) => item.result === "autonomous").length} práticas
           com autonomia · {data.attempts.length} tentativas registradas
@@ -137,8 +137,8 @@ export function AlgorithmsView() {
           <p>Dia atual · {data.currentDay}</p>
         ) : (
           <p>
-            Primeiro ciclo concluído. Refaça as dificuldades antes de escolher o próximo
-            ciclo.
+            Trilha concluída. Siga a rotina contínua de contests e upsolving do guia
+            de programação competitiva.
           </p>
         )}
       </header>
@@ -148,6 +148,7 @@ export function AlgorithmsView() {
             <h2>
               Dia {selectedDay} · {session.concept}
             </h2>
+            <p>{session.stage} · {session.block}</p>
             <label htmlFor="algorithm-day">Ir para a sessão</label>
             <select
               id="algorithm-day"
@@ -163,6 +164,23 @@ export function AlgorithmsView() {
               ))}
             </select>
             <p>{session.objective}</p>
+            {session.lesson && (
+              <p>
+                Aula antes de praticar:{" "}
+                <a href={session.lesson.url} target="_blank" rel="noreferrer">
+                  {session.lesson.title}
+                </a>{" "}
+                (Maratona UFMG)
+                {session.lesson.exercises && (
+                  <>
+                    {" · "}
+                    <a href={session.lesson.exercises} target="_blank" rel="noreferrer">
+                      lista de exercícios da aula
+                    </a>
+                  </>
+                )}
+              </p>
+            )}
             <div className="roadmap-actions">
               <Button
                 variant="secondary"
@@ -263,21 +281,22 @@ export function AlgorithmsView() {
               guarda seu relato de resolução.
             </p>
             <details>
-              <summary>Como executar em Java</summary>
+              <summary>Como executar em C++</summary>
               {practice.source === "LeetCode" ? (
                 <p>
-                  Escolha Java no editor do problema e mantenha a classe e o método
+                  Escolha C++ no editor do problema e mantenha a classe e o método
                   fornecidos. Retorne o tipo pedido. O ambiente monta os testes, sem
-                  exigir um main. Para praticar no computador, crie um Main de teste
+                  exigir um main. Para praticar no computador, crie um main de teste
                   separado que chama seu método e compara com uma previsão própria.
                 </p>
               ) : (
                 <p>
-                  Resolva no terminal de algoritmos desta plataforma, em Python: leia a
-                  entrada com sys.stdin.read(), imprima só a resposta com print() e rode os
-                  casos de teste aqui mesmo. Java e JavaScript seguem disponíveis no
-                  seletor. No Codeforces, envie o programa completo e evite mensagens
-                  adicionais. Consulte as restrições originais.
+                  Escreva um programa completo em C++: leia com cin, imprima só a
+                  resposta com cout e use ios::sync_with_stdio(false) e cin.tie(nullptr).
+                  Nas práticas locais, rode os casos de teste aqui mesmo (Python, Java e
+                  JavaScript seguem no seletor). No CSES, Codeforces e AtCoder, envie o
+                  programa completo em C++17 ou mais novo e evite mensagens adicionais.
+                  Consulte as restrições originais.
                 </p>
               )}
               <p>
@@ -288,7 +307,7 @@ export function AlgorithmsView() {
             </details>
           </article>
           {runsLocally ? (
-            <Suspense fallback={<p role="status">Carregando editor Java…</p>}>
+            <Suspense fallback={<p role="status">Carregando editor…</p>}>
               <AlgorithmWorkbench key={practice.id} practiceId={practice.id} />
             </Suspense>
           ) : null}
@@ -358,32 +377,45 @@ export function AlgorithmsView() {
         </div>
         <aside>
           <section className="panel">
-            <h2>Roteiro de 60 sessões</h2>
-            {blocks.map((block) => (
-              <details key={block}>
-                <summary>{block}</summary>
-                <ol className="algorithm-calendar-list">
-                  {data.calendar
-                    .filter((entry) => entry.block === block)
-                    .map((entry) => (
-                      <li key={entry.day}>
-                        <button
-                          type="button"
-                          disabled={busy}
-                          aria-current={entry.day === selectedDay ? "step" : undefined}
-                          onClick={() => openDay(entry.day)}
-                        >
-                          Dia {entry.day} · {entry.concept}
-                          {data.completedDays.includes(entry.day) ? " ✓" : ""}
-                        </button>
-                      </li>
-                    ))}
-                </ol>
-              </details>
-            ))}
+            <h2>Roteiro de {data.calendar.length} sessões</h2>
+            {stages.map((stage) => {
+              const sessions = data.calendar.filter((entry) => entry.stage === stage);
+              const done = sessions.filter((entry) => data.completedDays.includes(entry.day)).length;
+              const blocks = [...new Set(sessions.map((entry) => entry.block))];
+              return (
+                <details key={stage} open={session.stage === stage || undefined}>
+                  <summary>
+                    {stage} · {done}/{sessions.length}
+                  </summary>
+                  {blocks.map((block) => (
+                    <details key={block} open={session.stage === stage && session.block === block || undefined}>
+                      <summary>{block}</summary>
+                      <ol className="algorithm-calendar-list">
+                        {sessions
+                          .filter((entry) => entry.block === block)
+                          .map((entry) => (
+                            <li key={entry.day}>
+                              <button
+                                type="button"
+                                disabled={busy}
+                                aria-current={entry.day === selectedDay ? "step" : undefined}
+                                onClick={() => openDay(entry.day)}
+                              >
+                                Dia {entry.day} · {entry.concept}
+                                {data.completedDays.includes(entry.day) ? " ✓" : ""}
+                              </button>
+                            </li>
+                          ))}
+                      </ol>
+                    </details>
+                  ))}
+                </details>
+              );
+            })}
             <p>
-              Depois do ciclo, repita as lacunas e escolha outro conjunto pequeno de
-              problemas conforme sua prontidão.
+              Cada etapa termina com um contest com relógio e uma revisão. Depois da
+              Etapa 14, siga a rotina contínua do guia: contests semanais, upsolving e
+              simulados da Maratona SBC.
             </p>
           </section>
           <section className="panel">

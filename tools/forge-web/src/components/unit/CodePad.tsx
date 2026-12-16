@@ -73,7 +73,7 @@ export function CodePad({ filename, initial, busy, autoFocus = false, appearance
   const instance = useRef<EditorView>(null);
   const initialCode = useRef(initial);
   const isPython = /\.py$/i.test(filename);
-  const isC = /\.[ch]$/i.test(filename);
+  const isC = /\.(?:[ch]|cpp|cc|hpp)$/i.test(filename);
   const script = scriptSettings.test(filename);
   const typescript = /\.(?:[cm]?ts|tsx)$/i.test(filename);
   const canFormat = script || isPython || isC;
@@ -154,7 +154,7 @@ export function CodePad({ filename, initial, busy, autoFocus = false, appearance
     try {
       const { formatted, cursorOffset } = script
         ? await formatScript(state, typescript, indent, Boolean(context))
-        : await formatOtherLanguage(state, isPython ? "python" : "c", indent);
+        : await formatOtherLanguage(state, isPython ? "python" : "c", indent, filename);
       if (instance.current !== view || view.state.readOnly || view.state.doc !== state.doc) return;
       if (formatted !== state.doc.toString()) {
         view.dispatch({

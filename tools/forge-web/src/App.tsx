@@ -430,11 +430,11 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
     }
     if (route.section === "algoritmos" && details?.algorithms) {
       const algorithms = details.algorithms;
-      const day = Number(route.item ?? algorithms.currentDay ?? 60);
+      const day = Number(route.item ?? algorithms.currentDay ?? algorithms.calendar.length);
       const { practice } = dsaSelection(algorithms, day, route.exercise);
       if (practice && !practice.url && practice.sampleInput !== undefined) {
         const language =
-          practiceLanguages.find((entry) => entry === route.lesson) ?? "python";
+          practiceLanguages.find((entry) => entry === route.lesson) ?? "cpp";
         const key = practiceDraftKey(practice.id, language);
         const { template, filename } = practiceFiles[language];
         setEditor({
@@ -631,7 +631,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
       targetRoute.section === "algoritmos" &&
       dsaSelection(
         algorithms,
-        Number(targetRoute.item ?? algorithms.currentDay ?? 60),
+        Number(targetRoute.item ?? algorithms.currentDay ?? algorithms.calendar.length),
         targetRoute.exercise,
       ).practice;
     const trailItem = nearby.trail?.nodes
@@ -870,7 +870,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
       }
       if (route.section === "algoritmos" && details?.algorithms) {
         if (command.argument) return "Use check ou uncheck nesta sessão.";
-        const day = Number(route.item ?? details.algorithms.currentDay ?? 60);
+        const day = Number(route.item ?? details.algorithms.currentDay ?? details.algorithms.calendar.length);
         const algorithms = await api.algorithmDay(day, checked);
         setLoaded({ path, details: { algorithms } });
         return `Sessão de algoritmos ${day}: ${checked ? "[x]" : "[ ]"}.`;

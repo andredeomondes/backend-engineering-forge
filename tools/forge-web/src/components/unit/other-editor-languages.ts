@@ -70,7 +70,7 @@ export const pythonLint = [
   }, { delay: 600 }),
 ];
 
-export async function formatOtherLanguage(state: EditorState, language: "python" | "c", indentation: string) {
+export async function formatOtherLanguage(state: EditorState, language: "python" | "c", indentation: string, filename = "exercise.c") {
   const source = state.doc.toString();
   const tabWidth = indentation === "tab" ? (language === "python" ? 4 : 2) : Number(indentation);
   let formatted: string;
@@ -89,7 +89,7 @@ export async function formatOtherLanguage(state: EditorState, language: "python"
     const clang = await import("@wasm-fmt/clang-format/vite");
     await clang.default();
     const useTab = indentation === "tab" ? "ForIndentation" : "Never";
-    formatted = clang.format(source, "exercise.c",
+    formatted = clang.format(source, /\.(?:cpp|cc|hpp)$/i.test(filename) ? "exercise.cpp" : "exercise.c",
       `{BasedOnStyle: LLVM, IndentWidth: ${tabWidth}, TabWidth: ${tabWidth}, UseTab: ${useTab}, SortIncludes: Never}`);
   }
   const cursor = state.selection.main.head;

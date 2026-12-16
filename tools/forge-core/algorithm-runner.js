@@ -19,7 +19,9 @@ function execute(command, args, cwd, timeout, input = "") {
       command, args, { cwd, timeout, maxBuffer: 32 * 1024, windowsHide: true },
       (error, stdout, stderr) => {
         const message = error?.code === "ENOENT"
-          ? `Executável não encontrado: ${command}.`
+          ? `Executável não encontrado: ${command}.${command === "g++"
+            ? " Instale um compilador C++ (no Windows, MSYS2 com o pacote mingw-w64-ucrt-x86_64-gcc) e coloque a pasta bin no PATH."
+            : ""}`
           : error?.code === "ERR_CHILD_PROCESS_STDIO_MAXBUFFER"
             ? "A saída excedeu 32 KB."
             : error?.killed
@@ -33,9 +35,13 @@ function execute(command, args, cwd, timeout, input = "") {
   });
 }
 
-export async function runAlgorithmPractice(id, code, language = "java") {
+export const algorithmLanguages = ["cpp", "python", "java", "javascript"];
+
+const sourceNames = { cpp: "solution.cpp", java: "Main.java", python: "solution.py", javascript: "solution.mjs" };
+
+export async function runAlgorithmPractice(id, code, language = "cpp") {
   if (!Object.hasOwn(extraCases, id)) throw new Error("Esta prática usa a plataforma indicada no enunciado.");
-  if (!["java", "javascript", "python"].includes(language)) throw new Error("Escolha Java, JavaScript ou Python.");
+  if (!algorithmLanguages.includes(language)) throw new Error("Escolha C++, Python, Java ou JavaScript.");
   if (typeof code !== "string" || !code.trim() || Buffer.byteLength(code) > 32 * 1024) {
     throw new Error("Escreva a tentativa com até 32 KB.");
   }
@@ -47,18 +53,24 @@ export async function runAlgorithmPractice(id, code, language = "java") {
     throw new Error("Pasta temporária fora da área de execução.");
   }
   try {
-    const isJava = language === "java";
-    const isPython = language === "python";
-    const source = path.join(directory, isJava ? "Main.java" : isPython ? "solution.py" : "solution.mjs");
+    const source = path.join(directory, sourceNames[language]);
     await writeFile(source, code, "utf8");
-    if (isJava) {
+    const binary = path.join(directory, process.platform === "win32" ? "solution.exe" : "solution");
+    if (language === "cpp") {
+      // Mesmas opções usuais dos juízes: C++17 com otimização.
+      const compile = await execute("g++", ["-std=gnu++17", "-O2", "-Wall", "-pipe", "-o", binary, source], directory, 30_000);
+      if (!compile.ok) return { compileError: compile.message, cases: [] };
+    }
+    if (language === "java") {
       const compile = await execute("javac", ["-encoding", "UTF-8", "Main.java"], directory, 12_000);
       if (!compile.ok) return { compileError: compile.message, cases: [] };
     }
-    const command = isJava ? "java" : isPython ? "python" : process.execPath;
-    const args = isJava ? ["-Xmx64m", "-Dfile.encoding=UTF-8", "-cp", directory, "Main"]
-      : isPython ? ["-I", "-X", "utf8", source]
-      : ["--permission", `--allow-fs-read=${source}`, "--max-old-space-size=64", source];
+    const [command, args] = {
+      cpp: [binary, []],
+      java: ["java", ["-Xmx64m", "-Dfile.encoding=UTF-8", "-cp", directory, "Main"]],
+      python: ["python", ["-I", "-X", "utf8", source]],
+      javascript: [process.execPath, ["--permission", `--allow-fs-read=${source}`, "--max-old-space-size=64", source]],
+    }[language];
 
     const cases = [];
     for (const [input, expected] of fixtures) {

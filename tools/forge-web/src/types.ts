@@ -199,7 +199,10 @@ export type AlgorithmsData = {
   }>;
   currentId: string;
   today: string;
-  calendar: Array<{ day: number; block: string; practiceId: string; concept: string; objective: string }>;
+  calendar: Array<{
+    day: number; stage: string; block: string; practiceId: string; concept: string; objective: string;
+    lesson?: { title: string; url: string; exercises?: string };
+  }>;
   completedDays: number[];
   currentDay: number | null;
   dueIds: string[];

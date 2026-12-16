@@ -4,7 +4,7 @@ import { contentIdeas } from "./content-ideas";
 import { renderContent } from "./content-screen";
 import { contentSeries } from "./content-series";
 import { homeMenu } from "./home-menu";
-import { dsaSelection } from "./dsa-practice";
+import { dsaSelection, practiceLanguageLabels } from "./dsa-practice";
 import { activeWeekKey, directoryAt, formation, listDirectory, milestoneStorageKey, projectSlug, readLocal, sessionChecksKey, studyDomains, studyWeeks, unitTracks, weekStorageKey } from "./forge-directories";
 import { screenBranches, screenMap } from "./forge-help";
 import { linuxChecksKey, linuxLabs } from "./linux-guide";
@@ -193,15 +193,19 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
   }
   if (section === "algoritmos" && details.algorithms) {
     const algorithms = details.algorithms;
-    const day = Number(item ?? algorithms.currentDay ?? 60);
-    if (!item) return ["DSA / Exercícios", "Dois exercícios por sessão. As práticas locais têm editor e testes aqui na plataforma, em Python (Java e JavaScript opcionais).", "",
+    const day = Number(item ?? algorithms.currentDay ?? algorithms.calendar.length);
+    if (!item) return ["DSA / Exercícios", "Trilha de programação competitiva em C++, do básico ao nível de maratona, com as aulas e as listas de exercícios da Maratona UFMG. As práticas locais têm editor e testes aqui; as outras abrem no juiz original (CSES, Codeforces, AtCoder, SPOJ, beecrowd e outros).", "",
       `$ cd ${day}   Abrir a sessão atual`, "$ cd /unidade/dsa/dsa-01   Big O e arrays", "",
-      ...algorithms.calendar.map(({ day, concept }) =>
-        `${marker(algorithms.completedDays.includes(day))} Sessão ${day} · ${concept}   $ cd ${day}`)];
+      ...algorithms.calendar.flatMap(({ day, concept, stage }, index) => [
+        ...(stage !== algorithms.calendar[index - 1]?.stage ? [...(index ? [""] : []), `## ${stage}`] : []),
+        `${marker(algorithms.completedDays.includes(day))} Sessão ${day} · ${concept}   $ cd ${day}`,
+      ])];
     const { session, practice } = dsaSelection(algorithms, day, exercise);
     if (!exercise) {
       const companion = dsaSelection(algorithms, day, "2").practice;
-      return [`DSA / Sessão ${day}`, `${marker(algorithms.completedDays.includes(day))} ${session.concept}`, session.objective, "",
+      return [`DSA / Sessão ${day}`, `${marker(algorithms.completedDays.includes(day))} ${session.concept}`, session.stage, session.objective,
+        ...(session.lesson ? [`Aula · ${session.lesson.title}`, session.lesson.url,
+          ...(session.lesson.exercises ? [`Lista da aula · ${session.lesson.exercises}`] : [])] : []), "",
         `$ cd 1   ${practice?.title}`,
         `$ cd 2   ${companion?.title ?? "Variação · prática guiada"}`, "",
         "$ check   Registrar a sessão", `$ cd /conteudo/algoritmos/${day}   Pauta da aula`];
@@ -213,9 +217,10 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
     return [practice.title, `Sessão ${day} · Exercício ${exercise}`, "", practice.statement,
       ...(practice.sampleInput !== undefined ? ["", ">> EXEMPLO", practice.sampleInput, `=> ${practice.sampleOutput}`] : []),
       ...(practice.url ? ["", practice.url] : lesson
-        ? ["", ({ python: "Python", java: "Java", javascript: "JavaScript" } as Record<string, string>)[lesson] ?? lesson, "$ ide   Abrir editor", "$ test  Rodar casos",
+        ? ["", (practiceLanguageLabels as Record<string, string>)[lesson] ?? lesson, "$ ide   Abrir editor", "$ test  Rodar casos",
           `$ cd ${exercisePath}   Voltar à escolha de linguagem`]
-        : ["", "$ cd python       Abrir em Python", "$ cd java         Abrir em Java", "$ cd javascript   Abrir em JavaScript", "$ ide             Abrir em Python agora"]),
+        : ["", "$ cd cpp          Abrir em C++", "$ cd python       Abrir em Python", "$ cd java         Abrir em Java",
+          "$ cd javascript   Abrir em JavaScript", "$ ide             Abrir em C++ agora"]),
       `$ cd /algoritmos/${day}   Voltar para a sessão`];
   }
   if (section === "trilha" && details.trail) {

@@ -1,6 +1,6 @@
 import { getDatabase } from "./database.js";
 import { addDays, localDateString } from "./dates.js";
-import { algorithmCalendar, onlineAlgorithmPractices } from "./algorithm-calendar.js";
+import { algorithmCalendar, onlineAlgorithmPractices, roadmapPractices } from "./algorithm-calendar.js";
 import companions from "./algorithm-companions.json" with { type: "json" };
 
 export const algorithmPractices = [
@@ -38,6 +38,7 @@ export const algorithmPractices = [
       "Acompanhe no papel quantos valores foram lidos e quantos foram aceitos. Teste um valor, nenhum positivo e todos positivos.",
   },
   ...onlineAlgorithmPractices,
+  ...roadmapPractices,
   ...companions.map(({ id, title, topic, statement, sampleInput, sampleOutput }) =>
     ({ id, title, topic, statement, sampleInput, sampleOutput })),
 ];

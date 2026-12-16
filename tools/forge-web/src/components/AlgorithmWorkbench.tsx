@@ -2,7 +2,7 @@ import { lazy, Suspense, useState } from "react";
 
 import { api } from "../api";
 import type { AlgorithmRun } from "../types";
-import { practiceDraftKey, practiceFiles, practiceLanguages, type PracticeLanguage } from "../lib/dsa-practice";
+import { practiceDraftKey, practiceFiles, practiceLanguageLabels, practiceLanguages, type PracticeLanguage } from "../lib/dsa-practice";
 import { CodePad } from "./unit/CodePad";
 import { TerminalHeader } from "./unit/ExerciseWorkbench";
 
@@ -10,7 +10,7 @@ const InkConsole = lazy(async () => ({ default: (await import("./unit/InkConsole
 
 
 export function AlgorithmWorkbench({ practiceId, onSolved, appearance }: { practiceId: string; onSolved?: (id: string) => void; appearance?: "study" }) {
-  const [language, setLanguage] = useState<PracticeLanguage>("python");
+  const [language, setLanguage] = useState<PracticeLanguage>("cpp");
   const key = practiceDraftKey(practiceId, language);
   const { filename, command, template } = practiceFiles[language];
   const load = (draftKey: string, fallback: string) => {
@@ -66,7 +66,7 @@ export function AlgorithmWorkbench({ practiceId, onSolved, appearance }: { pract
         {practiceLanguages.map((entry) => <button key={entry} type="button" role="radio"
           aria-checked={entry === language} tabIndex={entry === language ? 0 : -1} className={`unit-btn${entry === language ? " is-primary" : ""}`}
           disabled={busy} onClick={() => choose(entry)}>
-          {{ python: "Python", java: "Java", javascript: "JavaScript" }[entry]}
+          {practiceLanguageLabels[entry]}
         </button>)}
       </div>
       <CodePad key={language} appearance={appearance} filename={filename} initial={code} busy={busy} onChange={change} onRun={() => void run()} />
@@ -83,7 +83,7 @@ export function AlgorithmWorkbench({ practiceId, onSolved, appearance }: { pract
           onRun={() => void run()} onClear={() => { setResult(undefined); setError(""); }} />
       </Suspense>}
       {error ? <p className="terminal-message" role="alert">{error}</p> : null}
-      {result?.compileError ? <div className="terminal-message" role="alert"><strong>{language === "java" ? "Erro de compilação" : "Erro"}</strong><pre>{result.compileError}</pre></div> : null}
+      {result?.compileError ? <div className="terminal-message" role="alert"><strong>{language === "java" || language === "cpp" ? "Erro de compilação" : "Erro"}</strong><pre>{result.compileError}</pre></div> : null}
       {result && !result.compileError ? <div className="terminal-message">
         <p role="status">{result.cases.filter((item) => item.passed).length} de {result.cases.length} casos executados passaram.</p>
         {result.cases.map((item, index) => <details key={item.input} open={!item.passed || undefined}>

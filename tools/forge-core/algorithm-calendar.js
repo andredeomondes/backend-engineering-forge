@@ -1,3 +1,5 @@
+import { buildRoadmapSessions, contestPractices, csesPractices, ufmgLessons, ufmgPractices } from "./algorithm-roadmap.js";
+
 // Public statements verified on 2026-11-19. Summaries are written for the Forge.
 // Ratings belong to Codeforces. Easy is the original LeetCode label.
 export const onlineAlgorithmPractices = [
@@ -66,7 +68,7 @@ export const onlineAlgorithmPractices = [
     url: "https://leetcode.com/problems/concatenation-of-array/description/",
     difficulty: "Easy",
     statement: "Construa o array solicitado repetindo a sequência de entrada.",
-    contract: "Implemente getConcatenation(int[] nums), retornando int[].",
+    contract: "Em C++, implemente vector<int> getConcatenation(vector<int>& nums).",
     verifiedOn: "2026-11-19",
     access:
       "Enunciado público consultado sem login. Use sua conta para testar ou enviar na plataforma.",
@@ -94,7 +96,7 @@ export const onlineAlgorithmPractices = [
     url: "https://leetcode.com/problems/contains-duplicate/description/",
     difficulty: "Easy",
     statement: "Determine se existe algum valor repetido em um array.",
-    contract: "Implemente containsDuplicate(int[] nums), retornando boolean.",
+    contract: "Em C++, implemente bool containsDuplicate(vector<int>& nums).",
     verifiedOn: "2026-11-19",
     access:
       "Enunciado público consultado sem login. Use sua conta para testar ou enviar na plataforma.",
@@ -136,7 +138,7 @@ export const onlineAlgorithmPractices = [
     url: "https://leetcode.com/problems/valid-anagram/description/",
     difficulty: "Easy",
     statement: "Verifique a relação entre as letras e suas quantidades em duas palavras.",
-    contract: "Implemente isAnagram(String s, String t), retornando boolean.",
+    contract: "Em C++, implemente bool isAnagram(string s, string t).",
     verifiedOn: "2026-11-19",
     access:
       "Enunciado público consultado sem login. Use sua conta para testar ou enviar na plataforma.",
@@ -149,7 +151,7 @@ export const onlineAlgorithmPractices = [
     url: "https://leetcode.com/problems/running-sum-of-1d-array/description/",
     difficulty: "Easy",
     statement: "Produza os totais acumulados das posições de um array.",
-    contract: "Implemente runningSum(int[] nums), retornando int[].",
+    contract: "Em C++, implemente vector<int> runningSum(vector<int>& nums).",
     verifiedOn: "2026-11-19",
     access:
       "Enunciado público consultado sem login. Use sua conta para testar ou enviar na plataforma.",
@@ -164,7 +166,7 @@ export const onlineAlgorithmPractices = [
     statement:
       "Prepare uma estrutura que responda somas de intervalos de dados imutáveis.",
     contract:
-      "Use a classe NumArray fornecida: construtor com int[] e método sumRange(int left, int right).",
+      "Em C++, use a classe NumArray fornecida: construtor NumArray(vector<int>& nums) e int sumRange(int left, int right).",
     verifiedOn: "2026-11-19",
     access:
       "Enunciado público consultado sem login. Use sua conta para testar ou enviar na plataforma.",
@@ -179,7 +181,7 @@ export const onlineAlgorithmPractices = [
     statement:
       "Busque um alvo em um array ordenado e devolva o índice ou o valor de ausência.",
     contract:
-      "Implemente search(int[] nums, int target), retornando int. O original pede tempo logarítmico.",
+      "Em C++, implemente int search(vector<int>& nums, int target). O original pede tempo logarítmico.",
     verifiedOn: "2026-11-19",
     access:
       "Enunciado público consultado sem login. Use sua conta para testar ou enviar na plataforma.",
@@ -194,14 +196,14 @@ export const onlineAlgorithmPractices = [
     statement:
       "Encontre a posição de um alvo ou a posição em que ele seria inserido mantendo a ordem.",
     contract:
-      "Implemente searchInsert(int[] nums, int target), retornando int. O original pede tempo logarítmico.",
+      "Em C++, implemente int searchInsert(vector<int>& nums, int target). O original pede tempo logarítmico.",
     verifiedOn: "2026-11-19",
     access:
       "Enunciado público consultado sem login. Use sua conta para testar ou enviar na plataforma.",
   },
 ];
 
-export const algorithmCalendar = [
+const firstCycle = [
   {
     day: 1,
     block: "Entrada e saída, condição e primeiro laço",
@@ -363,7 +365,7 @@ export const algorithmCalendar = [
     practiceId: "lc-1929",
     concept: "Formato do LeetCode",
     objective:
-      "Leia a assinatura Java fornecida. Diferencie retornar int[] de imprimir na tela.",
+      "Leia a assinatura C++ fornecida. Diferencie retornar vector<int> de imprimir na tela.",
   },
   {
     day: 22,
@@ -415,7 +417,7 @@ export const algorithmCalendar = [
     day: 28,
     block: "Contagem e preparação para conjuntos",
     practiceId: "lc-217",
-    concept: "Conjunto em Java",
+    concept: "unordered_set em C++",
     objective:
       "Revise a operação de pertinência de Set na documentação. Compare tempo e memória da sua tentativa.",
   },
@@ -457,7 +459,7 @@ export const algorithmCalendar = [
     practiceId: "cf-339a",
     concept: "Separar e ordenar dados",
     objective:
-      "Descreva a entrada e a saída. Revise ordenação de um array em Java sem buscar a solução do problema.",
+      "Descreva a entrada e a saída. Revise sort em um vector C++ sem buscar a solução do problema.",
   },
   {
     day: 34,
@@ -494,7 +496,7 @@ export const algorithmCalendar = [
     day: 38,
     block: "Mapas e frequências",
     practiceId: "lc-242",
-    concept: "Mapa em Java",
+    concept: "map e unordered_map em C++",
     objective:
       "Revise Map, leitura de chave e atualização. Tente representar sua contagem sem consultar solução pronta.",
   },
@@ -626,7 +628,7 @@ export const algorithmCalendar = [
     practiceId: "cf-231a",
     concept: "Voltar ao Codeforces",
     objective:
-      "Resolva novamente o contrato de entrada e saída em Java, sem copiar a primeira tentativa.",
+      "Resolva novamente o contrato de entrada e saída em C++, sem copiar a primeira tentativa.",
   },
   {
     day: 56,
@@ -668,4 +670,24 @@ export const algorithmCalendar = [
     objective:
       "Escolha esta revisão ou uma prática anterior ainda difícil. Registre duas competências e uma lacuna para o ciclo seguinte.",
   },
+];
+
+/** Aulas da Maratona UFMG no primeiro ciclo, no começo dos blocos relacionados. */
+const firstCycleLessons = {
+  1: ufmgLessons.stl,
+  25: ufmgLessons.complexidade,
+  49: ufmgLessons.buscaBinaria,
+  55: ufmgLessons.palestra,
+};
+
+/** Práticas da trilha: CSES, treinos com relógio e listas da Maratona UFMG. */
+export const roadmapPractices = [...csesPractices, ...contestPractices, ...ufmgPractices];
+
+export const algorithmCalendar = [
+  ...firstCycle.map((session) => ({
+    ...session,
+    stage: "Etapa 1 · Fundamentos em C++",
+    ...(firstCycleLessons[session.day] ? { lesson: firstCycleLessons[session.day] } : {}),
+  })),
+  ...buildRoadmapSessions(firstCycle.length + 1),
 ];
