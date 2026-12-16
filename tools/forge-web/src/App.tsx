@@ -27,10 +27,16 @@ import { OsBar } from "./components/ide/OsBar";
 import "./components/ide/ide.css";
 import { projects } from "./components/ProjectsView";
 import {
+  dsaDayOf,
   dsaSelection,
+  dsaSessionPractices,
+  dsaSolved,
   practiceDraftKey,
   practiceFiles,
+  practiceLanguageLabels,
   practiceLanguages,
+  saveDsaAccepted,
+  type DsaAccepted,
   type PracticeLanguage,
 } from "./lib/dsa-practice";
 import { contentDrafts, contentKey } from "./lib/content-screen";
@@ -1156,9 +1162,44 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
   const previous = directoryAt(workspace.previousPath ?? "/");
   const sourceError = editorProblem?.path === path ? editorProblem.text : undefined;
   const result = message?.path === path ? message.text : undefined;
-  const markSolved = (id: string) => {
+  // Submissão aceita: registra a tentativa resolvida no servidor e, quando os dois
+  // problemas da sessão estão aceitos, marca a sessão como concluída.
+  const markSolved = (id: string, accepted?: DsaAccepted) => {
     markDsaSolved(id);
     setDsaToday(readDsaToday().length);
+    if (!accepted) return;
+    saveDsaAccepted(id);
+    const routeDay =
+      route.section === "algoritmos" && route.item ? Number(route.item) : undefined;
+    void (async () => {
+      try {
+        let next = await api.algorithmAttempt({
+          requestId: `sub-${id}-${Date.now()}`
+            .replace(/[^a-zA-Z0-9-]/g, "-")
+            .slice(0, 80),
+          practiceId: id,
+          minutes: Math.min(120, Math.max(1, accepted.minutes)),
+          result: "autonomous",
+          difficulty: "Submissão aceita no ForgeOS.",
+          notes: `Aceito em ${practiceLanguageLabels[accepted.language]}: ${accepted.passed}/${accepted.total} casos, ${accepted.timeMs} ms.`,
+          reviewDays: 7,
+        });
+        const day = routeDay ?? dsaDayOf(next, id);
+        if (
+          day &&
+          !next.completedDays.includes(day) &&
+          dsaSessionPractices(next, day).every((practice) => dsaSolved(practice))
+        )
+          next = await api.algorithmDay(day, true);
+        setAlgorithms(next);
+        setRefresh((value) => value + 1);
+      } catch (error) {
+        setMessage({
+          path,
+          text: error instanceof Error ? error.message : String(error),
+        });
+      }
+    })();
   };
 
   return (

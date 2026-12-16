@@ -16,6 +16,43 @@ export function dsaSelection(data: AlgorithmsData, day: number, slot?: string) {
   return { session, practice: data.practices.find((entry) => entry.id === id) };
 }
 
+/** Dados de uma submissão aceita, enviados ao servidor como tentativa resolvida. */
+export type DsaAccepted = { language: PracticeLanguage; passed: number; total: number; timeMs: number; minutes: number };
+
+const acceptedKey = "forge-dsa-accepted-v1";
+
+export function readDsaAccepted(): Set<string> {
+  try {
+    const saved = JSON.parse(localStorage.getItem(acceptedKey) ?? "[]");
+    return new Set(Array.isArray(saved) ? saved.filter((id) => typeof id === "string") : []);
+  } catch {
+    return new Set();
+  }
+}
+
+export function saveDsaAccepted(id: string) {
+  const accepted = readDsaAccepted();
+  accepted.add(id);
+  try {
+    localStorage.setItem(acceptedKey, JSON.stringify([...accepted]));
+  } catch {
+    /* o registro no servidor continua valendo */
+  }
+}
+
+/** Resolvido: submissão aceita neste dispositivo ou tentativa registrada como resolvida. */
+export function dsaSolved(practice: { id: string; result: string }, accepted = readDsaAccepted()) {
+  return accepted.has(practice.id) || practice.result === "autonomous" || practice.result === "helped";
+}
+
+export function dsaSessionPractices(data: AlgorithmsData, day: number) {
+  return ["1", "2"].flatMap((slot) => dsaSelection(data, day, slot).practice ?? []);
+}
+
+export function dsaDayOf(data: AlgorithmsData, practiceId: string) {
+  return data.calendar.find((entry) => dsaSessionPractices(data, entry.day).some((practice) => practice.id === practiceId))?.day;
+}
+
 export const practiceLanguageLabels: Record<PracticeLanguage, string> = {
   cpp: "C++", python: "Python", java: "Java", javascript: "JavaScript",
 };

@@ -12,7 +12,12 @@ import {
 import type { ReactNode } from "react";
 import Markdown from "react-markdown";
 
-import { dsaSelection } from "../../lib/dsa-practice";
+import {
+  dsaSelection,
+  dsaSolved,
+  readDsaAccepted,
+  type DsaAccepted,
+} from "../../lib/dsa-practice";
 import {
   directoryAt,
   listDirectory,
@@ -81,7 +86,7 @@ type Props = {
   data: DashboardData;
   details?: Details;
   onOpen: (path: string) => void;
-  onSolved: (id: string) => void;
+  onSolved: (id: string, accepted?: DsaAccepted) => void;
   onCheck: (done: boolean) => void;
 };
 
@@ -406,6 +411,8 @@ export function DesktopPages({
     );
     const { session, practice } = dsaSelection(details.algorithms, day, route.exercise);
     if (!route.item || !route.exercise || !practice) {
+      const accepted = readDsaAccepted();
+      const completed = new Set(details.algorithms.completedDays);
       content = (
         <StudyList
           onOpen={onOpen}
@@ -418,8 +425,11 @@ export function DesktopPages({
                         {
                           id: slot,
                           title: entry.title,
-                          description: entry.topic,
+                          description: dsaSolved(entry, accepted)
+                            ? `${entry.topic} · aceito`
+                            : entry.topic,
                           path: go(slot),
+                          done: dsaSolved(entry, accepted),
                         },
                       ]
                     : [];
@@ -427,8 +437,12 @@ export function DesktopPages({
               : details.algorithms.calendar.map((entry) => ({
                   id: String(entry.day),
                   title: entry.concept,
-                  description: `Sessão ${entry.day}`,
+                  description: completed.has(entry.day)
+                    ? `Sessão ${entry.day} · concluída`
+                    : `Sessão ${entry.day}`,
                   path: go(String(entry.day)),
+                  done: completed.has(entry.day),
+                  current: entry.day === details.algorithms!.currentDay,
                 }))
           }
         />

@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 
 import { api } from "../api";
 import type { AlgorithmCase, AlgorithmCases, AlgorithmRun } from "../types";
-import { practiceDraftKey, practiceFiles, practiceLanguageLabels, practiceLanguages, type PracticeLanguage } from "../lib/dsa-practice";
+import { practiceDraftKey, practiceFiles, practiceLanguageLabels, practiceLanguages, type DsaAccepted, type PracticeLanguage } from "../lib/dsa-practice";
 import { CodePad } from "./unit/CodePad";
 import { TerminalHeader } from "./unit/ExerciseWorkbench";
 import "./unit/run-console.css";
@@ -44,7 +44,8 @@ function readCustom(practiceId: string): AlgorithmCase[] {
   }
 }
 
-export function AlgorithmWorkbench({ practiceId, onSolved, appearance }: { practiceId: string; onSolved?: (id: string) => void; appearance?: "study" }) {
+export function AlgorithmWorkbench({ practiceId, onSolved, appearance }: { practiceId: string; onSolved?: (id: string, accepted?: DsaAccepted) => void; appearance?: "study" }) {
+  const [startedAt] = useState(() => Date.now());
   const [language, setLanguage] = useState<PracticeLanguage>("cpp");
   const [info, setInfo] = useState<AlgorithmCases>();
   const key = practiceDraftKey(practiceId, language);
@@ -157,7 +158,11 @@ export function AlgorithmWorkbench({ practiceId, onSolved, appearance }: { pract
       setResult(run);
       setLastSubmission(entry);
       setPanel("tests");
-      if (verdict === "Aceito") onSolved?.(practiceId);
+      if (verdict === "Aceito")
+        onSolved?.(practiceId, {
+          language, passed: entry.passed, total: entry.total, timeMs: entry.timeMs,
+          minutes: Math.round((Date.now() - startedAt) / 60_000),
+        });
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Não foi possível enviar.");
     } finally {
