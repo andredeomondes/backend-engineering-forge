@@ -267,6 +267,19 @@
       "completedAt": null
     },
     {
+      "unitId": "js-14",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
       "unitId": "js-16",
       "status": "available",
       "attempts": 0,
@@ -2380,6 +2393,14 @@
       "exerciseId": "validateUserPayload",
       "lastResult": "pass",
       "lastRunAt": "2026-12-18 05:05:44",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-13",
+      "exerciseId": "createRectangleClass",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-20 15:49:11",
       "manualDone": false,
       "manualAt": null
     },
