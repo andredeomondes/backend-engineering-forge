@@ -48,6 +48,10 @@ export const api = {
     request<import("./types").CodeRun>("/api/run", {
       method: "POST", body: JSON.stringify({ code, language, stdin }),
     }),
+  gitSync: () => request<import("./types").GitSyncStatus>("/api/git-sync"),
+  gitSyncNow: () => request<import("./types").GitSyncStatus>("/api/git-sync", { method: "POST" }),
+  setGitSync: (enabled: boolean) =>
+    request<import("./types").GitSyncStatus>("/api/git-sync", { method: "PUT", body: JSON.stringify({ enabled }) }),
   dashboard: () => request<import("./types").DashboardData>("/api/dashboard"),
   desktopAppearance: () => request<DesktopAppearance | null>("/api/desktop-appearance"),
   saveDesktopAppearance: (appearance: DesktopAppearance) =>

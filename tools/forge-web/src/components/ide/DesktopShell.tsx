@@ -34,6 +34,7 @@ import type {
   StudyTimerAction,
   TrailData,
 } from "../../types";
+import { GitSyncStatus } from "./GitSyncStatus";
 import "./desktop.css";
 
 const version = `v${__FORGE_VERSION__}`;
@@ -450,8 +451,11 @@ export function DesktopStatus({
           <BookOpen /> {level}
         </span>
       )}
+      <span className="desktop-status-version">
+        <GitSyncStatus />
+      </span>
       <label
-        className="desktop-status-accent desktop-status-version"
+        className="desktop-status-accent"
         title="Cor de destaque"
       >
         <Palette />

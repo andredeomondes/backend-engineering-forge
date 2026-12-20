@@ -676,3 +676,36 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .theory-answers { margin: 20px 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--glass-raised, transparent); }
 .theory-answers > summary { cursor: pointer; font-weight: 600; color: var(--green); }
 .theory-answers[open] > summary { margin-bottom: 8px; }
+
+/* Indicador de sincronização com o Git no rodapé. */
+.git-sync { position: relative; display: inline-flex; align-items: center; }
+.git-sync-trigger {
+  display: inline-flex; align-items: center; gap: 5px; padding: 1px 6px;
+  color: var(--muted); font: inherit; border: 0; border-radius: var(--desktop-radius); background: transparent; cursor: pointer;
+}
+.git-sync-trigger:hover, .git-sync-trigger[aria-expanded="true"] { color: var(--foreground); background: var(--hover); }
+.desktop-status .git-sync[data-tone="off"] svg { color: var(--muted); }
+.desktop-status .git-sync[data-tone="error"] svg,
+.git-sync[data-tone="error"] .git-sync-trigger { color: var(--danger); }
+.git-sync-spin { animation: git-sync-spin 1s linear infinite; }
+@keyframes git-sync-spin { to { transform: rotate(360deg); } }
+.git-sync-panel {
+  position: absolute; z-index: 40; right: 0; bottom: calc(100% + 6px); width: 320px;
+  padding: 10px 12px; white-space: normal; color: var(--foreground);
+  border: 1px solid var(--line); border-radius: var(--desktop-radius); background: var(--panel);
+  box-shadow: 0 8px 28px rgb(0 0 0 / .28); font: 11.5px/1.45 var(--desktop-mono);
+}
+.git-sync-panel header { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.git-sync-panel dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0 0 10px; }
+.git-sync-panel dt { color: var(--muted); }
+.git-sync-panel dd { margin: 0; overflow-wrap: anywhere; }
+.git-sync-panel .git-sync-error { color: var(--danger); }
+.git-sync-panel .git-sync-commit { color: var(--green); }
+.git-sync-panel footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.git-sync-panel footer button {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px;
+  color: var(--foreground); font: inherit; border: 1px solid var(--line); border-radius: var(--desktop-radius); background: transparent; cursor: pointer;
+}
+.git-sync-panel footer button:hover:not(:disabled) { background: var(--hover); }
+.git-sync-panel footer button:disabled { opacity: .55; cursor: default; }
+.git-sync-panel footer label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }

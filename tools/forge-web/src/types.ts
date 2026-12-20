@@ -334,3 +334,15 @@ export type Readings = {
   entries: ReadingEntry[];
   books: { slug: string; title: string }[];
 };
+
+export type GitSyncStatus = {
+  enabled: boolean;
+  running: boolean;
+  pending: boolean;
+  pendingReasons: string[];
+  delayMs: number;
+  lastRunAt: string | null;
+  lastCommit: string | null;
+  lastResult: string | null;
+  lastError: string | null;
+};
