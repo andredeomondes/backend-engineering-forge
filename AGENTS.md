@@ -53,6 +53,7 @@ Não leia toda a documentação por padrão. `BACKEND_ENGINEERING_FORGE.md` é u
 - Toda unidade, fase e projeto ficam abertos. O progresso é marcado livremente no painel.
 - Gate = conquista (selo ★): suíte verde + reflexão (≥30 caracteres) + confiança ≥3. Recomendado, nunca obrigatório.
 - `PROGRESS.md` prevalece para o estado narrativo e de mentoria; `.forge/forge.db` para as marcações de progresso do painel.
+- Commits `sync: …` são automáticos do ForgeOS (progresso entre computadores). Não edite `progress/forge-state.json` à mão nem reescreva esses commits.
 - .NET ou Go pode ser ativada a qualquer momento, por escolha do estudante.
 - Exercícios completos são preparados para a unidade atual e, no máximo, as
   duas seguintes. Para o restante, mantenha apenas catálogo, objetivo e gate.

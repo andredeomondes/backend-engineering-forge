@@ -332,9 +332,13 @@ export function updateHighlight(id, body) {
         ? body.color
         : row.color;
   const note = body?.note === undefined ? row.note : String(body.note).slice(0, 5000);
-  db.prepare("UPDATE book_highlights SET color = ?, note = ? WHERE id = ?").run(
+  // A citação só é preenchida quando falta (grifo sincronizado de outro computador).
+  const quote =
+    !row.quote && typeof body?.quote === "string" ? body.quote.trim().slice(0, 5000) : row.quote;
+  db.prepare("UPDATE book_highlights SET color = ?, note = ?, quote = ? WHERE id = ?").run(
     color,
     note,
+    quote,
     row.id,
   );
   return highlightRow(

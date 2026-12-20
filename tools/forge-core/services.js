@@ -402,11 +402,11 @@ export function exportData() {
   };
 }
 
-export function importData(data) {
+export function importData(data, options) {
   if (data.currentUnit && !getUnit(data.currentUnit)) {
     throw new Error("O backup aponta para uma unidade que não existe neste currículo.");
   }
-  restoreData(data);
+  restoreData(data, options);
   return getDashboard();
 }
 

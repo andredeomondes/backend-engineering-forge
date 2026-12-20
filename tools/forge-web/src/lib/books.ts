@@ -53,7 +53,9 @@ export function rangeFromOffsets(
     return null;
   };
   const direct = located(start, end);
-  if (direct && direct.toString() === quote) return direct;
+  // Sem citação: grifo vindo de outro computador (o texto do livro não é sincronizado).
+  if (direct && (!quote || direct.toString() === quote)) return direct;
+  if (!quote) return null;
   // O texto se deslocou (livro reconvertido): tenta achar a citação pelo conteúdo.
   const text = root.textContent ?? "";
   const found = text.indexOf(quote);

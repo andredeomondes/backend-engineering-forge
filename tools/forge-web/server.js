@@ -33,6 +33,7 @@ import {
   addHighlight, deleteHighlight, getBook, getBookAsset, getChapter, listBooks, listHighlights,
   readingsFor, saveDrawing, setChapterStatus, updateHighlight,
 } from "../forge-core/books.js";
+import { getSyncStatus, requestSync, startSync, syncClientState, trackUserFile } from "../forge-core/sync.js";
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const clientRoot = path.join(currentDirectory, "src");
@@ -59,6 +60,16 @@ if (isDesktop) {
   });
 }
 app.use(express.json({ limit: "3mb" }));
+
+// Toda gravação bem-sucedida agenda uma sincronização com o GitHub (agrupada em poucos segundos).
+app.use("/api", (request, response, next) => {
+  if (request.method !== "GET" && !request.path.startsWith("/sync")) {
+    response.on("finish", () => {
+      if (response.statusCode < 400) requestSync();
+    });
+  }
+  next();
+});
 
 function api(handler) {
   return async (request, response, next) => {
@@ -175,13 +186,18 @@ app.post(
 app.get("/api/units/:unitId/missions/:exerciseId/code", requireLocalEditor, api((request) =>
   getExerciseSource(request.params.unitId, request.params.exerciseId),
 ));
+function saveAndTrackExercise(unitId, exerciseId, body) {
+  const source = saveExerciseSource(unitId, exerciseId, body);
+  trackUserFile(getUnit(unitId).exercisePath);
+  return source;
+}
 app.put("/api/units/:unitId/missions/:exerciseId/code", requireLocalEditor, api((request) =>
-  withTestSlot(() => saveExerciseSource(request.params.unitId, request.params.exerciseId, request.body)),
+  withTestSlot(() => saveAndTrackExercise(request.params.unitId, request.params.exerciseId, request.body)),
 ));
 app.post("/api/units/:unitId/missions/:exerciseId/code/tests", requireLocalEditor, api((request) =>
   withTestSlot(async () => {
     const { unitId, exerciseId } = request.params;
-    const source = saveExerciseSource(unitId, exerciseId, request.body);
+    const source = saveAndTrackExercise(unitId, exerciseId, request.body);
     return { ...await testUnit(unitId, exerciseId), source };
   }),
 ));
@@ -227,6 +243,12 @@ app.post(
   "/api/reviews/:reviewId/complete",
   api((request) => finishReview(request.params.reviewId, request.body.confidence)),
 );
+app.get("/api/sync/status", requireLocalEditor, api(() => getSyncStatus()));
+app.post("/api/sync/now", requireLocalEditor, api(() => {
+  requestSync(0);
+  return getSyncStatus();
+}));
+app.post("/api/sync/client-state", requireLocalEditor, api((request) => syncClientState(request.body)));
 app.get("/api/export/json", (_request, response) => {
   response.attachment(`forge-backup-${new Date().toISOString().slice(0, 10)}.json`);
   response.json(exportData());
@@ -263,6 +285,7 @@ if (isDesktop) {
   app.use(vite.middlewares);
 }
 
+await startSync();
 app.listen(port, "127.0.0.1", () => {
   if (isDesktop) console.log("FORGE_DESKTOP_READY");
   console.log(`Forge Web disponível em http://127.0.0.1:${port}`);

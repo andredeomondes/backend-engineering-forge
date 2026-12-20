@@ -28,6 +28,7 @@ e registra o progresso.
 - [Estado atual](#estado-atual)
 - [ForgeOS desktop](#forgeos-desktop)
 - [Como rodar](#como-rodar)
+- [Sincronização entre computadores](#sincronização-entre-computadores)
 - [Como funciona uma unidade](#como-funciona-uma-unidade)
 - [CLI](#cli)
 - [Arquitetura](#arquitetura)
@@ -121,7 +122,7 @@ Próximos passos do app: tema único oficial como base e robustez do Rust (Node
 ## Como rodar
 
 Requer Node.js 24 ou superior, Rust e o Visual Studio Build Tools (MSVC v143 e
-Windows 11 SDK).
+Windows 11 SDK). No Linux, no lugar das Build Tools: `webkit2gtk-4.1` e `gtk3`.
 
 ```bash
 npm install
@@ -144,6 +145,35 @@ também abre no navegador com `npm run forge:web`, em `http://127.0.0.1:4310`.
 | `npm run lint` / `typecheck` / `format` | qualidade do código |
 | `npm run build:web` | build da interface |
 | `npm run sql:up` / `sql:down` / `sql:test` | PostgreSQL em Docker |
+
+## Sincronização entre computadores
+
+O ForgeOS (desktop ou navegador) mantém o progresso igual em todos os
+computadores pelo próprio repositório no GitHub:
+
+- **Ao abrir** e **a cada minuto**, traz o que veio do outro computador e
+  mescla com o banco local.
+- **Ao salvar** qualquer coisa no painel, grava o estado em
+  `progress/forge-state.json`, faz um commit `sync: progresso do Forge` e envia.
+  O código dos exercícios salvo pelo editor vai no mesmo commit.
+- **Edições nos dois computadores** são mescladas registro a registro (o mais
+  recente vence; uma edição nunca é perdida para uma remoção). O
+  `.gitattributes` liga um merge driver para que até um `git pull` manual mescle
+  esse arquivo sem conflito.
+- **O que entra:** progresso, sessões, reflexões, revisões, resumos, mapas
+  mentais, grifos e notas de livros, algoritmos e o `localStorage` do painel
+  (metas, evidências, marcos, rascunhos). Volume, pomodoro e zoom ficam em cada
+  aparelho. O texto citado dos livros **não** vai para o Git (a biblioteca é
+  privada); o outro computador o reconstrói pela posição do grifo.
+- **O que nunca entra:** suas mudanças no código do Forge. O commit automático
+  leva só o arquivo de estado e os exercícios salvos pelo app, e o envio
+  espera quando há commits seus ainda não enviados (o selo mostra "Envio
+  pendente" até o seu `git push`).
+
+O selo no canto inferior direito mostra o estado; clique nele para sincronizar
+na hora. Sem internet, o progresso fica salvo e sobe depois. Para desligar,
+inicie com `FORGE_SYNC=0`. O repositório é público: reflexões e notas ficam
+visíveis no GitHub.
 
 ## Como funciona uma unidade
 

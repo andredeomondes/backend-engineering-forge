@@ -28,6 +28,12 @@ function missionCode(unitId: string, exerciseId: string) {
 }
 
 export const api = {
+  syncStatus: () => request<import("./types").SyncStatus>("/api/sync/status"),
+  syncNow: () => request<import("./types").SyncStatus>("/api/sync/now", { method: "POST", body: "{}" }),
+  syncClientState: (input: { base: Record<string, string> | null; local: Record<string, string> }) =>
+    request<{ values: Record<string, string>; revision: number }>("/api/sync/client-state", {
+      method: "POST", body: JSON.stringify(input),
+    }),
   algorithms: () => request<import("./types").AlgorithmsData>("/api/algorithms"),
   algorithmAttempt: (input: Record<string, unknown>) =>
     request<import("./types").AlgorithmsData>("/api/algorithms/attempts", {
@@ -120,7 +126,7 @@ export const api = {
     request<import("./types").BookHighlight>(`/api/books/${slug}/chapters/${chapter}/highlights`, {
       method: "POST", body: JSON.stringify(input),
     }),
-  updateHighlight: (id: number, input: { color?: string; note?: string }) =>
+  updateHighlight: (id: number, input: { color?: string; note?: string; quote?: string }) =>
     request<import("./types").BookHighlight>(`/api/highlights/${id}`, { method: "PUT", body: JSON.stringify(input) }),
   deleteHighlight: (id: number) => request<{ deleted: boolean }>(`/api/highlights/${id}`, { method: "DELETE" }),
   readings: (id: string, track?: string) =>

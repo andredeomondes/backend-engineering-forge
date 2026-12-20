@@ -300,3 +300,14 @@ export type Readings = {
   entries: ReadingEntry[];
   books: { slug: string; title: string }[];
 };
+
+export type SyncState = "starting" | "syncing" | "synced" | "pending" | "offline" | "conflict" | "error" | "disabled";
+
+export interface SyncStatus {
+  state: SyncState;
+  message: string;
+  lastSyncAt: string | null;
+  /** Sobe quando dados de outro computador entram no banco local. */
+  revision: number;
+  enabled: boolean;
+}

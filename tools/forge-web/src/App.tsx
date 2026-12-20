@@ -87,6 +87,7 @@ import type {
   TestResult,
   TrailData,
 } from "./types";
+import { SyncIndicator } from "./components/SyncIndicator";
 
 const CodePad = lazy(async () => ({
   default: (await import("./components/unit/CodePad")).CodePad,
@@ -1124,6 +1125,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
       data-mode={desktop ? (light ? "light" : "dark") : undefined}
       data-accent={desktop ? accent : undefined}
     >
+      <SyncIndicator />
       {desktop && (
         <a
           className="desktop-skip-link"
