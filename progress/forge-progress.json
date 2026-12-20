@@ -1,0 +1,2540 @@
+{
+  "currentUnit": "js-01",
+  "sessions": [
+    {
+      "id": 18,
+      "date": "2026-09-06",
+      "minutes": 25,
+      "durationSeconds": null,
+      "summary": "Pomodoro concluído",
+      "difficulty": "",
+      "nextStep": "",
+      "unitId": "js-08",
+      "createdAt": "2026-09-06 16:36:30"
+    },
+    {
+      "id": 19,
+      "date": "2026-09-06",
+      "minutes": 25,
+      "durationSeconds": null,
+      "summary": "Pomodoro concluído",
+      "difficulty": "",
+      "nextStep": "",
+      "unitId": "js-08",
+      "createdAt": "2026-09-06 21:23:14"
+    },
+    {
+      "id": 20,
+      "date": "2026-09-06",
+      "minutes": 25,
+      "durationSeconds": null,
+      "summary": "Pomodoro concluído",
+      "difficulty": "",
+      "nextStep": "",
+      "unitId": "js-08",
+      "createdAt": "2026-09-06 21:53:30"
+    },
+    {
+      "id": 21,
+      "date": "2026-12-16",
+      "minutes": 600,
+      "durationSeconds": 169416,
+      "summary": "Sessão de estudo no ForgeOS",
+      "difficulty": "",
+      "nextStep": "",
+      "unitId": "js-10",
+      "createdAt": "2026-12-16 15:40:48"
+    },
+    {
+      "id": 22,
+      "date": "2026-12-17",
+      "minutes": 600,
+      "durationSeconds": 118052,
+      "summary": "Sessão de estudo no ForgeOS",
+      "difficulty": "",
+      "nextStep": "",
+      "unitId": "js-11",
+      "createdAt": "2026-12-18 00:28:22"
+    }
+  ],
+  "progress": [
+    {
+      "unitId": "dsa-01",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "java-01",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "java-02",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "js-01",
+      "status": "completed",
+      "attempts": 7,
+      "testsPassed": 27,
+      "testsFailed": 0,
+      "lastTestSuccess": 1,
+      "lastTestAt": "2026-12-04 23:19:43",
+      "reflection": "Aprendi sobre como funciona por baixo dos panos os tipos primitivos, como utilizar o typeof e como tomar cuidado com o tipo que irá retornar.",
+      "confidence": 3,
+      "helpLevel": 1,
+      "completedAt": "2026-07-27 03:43:04"
+    },
+    {
+      "unitId": "js-02",
+      "status": "completed",
+      "attempts": 8,
+      "testsPassed": 24,
+      "testsFailed": 0,
+      "lastTestSuccess": 1,
+      "lastTestAt": "2026-08-05 15:52:54",
+      "reflection": "Aprendi sobre Switch e Loops For in For of",
+      "confidence": 3,
+      "helpLevel": 1,
+      "completedAt": "2026-08-05 15:53:16"
+    },
+    {
+      "unitId": "js-03",
+      "status": "completed",
+      "attempts": 4,
+      "testsPassed": 29,
+      "testsFailed": 0,
+      "lastTestSuccess": 1,
+      "lastTestAt": "2026-08-28 12:43:43",
+      "reflection": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "confidence": 3,
+      "helpLevel": 0,
+      "completedAt": "2026-08-28 12:42:49"
+    },
+    {
+      "unitId": "js-04",
+      "status": "completed",
+      "attempts": 4,
+      "testsPassed": 22,
+      "testsFailed": 0,
+      "lastTestSuccess": 1,
+      "lastTestAt": "2026-08-28 12:48:03",
+      "reflection": "Unidade 4 fechada: 16/16 exercicios, 21/21 testes verdes. Maior dificuldade foi IIFE (createIifeCounter, nunca visto antes) e var/let TDZ em compareVarAndLetLeak. Guiado por perguntas, sem solucao colada.",
+      "confidence": 4,
+      "helpLevel": 0,
+      "completedAt": "2026-08-28 12:47:18"
+    },
+    {
+      "unitId": "js-05",
+      "status": "completed",
+      "attempts": 1,
+      "testsPassed": 24,
+      "testsFailed": 0,
+      "lastTestSuccess": 1,
+      "lastTestAt": "2026-08-28 12:47:48",
+      "reflection": "Unidade 5 fechada: 16/16 exercicios, 24/24 testes verdes. Closures dominadas: memoize (primeiro uso de Map), createEventEmitter, limitCalls, createRateLimiter. Guiado por perguntas, sem solucao colada.",
+      "confidence": 4,
+      "helpLevel": 0,
+      "completedAt": "2026-08-28 12:47:53"
+    },
+    {
+      "unitId": "js-06",
+      "status": "completed",
+      "attempts": 2,
+      "testsPassed": 1,
+      "testsFailed": 0,
+      "lastTestSuccess": 1,
+      "lastTestAt": "2026-09-06 07:29:57",
+      "reflection": "Unidade 6 fechada: 16/16 exercicios, 24/24 testes verdes. Arrays e objetos: iteracao, copia rasa, manipulacao de propriedades. Gate fechado, Project 01 desbloqueado.",
+      "confidence": 4,
+      "helpLevel": 1,
+      "completedAt": "2026-08-28 12:47:58"
+    },
+    {
+      "unitId": "js-07",
+      "status": "completed",
+      "attempts": 9,
+      "testsPassed": 22,
+      "testsFailed": 0,
+      "lastTestSuccess": 1,
+      "lastTestAt": "2026-09-06 07:32:29",
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 3,
+      "completedAt": "2026-09-06 07:32:29"
+    },
+    {
+      "unitId": "js-08",
+      "status": "completed",
+      "attempts": 7,
+      "testsPassed": 15,
+      "testsFailed": 9,
+      "lastTestSuccess": 0,
+      "lastTestAt": "2026-09-06 21:53:43",
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": "2026-09-06 07:35:47"
+    },
+    {
+      "unitId": "js-09",
+      "status": "completed",
+      "attempts": 4,
+      "testsPassed": 1,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": "2026-10-06 04:03:02",
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": "2026-11-10 20:59:13"
+    },
+    {
+      "unitId": "js-10",
+      "status": "completed",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 3,
+      "completedAt": "2026-12-16 07:55:27"
+    },
+    {
+      "unitId": "js-11",
+      "status": "completed",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 3,
+      "completedAt": "2026-12-16 16:27:58"
+    },
+    {
+      "unitId": "js-12",
+      "status": "completed",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 1,
+      "completedAt": "2026-12-20 15:47:27"
+    },
+    {
+      "unitId": "js-13",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "js-16",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "js-19",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "node-01",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "node-02",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "node-03",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "node-04",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "node-05",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "node-06",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "node-07",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "sql-01",
+      "status": "completed",
+      "attempts": 1,
+      "testsPassed": 0,
+      "testsFailed": 1,
+      "lastTestSuccess": 0,
+      "lastTestAt": "2026-11-21 13:58:37",
+      "reflection": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "confidence": 5,
+      "helpLevel": 0,
+      "completedAt": "2026-11-19 20:24:40"
+    },
+    {
+      "unitId": "sql-02",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "sql-04",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "sql-05",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "ts-01",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "ts-02",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    },
+    {
+      "unitId": "ts-09",
+      "status": "available",
+      "attempts": 0,
+      "testsPassed": 0,
+      "testsFailed": 0,
+      "lastTestSuccess": 0,
+      "lastTestAt": null,
+      "reflection": "",
+      "confidence": null,
+      "helpLevel": 0,
+      "completedAt": null
+    }
+  ],
+  "hints": [
+    {
+      "unitId": "js-01",
+      "level": 1,
+      "revealedAt": "2026-07-27 03:42:12"
+    },
+    {
+      "unitId": "js-02",
+      "level": 1,
+      "revealedAt": "2026-08-04 14:15:27"
+    },
+    {
+      "unitId": "js-06",
+      "level": 1,
+      "revealedAt": "2026-09-06 07:29:37"
+    },
+    {
+      "unitId": "js-07",
+      "level": 1,
+      "revealedAt": "2026-09-06 07:16:38"
+    },
+    {
+      "unitId": "js-07",
+      "level": 2,
+      "revealedAt": "2026-09-06 07:16:41"
+    },
+    {
+      "unitId": "js-07",
+      "level": 3,
+      "revealedAt": "2026-09-06 07:16:42"
+    },
+    {
+      "unitId": "js-10",
+      "level": 2,
+      "revealedAt": "2026-12-11 17:54:09"
+    },
+    {
+      "unitId": "js-10",
+      "level": 3,
+      "revealedAt": "2026-12-16 07:45:06"
+    },
+    {
+      "unitId": "js-11",
+      "level": 1,
+      "revealedAt": "2026-12-16 08:02:58"
+    },
+    {
+      "unitId": "js-11",
+      "level": 3,
+      "revealedAt": "2026-12-16 15:59:08"
+    },
+    {
+      "unitId": "js-12",
+      "level": 1,
+      "revealedAt": "2026-12-18 00:31:57"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
+      "unitId": "js-01",
+      "cycleDays": 2,
+      "scheduledFor": "2026-07-29",
+      "completedAt": "2026-08-28 12:46:38",
+      "confidence": 3
+    },
+    {
+      "id": 2,
+      "unitId": "js-01",
+      "cycleDays": 7,
+      "scheduledFor": "2026-08-03",
+      "completedAt": "2026-08-28 12:46:38",
+      "confidence": 3
+    },
+    {
+      "id": 4,
+      "unitId": "js-02",
+      "cycleDays": 2,
+      "scheduledFor": "2026-08-07",
+      "completedAt": "2026-08-28 12:46:39",
+      "confidence": 3
+    },
+    {
+      "id": 5,
+      "unitId": "js-02",
+      "cycleDays": 7,
+      "scheduledFor": "2026-08-12",
+      "completedAt": "2026-08-28 12:46:39",
+      "confidence": 3
+    },
+    {
+      "id": 3,
+      "unitId": "js-01",
+      "cycleDays": 30,
+      "scheduledFor": "2026-08-26",
+      "completedAt": "2026-08-28 12:46:40",
+      "confidence": 3
+    },
+    {
+      "id": 7,
+      "unitId": "js-03",
+      "cycleDays": 2,
+      "scheduledFor": "2026-08-30",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 10,
+      "unitId": "js-04",
+      "cycleDays": 2,
+      "scheduledFor": "2026-08-30",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 13,
+      "unitId": "js-05",
+      "cycleDays": 2,
+      "scheduledFor": "2026-08-30",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 16,
+      "unitId": "js-06",
+      "cycleDays": 2,
+      "scheduledFor": "2026-08-30",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 6,
+      "unitId": "js-02",
+      "cycleDays": 30,
+      "scheduledFor": "2026-09-04",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 8,
+      "unitId": "js-03",
+      "cycleDays": 7,
+      "scheduledFor": "2026-09-04",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 11,
+      "unitId": "js-04",
+      "cycleDays": 7,
+      "scheduledFor": "2026-09-04",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 14,
+      "unitId": "js-05",
+      "cycleDays": 7,
+      "scheduledFor": "2026-09-04",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 17,
+      "unitId": "js-06",
+      "cycleDays": 7,
+      "scheduledFor": "2026-09-04",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 19,
+      "unitId": "js-07",
+      "cycleDays": 2,
+      "scheduledFor": "2026-09-08",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 22,
+      "unitId": "js-08",
+      "cycleDays": 2,
+      "scheduledFor": "2026-09-08",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 20,
+      "unitId": "js-07",
+      "cycleDays": 7,
+      "scheduledFor": "2026-09-13",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 23,
+      "unitId": "js-08",
+      "cycleDays": 7,
+      "scheduledFor": "2026-09-13",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 9,
+      "unitId": "js-03",
+      "cycleDays": 30,
+      "scheduledFor": "2026-09-27",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 12,
+      "unitId": "js-04",
+      "cycleDays": 30,
+      "scheduledFor": "2026-09-27",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 15,
+      "unitId": "js-05",
+      "cycleDays": 30,
+      "scheduledFor": "2026-09-27",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 18,
+      "unitId": "js-06",
+      "cycleDays": 30,
+      "scheduledFor": "2026-09-27",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 21,
+      "unitId": "js-07",
+      "cycleDays": 30,
+      "scheduledFor": "2026-10-06",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 24,
+      "unitId": "js-08",
+      "cycleDays": 30,
+      "scheduledFor": "2026-10-06",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 28,
+      "unitId": "js-09",
+      "cycleDays": 2,
+      "scheduledFor": "2026-11-12",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 29,
+      "unitId": "js-09",
+      "cycleDays": 7,
+      "scheduledFor": "2026-11-17",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 31,
+      "unitId": "sql-01",
+      "cycleDays": 2,
+      "scheduledFor": "2026-11-21",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 32,
+      "unitId": "sql-01",
+      "cycleDays": 7,
+      "scheduledFor": "2026-11-26",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 30,
+      "unitId": "js-09",
+      "cycleDays": 30,
+      "scheduledFor": "2026-12-10",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 34,
+      "unitId": "js-10",
+      "cycleDays": 2,
+      "scheduledFor": "2026-12-18",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 37,
+      "unitId": "js-11",
+      "cycleDays": 2,
+      "scheduledFor": "2026-12-18",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 33,
+      "unitId": "sql-01",
+      "cycleDays": 30,
+      "scheduledFor": "2026-12-19",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 40,
+      "unitId": "js-12",
+      "cycleDays": 2,
+      "scheduledFor": "2026-12-22",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 35,
+      "unitId": "js-10",
+      "cycleDays": 7,
+      "scheduledFor": "2026-12-23",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 38,
+      "unitId": "js-11",
+      "cycleDays": 7,
+      "scheduledFor": "2026-12-23",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 41,
+      "unitId": "js-12",
+      "cycleDays": 7,
+      "scheduledFor": "2026-12-27",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 36,
+      "unitId": "js-10",
+      "cycleDays": 30,
+      "scheduledFor": "2027-01-15",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 39,
+      "unitId": "js-11",
+      "cycleDays": 30,
+      "scheduledFor": "2027-01-15",
+      "completedAt": null,
+      "confidence": null
+    },
+    {
+      "id": 42,
+      "unitId": "js-12",
+      "cycleDays": 30,
+      "scheduledFor": "2027-01-19",
+      "completedAt": null,
+      "confidence": null
+    }
+  ],
+  "exerciseProgress": [
+    {
+      "unitId": "js-01",
+      "exerciseId": "clampNumber",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-01",
+      "exerciseId": "classifyValue",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-01",
+      "exerciseId": "coerceToNumberManually",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-01",
+      "exerciseId": "compareLooseAndStrict",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-01",
+      "exerciseId": "concatenateAsStrings",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-01",
+      "exerciseId": "deepTypeOf",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-01",
+      "exerciseId": "fixCoercionBug",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-01",
+      "exerciseId": "fixEqualityBug",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-01",
+      "exerciseId": "isSameValueZero",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-01",
+      "exerciseId": "isTruthyManually",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-01",
+      "exerciseId": "normalizeBooleanish",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-01",
+      "exerciseId": "normalizeOrderInput",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-01",
+      "exerciseId": "parsePercentageString",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-01",
+      "exerciseId": "refactorDiscountTier",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-01",
+      "exerciseId": "safeDivide",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-01",
+      "exerciseId": "sumOnlyNumbers",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-04 23:19:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "classifyAndSummarizeOrders",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "classifyTriangle",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "countVowels",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "daysInMonth",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "findDuplicateLoop",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "findFirstNegative",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "fixOffByOneLoop",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "fixSwitchFallthroughBug",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "fizzBuzzRange",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-06 06:14:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "flattenShallow",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "gradeLabel",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "matrixDiagonalSum",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "refactorNestedConditionals",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "reverseStringLoop",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "safeGetNested",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-02",
+      "exerciseId": "sumUntilNegative",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "applyDiscount",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "averageOrZero",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "buildOrderProcessor",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "composeTwo",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "curriedAdd",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "describePerson",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "firstArgumentType",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "formatPrice",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "greet",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "invokeNTimes",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "isEven",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "makeAdder",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "makeMultiplier",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "multiplyAll",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "refactorOrderTotal",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-03",
+      "exerciseId": "sum",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:17",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "attemptConstReassignment",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "compareVarAndLetLeak",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "computeDiscountedPrice",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "createIifeCounter",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "createSequentialIdGenerator",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "describeShadowing",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "hoistedFunctionCall",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "maxOfThreeBlockScoped",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "nestedBlockCounter",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "pushIntoConstArray",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "reassignLetInLoop",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "refactorScoreSummary",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "sumOrderTotals",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "sumUsingBlockScope",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "trackLastEvenFunctionScoped",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-04",
+      "exerciseId": "varDeclaredValueBeforeAssignment",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "createAccumulator",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "createBankAccount",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "createEventEmitter",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "createLoopClosuresBuggy",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "createLoopClosuresFixed",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "createRateLimiter",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "createSharedCounterPair",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "createStack",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "createToggle",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "limitCalls",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "makeCounter",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "makeGreeter",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "memoize",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "onceFn",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "refactorCreateValidator",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-05",
+      "exerciseId": "rememberLastCall",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "addTagBuggy",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "buildFrequencyTable",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "buildInventoryReport",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "buildRangeArray",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "buildUserObject",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "countByKey",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "findProductById",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "groupByStatus",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "invertObject",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "joinNames",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "listObjectKeysSorted",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "mergeObjectsShallow",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "pushAndSlice",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "refactorActiveUserNames",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "removeDuplicatesByKey",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-06",
+      "exerciseId": "sumPricesBuggy",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "appendImmutable",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "applyPatchImmutable",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "deepCloneJSON",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "deepCloneManual",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "fixMutatingSortBug",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "fixSharedDefaultArrayBug",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "hasSideEffect",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "isPrimitiveValue",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "mutateInPlacePush",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "refactorDeepUpdateChain",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "sameReference",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "shallowCopyArray",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "shallowCopyKeepsNestedReference",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "shallowCopyObject",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "updateNestedPropertyImmutable",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-07",
+      "exerciseId": "updateNestedPropertyMutating",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "applyOperation",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "buildValidationPipeline",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "composeTwo",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "curry3",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "fixCounterClosureBug",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "fixOnceBug",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "invertPredicate",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "makeAdder",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "makeCounter",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "makeMultiplier",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "memoize",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "once",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "pipeAll",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "pipeTwo",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "refactorMessyPipeline",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-08",
+      "exerciseId": "repeatCall",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-08 23:21:18",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "allPositive",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-09 07:26:23"
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "countMatching",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-09 07:26:28"
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "doubleAll",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-09 07:26:00"
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "findFirstAbove",
+      "lastResult": "fail",
+      "lastRunAt": "2026-11-09 07:26:12",
+      "manualDone": true,
+      "manualAt": "2026-11-09 07:26:16"
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "fixFilterThresholdBug",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-09 07:26:36"
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "fixReduceInitialValueBug",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-09 07:26:41"
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "groupByKey",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-09 07:26:30"
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "hasNegative",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-09 07:26:21"
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "keepEven",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-09 07:26:03"
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "maxBy",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-09 07:26:32"
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "pluck",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-09 07:26:27"
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "refactorImperativeTotal",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-10 20:36:31",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "sumAll",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-09 07:26:25"
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "sumNested",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-09 07:26:33"
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "summarizeSalesByCategory",
+      "lastResult": "pass",
+      "lastRunAt": "2026-11-10 20:59:16",
+      "manualDone": true,
+      "manualAt": "2026-11-10 20:59:15"
+    },
+    {
+      "unitId": "js-09",
+      "exerciseId": "uniqueBy",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-09 07:26:35"
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "describeMinMax",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-11 18:30:10",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "describeProduct",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-11 17:49:50",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "describeShippingAddress",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-11 19:09:02",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "entriesToLines",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-14 16:45:14",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "extractFirstTwo",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-11 15:32:36",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "extractNestedCity",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-11 17:15:47",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "extractWithDefault",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-11 15:57:55",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "fixNestedPathDestructureBug",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-14 16:51:51",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "fixSwappedDestructureBug",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-14 16:48:46",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "getNameAndAge",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-11 15:40:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "parseConfigEntries",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 07:56:16",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "refactorManualPropertyAccess",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 07:48:09",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "renameKeys",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-11 17:48:47",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "skipMiddleElement",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-11 17:16:57",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "swapMatrixRows",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-11 17:55:59",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-10",
+      "exerciseId": "swapPair",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-11 15:35:43",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "addProperty",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 15:50:02",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "buildUpdatedOrder",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 16:29:28",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "cloneArray",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 07:56:47",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "cloneObject",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 08:00:49",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "combineArraysUnique",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 16:11:14",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "describeMainAndExtras",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 15:57:07",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "firstAndRest",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 15:46:32",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "fixRestParamsOrderBug",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 16:17:50",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "fixSpreadMutationBug",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 16:15:55",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "mergeArrays",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 07:58:57",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "mergeObjectsWithOverride",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 08:03:20",
+      "manualDone": true,
+      "manualAt": "2026-12-16 08:02:58"
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "refactorConcatViaPush",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 16:19:24",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "removeKey",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 16:04:05",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "shallowMergeConfig",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 15:59:23",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "spreadIntoCall",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 15:48:41",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-11",
+      "exerciseId": "sumAllArgs",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 08:04:34",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "ValidationError",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-18 04:23:29",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "catchAndRewrap",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-18 04:30:41",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "divideOrThrow",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-18 00:31:27",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "firstSuccessful",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-18 04:48:08",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "fixFinallyReturnBug",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-18 05:09:50",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "fixSwallowedErrorBug",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-18 05:09:31",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "parseIntStrict",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-18 04:12:45",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "processOrdersWithErrorReport",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-20 15:47:27",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "refactorNestedTryCatch",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-18 05:12:42",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "retryOperation",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-18 04:53:51",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "runWithFinally",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-18 04:22:30",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "safeJsonParseWithDefault",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-18 05:07:20",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "tryParseJson",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-18 04:16:50",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "validateAge",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-18 04:18:44",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "validateNonEmpty",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-18 04:27:20",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "js-12",
+      "exerciseId": "validateUserPayload",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-18 05:05:44",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "sql-01",
+      "exerciseId": "sql-ex-1",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-19 20:24:36"
+    },
+    {
+      "unitId": "sql-01",
+      "exerciseId": "sql-ex-2",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-19 20:24:38"
+    },
+    {
+      "unitId": "sql-01",
+      "exerciseId": "sql-ex-3",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-19 20:24:39"
+    },
+    {
+      "unitId": "sql-01",
+      "exerciseId": "sql-ex-4",
+      "lastResult": null,
+      "lastRunAt": null,
+      "manualDone": true,
+      "manualAt": "2026-11-19 20:24:40"
+    },
+    {
+      "unitId": "ts-01",
+      "exerciseId": "repeatString",
+      "lastResult": "fail",
+      "lastRunAt": "2026-12-16 19:32:40",
+      "manualDone": false,
+      "manualAt": null
+    },
+    {
+      "unitId": "ts-01",
+      "exerciseId": "sum",
+      "lastResult": "pass",
+      "lastRunAt": "2026-12-16 19:30:11",
+      "manualDone": false,
+      "manualAt": null
+    }
+  ],
+  "topicChecks": [
+    {
+      "itemId": "f00-lint-formatter-testes",
+      "checkedAt": "2026-11-08 23:21:18"
+    },
+    {
+      "itemId": "f00-painel-web-local",
+      "checkedAt": "2026-11-08 23:21:18"
+    },
+    {
+      "itemId": "f00-repositorio-estrutura",
+      "checkedAt": "2026-11-08 23:21:18"
+    },
+    {
+      "itemId": "f00-testes-de-sistema",
+      "checkedAt": "2026-11-08 23:21:18"
+    }
+  ],
+  "studyNotes": [
+    {
+      "itemId": "dsa-01",
+      "summary": "",
+      "mindmap": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"http://127.0.0.1:1420\",\n  \"elements\": [],\n  \"appState\": {\n    \"gridSize\": 20,\n    \"gridStep\": 5,\n    \"gridModeEnabled\": false,\n    \"viewBackgroundColor\": \"#ffffff\"\n  }\n}",
+      "updatedAt": "2026-12-16 06:07:37"
+    },
+    {
+      "itemId": "f00-terminal",
+      "summary": "",
+      "mindmap": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"http://127.0.0.1:1420\",\n  \"elements\": [],\n  \"appState\": {\n    \"gridSize\": 20,\n    \"gridStep\": 5,\n    \"gridModeEnabled\": false,\n    \"viewBackgroundColor\": \"#ffffff\"\n  }\n}",
+      "updatedAt": "2026-12-06 20:50:40"
+    },
+    {
+      "itemId": "f06-hooks-efeitos",
+      "summary": "",
+      "mindmap": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"http://127.0.0.1:1420\",\n  \"elements\": [],\n  \"appState\": {\n    \"gridSize\": 20,\n    \"gridStep\": 5,\n    \"gridModeEnabled\": false,\n    \"viewBackgroundColor\": \"#ffffff\"\n  }\n}",
+      "updatedAt": "2026-12-16 19:37:30"
+    },
+    {
+      "itemId": "f08-llm-por-dentro",
+      "summary": "",
+      "mindmap": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"http://127.0.0.1:1420\",\n  \"elements\": [],\n  \"appState\": {\n    \"gridSize\": 20,\n    \"gridStep\": 5,\n    \"gridModeEnabled\": false,\n    \"viewBackgroundColor\": \"#ffffff\"\n  }\n}",
+      "updatedAt": "2026-12-06 21:05:03"
+    },
+    {
+      "itemId": "f08-saida-estruturada",
+      "summary": "",
+      "mindmap": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"http://127.0.0.1:1420\",\n  \"elements\": [],\n  \"appState\": {\n    \"gridSize\": 20,\n    \"gridStep\": 5,\n    \"gridModeEnabled\": false,\n    \"viewBackgroundColor\": \"#ffffff\"\n  }\n}",
+      "updatedAt": "2026-12-06 20:06:16"
+    },
+    {
+      "itemId": "js-01",
+      "summary": "",
+      "mindmap": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"http://127.0.0.1:1420\",\n  \"elements\": [],\n  \"appState\": {\n    \"gridSize\": 20,\n    \"gridStep\": 5,\n    \"gridModeEnabled\": false,\n    \"viewBackgroundColor\": \"#ffffff\"\n  }\n}",
+      "updatedAt": "2026-12-06 20:54:00"
+    },
+    {
+      "itemId": "js-10",
+      "summary": "",
+      "mindmap": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"http://127.0.0.1:1420\",\n  \"elements\": [],\n  \"appState\": {\n    \"gridSize\": 20,\n    \"gridStep\": 5,\n    \"gridModeEnabled\": false,\n    \"viewBackgroundColor\": \"#ffffff\"\n  }\n}",
+      "updatedAt": "2026-12-11 15:14:16"
+    }
+  ],
+  "bookProgress": [],
+  "algorithmAttempts": [
+    {
+      "requestId": "sub-algo-02-variation-1797536363585",
+      "practiceId": "algo-02-variation",
+      "minutes": 1,
+      "result": "autonomous",
+      "difficulty": "Submissão aceita no ForgeOS.",
+      "notes": "Aceito em C++: 6/6 casos, 27 ms.",
+      "reviewOn": "2026-12-24",
+      "createdAt": "2026-12-17 19:39:23"
+    },
+    {
+      "requestId": "sub-algo-01-variation-1797461594100",
+      "practiceId": "algo-01-variation",
+      "minutes": 1,
+      "result": "autonomous",
+      "difficulty": "Submissão aceita no ForgeOS.",
+      "notes": "Aceito em C++: 4/4 casos, 27 ms.",
+      "reviewOn": "2026-12-23",
+      "createdAt": "2026-12-16 22:53:14"
+    },
+    {
+      "requestId": "sub-algo-01-1797461588961",
+      "practiceId": "algo-01",
+      "minutes": 1,
+      "result": "autonomous",
+      "difficulty": "Submissão aceita no ForgeOS.",
+      "notes": "Aceito em C++: 3/3 casos, 28 ms.",
+      "reviewOn": "2026-12-23",
+      "createdAt": "2026-12-16 22:53:08"
+    }
+  ],
+  "algorithmDays": [
+    {
+      "day": 1,
+      "completedAt": "2026-12-16 22:53:14"
+    },
+    {
+      "day": 2,
+      "completedAt": "2026-12-17 19:39:23"
+    }
+  ]
+}

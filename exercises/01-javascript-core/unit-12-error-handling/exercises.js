@@ -7,27 +7,53 @@
 
 // test: node --test --test-name-pattern="divideOrThrow" exercises/01-javascript-core/unit-12-error-handling/exercises.test.js
 export function divideOrThrow(a, b) {
-  throw new Error("not implemented: divideOrThrow");
+  if (b == 0) {
+    throw new Error("lança erro /divis/i");
+  }
+  return a / b;
 }
 
 // test: node --test --test-name-pattern="parseIntStrict" exercises/01-javascript-core/unit-12-error-handling/exercises.test.js
 export function parseIntStrict(str) {
-  throw new Error("not implemented: parseIntStrict");
+  if (typeof str !== "string" || str.trim() === "") {
+    throw new Error("Entrada deve ser uma string com um inteiro válido");
+  }
+
+  const numero = Number(str);
+
+  if (!Number.isInteger(numero)) {
+    throw new Error("Entrada deve representar um inteiro válido");
+  }
+
+  return numero;
 }
 
 // test: node --test --test-name-pattern="tryParseJson" exercises/01-javascript-core/unit-12-error-handling/exercises.test.js
 export function tryParseJson(str) {
-  throw new Error("not implemented: tryParseJson");
+  try {
+    const data = JSON.parse(str);
+
+    return { ok: true, data };
+  } catch (error) {
+    return { ok: false, error: error.message };
+  }
 }
 
 // test: node --test --test-name-pattern="validateAge" exercises/01-javascript-core/unit-12-error-handling/exercises.test.js
 export function validateAge(age) {
-  throw new Error("not implemented: validateAge");
+  if (age >= 0 && age <= 150) {
+    return age;
+  }
+  throw new RangeError();
 }
 
 // test: node --test --test-name-pattern="runWithFinally" exercises/01-javascript-core/unit-12-error-handling/exercises.test.js
 export function runWithFinally(fn, cleanup) {
-  throw new Error("not implemented: runWithFinally");
+  try {
+    return fn();
+  } finally {
+    cleanup();
+  }
 }
 
 // test: node --test --test-name-pattern="ValidationError" exercises/01-javascript-core/unit-12-error-handling/exercises.test.js
@@ -40,34 +66,87 @@ export class ValidationError extends Error {
 
 // test: node --test --test-name-pattern="validateNonEmpty" exercises/01-javascript-core/unit-12-error-handling/exercises.test.js
 export function validateNonEmpty(str) {
-  throw new Error("not implemented: validateNonEmpty");
+  const result = str.trim();
+  if (result === "") {
+    throw new ValidationError("Erro de validação");
+  }
+  return str;
 }
 
 // test: node --test --test-name-pattern="catchAndRewrap" exercises/01-javascript-core/unit-12-error-handling/exercises.test.js
 export function catchAndRewrap(fn, context) {
-  throw new Error("not implemented: catchAndRewrap");
+  try {
+    return fn();
+  } catch (error) {
+    throw new Error(`${context}: ${error.message}`);
+  }
 }
 
 // test: node --test --test-name-pattern="firstSuccessful" exercises/01-javascript-core/unit-12-error-handling/exercises.test.js
 export function firstSuccessful(fns) {
-  throw new Error("not implemented: firstSuccessful");
+  let quantidadeDeFalhas = 0;
+  let lastError;
+
+  for (const fn of fns) {
+    try {
+      return fn();
+    } catch (error) {
+      quantidadeDeFalhas++;
+      lastError = error;
+    }
+  }
+
+  throw new Error(
+    `Todas as ${quantidadeDeFalhas} tentativas falharam. ` +
+    `Último erro: ${lastError?.message ?? "nenhuma função fornecida"}`
+  );
 }
 
 // --- Intermediários --------------------------------------------------------
 
 // test: node --test --test-name-pattern="retryOperation" exercises/01-javascript-core/unit-12-error-handling/exercises.test.js
 export function retryOperation(fn, attempts) {
-  throw new Error("not implemented: retryOperation");
+  let lastError;
+  for (let i = 0; i < attempts; i++) {
+    try {
+      return fn();
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw lastError;
 }
 
 // test: node --test --test-name-pattern="validateUserPayload" exercises/01-javascript-core/unit-12-error-handling/exercises.test.js
 export function validateUserPayload(payload) {
-  throw new Error("not implemented: validateUserPayload");
+  const erros = [];
+  const { name, email, age } = payload;
+
+  if (typeof name !== "string" || name.trim() === "") {
+    erros.push("name: não pode ser vazio");
+  }
+
+  if (typeof email !== "string" || !email.includes("@")) {
+    erros.push("email: precisa conter @");
+  }
+
+  if (typeof age !== "number" || !(age >= 0)) {
+    erros.push("age: precisa ser um número maior ou igual a 0");
+  }
+
+  if (erros.length > 0) {
+    throw new ValidationError(erros.join(", "));
+  }
+  return payload;
 }
 
 // test: node --test --test-name-pattern="safeJsonParseWithDefault" exercises/01-javascript-core/unit-12-error-handling/exercises.test.js
 export function safeJsonParseWithDefault(str, defaultValue) {
-  throw new Error("not implemented: safeJsonParseWithDefault");
+  try {
+    return JSON.parse(str);
+  } catch (error) {
+    return defaultValue;
+  }
 }
 
 // test: node --test --test-name-pattern="propagateWithContext" exercises/01-javascript-core/unit-12-error-handling/exercises.test.js
@@ -89,7 +168,7 @@ export function fixSwallowedErrorBug(str) {
   try {
     return JSON.parse(str);
   } catch (error) {
-    // TODO: não deveria estar vazio
+    throw error;
   }
 }
 
@@ -104,7 +183,6 @@ export function fixFinallyReturnBug(riskyFn) {
   } catch (error) {
     throw error;
   } finally {
-    return "cleanup done";
   }
 }
 
@@ -118,23 +196,20 @@ export function fixFinallyReturnBug(riskyFn) {
 export function refactorNestedTryCatch(str) {
   try {
     const parsed = JSON.parse(str);
-    try {
-      if (typeof parsed.value !== "number") {
-        throw new Error("value deve ser número");
-      }
-      try {
-        if (parsed.value < 0) {
-          throw new Error("value deve ser não-negativo");
-        }
-        return Math.sqrt(parsed.value);
-      } catch (innerError) {
-        throw new Error("erro de validação: " + innerError.message);
-      }
-    } catch (middleError) {
-      throw new Error("erro de validação: " + middleError.message);
+
+    if (typeof parsed.value !== "number") {
+      throw new Error("erro de validação: value deve ser número");
     }
-  } catch (outerError) {
-    throw new Error("falha ao processar entrada: " + outerError.message);
+
+    if (parsed.value < 0) {
+      throw new Error(
+        "erro de validação: erro de validação: value deve ser não-negativo",
+      );
+    }
+
+    return Math.sqrt(parsed.value);
+  } catch (error) {
+    throw new Error("falha ao processar entrada: " + error.message);
   }
 }
 
@@ -142,5 +217,16 @@ export function refactorNestedTryCatch(str) {
 
 // test: node --test --test-name-pattern="processOrdersWithErrorReport" exercises/01-javascript-core/unit-12-error-handling/exercises.test.js
 export function processOrdersWithErrorReport(orders, processFn) {
-  throw new Error("not implemented: processOrdersWithErrorReport");
+  const successes = [];
+  const failures = [];
+
+  for (const order of orders) {
+    try {
+      const result = processFn(order);
+      successes.push({ order, result });
+    } catch (error) {
+      failures.push({ order, error: error.message });
+    }
+  }
+  return { successes, failures };
 }
