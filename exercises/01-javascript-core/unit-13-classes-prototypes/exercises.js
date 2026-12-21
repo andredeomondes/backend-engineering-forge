@@ -35,7 +35,27 @@ export function createRectangleClass() {
 
 // test: node --test --test-name-pattern="createStackClass" exercises/01-javascript-core/unit-13-classes-prototypes/exercises.test.js
 export function createStackClass() {
-  throw new Error("not implemented: createStackClass");
+  return class Stack {
+    constructor() {
+      this.items = [];
+    }
+    peek() {
+      return this.items[this.items.length - 1];
+    }
+    isEmpty() {
+      return this.items.length === 0;
+    }
+    size() {
+      return this.items.length;
+    }
+    push(item) {
+      return this.items.push(item);
+    }
+
+    pop() {
+      return this.items.pop();
+    }
+  };
 }
 
 // test: node --test --test-name-pattern="createCounterClass" exercises/01-javascript-core/unit-13-classes-prototypes/exercises.test.js
