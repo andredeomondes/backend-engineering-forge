@@ -326,6 +326,22 @@ function Chapter({
     return () => colors.forEach(({ id }) => registry.delete(`book-${id}`));
   }, [highlights, data]);
 
+  // Grifo sincronizado de outro computador chega sem a citação (o livro é privado
+  // e não vai para o Git): reconstrói pelo texto deste capítulo e guarda no banco local.
+  useEffect(() => {
+    const root = article.current;
+    if (!root || !data) return;
+    const restored = highlights.flatMap((item) => {
+      if (item.quote) return [];
+      const quote = rangeFromOffsets(root, item.start, item.end, "")?.toString().trim();
+      return quote ? [{ id: item.id, quote }] : [];
+    });
+    if (restored.length === 0) return;
+    const quotes = new Map(restored.map((item) => [item.id, item.quote]));
+    setHighlights((current) => current.map((item) => (quotes.has(item.id) ? { ...item, quote: quotes.get(item.id)! } : item)));
+    for (const item of restored) void api.updateHighlight(item.id, { quote: item.quote }).catch(() => undefined);
+  }, [highlights, data]);
+
   useEffect(() => {
     const root = article.current;
     if (!root || !data) return;

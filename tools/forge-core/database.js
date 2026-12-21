@@ -516,7 +516,9 @@ export function getStudyStats() {
   };
 }
 
-export function restoreData(data) {
+// keepTestRuns: a sincronização entre computadores não transporta o histórico
+// bruto de execuções, então ele fica como está neste banco.
+export function restoreData(data, { keepTestRuns = false } = {}) {
   if (!data || !Array.isArray(data.sessions) || !Array.isArray(data.progress)) {
     throw new Error("Backup inválido: sessões ou progresso ausentes.");
   }
@@ -524,8 +526,8 @@ export function restoreData(data) {
   const db = getDatabase();
   db.exec("BEGIN IMMEDIATE");
   try {
+    if (!keepTestRuns) db.exec("DELETE FROM test_runs");
     db.exec(`
-      DELETE FROM test_runs;
       DELETE FROM hint_reveals;
       DELETE FROM reviews;
       DELETE FROM unit_progress;

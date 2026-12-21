@@ -18,6 +18,16 @@ unidades SQL usa PostgreSQL em container via Docker Compose.
 | Backup e portabilidade | JSON |
 | Relatórios tabulares | CSV |
 
+## Sincronização entre computadores
+
+`tools/forge-core/sync.js` alinha `.forge/forge.db` e o `localStorage` com
+`progress/forge-state.json` (mescla em três vias com a última base, guardada em
+`.forge/sync-base.json`), faz commit só desse arquivo e dos exercícios salvos
+pelo app, rebase sobre o upstream e push. A lógica pura de estado e mescla fica
+em `sync-state.js` (testada em `sync-state.test.js`); `sync-merge-driver.js` é o
+merge driver que o `.gitattributes` liga ao arquivo de estado. Rotas:
+`GET /api/sync/status`, `POST /api/sync/now` e `POST /api/sync/client-state`.
+
 ## Componentes
 
 ```text

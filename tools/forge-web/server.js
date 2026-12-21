@@ -33,9 +33,7 @@ import {
   addHighlight, deleteHighlight, getBook, getBookAsset, getChapter, listBooks, listHighlights,
   readingsFor, saveDrawing, setChapterStatus, updateHighlight,
 } from "../forge-core/books.js";
-import {
-  getGitAutosyncStatus, scheduleGitSync, setGitAutosyncEnabled, setProgressSnapshotProvider, syncNow,
-} from "../forge-core/git-autosync.js";
+import { getSyncStatus, requestSync, startSync, syncClientState, trackUserFile } from "../forge-core/sync.js";
 
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const clientRoot = path.join(currentDirectory, "src");
@@ -63,35 +61,11 @@ if (isDesktop) {
 }
 app.use(express.json({ limit: "3mb" }));
 
-// Snapshot versionado do progresso (o banco em .forge/ fica fora do Git). Grifos e
-// desenhos ficam de fora porque contêm trechos dos livros privados.
-setProgressSnapshotProvider(() => {
-  const data = exportData();
-  delete data.exportedAt;
-  delete data.bookDrawings;
-  delete data.bookHighlights;
-  return data;
-});
-
-// Depois de cada gravação bem-sucedida, agenda commit + push automático.
-const gitSyncIgnored = [/^\/run$/, /^\/algorithms\/[^/]+\/run$/, /^\/git-sync$/, /^\/desktop-appearance$/, /^\/study-timer$/];
-function gitSyncReason(request) {
-  const route = request.path;
-  const mission = route.match(/^\/units\/([^/]+)\/missions\/([^/]+)(\/code)?/);
-  if (mission) return mission[3] ? `exercício ${mission[1]}/${mission[2]}` : `missão ${mission[1]}/${mission[2]}`;
-  if (/^\/units\/[^/]+\/missions$/.test(route)) return "missões concluídas";
-  if (/\/reflection$/.test(route)) return "reflexão";
-  if (/^\/theory\//.test(route)) return "anotação";
-  if (/^\/(trail|reviews)/.test(route)) return "trilha";
-  if (/^\/algorithms/.test(route)) return "algoritmos";
-  if (/^\/study-sessions/.test(route)) return "sessão de estudo";
-  if (/^\/books|^\/highlights/.test(route)) return "leitura";
-  return "progresso";
-}
+// Toda gravação bem-sucedida agenda uma sincronização com o GitHub (agrupada em poucos segundos).
 app.use("/api", (request, response, next) => {
-  if (request.method !== "GET" && !gitSyncIgnored.some((pattern) => pattern.test(request.path))) {
+  if (request.method !== "GET" && !request.path.startsWith("/sync")) {
     response.on("finish", () => {
-      if (response.statusCode < 400) scheduleGitSync(gitSyncReason(request));
+      if (response.statusCode < 400) requestSync();
     });
   }
   next();
@@ -216,13 +190,18 @@ app.post(
 app.get("/api/units/:unitId/missions/:exerciseId/code", requireLocalEditor, api((request) =>
   getExerciseSource(request.params.unitId, request.params.exerciseId),
 ));
+function saveAndTrackExercise(unitId, exerciseId, body) {
+  const source = saveExerciseSource(unitId, exerciseId, body);
+  trackUserFile(getUnit(unitId).exercisePath);
+  return source;
+}
 app.put("/api/units/:unitId/missions/:exerciseId/code", requireLocalEditor, api((request) =>
-  withTestSlot(() => saveExerciseSource(request.params.unitId, request.params.exerciseId, request.body)),
+  withTestSlot(() => saveAndTrackExercise(request.params.unitId, request.params.exerciseId, request.body)),
 ));
 app.post("/api/units/:unitId/missions/:exerciseId/code/tests", requireLocalEditor, api((request) =>
   withTestSlot(async () => {
     const { unitId, exerciseId } = request.params;
-    const source = saveExerciseSource(unitId, exerciseId, request.body);
+    const source = saveAndTrackExercise(unitId, exerciseId, request.body);
     return { ...await testUnit(unitId, exerciseId), source };
   }),
 ));
@@ -268,12 +247,12 @@ app.post(
   "/api/reviews/:reviewId/complete",
   api((request) => finishReview(request.params.reviewId, request.body.confidence)),
 );
-app.get("/api/git-sync", requireLocalEditor, api(() => getGitAutosyncStatus()));
-app.post("/api/git-sync", requireLocalEditor, api(() => syncNow()));
-app.put("/api/git-sync", requireLocalEditor, api((request) => {
-  if (typeof request.body?.enabled !== "boolean") throw new Error("Valor 'enabled' deve ser booleano.");
-  return setGitAutosyncEnabled(request.body.enabled);
+app.get("/api/sync/status", requireLocalEditor, api(() => getSyncStatus()));
+app.post("/api/sync/now", requireLocalEditor, api(() => {
+  requestSync(0);
+  return getSyncStatus();
 }));
+app.post("/api/sync/client-state", requireLocalEditor, api((request) => syncClientState(request.body)));
 app.get("/api/export/json", (_request, response) => {
   response.attachment(`forge-backup-${new Date().toISOString().slice(0, 10)}.json`);
   response.json(exportData());
@@ -310,6 +289,7 @@ if (isDesktop) {
   app.use(vite.middlewares);
 }
 
+await startSync();
 app.listen(port, "127.0.0.1", () => {
   if (isDesktop) console.log("FORGE_DESKTOP_READY");
   console.log(`Forge Web disponível em http://127.0.0.1:${port}`);

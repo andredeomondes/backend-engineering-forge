@@ -1,0 +1,27 @@
+{
+  "format": "forge-state",
+  "version": 1,
+  "currentUnit": "js-01",
+  "data": {
+    "sessions": [],
+    "progress": [
+      {"attempts":0,"completedAt":null,"confidence":null,"helpLevel":0,"lastTestAt":null,"lastTestSuccess":0,"reflection":"","status":"available","testsFailed":0,"testsPassed":0,"unitId":"js-01"}
+    ],
+    "hints": [],
+    "reviews": [],
+    "exerciseProgress": [],
+    "topicChecks": [
+      {"checkedAt":"2026-12-20 19:19:12","itemId":"f00-lint-formatter-testes"},
+      {"checkedAt":"2026-12-20 19:19:12","itemId":"f00-painel-web-local"},
+      {"checkedAt":"2026-12-20 19:19:12","itemId":"f00-repositorio-estrutura"},
+      {"checkedAt":"2026-12-20 19:19:12","itemId":"f00-testes-de-sistema"}
+    ],
+    "studyNotes": [],
+    "bookProgress": [],
+    "bookDrawings": [],
+    "bookHighlights": [],
+    "algorithmAttempts": [],
+    "algorithmDays": []
+  },
+  "clientState": {}
+}

@@ -346,3 +346,14 @@ export type GitSyncStatus = {
   lastResult: string | null;
   lastError: string | null;
 };
+
+export type SyncState = "starting" | "syncing" | "synced" | "pending" | "offline" | "conflict" | "error" | "disabled";
+
+export interface SyncStatus {
+  state: SyncState;
+  message: string;
+  lastSyncAt: string | null;
+  /** Sobe quando dados de outro computador entram no banco local. */
+  revision: number;
+  enabled: boolean;
+}

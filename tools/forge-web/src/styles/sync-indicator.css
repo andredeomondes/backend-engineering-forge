@@ -1,0 +1,53 @@
+/* Selo da sincronização entre computadores (components/SyncIndicator.tsx). */
+.sync-indicator {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 999px;
+  background: rgb(12 12 12 / 0.72);
+  color: #c9c9c9;
+  font: 500 11px/1.4 "JetBrains Mono Variable", Consolas, monospace;
+  opacity: 0.55;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: opacity 150ms ease;
+}
+
+.sync-indicator:hover,
+.sync-indicator:focus-visible,
+.sync-indicator--incoming,
+.sync-indicator--conflict,
+.sync-indicator--error {
+  opacity: 1;
+}
+
+.sync-indicator__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8a8a8a;
+}
+
+.sync-indicator--synced .sync-indicator__dot { background: #a7dfa0; }
+.sync-indicator--syncing .sync-indicator__dot,
+.sync-indicator--starting .sync-indicator__dot { background: #91d2df; animation: sync-pulse 1s ease-in-out infinite; }
+.sync-indicator--pending .sync-indicator__dot,
+.sync-indicator--offline .sync-indicator__dot { background: #e6c178; }
+.sync-indicator--conflict .sync-indicator__dot,
+.sync-indicator--error .sync-indicator__dot { background: #ef8f8f; }
+.sync-indicator--incoming { border-color: #91d2df; color: #e8f7fa; }
+.sync-indicator--incoming .sync-indicator__dot { background: #91d2df; }
+
+@keyframes sync-pulse {
+  50% { opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sync-indicator__dot { animation: none !important; }
+}
