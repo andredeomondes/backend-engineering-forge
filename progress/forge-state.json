@@ -65,7 +65,7 @@
       {"completedAt":"2026-08-28 12:46:39","confidence":3,"cycleDays":2,"scheduledFor":"2026-08-07","unitId":"js-02"},
       {"completedAt":null,"confidence":null,"cycleDays":30,"scheduledFor":"2026-09-04","unitId":"js-02"},
       {"completedAt":"2026-08-28 12:46:39","confidence":3,"cycleDays":7,"scheduledFor":"2026-08-12","unitId":"js-02"},
-      {"completedAt":null,"confidence":null,"cycleDays":2,"scheduledFor":"2026-08-30","unitId":"js-03"},
+      {"completedAt":"2026-12-24 16:31:56","confidence":1,"cycleDays":2,"scheduledFor":"2026-08-30","unitId":"js-03"},
       {"completedAt":null,"confidence":null,"cycleDays":30,"scheduledFor":"2026-09-27","unitId":"js-03"},
       {"completedAt":null,"confidence":null,"cycleDays":7,"scheduledFor":"2026-09-04","unitId":"js-03"},
       {"completedAt":null,"confidence":null,"cycleDays":2,"scheduledFor":"2026-08-30","unitId":"js-04"},
