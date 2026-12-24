@@ -42,3 +42,5 @@ estão no [ADR 0003](0003-competency-levels-and-gcp.md).
   — nome plate.ia, versão 5 com copiloto e suporte, pôsteres e padrão visual. Ajusta a 0012.
 - [`0014-foco-na-plate-ia.md`](0014-foco-na-plate-ia.md)
   — só a plate.ia no caminho, barra enxuta, 40 problemas de DSA e testes de carga. Ajusta a 0012 e a 0013.
+- [`0015-seguranca-e-red-team.md`](0015-seguranca-e-red-team.md)
+  — testes de ataque, red team com IA, SSO e quatro aulas de segurança. Ajusta a 0014.

@@ -1,0 +1,56 @@
+# Copie para .github/workflows/seguranca.yml. Ajuste os comandos que sobem a sua API.
+name: seguranca
+on:
+  pull_request:
+  schedule: [{ cron: "0 9 * * 1" }]
+permissions:
+  contents: read
+jobs:
+  codigo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: astral-sh/setup-uv@v6
+      - name: segredo no histórico
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:latest git /repo --redact
+      - name: dependências com falha conhecida
+        run: |
+          npm audit --omit=dev --audit-level=high
+          cd services/ai && uv export --no-dev --no-emit-project --format requirements-txt > /tmp/deps.txt && uvx pip-audit -r /tmp/deps.txt
+      - name: padrões perigosos no código
+        run: uvx semgrep scan --config p/default --error
+  ataques:
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: http://localhost:3000
+      VERSAO: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: docker compose up -d --wait
+      # Aqui entra o seu script que cria as pessoas de teste e grava AUTH_* em $GITHUB_ENV.
+      - run: node --test aceite/seguranca.test.ts
+  red-team:
+    # Custa tokens: toda segunda, ou quando o PR recebe a etiqueta "ia".
+    if: github.event_name == 'schedule' || contains(github.event.pull_request.labels.*.name, 'ia')
+    needs: ataques
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: http://localhost:3000
+      AI_API_KEY: ${{ secrets.AI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: docker compose up -d --wait
+      # O mesmo script de pessoas de teste do job acima.
+      - run: node seguranca/redteam/rodar.ts --saida redteam.md
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: redteam, path: redteam.md }

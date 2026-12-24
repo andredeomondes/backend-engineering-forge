@@ -38,6 +38,7 @@ export const projects: Array<{
       { id: "evals", title: "Evals nas quatro camadas", evidence: "Uma piora plantada reprova o PR.", stage: "Bloco 3 · v2" },
       { id: "pagamento", title: "Pagamento de teste", evidence: "Vinte avisos iguais confirmam uma vez.", stage: "Bloco 4 · v3" },
       { id: "carga", title: "Testes de carga publicados", evidence: "200 pessoas e 50 lugares dão 50 ingressos; o limite e a causa estão em docs/carga.md.", stage: "Bloco 4 · v3" },
+      { id: "seguranca", title: "Red team com IA", evidence: "Os testes de ataque passam, e nenhum dos ataques vence em 3 repetições; docs/redteam.md diz o que não foi testado.", stage: "Bloco 4 · v5" },
       { id: "operacao", title: "Painel e restauração", evidence: "Um traceId de ponta a ponta, custo por conversa e um restore cronometrado.", stage: "Bloco 4 · v3" },
       { id: "memoria", title: "Memória e Telegram", evidence: "Mem0 contra a versão simples, com a decisão escrita.", stage: "Bloco 4 · v4" },
       { id: "copiloto", title: "Copiloto de quem organiza", evidence: "Uma proposta aceita muda o evento uma vez; sem o sim, nada muda.", stage: "Bloco 4 · v5" },

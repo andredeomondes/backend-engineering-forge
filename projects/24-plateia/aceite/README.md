@@ -26,6 +26,9 @@ escalada para os eventos de `ORGANIZER`. Na v5 entram `SUPPORT`, do atendimento,
 | `HOLD_SECONDS` | prazo da reserva. Suba a API com 2 e diga o mesmo ao teste |
 | `PAYMENT_SECRET` | segredo do webhook da v3, igual nos dois lados |
 | `STAFF_REFUND_LIMIT` | limite de reembolso da portaria, em centavos |
+| `VERSAO` | até qual versão cobrar os ataques |
+| `LOGIN_EMAIL` | conta de teste que existe, só para errar a senha |
+| `POSTER_HOST` | host aceito para pôster; o padrão é `image.tmdb.org` |
 
 | Arquivo | O que cobra |
 |---|---|
@@ -34,5 +37,6 @@ escalada para os eventos de `ORGANIZER`. Na v5 entram `SUPPORT`, do atendimento,
 | `v3.test.ts` | webhook assinado e repetido, reembolso sem duplicar |
 | `v4.test.ts` | consentimento, ver e apagar memória |
 | `v5.test.ts` | copiloto que propõe, suporte com passagem para pessoa e assistente do admin |
+| `seguranca.test.ts` | matriz de papéis, login, SSO, SQL, CSRF, SSRF e auditoria; `VERSAO=1` a `5` diz o que já existe |
 
 Na v2, publique um evento com as regras de `regras-exemplo.md` e informe `EVENT_ID`.

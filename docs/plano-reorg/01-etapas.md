@@ -1,7 +1,7 @@
 # Os quatro blocos
 
-Cerca de 251 h. A 5 h por semana, são 50 semanas; a 10 h, 25. Conta usada: 1 h por item com aula e
-exercício, as horas de cada miniprojeto e 80 h da plate.ia. Corrija com o seu ritmo no fim de cada bloco. A
+Cerca de 257 h. A 5 h por semana, são 52 semanas; a 10 h, 26. Conta usada: 1 h por item com aula e
+exercício, as horas de cada miniprojeto e 82 h da plate.ia. Corrija com o seu ritmo no fim de cada bloco. A
 ordem que o app segue está em [trilha.json](../curriculum/trilha.json), e o motivo, no
 [ADR 0012](../adr/0012-quatro-blocos-plateia.md)
 e no [ADR 0013](../adr/0013-plate-ia-para-cada-pessoa.md).
@@ -9,9 +9,9 @@ e no [ADR 0013](../adr/0013-plate-ia-para-cada-pessoa.md).
 | Bloco | Horas | Estudar | Miniprojetos, sem IA | plate.ia, com IA | Pronto quando |
 |---|---|---|---|---|---|
 | 1 · Base | 60 | JavaScript assíncrono, TypeScript, HTTP, SQL, Git, Python e Pydantic, descoberta | Balcão Express, Avaliador Python | conversa, escopo e desenhos | o escopo de uma página foi aprovado por quem organiza eventos |
-| 2 · Produto | 68 | NestJS, PostgreSQL, login, papéis, Redis, BullMQ, React, testes, Docker, deploy | Balcão Nest, Limitador Redis, Fila de resumos | v1 no ar | 200 pessoas disputam 50 lugares sem venda dupla; candidaturas começam |
-| 3 · IA | 67 | LLMs, RabbitMQ, embeddings, pgvector, Qdrant, busca híbrida, rerank, RAG, evals, tools, MCP, LangGraph, guardrails | Guias com RabbitMQ, servidor MCP de RAG | v2 com assistente | uma piora plantada reprova o PR |
-| 4 · Operação | 56 | pagamento e outbox, AWS, rastreamento, testes de carga, custo, cache de IA, memória, Telegram, resultado | nenhum obrigatório | v3, v4 e v5 | aviso repetido confirma uma vez, e a página de resultado existe |
+| 2 · Produto | 70 | NestJS, PostgreSQL, login, papéis, Redis, BullMQ, React, testes, modelo de ameaças, Docker, deploy | Balcão Nest, Limitador Redis, Fila de resumos | v1 no ar | 200 pessoas disputam 50 lugares sem venda dupla; candidaturas começam |
+| 3 · IA | 68 | LLMs, RabbitMQ, embeddings, pgvector, Qdrant, busca híbrida, rerank, RAG, evals, red team, tools, MCP, LangGraph, guardrails | Guias com RabbitMQ, servidor MCP de RAG | v2 com assistente | uma piora plantada reprova o PR |
+| 4 · Operação | 59 | pagamento e outbox, AWS, rastreamento, testes de carga, custo, cache de IA, memória, Telegram, segurança no cliente, resultado | nenhum obrigatório | v3, v4 e v5 | aviso repetido confirma uma vez, e a página de resultado existe |
 
 Algoritmos correm ao lado: 40 problemas essenciais em C++, cerca de 1 h por semana, fora desta conta.
 

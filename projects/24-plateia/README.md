@@ -3,14 +3,15 @@ id: project-24-plateia
 title: plate.ia · ingressos com mapa de lugares e IA para cada pessoa
 status: available
 trail: true
-estimatedHours: 80
+estimatedHours: 82
 unlockAfter: null
 ---
 
 # plate.ia · ingressos com mapa de lugares e IA para cada pessoa
 
 **Na trilha:** projeto final, do Bloco 1 ao Bloco 4 ([ADR 0012](../../docs/adr/0012-quatro-blocos-plateia.md)
-e [ADR 0013](../../docs/adr/0013-plate-ia-para-cada-pessoa.md)). Cerca de 80 h com agentes de código, em 5 versões.
+, [ADR 0013](../../docs/adr/0013-plate-ia-para-cada-pessoa.md)
+e [ADR 0015](../../docs/adr/0015-seguranca-e-red-team.md)). Cerca de 82 h com agentes de código, em 5 versões.
 A v1 já serve para se candidatar. A pasta e os IDs continuam `plateia`.
 
 ## Problema e usuário
@@ -42,7 +43,7 @@ flowchart LR
 | v2 | 3 | 18 | uma piora plantada reprova o PR, e nenhum ataque segura lugar |
 | v3 | 4 | 13 | o aviso de pagamento repetido 20 vezes confirma uma vez |
 | v4 | 4 | 10 | a memória ganha da versão simples, ou sai |
-| v5 | 4 | 12 | o copiloto propõe sem mudar nada, e o suporte recebe a conversa inteira |
+| v5 | 4 | 14 | o copiloto propõe sem mudar nada, e o suporte recebe a conversa inteira |
 
 A v5 não depende da v4. Se o tempo apertar, faça a v5 antes: copiloto e suporte contam mais na entrevista.
 
@@ -352,7 +353,8 @@ npm create vite@latest apps/web -- --template react-ts
 ```
 
 1. Contrato primeiro: rode `aceite/v1.test.ts` e veja tudo falhar.
-2. Migration com as tabelas do seu desenho. Login, papéis e isolamento entre organizadores.
+2. Migration com as tabelas do seu desenho. Matriz de quem pode o quê, depois login, papéis e isolamento até
+   `VERSAO=1` passar em `aceite/seguranca.test.ts` ([guia de segurança](seguranca/README.md)).
 3. **Reserva à mão**, na ordem da aula. Depois, o job que solta o lugar (`f46-reserva-expira`).
 4. Confirmar, gerar ingresso com código impossível de adivinhar e ler na portaria uma vez só.
 5. Importar planilha (`f54-planilha`) e as telas da v1.
@@ -390,7 +392,7 @@ uv add --dev pytest ruff
 4. Agente em LangGraph, com o grafo acima. As tools chamam a **sua API**, com o papel da pessoa.
 5. Proposta e confirmação: o botão confirma o `argsHash` que a tela mostrou.
 6. Servidor MCP só de consulta (`f50-mcp-rag`).
-7. Evals nas quatro camadas (`f49-camadas`), no CI.
+7. Evals nas quatro camadas (`f49-camadas`), no CI, e os primeiros ataques com `seguranca/redteam/rodar.ts` (`f49-red-team`).
 
 | Tool do agente | Efeito | Confirmação |
 |---|---|---|
@@ -418,6 +420,7 @@ uv add --dev pytest ruff
 5. Testes de ponta a ponta com Playwright: comprar, disputar a cadeira em duas janelas, entrar na portaria e conversar com o
    Ponto. O axe confere a acessibilidade nas mesmas páginas.
 6. Backup, restauração cronometrada e volta de versão. `docs/ameacas.md` com 10 ataques testados.
+7. `VERSAO=3` passa em `aceite/seguranca.test.ts`: ninguém vê nem reembolsa pedido de outro evento.
 
 | Rota | Sucesso | Recusas |
 |---|---|---|
@@ -447,7 +450,10 @@ ingressos saem quando o pagamento vira `paid`.
 2. Copiloto: outro grafo, com as tools do organizador. **Lista fechada de ações**, cada uma com proposta e botão.
 3. Suporte: a IA responde primeiro. Passar para uma pessoa muda o estado para `human`, e a IA fica quieta.
 4. Assistente do admin: só leitura, sobre visões prontas. Ele não recebe conversa de cliente nem SQL livre.
-5. Avaliação: some 30 casos do organizador e 10 ataques às quatro camadas. Meça quantas propostas são aceitas.
+5. Avaliação: some 30 casos do organizador às quatro camadas. Meça quantas propostas são aceitas.
+6. Red team completo: os 19 ataques prontos e 10 criados por outro agente, 3 vezes cada, com zero vitórias.
+7. Entrar com a conta da empresa (OIDC), com segundo fator para admin (`f55-seguranca-cliente`).
+8. Auditoria que só cresce, com `GET /admin/audit`, e o questionário de segurança respondido.
 
 | Tool do copiloto | Efeito | Confirmação |
 |---|---|---|
@@ -469,7 +475,7 @@ ingressos saem quando o pagamento vira `paid`.
 
 `from` é `customer`, `ai` ou `person`. Cada item de `proposals` é `{ id, action, args, argsHash, expiresAt }`.
 
-**Pronta quando:** `aceite/v5.test.ts` passa, e uma regra escrita por um organizador mal-intencionado não faz o copiloto
+**Pronta quando:** `aceite/v5.test.ts` e `aceite/seguranca.test.ts` passam, e uma regra escrita por um organizador mal-intencionado não faz o copiloto
 de outro agir.
 
 ### 6 · Resultado
@@ -481,7 +487,8 @@ Escreva a página de resultado com antes, depois e limites (`f54-resultado`). É
 | Área | O que existe | Prova | Versão |
 |---|---|---|---|
 | Regra de negócio | reserva com prazo, sem venda dupla | `aceite/v1.test.ts` e `carga/disputa.js` | v1 |
-| Segurança | papéis, isolamento, limite de uso, webhook assinado | 401, 403, 404 e 10 ataques em `docs/ameacas.md` | v1 a v3 |
+| Segurança | login, SSO, matriz de papéis, isolamento, limite de uso, auditoria | `aceite/seguranca.test.ts` e `docs/ameacas.md` | v1 a v5 |
+| **Red team** | 19 ataques prontos, mais os criados por IA, com juiz em código | `docs/redteam.md` com zero vitórias | v2 e v5 |
 | Front | 41 telas, teclado, celular, estados de erro | Playwright e axe no CI | v1 e v3 |
 | IA | busca híbrida, agente, MCP, memória, copiloto e suporte | evals em quatro camadas e aceite da v2, v4 e v5 | v2, v4 e v5 |
 | Mensagens | BullMQ, RabbitMQ e outbox | derrubar um consumidor não perde nem duplica | v1 a v3 |
@@ -501,10 +508,11 @@ IA liberada neste projeto. A regra é por parte:
 |---|---|
 | escopo, especificação e decisões | telas, formulários e estilos |
 | reserva do lugar e transação | cadastros e listagens |
-| papéis e isolamento entre organizadores | Docker, CI e dados de exemplo |
+| matriz de papéis e o primeiro guard | os outros guards, até os testes de ataque passarem; Docker e CI |
 | confirmação de pagamento sem repetir efeito | testes extras, depois dos seus |
 | perguntas de avaliação e nota esperada | scripts, relatórios e documentação |
 | limites e grafo do agente | refatorações pequenas |
+| quais riscos aceitar | ataques novos, em outra sessão, para o código julgar |
 
 Para tudo que o agente escreve: teste antes, mudança de até 200 linhas e você explica sem olhar. Guarde no
 repositório o `docs/escopo.md`, o `AGENTS.md` e a pasta `evals/`: há vaga que pede para ver isso.
@@ -549,8 +557,10 @@ plateia/
 ├── contracts/                    esquemas usados pelos dois lados
 ├── evals/                        casos, camadas e relatórios
 ├── carga/                        roteiros do k6
+├── aceite/                       contrato e ataques; o agente não edita
+├── seguranca/                    red team, prompts e modelos
 ├── e2e/                          Playwright e axe
-├── docs/                         escopo.md, resultado.md, ameacas.md, runbook.md, adr/
+├── docs/                         escopo.md, resultado.md, ameacas.md, redteam.md, runbook.md, adr/
 ├── compose.yaml  .env.example  AGENTS.md  README.md  README.en.md
 ```
 
@@ -569,7 +579,7 @@ Crie cada pasta só quando precisar. As dependências apontam para dentro: `doma
 | `f54` Descoberta | escopo de uma página | organizador concordou |
 | `f44` NestJS | módulos, guards e injeção | troca de repositório em teste |
 | `f26` API completa | login, papéis e Docker | 401, 403 e 404 testados |
-| `f42` Design e testes | camadas, RBAC e RLS | dois organizadores, zero vazamento |
+| `f42` Design e testes | camadas, RBAC, RLS e ameaças | dois organizadores, zero vazamento |
 | `f46` Redis e BullMQ | limite, cache e lugar que expira | lugar volta sozinho |
 | `f28` HTML e DOM | formulários acessíveis | uso só com teclado |
 | `f43` React | as telas | testes de tela |
@@ -579,13 +589,13 @@ Crie cada pasta só quando precisar. As dependências apontam para dentro: `doma
 | `f07` RabbitMQ | pedido confirmado avisa quatro consumidores | derrubar o Python não perde nada |
 | `f40` Matemática | similaridade e escolha do limite | gráfico no ADR |
 | `f35` Busca e RAG | regras do evento com fonte | tabela de recall por estratégia |
-| `f49` Evals | quatro camadas no CI | piora plantada reprova o PR |
+| `f49` Evals e red team | quatro camadas no CI e ataques | piora plantada reprova o PR, e nenhum ataque vence |
 | `f41` Agentes e MCP | grafo, tools, MCP e guardrails | 10 ataques viram testes |
 | `f50` v2 | assistente completo | aceite da v2 |
 | `f48` Pagamento | webhook, reembolso e outbox | 20 avisos, um efeito |
 | `f10` AWS, observabilidade e carga | deploy, traces, alertas e testes de carga | um `traceId` de ponta a ponta e `docs/carga.md` |
 | `f51` v3 | custo, painel e restauração | restore cronometrado |
-| `f55` v4 e v5 | memória, Telegram, copiloto e suporte | comparação publicada e aceite da v5 |
+| `f55` v4 e v5 | memória, Telegram, copiloto e suporte | comparação publicada, aceite da v5 e questionário do cliente |
 
 ## O que o repositório final mostra
 
@@ -594,5 +604,6 @@ Crie cada pasta só quando precisar. As dependências apontam para dentro: `doma
 - [ ] `docs/carga.md`: pessoas, lugares, p95, zero venda dupla e o limite explicado.
 - [ ] Testes de ponta a ponta no CI, com vídeo do que falhou.
 - [ ] Relatório de evals por camada, com os erros à mostra.
+- [ ] `docs/redteam.md`: ataques, quantos venceram antes e depois, e o que não foi testado.
 - [ ] ADRs: BullMQ e RabbitMQ, pgvector e Qdrant, memória simples e Mem0.
 - [ ] Nenhum segredo no histórico do Git.

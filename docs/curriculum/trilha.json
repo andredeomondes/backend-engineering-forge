@@ -1791,12 +1791,20 @@
      "label": "Testes unitários, de integração e E2E"
     },
     {
+     "id": "f42-modelo-ameacas",
+     "label": "Modelo de ameaças: achar o ataque antes de escrever o código"
+    },
+    {
      "id": "f42-seguranca-aplicacao",
      "label": "Segurança de aplicações web"
     },
     {
      "id": "f42-rbac-rls",
      "label": "RBAC, empresas separadas e segurança por linha (RLS)"
+    },
+    {
+     "id": "f42-ssrf-upload",
+     "label": "URL, arquivo e dependência que vêm de fora"
     }
    ]
   },
@@ -2088,6 +2096,10 @@
     {
      "id": "f49-camadas",
      "label": "Evals em quatro camadas: busca, resposta, agente e segurança"
+    },
+    {
+     "id": "f49-red-team",
+     "label": "Red team com IA: atacar o próprio assistente"
     }
    ]
   },
@@ -2316,6 +2328,10 @@
     {
      "id": "f55-telegram",
      "label": "Telegram: webhook, conta ligada e mensagem repetida"
+    },
+    {
+     "id": "f55-seguranca-cliente",
+     "label": "Segurança no cliente: SSO, menor privilégio, auditoria e questionário"
     },
     {
      "id": "f55-plateia-assistente",
