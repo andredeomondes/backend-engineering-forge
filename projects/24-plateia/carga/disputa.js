@@ -1,3 +1,4 @@
+/* global __ENV, __VU, open */
 // 200 pessoas, 50 lugares. Passa só se saírem exatamente 50 ingressos.
 import http from "k6/http";
 import { check, sleep } from "k6";

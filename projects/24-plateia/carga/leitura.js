@@ -1,3 +1,4 @@
+/* global __ENV */
 // Pessoas olhando a lista e o mapa. TIPO escolhe a forma da carga.
 import http from "k6/http";
 import { check } from "k6";

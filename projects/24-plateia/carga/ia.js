@@ -1,3 +1,4 @@
+/* global __ENV, open */
 // A conversa pode ser lenta. O mapa não pode ficar lento por causa dela.
 import http from "k6/http";
 import { check } from "k6";
