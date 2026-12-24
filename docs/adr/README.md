@@ -38,3 +38,5 @@ estão no [ADR 0003](0003-competency-levels-and-gcp.md).
   agentes de código liberados por habilidade. Ajusta a 0007, a 0008, a 0009 e a 0010.
 - [`0012-quatro-blocos-plateia.md`](0012-quatro-blocos-plateia.md)
   — quatro blocos, Python mais cedo e a Plateia como projeto final em quatro versões. Ajusta a 0011.
+- [`0013-plate-ia-para-cada-pessoa.md`](0013-plate-ia-para-cada-pessoa.md)
+  — nome plate.ia, versão 5 com copiloto e suporte, pôsteres e padrão visual. Ajusta a 0012.

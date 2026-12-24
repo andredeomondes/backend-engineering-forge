@@ -29,6 +29,12 @@ API de regras (NestJS)    regras do treino
 PostgreSQL                treinos · usuários
 ```
 
+## Telas
+
+![Hoje](../../docs/telas/treino-inicio.png)
+
+![Agente](../../docs/telas/treino-agente.png)
+
 ## Guia do projeto
 
 ### Casos de uso

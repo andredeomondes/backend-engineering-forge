@@ -9,13 +9,19 @@ unlockAfter: null
 
 # Histórico com Kafka
 
-**Na trilha:** opcional no Bloco 4. A Plateia não usa Kafka.
+**Na trilha:** opcional no Bloco 4. A plate.ia não usa Kafka.
 
 ## O que você vai construir
 
 O agente registra cada passo como evento, e um consumidor calcula custo e qualidade por
 dia. Depois você muda a fórmula e recalcula tudo desde o início. **Única novidade:**
 reler eventos antigos.
+
+## Tela opcional
+
+O mini é de backend e não pede tela. Se quiser ver a ideia funcionando, siga este desenho.
+
+![Tela opcional](../../docs/telas/mini-kafka.png)
 
 ## Guia do projeto
 

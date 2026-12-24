@@ -7,15 +7,15 @@ indicar e `ts-01`. A origem é o banco do painel.
 
 ## Quatro blocos (2026-12-24)
 
-As etapas viraram blocos, e a Plateia virou o projeto final ([ADR 0012](../adr/0012-quatro-blocos-plateia.md)).
+As etapas viraram blocos, e a plate.ia virou o projeto final ([ADR 0012](../adr/0012-quatro-blocos-plateia.md)).
 
 | Teste | Antes | Depois | Motivo |
 |---|---|---|---|
 | `trail-content.test.js`, fases | 0 a 53 | 0 a 55 | descoberta (54) e memória (55) |
 | `trail-content.test.js`, ordem | ordem das etapas | Python no Bloco 1; Nest, Redis e React no 2; busca, evals e agente no 3 | ordem do ADR 0012 |
-| `practice.test.js`, projeto final | NotaCerta cita todas as fases | Plateia cita todas as fases | mudou o projeto final |
+| `practice.test.js`, projeto final | NotaCerta cita todas as fases | plate.ia cita todas as fases | mudou o projeto final |
 | `practice.test.js`, diagrama da aula | mermaid ou imagem | mermaid, imagem ou animação | três aulas usam animação |
-| `curriculum.test.js`, projetos | 20 | 21 | Plateia |
+| `curriculum.test.js`, projetos | 20 | 21 | plate.ia |
 | `trail.test.js`, percentual e próximo nível | 24 fases; Bloco 2 começa na fase 8 | 26 fases; começa na 44 | ordem do ADR 0012 |
 
 ## Asserções alteradas

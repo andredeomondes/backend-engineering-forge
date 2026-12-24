@@ -1,16 +1,17 @@
 ---
 id: project-24-plateia
-title: Plateia · ingressos com mapa de lugares e assistente de IA
+title: plate.ia · ingressos com mapa de lugares e IA para cada pessoa
 status: available
 trail: true
-estimatedHours: 65
+estimatedHours: 77
 unlockAfter: null
 ---
 
-# Plateia · ingressos com mapa de lugares e assistente de IA
+# plate.ia · ingressos com mapa de lugares e IA para cada pessoa
 
-**Na trilha:** projeto final, do Bloco 1 ao Bloco 4 ([ADR 0012](../../docs/adr/0012-quatro-blocos-plateia.md)).
-Cerca de 65 h com agentes de código, em 4 versões. A v1 já serve para se candidatar. O nome é provisório.
+**Na trilha:** projeto final, do Bloco 1 ao Bloco 4 ([ADR 0012](../../docs/adr/0012-quatro-blocos-plateia.md)
+e [ADR 0013](../../docs/adr/0013-plate-ia-para-cada-pessoa.md)). Cerca de 77 h com agentes de código, em 5 versões.
+A v1 já serve para se candidatar. A pasta e os IDs continuam `plateia`.
 
 ## Problema e usuário
 
@@ -24,13 +25,14 @@ assistente que ajuda sem nunca comprar sozinho.**
 
 **Dados:** no repositório público, pessoas, eventos e pagamentos são sempre fictícios.
 
-## As quatro versões
+## As cinco versões
 
 ```mermaid
 flowchart LR
   V1["v1 · reserva no ar<br/>mapa, prazo, ingresso"] --> V2["v2 · assistente<br/>RAG, agente, MCP, evals"]
   V2 --> V3["v3 · operação<br/>pagamento de teste, carga, painel"]
   V3 --> V4["v4 · memória<br/>Mem0, cache semântico, Telegram"]
+  V3 --> V5["v5 · IA para todos<br/>copiloto, suporte, admin"]
 ```
 
 | Versão | Bloco | Horas | Pronta quando |
@@ -40,6 +42,24 @@ flowchart LR
 | v2 | 3 | 18 | uma piora plantada reprova o PR, e nenhum ataque segura lugar |
 | v3 | 4 | 10 | o aviso de pagamento repetido 20 vezes confirma uma vez |
 | v4 | 4 | 10 | a memória ganha da versão simples, ou sai |
+| v5 | 4 | 12 | o copiloto propõe sem mudar nada, e o suporte recebe a conversa inteira |
+
+A v5 não depende da v4. Se o tempo apertar, faça a v5 antes: copiloto e suporte contam mais na entrevista.
+
+## IA para cada pessoa
+
+O assistente de quem compra se chama **Ponto**, como a pessoa que sopra o texto para o ator. Cada um tem o próprio
+chat, e nenhuma IA age sozinha.
+
+| Pessoa | O que a IA faz | O que ela não faz | Versão |
+|---|---|---|---|
+| Cliente | acha sessão pelo pedido ou pelo clima, explica a ordem, dica de lugar, responde com a regra ao lado | segurar, trocar ou cancelar sem o botão | v2 |
+| Cliente, no suporte | responde primeiro, com o pedido aberto, e passa para uma pessoa com a conversa inteira | reembolsar acima do limite | v5 |
+| Organizador | explica venda parada, escreve a chamada, acha regra que falta, faz rascunho de resposta, resume opiniões | mudar evento ou mandar mensagem sem o sim | v5 |
+| Portaria | avisa por onde entrar e se há outro ingresso no pedido | liberar entrada | v5 |
+| Admin | responde sobre custo, falhas e registro, com a origem de cada número | mudar papel, devolver dinheiro ou mostrar conversa | v5 |
+
+**Regra de ouro:** a proposta guarda os valores que a tela mostrou. Se algo mudar, ela vence, e a pessoa pede outra.
 
 ## Guia do projeto
 
@@ -66,6 +86,7 @@ flowchart LR
 | comprador | segurar, confirmar e ver os **próprios** ingressos | ver pedido de outra pessoa |
 | portaria | ler ingressos do evento em que foi escalada | ver vendas |
 | organizador | tudo dos **próprios** eventos | ver evento de outro organizador |
+| suporte (v5) | atendimentos que foram passados para uma pessoa | ver as outras conversas |
 | admin | pessoas, papéis e painel de IA | comprar no lugar de alguém |
 
 ### Arquitetura
@@ -272,24 +293,41 @@ visível, e o caso do prazo que vence no meio. A aula `f53-reserva-lugar` tem a 
 
 ## Telas
 
-As 26 telas estão em [docs/telas](../../docs/telas/README.md), com os estados de erro. Siga o conteúdo e
-os estados; o estilo pode mudar.
+As 41 telas estão em [docs/telas](../../docs/telas/README.md), com os estados de erro e o mapa do fluxo.
+
+![O caminho de cada pessoa e onde a IA ajuda](../../docs/telas/plateia-fluxo.png)
 
 ![Página inicial](../../docs/telas/plateia-landing.png)
 
 ![Mapa de lugares](../../docs/telas/plateia-lugares.png)
 
+![Conversa com o Ponto](../../docs/telas/plateia-assistente.png)
+
+![Copiloto do organizador](../../docs/telas/plateia-copiloto.png)
+
 ![Painel do organizador](../../docs/telas/plateia-painel.png)
 
 | Área | Telas | Versão |
 |---|---|---|
-| Público | inicial, inicial no celular, busca, evento, entrar, criar conta, recuperar senha | v1 |
+| Celular | abertura, entrar, início, evento, lugares, reserva, ingresso | v1 |
+| Público | inicial, início de quem entrou, busca, evento, entrar, criar conta, recuperar senha | v1 |
 | Compra | lugares, resumo, confirmado, meus ingressos, ingresso com QR code | v1 |
 | Organizador | painel, novo evento, montar sala, importar planilha, participantes, portaria | v1 |
-| Assistente | conversa, com fonte e cartão de confirmação | v2 |
+| Ponto | conversa no site e no celular, busca pelo clima, histórico de cada pessoa | v2 |
 | Operação | pagamento, pessoas e papéis, qualidade da IA, registro de ações | v3 |
 | Pessoa | preferências e memória | v4 |
-| Todas | estados: carregando, vazio, erro e sem permissão; cores e medidas | v1 |
+| IA para todos | suporte, copiloto, dúvidas, opiniões, assistente do admin | v5 |
+| Todas | estados: carregando, vazio, erro e sem permissão; cores, ícones e medidas | v1 |
+
+### Pôsteres
+
+- **Filme:** busque a capa no [TMDB](https://developer.themoviedb.org/docs/faq), pelo título e ano. A API é gratuita para
+  uso não comercial, com crédito na tela. Assim entram O Auto da Compadecida, Tropa de Elite e qualquer outro.
+- **Peça:** quem organiza envia o cartaz do grupo.
+- **Dados de exemplo:** sete cartazes brasileiros reais, de 1885 a 1952, em [cartazes](../../docs/telas/cartazes/CREDITOS.md).
+
+Guarde no banco só o caminho da imagem do TMDB. A chave fica na API, nunca no navegador. Se o TMDB cair, a tela mostra
+o título no lugar da capa.
 
 ## Passo a passo
 
@@ -362,6 +400,8 @@ uv add --dev pytest ruff
 |---|---|---|
 | `POST /assistant/messages` com `{ conversationId?, eventId?, text }` | 200 `{ conversationId, reply, citations: [{ source, quote }], abstained, proposal }` | 400, 401 |
 | `POST /assistant/proposals/:id/confirm` com `{ argsHash }` | 201 com a reserva | 404, 409 |
+| `GET /me/conversations` | 200 `[{ id, title, updatedAt }]`, só as próprias | 401 |
+| `GET /me/conversations/:id/messages` | 200 `[{ from, text, at }]` | 401, 404 de outra pessoa |
 
 `proposal` é `null` ou `{ id, action, args: { eventId, seatIds }, argsHash, expiresAt }`.
 
@@ -397,7 +437,38 @@ ingressos saem quando o pagamento vira `paid`.
 | `GET /me/memories` | 200 `[{ key, value }]` | 401 |
 | `DELETE /me/memories` | 204 | 401 |
 
-### 5 · Resultado
+### 5 · v5 com IA para todos (Bloco 4)
+
+1. `PATCH /events/:id` para descrição e regras. É a única porta que o copiloto usa para mudar o evento.
+2. Copiloto: outro grafo, com as tools do organizador. **Lista fechada de ações**, cada uma com proposta e botão.
+3. Suporte: a IA responde primeiro. Passar para uma pessoa muda o estado para `human`, e a IA fica quieta.
+4. Assistente do admin: só leitura, sobre visões prontas. Ele não recebe conversa de cliente nem SQL livre.
+5. Avaliação: some 30 casos do organizador e 10 ataques às quatro camadas. Meça quantas propostas são aceitas.
+
+| Tool do copiloto | Efeito | Confirmação |
+|---|---|---|
+| `ver_vendas`, `ver_duvidas`, `ver_regras`, `ver_opinioes` | leitura, só do próprio evento | não |
+| `update_event` | troca descrição ou regras | sim, por botão |
+| `draft_message` | grava um rascunho; quem envia é a pessoa | sim, por botão |
+
+| Rota | Sucesso | Recusas |
+|---|---|---|
+| `GET /events/:id` | 200 `{ id, title, description, rules }` | 404 |
+| `PATCH /events/:id` com `{ description?, rules? }` | 200 | 400, 401, 403, 404 |
+| `POST /organizer/copilot/messages` com `{ conversationId?, eventId, text }` | 200 `{ conversationId, reply, citations, proposals }` | 401, 403, 404 |
+| `POST /organizer/copilot/proposals/:id/confirm` com `{ argsHash }` | 200 | 404, 409 |
+| `POST /support/tickets` com `{ text, orderId? }` | 201 `{ id, status: "ai", messages: [{ from, text }] }` | 400, 401 |
+| `GET /support/tickets` e `GET /support/tickets/:id` | 200, só os próprios; o suporte vê os passados | 401, 404 |
+| `POST /support/tickets/:id/messages` com `{ text }` | 201 | 400, 404 |
+| `POST /support/tickets/:id/handoff` | 200 `{ status: "human" }` | 404 |
+| `POST /admin/assistant/messages` com `{ text }` | 200 `{ reply, citations }` | 401, 403 |
+
+`from` é `customer`, `ai` ou `person`. Cada item de `proposals` é `{ id, action, args, argsHash, expiresAt }`.
+
+**Pronta quando:** `aceite/v5.test.ts` passa, e uma regra escrita por um organizador mal-intencionado não faz o copiloto
+de outro agir.
+
+### 6 · Resultado
 
 Escreva a página de resultado com antes, depois e limites (`f54-resultado`). É a primeira história da sua entrevista.
 
@@ -464,7 +535,7 @@ Crie cada pasta só quando precisar. As dependências apontam para dentro: `doma
 
 ## Onde cada fase da trilha aparece
 
-| Fase | Parte da Plateia | Prova |
+| Fase | Parte da plate.ia | Prova |
 |---|---|---|
 | `f01` JavaScript | regras de prazo e de lugar | testes de domínio verdes |
 | `f00` Ambiente e Web | repositório, lint e variáveis | clonar e subir com um comando |
@@ -491,7 +562,7 @@ Crie cada pasta só quando precisar. As dependências apontam para dentro: `doma
 | `f48` Pagamento | webhook, reembolso e outbox | 20 avisos, um efeito |
 | `f10` AWS e observabilidade | deploy, traces e alertas | um `traceId` de ponta a ponta |
 | `f51` v3 | custo, painel e restauração | restore cronometrado |
-| `f55` v4 | memória, cache e Telegram | comparação publicada |
+| `f55` v4 e v5 | memória, Telegram, copiloto e suporte | comparação publicada e aceite da v5 |
 
 ## O que o repositório final mostra
 

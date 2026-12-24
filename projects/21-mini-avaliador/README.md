@@ -16,6 +16,12 @@ unlockAfter: null
 Um programa que lê perguntas e respostas, aplica uma rubrica e diz se o conjunto passa.
 **Única novidade:** Python com pytest. Nenhum modelo de IA é chamado aqui.
 
+## Tela opcional
+
+O mini é de backend e não pede tela. Se quiser ver a ideia funcionando, siga este desenho.
+
+![Tela opcional](../../docs/telas/mini-avaliador.png)
+
 ## Guia do projeto
 
 ### Casos de uso
@@ -141,7 +147,7 @@ O programa sai com 1 quando a nota fica abaixo do mínimo. É isso que fará o C
 
 ## Leve para o TicketAtlas
 
-- O formato dos casos e o relatório viram a base dos evals da Plateia v2.
+- O formato dos casos e o relatório viram a base dos evals da plate.ia v2.
 - O código de saída entra no CI do TicketAtlas.
 
 ## Pergunta de entrevista

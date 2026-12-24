@@ -9,7 +9,7 @@ unlockAfter: null
 
 # RotaViva · replanejamento de entregas
 
-**Na trilha:** opcional, depois da Plateia · alternativa, se as vagas pedirem tempo real. Cerca de 150 h com agentes de código, com todas as partes. Substitui o desenho da Logística (09).
+**Na trilha:** opcional, depois da plate.ia · alternativa, se as vagas pedirem tempo real. Cerca de 150 h com agentes de código, com todas as partes. Substitui o desenho da Logística (09).
 
 ## Problema e usuário
 
@@ -182,6 +182,10 @@ Com todas elas, conte cerca de 150 h. As horas dos marcos abaixo cobrem só o n�
 | Operação | teste de carga, alerta de atraso e volta de versão |
 
 ![Tela principal](../../docs/telas/rotaviva-plano.png)
+
+![Rota no mapa](../../docs/telas/rotaviva-mapa.png)
+
+![Tela do motorista](../../docs/telas/rotaviva-motorista.png)
 
 ## Passo a passo
 

@@ -40,16 +40,16 @@ e registra o progresso.
 
 Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e o próximo
 passo em [`PROGRESS.md`](PROGRESS.md). Base de 5 h por semana, com 10 h como meta. São quatro
-blocos guiados por um projeto final, a **[Plateia](projects/24-plateia/README.md)**
+blocos guiados por um projeto final, a **[plate.ia](projects/24-plateia/README.md)**
 ([ADR 0012](docs/adr/0012-quatro-blocos-plateia.md)). TypeScript no produto, Python na IA e
 C++ só em algoritmos.
 
 | Bloco | Foco | Horas | Entrega |
 | --- | --- | --- | --- |
 | 1 · Base | JavaScript, TypeScript, HTTP, SQL, Python e descoberta | 60 | Escopo de uma página, aprovado por quem vai usar |
-| 2 · Produto | NestJS, PostgreSQL, papéis, Redis, BullMQ, React, Docker | 68 | Plateia v1 no ar, sem venda dupla |
-| 3 · IA | RabbitMQ, embeddings, pgvector, busca híbrida, RAG, evals, MCP, LangGraph | 67 | Plateia v2 com assistente medido |
-| 4 · Operação | Pagamento de teste, AWS, rastreamento, custo, memória, Telegram | 40 | Plateia v3 e v4, com página de resultado |
+| 2 · Produto | NestJS, PostgreSQL, papéis, Redis, BullMQ, React, Docker | 68 | plate.ia v1 no ar, sem venda dupla |
+| 3 · IA | RabbitMQ, embeddings, pgvector, busca híbrida, RAG, evals, MCP, LangGraph | 67 | plate.ia v2 com assistente medido |
+| 4 · Operação | Pagamento de teste, AWS, rastreamento, custo, memória, Telegram | 40 | plate.ia v3 e v4, com página de resultado |
 
 Aprofundamento (Linux, dados distribuídos, confiabilidade, system design) e fundamentos de
 computação ficam visíveis e **pausados**, fora do percentual.
@@ -71,7 +71,7 @@ Se este bloco divergir, valem essas fontes.
 | JavaScript | Em andamento, na `js-13`; depois, um diagnóstico decide o que estudar de `js-18` a `js-23` |
 | TypeScript | 8 unidades e o `ts-09` preparados |
 | SQL | 8 unidades e ambiente Docker preparados; `sql-01` concluída, suíte a revisar |
-| Projetos | Guia, telas e testes de aceite da Plateia; 7 miniprojetos e 4 projetos grandes opcionais; o código entra perto de cada unidade |
+| Projetos | Guia, telas e testes de aceite da plate.ia; 7 miniprojetos e 4 projetos grandes opcionais; o código entra perto de cada unidade |
 | Algoritmos em C++ | 40 problemas no caminho principal; 644 sessões como banco opcional ([guia](docs/curriculum/algorithm-practice.md)) |
 
 Suíte de sistema: `npm run test:system`.
@@ -241,7 +241,7 @@ missão roda com padrão ancorado no nome do exercício. Detalhes em
 
 ```text
 exercises/      unidades por fase (JavaScript, TypeScript, Node, SQL, DSA)
-projects/       Plateia (24), miniprojetos (17 a 23), treino (11) e opcionais (13 a 16); ver projects/README.md
+projects/       plate.ia (24), miniprojetos (17 a 23), treino (11) e opcionais (13 a 16); ver projects/README.md
 labs/           laboratórios (http, database, node-runtime, queues, security, observability)
 assessments/    gates de fase, code review, debugging, system design, mock interviews
 docs/           currículo, trilha (trilha.json), arquitetura, ADRs
@@ -271,7 +271,7 @@ Mapa detalhado em [`docs/REPOSITORY_MAP.md`](docs/REPOSITORY_MAP.md).
 - [`PROGRESS.md`](PROGRESS.md) — estado narrativo e de mentoria.
 - [`ROADMAP.md`](ROADMAP.md) — fases completas da formação.
 - [`docs/curriculum/ai-engineering.md`](docs/curriculum/ai-engineering.md) — ementa de engenharia de IA.
-- [`docs/adr/`](docs/adr/README.md) — decisões (ADR 0012 quatro blocos e Plateia, ADR 0011 quatro etapas, ADR 0008 níveis por evidência).
+- [`docs/adr/`](docs/adr/README.md) — decisões (ADR 0012 quatro blocos e plate.ia, ADR 0011 quatro etapas, ADR 0008 níveis por evidência).
 - [`STUDY_LOG.md`](STUDY_LOG.md) — diário de sessões de estudo.
 - [`SKILLS_MATRIX.md`](SKILLS_MATRIX.md) — estado de cada competência.
 - [`LEARNING_CONTRACT.md`](LEARNING_CONTRACT.md) — regras do método e da mentoria.

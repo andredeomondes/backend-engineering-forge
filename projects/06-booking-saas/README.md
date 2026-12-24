@@ -25,6 +25,10 @@ NestJS, PostgreSQL e Next.js, tudo em TypeScript, para integrar um fluxo comerci
 - Não funcionais — Fuso horário explícito, isolamento por organização e interface funcional no celular.
 - História e tarefa técnica — Como cliente, quero reservar um horário; como administrador, quero limitar acesso à minha agenda.
 
+## Telas
+
+![Escolher horário](../../docs/telas/agendamentos-inicio.png)
+
 ## Guia do projeto
 
 ### Casos de uso

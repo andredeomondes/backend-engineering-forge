@@ -3,7 +3,7 @@
 ## Contexto mínimo
 
 O Forge segue a **trilha AI Engineer** ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)), em
-quatro blocos guiados pela Plateia, o projeto final ([ADR 0012](docs/adr/0012-quatro-blocos-plateia.md)).
+quatro blocos guiados pela plate.ia, o projeto final ([ADR 0012](docs/adr/0012-quatro-blocos-plateia.md)).
 Alvo do estudante: engenheiro de IA e full stack, com o jeito de trabalhar do FDE.
 TypeScript é a linguagem do produto, e Python, a da IA, desde o Bloco 1.
 O TicketAtlas é só o sistema de treino das aulas.
@@ -60,7 +60,7 @@ Não leia toda a documentação por padrão. `BACKEND_ENGINEERING_FORGE.md` é u
 - Todo item dos quatro blocos tem teoria e exercício prático com testes que começam falhando
   (`exercises/20-pratica/`); item de projeto tem código inicial ou testes de aceite. Item novo só
   entra com os dois: `tools/forge-core/practice.test.js` confere. Níveis pausados ficam no catálogo.
-- IA liberada na Plateia e proibida nos miniprojetos. Na Plateia, reserva, papéis, pagamento, avaliação e limites do
+- IA liberada na plate.ia e proibida nos miniprojetos. Na plate.ia, reserva, papéis, pagamento, avaliação e limites do
   agente são escritos pelo estudante; não os escreva por ele.
 - O agente só escreve código do estudante conforme o nível dele, de L1 a L4 ([critérios](docs/plano-reorg/03-agentes.md)).
 - Não altere exercícios concluídos nem forneça soluções antes da tentativa.

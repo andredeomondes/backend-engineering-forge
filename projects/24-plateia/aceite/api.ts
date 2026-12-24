@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 
-type Person = "BUYER" | "OTHER" | "ORGANIZER" | "RIVAL" | "STAFF";
+type Person = "BUYER" | "OTHER" | "ORGANIZER" | "RIVAL" | "STAFF" | "SUPPORT" | "ADMIN";
 export type Reply = { status: number; body: any };
 
 const base = process.env.BASE_URL;

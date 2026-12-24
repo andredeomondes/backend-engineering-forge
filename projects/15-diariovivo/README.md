@@ -9,7 +9,7 @@ unlockAfter: null
 
 # DiárioVivo · o que está valendo hoje
 
-**Na trilha:** opcional, depois da Plateia · alternativa ao NotaCerta, para vagas jurídicas ou públicas. Cerca de 150 h com agentes de código, com todas as partes.
+**Na trilha:** opcional, depois da plate.ia · alternativa ao NotaCerta, para vagas jurídicas ou públicas. Cerca de 150 h com agentes de código, com todas as partes.
 
 ## Problema e usuário
 
@@ -173,6 +173,10 @@ Com todas elas, conte cerca de 150 h. As horas dos marcos abaixo cobrem só o n�
 | Operação | reimportação segura, alerta de fonte fora do ar e restore |
 
 ![Tela principal](../../docs/telas/diariovivo-pergunta.png)
+
+![Alertas](../../docs/telas/diariovivo-alertas.png)
+
+![Confirmar relações](../../docs/telas/diariovivo-relacoes.png)
 
 ## Passo a passo
 

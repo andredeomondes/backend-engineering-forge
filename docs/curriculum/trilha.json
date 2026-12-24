@@ -1980,7 +1980,7 @@
    "items": [
     {
      "id": "f47-resumo-prioridade",
-     "label": "Plateia: descrição de evento sugerida por IA, com o provedor fora do ar",
+     "label": "plate.ia: descrição de evento sugerida por IA, com o provedor fora do ar",
      "project": "plateia"
     },
     {
@@ -2019,7 +2019,7 @@
    "items": [
     {
      "id": "f48-estornos",
-     "label": "Plateia v3: pagamento de teste e reembolso com limite por papel",
+     "label": "plate.ia v3: pagamento de teste e reembolso com limite por papel",
      "project": "plateia"
     },
     {
@@ -2096,14 +2096,14 @@
    "id": "f50",
    "kind": "phase",
    "phase": 50,
-   "title": "Bloco 3 na prática: Plateia v2 com assistente",
+   "title": "Bloco 3 na prática: plate.ia v2 com assistente",
    "shortTitle": "PLATEIA V2",
    "who": "As partes do RAG funcionam separadas, e você ainda não provou que o conjunto responde bem.",
    "becomes": "Entrega respostas com fonte, medidas, e explica uma falha com números.",
    "items": [
     {
      "id": "f50-ticketatlas-rag",
-     "label": "Plateia v2: assistente com fonte, permissão e abstenção",
+     "label": "plate.ia v2: assistente com fonte, permissão e abstenção",
      "project": "plateia"
     },
     {
@@ -2135,7 +2135,7 @@
    "id": "f51",
    "kind": "phase",
    "phase": 51,
-   "title": "Bloco 4 na prática: Plateia v3 em operação",
+   "title": "Bloco 4 na prática: plate.ia v3 em operação",
    "shortTitle": "PLATEIA V3",
    "who": "Seu agente funciona na demonstração, mas ninguém confiaria nele em produção.",
    "becomes": "Opera um agente com permissão mínima, aprovação humana, custo medido e recuperação testada.",
@@ -2150,7 +2150,7 @@
     },
     {
      "id": "f51-ticketatlas-agente",
-     "label": "Plateia v2 e v3: agente que segura lugares e espera confirmação",
+     "label": "plate.ia v2 e v3: agente que segura lugares e espera confirmação",
      "project": "plateia"
     },
     {
@@ -2225,7 +2225,7 @@
    "id": "f53",
    "kind": "phase",
    "phase": 53,
-   "title": "Bloco 2 na prática: Plateia v1 no ar",
+   "title": "Bloco 2 na prática: plate.ia v1 no ar",
    "shortTitle": "PLATEIA V1",
    "who": "Você estudou as peças, mas ainda não juntou tudo num produto que alguém usa.",
    "becomes": "Publica reserva de lugares sem venda dupla, com telas, e começa a se candidatar.",
@@ -2236,7 +2236,7 @@
     },
     {
      "id": "f53-ticketatlas-api",
-     "label": "Plateia v1: evento, mapa de lugares, reserva e ingresso",
+     "label": "plate.ia v1: evento, mapa de lugares, reserva e ingresso",
      "project": "plateia"
     },
     {
@@ -2288,7 +2288,7 @@
     },
     {
      "id": "f54-plateia-escopo",
-     "label": "Plateia: escopo aprovado, telas escolhidas e banco desenhado",
+     "label": "plate.ia: escopo aprovado, telas escolhidas e banco desenhado",
      "project": "plateia"
     }
    ]
@@ -2297,7 +2297,7 @@
    "id": "f55",
    "kind": "phase",
    "phase": 55,
-   "title": "Versão 4: memória, cache de IA e Telegram",
+   "title": "Versões 4 e 5: memória, Telegram e IA para todos",
    "shortTitle": "MEMÓRIA+CANAIS",
    "who": "O assistente responde bem, mas esquece tudo e só existe no site.",
    "becomes": "Lembra com permissão, economiza sem errar e prova o ganho com números.",
@@ -2320,7 +2320,12 @@
     },
     {
      "id": "f55-plateia-assistente",
-     "label": "Plateia v4: o mesmo assistente no site e no Telegram, com memória",
+     "label": "plate.ia v4: o mesmo assistente no site e no Telegram, com memória",
+     "project": "plateia"
+    },
+    {
+     "id": "f55-plateia-copiloto",
+     "label": "plate.ia v5: copiloto de quem organiza, suporte com IA e assistente do admin",
      "project": "plateia"
     }
    ]

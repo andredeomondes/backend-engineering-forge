@@ -8,15 +8,15 @@
 
 ## Sequência recomendada
 
-A trilha tem quatro blocos guiados pela Plateia ([ADR 0012](docs/adr/0012-quatro-blocos-plateia.md)).
+A trilha tem quatro blocos guiados pela plate.ia ([ADR 0012](docs/adr/0012-quatro-blocos-plateia.md)).
 As horas e o critério de pronto estão em [01-etapas](docs/plano-reorg/01-etapas.md).
 
 | Bloco | O que estuda (em ordem) | Projeto que aplica | Horas |
 | --- | --- | --- | --- |
-| 1 · Base | JavaScript que falta → TypeScript → HTTP e Express → SQL → Python → descoberta e escopo | **Balcão Express**, **Avaliador Python** e o escopo da **Plateia** | 60 |
-| 2 · Produto | NestJS → PostgreSQL, login e papéis → Redis e BullMQ → React → reserva → deploy | **Balcão Nest**, **Limitador Redis**, **Fila de resumos** e **Plateia v1** | 68 |
-| 3 · IA | LLMs → RabbitMQ → embeddings, busca híbrida e RAG → evals → tools, MCP e agente | **Guias com RabbitMQ**, servidor MCP e **Plateia v2** | 67 |
-| 4 · Operação | pagamento e outbox → AWS e rastreamento → custo → memória, cache e Telegram → resultado | **Plateia v3 e v4** | 40 |
+| 1 · Base | JavaScript que falta → TypeScript → HTTP e Express → SQL → Python → descoberta e escopo | **Balcão Express**, **Avaliador Python** e o escopo da **plate.ia** | 60 |
+| 2 · Produto | NestJS → PostgreSQL, login e papéis → Redis e BullMQ → React → reserva → deploy | **Balcão Nest**, **Limitador Redis**, **Fila de resumos** e **plate.ia v1** | 68 |
+| 3 · IA | LLMs → RabbitMQ → embeddings, busca híbrida e RAG → evals → tools, MCP e agente | **Guias com RabbitMQ**, servidor MCP e **plate.ia v2** | 67 |
+| 4 · Operação | pagamento e outbox → AWS e rastreamento → custo → memória, cache e Telegram → resultado | **plate.ia v3 e v4** | 40 |
 
 Linux avançado, dados distribuídos, confiabilidade, system design sênior e fundamentos de computação
 estão **pausados**: visíveis e fora do percentual. Java fica no arquivo.

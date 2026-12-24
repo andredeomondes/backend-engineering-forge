@@ -23,7 +23,7 @@ flowchart TD
 
 ## Na prática
 
-| Cache | Economiza | Risco | Na Plateia |
+| Cache | Economiza | Risco | Na plate.ia |
 |---|---|---|---|
 | de prompt | parte da entrada | quase nenhum | v2, sempre |
 | exato | a chamada inteira | resposta velha | v3 |

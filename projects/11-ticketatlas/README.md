@@ -10,7 +10,7 @@ unlockAfter: null
 # TicketAtlas
 
 > **Sistema de treino.** As aulas e os exercícios usam esta central de chamados como exemplo. O projeto final
-> agora é a [Plateia](../24-plateia/README.md) ([ADR 0012](../../docs/adr/0012-quatro-blocos-plateia.md)). Você não precisa construir este por inteiro.
+> agora é a [plate.ia](../24-plateia/README.md) ([ADR 0012](../../docs/adr/0012-quatro-blocos-plateia.md)). Você não precisa construir este por inteiro.
 
 Foi o projeto principal do [ADR 0011](../../docs/adr/0011-quatro-etapas-por-projetos.md).
 É uma central de chamados com respostas baseadas em guias internos e um agente que

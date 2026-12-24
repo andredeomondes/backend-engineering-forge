@@ -9,7 +9,7 @@ unlockAfter: null
 
 # NotaCerta · contas a pagar com IA, do documento ao lançamento
 
-**Na trilha:** opcional, depois da Plateia. Usa tudo o que os quatro blocos ensinam. Cerca de
+**Na trilha:** opcional, depois da plate.ia. Usa tudo o que os quatro blocos ensinam. Cerca de
 150 h com agentes de código, em 3 versões. A primeira, com 60 h, já serve para mostrar em entrevista.
 
 ## Problema e usuário
@@ -116,6 +116,14 @@ classDiagram
 ### Telas
 
 ![Fila de revisão: a nota ao lado dos campos, com o motivo da dúvida](../../docs/telas/notacerta-revisao.png)
+
+![Fila de notas](../../docs/telas/notacerta-lista.png)
+
+![Perguntar às políticas](../../docs/telas/notacerta-pergunta.png)
+
+![Aprovar proposta do agente](../../docs/telas/notacerta-aprovacao.png)
+
+![Foto da nota](../../docs/telas/notacerta-celular.png)
 
 | Tela | Quem usa | O que precisa mostrar |
 |---|---|---|

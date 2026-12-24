@@ -217,7 +217,7 @@ export function DesktopPages({
       <>
         <p className="desktop-page-meta">
           {active.filter((entry) => entry.done).length} de {active.length} entregas do
-          caminho principal. Abra um miniprojeto por vez e leve o que aprendeu para a Plateia.
+          caminho principal. Abra um miniprojeto por vez e leve o que aprendeu para a plate.ia.
         </p>
         {projectGroups.map(({ id, title }) => (
           <section key={id}>

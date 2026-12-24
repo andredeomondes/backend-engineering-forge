@@ -17,6 +17,12 @@ A mesma API do `ts-09`, agora em Express e ainda em memória. **Única novidade:
 rota, middleware e tratamento de erro. As regras de chamado você já escreveu, então
 copie-as do `ts-09` sem mudar.
 
+## Tela opcional
+
+O mini é de backend e não pede tela. Se quiser ver a ideia funcionando, siga este desenho.
+
+![Tela opcional](../../docs/telas/mini-express.png)
+
 ## Guia do projeto
 
 ### Casos de uso

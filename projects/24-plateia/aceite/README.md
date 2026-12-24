@@ -1,4 +1,4 @@
-# Testes de aceite da Plateia
+# Testes de aceite da plate.ia
 
 São os exercícios de cada versão. Eles conversam com a sua API por HTTP, como um usuário. No começo
 todos falham.
@@ -17,7 +17,7 @@ Ou grave num `.env` seu e rode com `node --env-file=caminho/.env --test ...`. Se
 ## Pessoas do teste
 
 `BUYER` e `OTHER` são compradores. `ORGANIZER` e `RIVAL` são organizadores diferentes. `STAFF` é a portaria,
-escalada para os eventos de `ORGANIZER`.
+escalada para os eventos de `ORGANIZER`. Na v5 entram `SUPPORT`, do atendimento, e `ADMIN`: use `AUTH_SUPPORT` e `AUTH_ADMIN`.
 
 ## Ajustes da API durante o teste
 
@@ -30,8 +30,9 @@ escalada para os eventos de `ORGANIZER`.
 | Arquivo | O que cobra |
 |---|---|
 | `v1.test.ts` | contrato, papéis, disputa, prazo, ingresso usado uma vez e isolamento |
-| `v2.test.ts` | fonte, abstenção, proposta que não segura nada e confirmação |
+| `v2.test.ts` | fonte, abstenção, proposta, confirmação e histórico de cada pessoa |
 | `v3.test.ts` | webhook assinado e repetido, reembolso sem duplicar |
 | `v4.test.ts` | consentimento, ver e apagar memória |
+| `v5.test.ts` | copiloto que propõe, suporte com passagem para pessoa e assistente do admin |
 
 Na v2, publique um evento com as regras de `regras-exemplo.md` e informe `EVENT_ID`.

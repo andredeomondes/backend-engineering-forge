@@ -13,7 +13,7 @@ Os registros por fase abaixo preservam o histórico do estudo.
 
 Depois vem o `ts-09`, a sua primeira API, e então o Balcão Express. A sequência segue os
 [quatro blocos](docs/plano-reorg/01-etapas.md) do [ADR 0012](docs/adr/0012-quatro-blocos-plateia.md), e o projeto
-final é a [Plateia](projects/24-plateia/README.md).
+final é a [plate.ia](projects/24-plateia/README.md).
 
 [Plano das próximas semanas](docs/curriculum/proximas-semanas.md) ·
 [Auditoria do MIT](docs/curriculum/auditoria-aprendizado-mit.md)

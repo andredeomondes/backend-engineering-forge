@@ -38,7 +38,7 @@ stateDiagram-v2
 3. **O prazo vale na consulta.** Um lugar vencido já está livre, mesmo que a limpeza não tenha rodado.
 4. **Use o relógio do banco** em produção. O relógio de cada servidor pode divergir.
 
-**Desenhe também:** a aba **Mapa mental** desta aula tem um quadro com espaço para o banco e para a reserva da Plateia. Faça antes de ver qualquer solução.
+**Desenhe também:** a aba **Mapa mental** desta aula tem um quadro com espaço para o banco e para a reserva da plate.ia. Faça antes de ver qualquer solução.
 
 ## Exercício
 

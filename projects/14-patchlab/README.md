@@ -9,7 +9,7 @@ unlockAfter: null
 
 # PatchLab · agente que corrige testes quebrados
 
-**Na trilha:** opcional, depois da Plateia · segundo projeto, opcional. Cerca de 150 h com agentes de código, com todas as partes.
+**Na trilha:** opcional, depois da plate.ia · segundo projeto, opcional. Cerca de 150 h com agentes de código, com todas as partes.
 
 ## Problema e usuário
 
@@ -176,6 +176,10 @@ Com todas elas, conte cerca de 150 h. As horas dos marcos abaixo cobrem só o n�
 | Operação | deploy, alerta de execução presa e volta de versão |
 
 ![Tela principal](../../docs/telas/patchlab-execucao.png)
+
+![Execuções](../../docs/telas/patchlab-lista.png)
+
+![Agente contra uma chamada só](../../docs/telas/patchlab-comparacao.png)
 
 ## Passo a passo
 

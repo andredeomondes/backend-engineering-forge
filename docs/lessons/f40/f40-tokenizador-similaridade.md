@@ -36,7 +36,7 @@ Uma pergunta com "roteador" encontra o primeiro com folga. Uma pergunta com "wif
 | sinônimo, outra forma de dizer | fraco | ótimo |
 | explicar o resultado | fácil | difícil |
 
-Por isso a Plateia combina os dois.
+Por isso a plate.ia combina os dois.
 
 ## Exercício
 

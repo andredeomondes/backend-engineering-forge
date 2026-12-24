@@ -23,7 +23,7 @@ flowchart TD
 
 **Modelo de uma página:**
 
-| Parte | Exemplo para a Plateia |
+| Parte | Exemplo para a plate.ia |
 |---|---|
 | Problema | o lugar é vendido duas vezes, porque a planilha não trava |
 | Para quem | grupo de teatro com 60 lugares e 2 eventos por mês |

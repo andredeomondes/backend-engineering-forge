@@ -16,6 +16,12 @@ unlockAfter: null
 A mesma API, com o mesmo contrato, em NestJS sobre Fastify. **Única novidade:**
 módulos e injeção de dependência. Se um teste de contrato precisar mudar, algo saiu errado.
 
+## Tela opcional
+
+O mini é de backend e não pede tela. Se quiser ver a ideia funcionando, siga este desenho.
+
+![Tela opcional](../../docs/telas/mini-nest.png)
+
 ## Guia do projeto
 
 ### Casos de uso

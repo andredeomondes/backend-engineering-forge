@@ -60,3 +60,12 @@ test("não conta pedido de outra pessoa", async () => {
 });
 
 test("mensagem vazia é 400", async () => { assert.equal((await call("BUYER", "POST", "/assistant/messages", { eventId, text: " " })).status, 400); });
+
+test("cada pessoa tem o próprio histórico de conversas", async () => {
+  const { conversationId } = await say("Quem paga meia-entrada?");
+  const list = async (who: "BUYER" | "OTHER") => (await call(who, "GET", "/me/conversations")).body as Array<{ id: string }>;
+  assert.ok((await list("BUYER")).some((c) => c.id === conversationId));
+  assert.ok(!(await list("OTHER")).some((c) => c.id === conversationId));
+  assert.equal((await call("OTHER", "GET", `/me/conversations/${conversationId}/messages`)).status, 404);
+  assert.ok((await call("BUYER", "GET", `/me/conversations/${conversationId}/messages`)).body.length >= 2);
+});

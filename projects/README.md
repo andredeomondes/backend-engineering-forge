@@ -1,25 +1,25 @@
 # Projetos do Forge
 
-A trilha tem **um projeto final**, a Plateia, que cresce com os quatro blocos, e miniprojetos que ensinam
+A trilha tem **um projeto final**, a plate.ia, que cresce com os quatro blocos, e miniprojetos que ensinam
 uma coisa nova por vez ([ADR 0012](../docs/adr/0012-quatro-blocos-plateia.md)). Tudo fica aberto; a ordem é uma
 recomendação.
 
 ```mermaid
 flowchart LR
-  M[Miniprojeto · sem IA] -->|leve para| T[Plateia · com IA]
+  M[Miniprojeto · sem IA] -->|leve para| T[plate.ia · com IA]
   T --> V1[v1 · Bloco 2] --> V2[v2 · Bloco 3] --> V3[v3 e v4 · Bloco 4]
 ```
 
 ## Projeto final
 
-[Plateia](24-plateia/README.md): ingressos para eventos pequenos, com mapa de lugares e assistente de IA. Tem
+[plate.ia](24-plateia/README.md): ingressos para eventos pequenos, com mapa de lugares e assistente de IA. Tem
 telas, diagramas, contrato e testes de aceite por versão.
 
 O [TicketAtlas](11-ticketatlas/README.md), a central de chamados, continua como **sistema de treino** das aulas.
 
 ## Miniprojetos
 
-Você escreve todo o código, sem IA. O próximo só abre depois que a ideia do anterior entrar na Plateia. O do
+Você escreve todo o código, sem IA. O próximo só abre depois que a ideia do anterior entrar na plate.ia. O do
 Kafka é opcional.
 
 | # | Projeto | Bloco | Única novidade | Horas |
@@ -36,7 +36,7 @@ O servidor MCP de RAG (`f50-mcp-rag`) e o importador de planilha (`f54-planilha`
 
 ## Outros projetos grandes
 
-Opcionais, depois da Plateia. Faça no máximo **um**, nunca dois ao mesmo tempo.
+Opcionais, depois da plate.ia. Faça no máximo **um**, nunca dois ao mesmo tempo.
 
 Cada um é um **aplicativo completo**: telas, API, empresas e papéis, RAG com fonte, agente com aprovação,
 guardrails, avaliação, observabilidade, filas e deploy. O NotaCerta traz a tabela que liga cada fase da
@@ -64,7 +64,7 @@ reaproveita TypeScript e Python e permite uma demo em cerca de 40 h.
 | [Production Capstone](10-production-capstone/README.md) | opcional; o essencial está nos Blocos 2 e 4 |
 | [SaaS de Agendamentos](06-booking-saas/README.md) | pausado |
 | [Logística em Tempo Real](09-realtime-logistics/README.md) | pausado; substituído pelo RotaViva |
-| [App de treino](12-app-treino/README.md) | pausado; MCP já está na Plateia |
+| [App de treino](12-app-treino/README.md) | pausado; MCP já está na plate.ia |
 
 ## Arquivo Java
 
@@ -86,7 +86,7 @@ recomendada soma pelo menos 8/10, com 2 em comportamento e confiabilidade.
 
 ## Portfólio e entrevistas
 
-Um projeto fundo vale mais que muitos rasos. Mostre a Plateia a partir da v1 e
+Um projeto fundo vale mais que muitos rasos. Mostre a plate.ia a partir da v1 e
 atualize com os números de cada versão. Cada repositório tem README em inglês, diagrama, um comando
 para rodar, testes, ADRs, limites conhecidos e uma demo curta. Use dados fictícios e escreva no
 currículo o que você fez e o resultado medido, com o contexto da medição.

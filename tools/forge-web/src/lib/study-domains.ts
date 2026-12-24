@@ -39,7 +39,7 @@ export const studyDomains = [
   {
     id: "projects", title: "Projetos", icon: Boxes,
     modules: ["m04", "m11", "m18", "m19", "m20", "m49", "m59", "m60"],
-    description: "Entregas integradas, do primeiro fluxo web à Plateia em operação.",
+    description: "Entregas integradas, do primeiro fluxo web à plate.ia em operação.",
     evidence: "Demonstre o marco e mostre como outra pessoa pode reproduzi-lo.",
   },
   {

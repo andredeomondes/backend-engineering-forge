@@ -6,7 +6,7 @@
 
 O SQLAlchemy tem duas camadas. O **Core** monta SQL com segurança; o **ORM** liga classes a tabelas e acompanha o que mudou numa **sessão**. Você ganha produtividade, mas precisa saber quando ele vai ao banco.
 
-A sessão é uma unidade de trabalho: junta mudanças e envia tudo no `commit`. Pense nela como a transação da Plateia, com um caderno de anotações.
+A sessão é uma unidade de trabalho: junta mudanças e envia tudo no `commit`. Pense nela como a transação da plate.ia, com um caderno de anotações.
 
 ## Modelo mental
 

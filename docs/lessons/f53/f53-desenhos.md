@@ -4,7 +4,7 @@
 
 ## Ideia central
 
-Um desenho de arquitetura é um argumento. Cada caixa existe por causa de um requisito, e cada seta pode falhar. Nesta etapa você faz dois desenhos de treino. Cada um leva cerca de 2 horas. O desenho do **seu projeto**, com o banco e a reserva da Plateia, fica no quadro da aula `f53-reserva-lugar`. Use a aba **Mapa mental** desta página, que é um quadro do Excalidraw.
+Um desenho de arquitetura é um argumento. Cada caixa existe por causa de um requisito, e cada seta pode falhar. Nesta etapa você faz dois desenhos de treino. Cada um leva cerca de 2 horas. O desenho do **seu projeto**, com o banco e a reserva da plate.ia, fica no quadro da aula `f53-reserva-lugar`. Use a aba **Mapa mental** desta página, que é um quadro do Excalidraw.
 
 ## Modelo mental
 

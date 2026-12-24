@@ -1,16 +1,17 @@
 # Os quatro blocos
 
-Cerca de 235 h. A 5 h por semana, são 47 semanas; a 10 h, 24. Conta usada: 1 h por item com aula e
-exercício, as horas de cada miniprojeto e 65 h da Plateia. Corrija com o seu ritmo no fim de cada bloco. A
+Cerca de 247 h. A 5 h por semana, são 49 semanas; a 10 h, 25. Conta usada: 1 h por item com aula e
+exercício, as horas de cada miniprojeto e 77 h da plate.ia. Corrija com o seu ritmo no fim de cada bloco. A
 ordem que o app segue está em [trilha.json](../curriculum/trilha.json), e o motivo, no
-[ADR 0012](../adr/0012-quatro-blocos-plateia.md).
+[ADR 0012](../adr/0012-quatro-blocos-plateia.md)
+e no [ADR 0013](../adr/0013-plate-ia-para-cada-pessoa.md).
 
-| Bloco | Horas | Estudar | Miniprojetos, sem IA | Plateia, com IA | Pronto quando |
+| Bloco | Horas | Estudar | Miniprojetos, sem IA | plate.ia, com IA | Pronto quando |
 |---|---|---|---|---|---|
 | 1 · Base | 60 | JavaScript assíncrono, TypeScript, HTTP, SQL, Git, Python e Pydantic, descoberta | Balcão Express, Avaliador Python | conversa, escopo e desenhos | o escopo de uma página foi aprovado por quem organiza eventos |
 | 2 · Produto | 68 | NestJS, PostgreSQL, login, papéis, Redis, BullMQ, React, testes, Docker, deploy | Balcão Nest, Limitador Redis, Fila de resumos | v1 no ar | 200 pessoas disputam 50 lugares sem venda dupla; candidaturas começam |
 | 3 · IA | 67 | LLMs, RabbitMQ, embeddings, pgvector, Qdrant, busca híbrida, rerank, RAG, evals, tools, MCP, LangGraph, guardrails | Guias com RabbitMQ, servidor MCP de RAG | v2 com assistente | uma piora plantada reprova o PR |
-| 4 · Operação | 40 | pagamento e outbox, AWS, rastreamento, custo, cache de IA, memória, Telegram, resultado | nenhum obrigatório | v3 e v4 | aviso repetido confirma uma vez, e a página de resultado existe |
+| 4 · Operação | 52 | pagamento e outbox, AWS, rastreamento, custo, cache de IA, memória, Telegram, resultado | nenhum obrigatório | v3, v4 e v5 | aviso repetido confirma uma vez, e a página de resultado existe |
 
 Algoritmos correm em paralelo: um problema por semana, fora desta conta.
 
@@ -67,12 +68,12 @@ Algoritmos correm em paralelo: um problema por semana, fora desta conta.
 | `f47` | Primeira IA dentro do produto | Bloco 3 · IA |
 | `f48` | Pagamento de teste, reembolso e outbox | Bloco 4 · Operação |
 | `f49` | Avaliação de IA: provar que melhorou | Bloco 3 · IA |
-| `f50` | Bloco 3 na prática: Plateia v2 com assistente | Bloco 3 · IA |
-| `f51` | Bloco 4 na prática: Plateia v3 em operação | Bloco 4 · Operação |
+| `f50` | Bloco 3 na prática: plate.ia v2 com assistente | Bloco 3 · IA |
+| `f51` | Bloco 4 na prática: plate.ia v3 em operação | Bloco 4 · Operação |
 | `f52` | Outros projetos grandes | Depois do Bloco 4 · Outros projetos grandes |
-| `f53` | Bloco 2 na prática: Plateia v1 no ar | Bloco 2 · Produto |
+| `f53` | Bloco 2 na prática: plate.ia v1 no ar | Bloco 2 · Produto |
 | `f54` | FDE: do problema da pessoa ao escopo | Bloco 1 · Base |
-| `f55` | Versão 4: memória, cache de IA e Telegram | Bloco 4 · Operação |
+| `f55` | Versões 4 e 5: memória, Telegram e IA para todos | Bloco 4 · Operação |
 
 ## Itens que trocaram de fase
 

@@ -23,7 +23,7 @@ profissionais e fiscal de qualidade/segurança.
   gerar código. Revise a mudança, rode um teste independente e demonstre
   uma alteração sem IA. Consulte a [auditoria do MIT](docs/curriculum/auditoria-aprendizado-mit.md)
   para as fontes e as escolhas de aplicação.
-- Aprendizado guiado por [projetos](projects/README.md): a Plateia nos
+- Aprendizado guiado por [projetos](projects/README.md): a plate.ia nos
   quatro blocos e um miniprojeto por novidade, sem IA.
   Java/Spring, LedgerFlow, C, MuleSoft/Salesforce, .NET e Go são opcionais.
 - O agente de código só escreve o que eu já fiz sozinho e sei reprovar. Os

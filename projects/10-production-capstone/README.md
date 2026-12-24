@@ -9,7 +9,7 @@ unlockAfter: null
 
 # Production Engineering Capstone
 
-**Na trilha:** Opcional. Deploy, SLO e restore estão na v1 e na v3 da Plateia. Faça este projeto para ir mais fundo em operação.
+**Na trilha:** Opcional. Deploy, SLO e restore estão na v1 e na v3 da plate.ia. Faça este projeto para ir mais fundo em operação.
 
 ## Negócio e problema
 

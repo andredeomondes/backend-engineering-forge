@@ -6,17 +6,17 @@ O índice com grupos, horas e situação de cada um está em [projects/README.md
 
 | Projeto | Destino | Motivo |
 |---|---|---|
-| 24 Plateia | **projeto final**, Blocos 1 a 4 | usuário real, parte difícil e IA com avaliação |
+| 24 plate.ia | **projeto final**, Blocos 1 a 4 | usuário real, parte difícil e IA com avaliação |
 | 11 TicketAtlas | sistema de treino | exemplo das aulas e dos exercícios |
 | 17 a 23, miniprojetos | uma novidade cada | aprender a peça isolada antes de integrar |
-| 13 NotaCerta | opcional, depois da Plateia | mesmo conjunto de assuntos em outro campo |
-| 14 PatchLab | opcional, depois da Plateia | execução isolada e avaliação do agente |
+| 13 NotaCerta | opcional, depois da plate.ia | mesmo conjunto de assuntos em outro campo |
+| 14 PatchLab | opcional, depois da plate.ia | execução isolada e avaliação do agente |
 | 15 DiárioVivo, 16 RotaViva | alternativas | dependem das vagas que você quiser |
 | 01 Order Workbench | concluído | preservado |
 | 04 Marketplace | opcional no Bloco 1 | índices, `EXPLAIN` e concorrência |
 | 07 Integrações NestJS | opcional | ideias nos miniprojetos 2 a 4 |
 | 08 Pedidos por eventos | opcional | base do miniprojeto 7 |
-| 10 Capstone | opcional, em AWS | deploy, SLO e restore ficam na Plateia |
+| 10 Capstone | opcional, em AWS | deploy, SLO e restore ficam na plate.ia |
 | 06 Agendamentos, 09 Logística, 12 App de treino | pausados | não cabem no tempo até a primeira vaga |
 | 02, 03, 05 | arquivo Java | fora do caminho desde o ADR 0007 |
 
@@ -54,7 +54,7 @@ O índice com grupos, horas e situação de cada um está em [projects/README.md
 
 ## Regras
 
-- Um miniprojeto aberto por vez. O próximo depende de a ideia do anterior entrar na Plateia.
-- A Plateia é o único projeto grande até a primeira vaga.
-- Outro projeto grande só depois da Plateia, se ele aparece em vagas que você quer, tem no máximo 2 tecnologias
+- Um miniprojeto aberto por vez. O próximo depende de a ideia do anterior entrar na plate.ia.
+- A plate.ia é o único projeto grande até a primeira vaga.
+- Outro projeto grande só depois da plate.ia, se ele aparece em vagas que você quer, tem no máximo 2 tecnologias
   novas, reaproveita TypeScript e Python, cobre a mesma tabela de fases e permite uma demo em cerca de 60 h.

@@ -24,7 +24,7 @@ embeddings
 | escala | milhões, com ajuste | feito para muito mais |
 | busca híbrida | você junta com o texto do PostgreSQL | embutida |
 
-**Na Plateia, a escolha é pgvector.** Um banco só, uma transação só, e o filtro por organizador fica ao lado das permissões. Troque quando uma medida mostrar que não dá mais.
+**Na plate.ia, a escolha é pgvector.** Um banco só, uma transação só, e o filtro por organizador fica ao lado das permissões. Troque quando uma medida mostrar que não dá mais.
 
 1. **Filtre dentro da busca.** Buscar 10 e filtrar depois pode devolver zero.
 2. **Guarde o nome do modelo** junto do vetor. Vetores de modelos diferentes não se comparam.
@@ -50,7 +50,7 @@ npm run teste -- f35-qdrant
 
 1. O que o HNSW troca por velocidade?
 2. Por que filtrar dentro da busca?
-3. Por que pgvector na Plateia?
+3. Por que pgvector na plate.ia?
 
 ## Para registrar no seu resumo
 

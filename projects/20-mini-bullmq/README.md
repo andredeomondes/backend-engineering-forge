@@ -17,6 +17,12 @@ Uma API que aceita o pedido na hora e um worker, em outro processo, que faz o tr
 lento. O provedor de IA é falso e falha quando você mandar. **Única novidade:** trabalho
 fora da requisição.
 
+## Tela opcional
+
+O mini é de backend e não pede tela. Se quiser ver a ideia funcionando, siga este desenho.
+
+![Tela opcional](../../docs/telas/mini-bullmq.png)
+
 ## Guia do projeto
 
 ### Casos de uso
@@ -162,7 +168,7 @@ Ao receber `SIGTERM`, o worker termina o trabalho atual antes de sair.
 
 ## Leve para o TicketAtlas
 
-- A mesma forma do worker da Plateia, para lembretes e reservas que vencem.
+- A mesma forma do worker da plate.ia, para lembretes e reservas que vencem.
 - O mesmo desenho servirá para gerar embeddings no Bloco 3.
 
 ## Pergunta de entrevista

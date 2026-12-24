@@ -16,6 +16,12 @@ unlockAfter: null
 Um limite de chamadas por usuário, porque cada chamada de IA custa dinheiro.
 **Única novidade:** um contador compartilhado que expira sozinho.
 
+## Tela opcional
+
+O mini é de backend e não pede tela. Se quiser ver a ideia funcionando, siga este desenho.
+
+![Tela opcional](../../docs/telas/mini-redis.png)
+
 ## Guia do projeto
 
 ### Casos de uso

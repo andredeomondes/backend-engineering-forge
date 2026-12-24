@@ -17,6 +17,12 @@ A API em TypeScript publica "guia atualizado". Um consumidor em Python indexa o 
 outro registra a auditoria. **Única novidade:** mensagem entre linguagens, com
 confirmação e fila de falhas.
 
+## Tela opcional
+
+O mini é de backend e não pede tela. Se quiser ver a ideia funcionando, siga este desenho.
+
+![Tela opcional](../../docs/telas/mini-rabbitmq.png)
+
 ## Guia do projeto
 
 ### Casos de uso

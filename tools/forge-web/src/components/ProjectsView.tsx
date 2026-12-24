@@ -23,8 +23,8 @@ export const projects: Array<{
 }> = [
   {
     id: "project-24-plateia",
-    name: "Plateia",
-    description: "Ingressos para eventos pequenos, com mapa de lugares e assistente de IA. Projeto final, em 4 versões.",
+    name: "plate.ia",
+    description: "Ingressos para eventos pequenos, com mapa de lugares e IA para cada pessoa. Projeto final, em 5 versões.",
     milestones: [
       { id: "escopo", title: "Escopo de uma página", evidence: "Quem organiza eventos leu, corrigiu e concordou. O “antes” foi medido.", stage: "Bloco 1" },
       { id: "desenhos", title: "Banco e reserva desenhados por mim", evidence: "O desenho responde às perguntas do quadro, e você defende cada regra.", stage: "Bloco 1" },
@@ -39,6 +39,8 @@ export const projects: Array<{
       { id: "pagamento", title: "Pagamento de teste", evidence: "Vinte avisos iguais confirmam uma vez.", stage: "Bloco 4 · v3" },
       { id: "carga", title: "Carga, painel e restauração", evidence: "p95, custo e um restore cronometrado, publicados.", stage: "Bloco 4 · v3" },
       { id: "memoria", title: "Memória e Telegram", evidence: "Mem0 contra a versão simples, com a decisão escrita.", stage: "Bloco 4 · v4" },
+      { id: "copiloto", title: "Copiloto de quem organiza", evidence: "Uma proposta aceita muda o evento uma vez; sem o sim, nada muda.", stage: "Bloco 4 · v5" },
+      { id: "suporte", title: "Suporte com IA e pessoa", evidence: "A pessoa recebe a conversa inteira, e cada um vê só a sua.", stage: "Bloco 4 · v5" },
       { id: "resultado", title: "Página de resultado", evidence: "Antes, depois, amostra e limites, de evento de verdade.", stage: "Bloco 4" },
     ],
   },
@@ -110,7 +112,7 @@ export function ProjectsView({ catalog, onOpenUnit }: {
     <section className="roadmap-view" aria-labelledby="projects-title">
       <header className="roadmap-heading">
         <h1 id="projects-title">Projetos</h1>
-        <p>Acompanhe as entregas da Plateia, o projeto final. As marcações são salvas neste navegador.</p>
+        <p>Acompanhe as entregas da plate.ia, o projeto final. As marcações são salvas neste navegador.</p>
       </header>
       {error && <p role="alert">{error}</p>}
       <div className="study-columns study-projects">

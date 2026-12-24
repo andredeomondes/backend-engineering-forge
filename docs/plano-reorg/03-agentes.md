@@ -1,7 +1,7 @@
 # Programar com agentes de código
 
 **Regra central:** o agente só escreve o que você já fez sozinho e sabe reprovar. A regra vale por
-tarefa, não por projeto. Conceito novo é manual, mesmo dentro da Plateia.
+tarefa, não por projeto. Conceito novo é manual, mesmo dentro da plate.ia.
 
 O nível atual aparece na aba **Hoje**. Quem marca é você.
 
@@ -29,7 +29,7 @@ Falhou no critério, volto um nível só naquele assunto.
 
 ## Conteúdo, em ordem
 
-Aproveite `f08-dev-spec-driven`, `f08-contexto-agente` e `f41-modos-ia`. São cerca de 14 h: 8 h próprias e 6 h em tarefas reais da Plateia.
+Aproveite `f08-dev-spec-driven`, `f08-contexto-agente` e `f41-modos-ia`. São cerca de 14 h: 8 h próprias e 6 h em tarefas reais da plate.ia.
 
 | Tema | Ordem | Exercício verificável |
 |---|---|---|

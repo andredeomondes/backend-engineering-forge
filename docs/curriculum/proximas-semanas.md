@@ -36,7 +36,7 @@ conta dos [quatro blocos](../plano-reorg/01-etapas.md).
 ## Semanas 8 a 12 · SQL, Python e escopo
 
 - Feche `sql-02` a `sql-08` e a fase de Python, com o Avaliador Python no fim.
-- Converse com uma pessoa que organiza eventos e escreva o escopo da [Plateia](../../projects/24-plateia/README.md).
+- Converse com uma pessoa que organiza eventos e escreva o escopo da [plate.ia](../../projects/24-plateia/README.md).
 - **Evidência:** uma página lida e aprovada por essa pessoa.
 
 Em paralelo, cerca de 1 h por semana de algoritmos em C++: 35 minutos sem IA, explicação em voz alta
