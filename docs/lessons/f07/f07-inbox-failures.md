@@ -43,16 +43,20 @@ sequenceDiagram
 // Inbox: grava primeiro, processa depois, marca o resultado.
 async function receive(message: KafkaMessage) {
   const id = message.headers?.["event-id"]?.toString()!;
-  const inserted = await pool.query(
-    "INSERT INTO inbox (message_id, source, payload, status) VALUES ($1, 'kafka', $2, 'received') ON CONFLICT DO NOTHING",
+  const { rows: [row] } = await pool.query(
+    `INSERT INTO inbox (message_id, source, payload, status, attempts, received_at)
+     VALUES ($1, 'kafka', $2, 'received', 0, now())
+     ON CONFLICT (message_id) DO UPDATE SET message_id = EXCLUDED.message_id
+     RETURNING status`,
     [id, message.value!.toString()]);
-  if (inserted.rowCount === 0) return;               // repetida
+  if (row.status === "processed") return;            // só pula o que já terminou
   try {
     await process(JSON.parse(message.value!.toString()));
     await pool.query("UPDATE inbox SET status = 'processed' WHERE message_id = $1", [id]);
   } catch (error) {
     await pool.query("UPDATE inbox SET status = 'failed', attempts = attempts + 1, last_error = $2 WHERE message_id = $1",
       [id, String(error)]);
+    throw error;                                     // sem isso, o broker acha que deu certo
   }
 }
 ```
@@ -66,7 +70,8 @@ node --import ./tracing.mjs src/server.ts        # abra http://localhost:16686
 ```
 
 1. Cada mensagem leva `event-id` e o contexto do trace (`traceparent`).
-2. Inbox no consumidor, outbox no produtor: os dois lados resistem a quedas.
+2. Inbox no consumidor, outbox no produtor: os dois lados resistem a quedas. "Já recebi" não é "já processei": uma mensagem `received` ou `failed` precisa ser tentada de novo.
+   Se o processo cair depois do efeito e antes do `processed`, ela roda outra vez. Por isso o efeito também é idempotente, ou fica na mesma transação do `UPDATE`.
 3. Passos que não podem ser desfeitos por rollback (cobrança, e-mail) ganham uma ação de compensação.
 4. Logs com `traceId` para ligar log e trace.
 
@@ -81,6 +86,8 @@ node --import ./tracing.mjs src/server.ts        # abra http://localhost:16686
 - Supor que todos os serviços respondem sempre.
 - Mensagens sem id e sem contexto de trace.
 - Processar antes de registrar o recebimento.
+- Tratar toda mensagem já recebida como repetida e perder as que falharam.
+- Engolir o erro no `catch`: a nova tentativa nunca acontece.
 - Logs sem `traceId`, impossíveis de ligar entre serviços.
 
 ## Teste-se

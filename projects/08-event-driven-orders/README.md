@@ -9,7 +9,7 @@ unlockAfter: null
 
 # Plataforma de Pedidos Orientada a Eventos
 
-**Na trilha:** LV6 · Mensageria e cache avançados, depois de PostgreSQL avançado.
+**Na trilha:** Opcional. Serviu de base para o [Histórico com Kafka](../23-mini-kafka/README.md) (unidade 4.7).
 
 ## Negócio e problema
 

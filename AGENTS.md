@@ -2,7 +2,8 @@
 
 ## Contexto mínimo
 
-O Forge segue a **trilha AI Engineer** ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)).
+O Forge segue a **trilha AI Engineer** ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)), em
+quatro etapas guiadas pelo TicketAtlas ([ADR 0011](docs/adr/0011-quatro-etapas-por-projetos.md)).
 Alvo do estudante: AI Engineer e FDE; Backend e Full Stack com IA também.
 TypeScript é a linguagem principal, da primeira API à integração inicial
 com IA. Python entra quando a prática de avaliação, busca ou agente pedir.
@@ -42,6 +43,7 @@ Antes de qualquer alteração:
 | Trilha poliglota | `docs/tracks/` |
 | Projeto ativo | `projects/<projeto>/README.md` |
 | Painel local | `docs/architecture/forge-web-local.md` |
+| Etapas, destinos e níveis de agente | `docs/plano-reorg/` |
 | Decisões | `docs/adr/` |
 | Biblioteca técnica (livros) | skill `forge-knowledge`; `knowledge/INDEX.md`; `docs/knowledge-library.md` |
 
@@ -57,7 +59,10 @@ Não leia toda a documentação por padrão. `BACKEND_ENGINEERING_FORGE.md` é u
 - .NET ou Go pode ser ativada a qualquer momento, por escolha do estudante.
 - Exercícios completos são preparados para a unidade atual e, no máximo, as
   duas seguintes. Para o restante, mantenha apenas catálogo, objetivo e gate.
+- Guias de projeto podem estar completos antes; o código inicial e os testes seguem a regra acima.
+- O agente só escreve código do estudante conforme o nível dele, de L1 a L4 ([critérios](docs/plano-reorg/03-agentes.md)).
 - Não altere exercícios concluídos nem forneça soluções antes da tentativa.
+- Gabaritos ficam em `solutions/locked/`, ignorada pelo Git. Não os cite em relatórios.
 
 ## Validação
 

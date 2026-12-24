@@ -63,14 +63,25 @@ npm install amqplib
 ```
 
 ```ts
-// produtor
-const channel = await (await amqp.connect("amqp://localhost")).createChannel();
-await channel.assertExchange("tickets", "topic", { durable: true });
-channel.publish("tickets", "ticket.created", Buffer.from(JSON.stringify({ ticketId: 7 })), { persistent: true });
+// topologia: rode na subida dos dois lados, antes de publicar
+async function setup(channel: Channel) {
+  await channel.assertExchange("tickets", "topic", { durable: true });
+  await channel.assertExchange("tickets.dlx", "fanout", { durable: true });
+  await channel.assertQueue("notificacoes.dlq", { durable: true });
+  await channel.bindQueue("notificacoes.dlq", "tickets.dlx", "");
+  await channel.assertQueue("notificacoes", {
+    durable: true, arguments: { "x-dead-letter-exchange": "tickets.dlx" } });
+  await channel.bindQueue("notificacoes", "tickets", "ticket.*");
+}
+
+// produtor: confirm channel, para saber que o broker guardou
+const connection = await amqp.connect("amqp://localhost");
+const channel = await connection.createConfirmChannel();
+await setup(channel);
+channel.publish("tickets", "ticket.created", Buffer.from(JSON.stringify({ eventId, ticketId: 7 })), { persistent: true });
+await channel.waitForConfirms();
 
 // consumidor
-await channel.assertQueue("notificacoes", { durable: true });
-await channel.bindQueue("notificacoes", "tickets", "ticket.*");
 await channel.prefetch(10);                       // no máximo 10 sem ack por vez
 await channel.consume("notificacoes", async (message) => {
   if (!message) return;
@@ -78,12 +89,13 @@ await channel.consume("notificacoes", async (message) => {
     await sendEmail(JSON.parse(message.content.toString()));
     channel.ack(message);
   } catch {
-    channel.nack(message, false, false);          // não recoloca: vai para a DLQ (próxima lição)
+    channel.nack(message, false, false);          // não recoloca: vai para notificacoes.dlq
   }
 });
 ```
 
-1. Exchange, filas e mensagens duráveis para não perder nada num reinício.
+1. Exchange, filas e mensagens duráveis para não perder nada num reinício. Sem fila ligada à exchange, a mensagem publicada é descartada.
+   Declare a fila de falhas **desde o início**: uma fila existente não aceita ser redeclarada com argumentos diferentes (erro 406).
 2. Ack só depois de terminar o trabalho.
 3. `prefetch` limita quanto cada consumidor pega de uma vez.
 4. Abra o painel e veja as mensagens prontas e as sem ack.

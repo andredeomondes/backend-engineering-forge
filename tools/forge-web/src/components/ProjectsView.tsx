@@ -9,8 +9,12 @@ type Milestone = {
   id: string;
   title: string;
   evidence: string;
-} & ({ day: number; unitId?: never } | { unitId: string; day?: never });
+  stage: string;
+  unitId?: string;
+};
 
+// Os IDs antigos (express, postgres, browser, react, nest, operation, rag) ficam:
+// as marcações salvas no navegador usam "projeto/marco".
 export const projects: Array<{
   id: string;
   name: string;
@@ -20,29 +24,35 @@ export const projects: Array<{
   {
     id: "project-11-ticketatlas",
     name: "TicketAtlas",
-    description: "Gestão de chamados em TypeScript, com testes e debugging desde a primeira rota.",
+    description: "Central de chamados com respostas baseadas em guias e um agente que propõe ações.",
     milestones: [
-      { id: "primeiro-fluxo", title: "Comece aqui · API com testes", evidence: "Demonstre um POST válido, uma entrada recusada e a listagem. Explique um bug que reproduziu e o teste que protege a correção.", unitId: "ts-09" },
-      { id: "express", title: "API Express", evidence: "Mostre uma transição de status aceita e outra recusada.", day: 39 },
-      { id: "postgres", title: "Dados em PostgreSQL", evidence: "Reproduza a migration e teste a regra do banco.", day: 40 },
-      { id: "browser", title: "Interface HTML, CSS e DOM", evidence: "Abra um chamado pelo formulário e mostre uma falha visível.", day: 55 },
-      { id: "react", title: "Interface React", evidence: "Mostre os estados de carregamento, lista e erro.", day: 62 },
-      { id: "nest", title: "Módulo em NestJS", evidence: "Preserve um caso de aceitação da versão Express.", day: 90 },
-      { id: "operation", title: "Operação e diagnóstico", evidence: "Reproduza o ambiente com Compose e investigue um erro pelos logs.", day: 179 },
-      { id: "rag", title: "RAG em TypeScript", evidence: "Demonstre uma resposta com fontes e um caso sem evidência.", day: 183 },
+      { id: "primeiro-fluxo", title: "Comece aqui · API em HTTP puro", evidence: "Demonstre um POST válido, uma entrada recusada e a listagem. Explique um bug que reproduziu e o teste que protege a correção.", stage: "Etapa 1 · 1.3", unitId: "ts-09" },
+      { id: "express", title: "Balcão Express", evidence: "O contrato do ts-09 passa em Express, e um JSON inválido recebe 400.", stage: "Etapa 1 · 1.4" },
+      { id: "nest", title: "API em NestJS com Fastify", evidence: "O mesmo contrato passa com o repositório falso e com o real.", stage: "Etapa 1 · 1.5 e 1.7" },
+      { id: "postgres", title: "Dados em PostgreSQL", evidence: "Reproduza a migration e prove uma regra com duas transações simultâneas.", stage: "Etapa 1 · 1.6" },
+      { id: "auth", title: "Acesso por papel", evidence: "Testes de 401, 403 e de um usuário tentando ler o chamado de outro.", stage: "Etapa 1 · 1.8" },
+      { id: "operation", title: "API publicada", evidence: "Ambiente limpo sobe com um comando, e o health check responde no endereço público.", stage: "Etapa 1 · 1.9" },
+      { id: "browser", title: "Formulário no navegador", evidence: "Abra um chamado pelo formulário e mostre uma falha visível.", stage: "Etapa 2 · 2.3" },
+      { id: "react", title: "Interface React", evidence: "Mostre os estados de carregamento, lista vazia e erro.", stage: "Etapa 2 · 2.3" },
+      { id: "ia-fila", title: "Resumo em segundo plano", evidence: "Com o provedor fora do ar, o chamado abre, e o resumo sai depois.", stage: "Etapa 2 · 2.4 a 2.6" },
+      { id: "rag", title: "Respostas com fonte", evidence: "Demonstre uma resposta com fonte, um caso sem evidência e um guia que o usuário não pode ver.", stage: "Etapa 3 · 3.4 a 3.7" },
+      { id: "evals", title: "Avaliação no CI", evidence: "Uma queda de métrica plantada reprova o PR.", stage: "Etapa 3 · 3.8" },
+      { id: "agente", title: "Agente com aprovação", evidence: "Uma ação sem aprovação é recusada pelo código, mesmo com instrução maliciosa.", stage: "Etapa 4 · 4.1 a 4.3 e 4.5" },
+      { id: "estornos", title: "Estornos sem duplicar", evidence: "Dois pedidos iguais e simultâneos geram um único estorno.", stage: "Etapa 4 · 4.4" },
+      { id: "recuperacao", title: "Custo e recuperação", evidence: "Mostre custo e p95 antes e depois e um restore cronometrado.", stage: "Etapa 4 · 4.6 e 4.8" },
     ],
   },
   {
     id: "project-12-app-treino",
     name: "App de treino",
-    description: "Agente pessoal ponta a ponta: regras, MCP, memória, gateway e produção.",
+    description: "Projeto pausado: agente pessoal com regras, MCP e memória.",
     milestones: [
-      { id: "regras", title: "Regras e dados", evidence: "Testes de regra e de contrato da API em NestJS sobre PostgreSQL.", day: 200 },
-      { id: "mcp", title: "MCP", evidence: "Cliente MCP de teste chama cada tool com argumentos validados.", day: 210 },
-      { id: "agente", title: "Agente e memória", evidence: "O agente lembra uma preferência entre sessões e esquece quando pedido.", day: 225 },
-      { id: "roteador", title: "Roteador e agentes longos", evidence: "Execução interrompida retoma do checkpoint.", day: 240 },
-      { id: "gateway", title: "AI Gateway", evidence: "Painel de custo e latência; teste de fallback.", day: 255 },
-      { id: "producao", title: "Produção e governança", evidence: "Um tenant nunca vê dado de outro; doc de system design com ADRs.", day: 270 },
+      { id: "regras", title: "Regras e dados", evidence: "Testes de regra e de contrato da API em NestJS sobre PostgreSQL.", stage: "Pausado" },
+      { id: "mcp", title: "MCP", evidence: "Cliente MCP de teste chama cada tool com argumentos validados.", stage: "Pausado" },
+      { id: "agente", title: "Agente e memória", evidence: "O agente lembra uma preferência entre sessões e esquece quando pedido.", stage: "Pausado" },
+      { id: "roteador", title: "Roteador e agentes longos", evidence: "Execução interrompida retoma do checkpoint.", stage: "Pausado" },
+      { id: "gateway", title: "AI Gateway", evidence: "Painel de custo e latência; teste de fallback.", stage: "Pausado" },
+      { id: "producao", title: "Produção e governança", evidence: "Um tenant nunca vê dado de outro; doc de system design com ADRs.", stage: "Pausado" },
     ],
   },
 ];
@@ -56,9 +66,8 @@ function readMilestones(): string[] {
   }
 }
 
-export function ProjectsView({ catalog, onOpenDay, onOpenUnit }: {
+export function ProjectsView({ catalog, onOpenUnit }: {
   catalog: DashboardData["projects"];
-  onOpenDay: (day: number) => void;
   onOpenUnit: (id: string) => void;
 }) {
   const [delivered, setDelivered] = useState(readMilestones);
@@ -103,10 +112,10 @@ export function ProjectsView({ catalog, onOpenDay, onOpenUnit }: {
                         <input type="checkbox" checked={delivered.includes(key)} onChange={(event) => mark(key, event.target.checked)} />
                         <span><strong>{item.title}</strong><span>{item.evidence}</span></span>
                       </label>
-                      {item.day !== undefined ? (
-                        <Button variant="ghost" onClick={() => onOpenDay(item.day)}>Dia {item.day}</Button>
+                      {item.unitId ? (
+                        <Button variant="ghost" onClick={() => onOpenUnit(item.unitId!)}>Abrir prática</Button>
                       ) : (
-                        <Button variant="ghost" onClick={() => onOpenUnit(item.unitId)}>Abrir prática</Button>
+                        <small>{item.stage}</small>
                       )}
                     </li>
                   );

@@ -245,7 +245,16 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .desktop-today small { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; }
 .desktop-today strong { font-size: 20px; line-height: 1.25; }
 .desktop-today span { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; color: var(--green); }
-.ide--desktop .desktop-today:hover { border-color: var(--green); }
+.ide--desktop button.desktop-today:hover { border-color: var(--green); }
+.ide--desktop section.desktop-today { border-color: var(--line); background: var(--glass-raised, transparent); }
+.desktop-page .desktop-today-grid section.desktop-today { margin-top: 0; }
+.desktop-today-review { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.desktop-today-review > button { flex: 1 1 140px; text-align: left; }
+.desktop-today .desktop-today-review > span { gap: 4px; margin-top: 0; }
+.ide--desktop .desktop-today-review > span button, .ide--desktop .desktop-today-action { border: 1px solid var(--line); border-radius: 6px; }
+.ide--desktop .desktop-today-review > span button { min-width: 28px; padding: 3px 0; text-align: center; }
+.ide--desktop .desktop-today-action { justify-self: start; margin-top: 8px; padding: 6px 12px; }
+.ide--desktop .desktop-today-review > span button:hover, .ide--desktop .desktop-today-action:hover { border-color: var(--green); }
 .mermaid-diagram { margin: 16px 0; padding: 14px; overflow-x: auto; text-align: center; background: var(--glass-raised, transparent); border: 1px solid var(--line); border-radius: 10px; }
 .mermaid-diagram svg { max-width: 100%; height: auto; }
 .mermaid-loading { color: var(--muted); font-size: 13px; }

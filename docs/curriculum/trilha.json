@@ -2,66 +2,77 @@
   "levels": [
     {
       "id": "lv1",
-      "name": "LV1 · JavaScript, TypeScript e ambiente",
+      "name": "Etapa 1 · API",
       "phases": [
         1,
         0,
-        6
+        6,
+        45,
+        44,
+        3,
+        26,
+        42,
+        53
       ]
     },
     {
       "id": "lv2",
-      "name": "LV2 · TicketAtlas · API (backend)",
+      "name": "Etapa 2 · Primeira IA",
       "phases": [
-        9,
-        3,
-        26,
-        44,
-        42,
-        7,
-        31
+        8,
+        28,
+        43,
+        46,
+        47
       ]
     },
     {
       "id": "lv3",
-      "name": "LV3 · TicketAtlas · Interface (front)",
+      "name": "Etapa 3 · RAG e evals",
       "phases": [
-        28,
-        43,
-        27
+        34,
+        40,
+        35,
+        49,
+        7,
+        50
       ]
     },
     {
       "id": "lv4",
-      "name": "LV4 · IA no TicketAtlas",
+      "name": "Etapa 4 · Agente e produção",
       "phases": [
-        8,
-        34,
-        40,
-        35,
-        41
+        41,
+        48,
+        10,
+        51
       ]
     },
     {
       "id": "lv5",
-      "name": "LV5 · Production Engineering",
+      "name": "Depois da Etapa 4 · Projetos grandes",
       "compact": true,
+      "parallel": true,
       "phases": [
+        52
+      ]
+    },
+    {
+      "id": "lv6",
+      "name": "Aprofundamento opcional (pausado)",
+      "compact": true,
+      "parallel": true,
+      "phases": [
+        9,
+        31,
+        27,
         30,
-        10,
         33,
         16,
         13,
         21,
         36,
-        24
-      ]
-    },
-    {
-      "id": "lv6",
-      "name": "LV6 · Advanced Engineering (sem prazo)",
-      "compact": true,
-      "phases": [
+        24,
         17,
         18,
         20,
@@ -76,7 +87,7 @@
     },
     {
       "id": "lv7",
-      "name": "Fundamentos de computação · trilha paralela",
+      "name": "Fundamentos de computação (pausado)",
       "parallel": true,
       "phases": [
         37,
@@ -176,6 +187,10 @@
           "id": "f01-projeto-order-workbench",
           "label": "Projeto · Order Workbench CLI (depois do js-06)",
           "project": "order-workbench"
+        },
+        {
+          "id": "f01-diagnostico-js",
+          "label": "Diagnóstico de JavaScript sem IA (js-18 a js-23)"
         }
       ]
     },
@@ -216,7 +231,8 @@
         {
           "id": "f03-projeto-marketplace",
           "label": "Projeto · Marketplace Database Lab (depois do sql-08)",
-          "project": "postgres-marketplace-lab"
+          "project": "postgres-marketplace-lab",
+          "optional": true
         }
       ]
     },
@@ -278,32 +294,20 @@
       "items": [],
       "firstUnit": "ts-01",
       "optionalUnits": [
-        "ts-02",
-        "ts-03",
-        "ts-04",
         "ts-05",
         "ts-06",
-        "ts-07",
-        "ts-08"
+        "ts-07"
       ]
     },
     {
       "id": "f07",
       "kind": "phase",
       "phase": 7,
-      "title": "Redis, RabbitMQ e Kafka",
-      "shortTitle": "CACHE+MENSAGERIA",
-      "who": "Tudo no TicketAtlas acontece dentro da requisição, e o banco responde a cada leitura, mesmo as repetidas.",
-      "becomes": "Usa cache, filas e eventos com critério: sabe quando cada um resolve o problema.",
+      "title": "RabbitMQ e entrega confiável",
+      "shortTitle": "RABBITMQ",
+      "who": "O TypeScript e o Python precisam trocar trabalho, e uma queda no meio não pode perder nem duplicar nada.",
+      "becomes": "Entrega mensagens entre serviços com confirmação, fila de falhas e consumidor idempotente.",
       "items": [
-        {
-          "id": "f07-redis-cache-aside",
-          "label": "Cache-aside com Redis e TTL"
-        },
-        {
-          "id": "f07-rate-limit",
-          "label": "Rate limit com Redis"
-        },
         {
           "id": "f07-rabbitmq-filas",
           "label": "Filas no RabbitMQ: produtor e consumidor"
@@ -313,28 +317,21 @@
           "label": "Retry e dead-letter queue"
         },
         {
-          "id": "f07-kafka-topicos",
-          "label": "Kafka: tópicos, partições e consumer groups"
-        },
-        {
           "id": "f07-eventos-dominio",
           "label": "Eventos de domínio do TicketAtlas: chamado criado e atribuído"
-        },
-        {
-          "id": "f07-outbox",
-          "label": "Outbox pattern para consistência"
         },
         {
           "id": "f07-idempotencia-consumidor",
           "label": "Consumidor idempotente"
         },
         {
-          "id": "f07-service-identity",
-          "label": "Laboratório NestJS: identidade por serviço e REST/gRPC"
-        },
-        {
           "id": "f07-inbox-failures",
           "label": "Inbox, falha parcial e tracing distribuído"
+        },
+        {
+          "id": "f07-mini-rabbitmq",
+          "label": "Miniprojeto 6 · Guias com RabbitMQ: mensagem entre TS e Python",
+          "project": "mini-rabbitmq"
         }
       ]
     },
@@ -349,7 +346,8 @@
       "items": [
         {
           "id": "f08-llm-por-dentro",
-          "label": "LLM por dentro: transformers, atenção, tokenização e KV cache"
+          "label": "LLM por dentro: transformers, atenção, tokenização e KV cache",
+          "optional": true
         },
         {
           "id": "f08-llm-custo-latencia",
@@ -358,6 +356,14 @@
         {
           "id": "f08-claude-api",
           "label": "Claude API em TypeScript: mensagens, papéis e tool use (function calling)"
+        },
+        {
+          "id": "f08-tecnicas-prompt",
+          "label": "Técnicas de prompt: instrução, exemplos, formato e medição"
+        },
+        {
+          "id": "f08-alucinacao",
+          "label": "Alucinação: por que acontece e como permitir \"não sei\""
         },
         {
           "id": "f08-saida-estruturada",
@@ -377,15 +383,8 @@
         },
         {
           "id": "f08-cli-resumo",
-          "label": "CLI que resume um chamado com JSON validado"
-        },
-        {
-          "id": "f08-dev-spec-driven",
-          "label": "Desenvolvimento com IA guiado por spec: spec → plano → teste → código"
-        },
-        {
-          "id": "f08-contexto-agente",
-          "label": "Contexto para agentes de código: AGENTS.md, skills, MCP e grafo do repositório"
+          "label": "CLI que resume um chamado com JSON validado",
+          "optional": true
         }
       ]
     },
@@ -415,7 +414,8 @@
         },
         {
           "id": "f10-aws-iam-vpc",
-          "label": "IAM e rede básica na AWS"
+          "label": "IAM e rede básica na AWS",
+          "optional": true
         },
         {
           "id": "f10-aws-compute",
@@ -423,7 +423,8 @@
         },
         {
           "id": "f10-aws-rds-s3",
-          "label": "RDS, S3 e ECR"
+          "label": "RDS, S3 e ECR",
+          "optional": true
         },
         {
           "id": "f10-segredos",
@@ -492,7 +493,7 @@
       "phase": 12,
       "title": "Estruturas de dados e algoritmos (paralelo)",
       "shortTitle": "DSA",
-      "who": "Você resolve problemas por tentativa e erro, sem medir o custo da solução. Trilha própria, fora das 10 h: programação competitiva em C++, do básico ao nível de maratona, com aulas da Maratona UFMG e problemas do CSES, Codeforces e AtCoder.",
+      "who": "Você resolve problemas por tentativa e erro, sem medir o custo da solução. Meta: 40 problemas em C++, 4 por padrão, cerca de 1 h por semana. As 644 sessões são um banco opcional, útil para a maratona da faculdade.",
       "becomes": "Reconhece o padrão certo (guloso, busca binária, grafos, DP, segment tree, strings, matemática) pelos limites do problema, implementa em C++ sob relógio e compete em contests e simulados da Maratona SBC.",
       "items": [
         {
@@ -1072,18 +1073,14 @@
       "id": "f26",
       "kind": "phase",
       "phase": 26,
-      "title": "TicketAtlas · API: Express, Postgres, autenticação e Docker",
+      "title": "TicketAtlas · API: NestJS, Postgres, autenticação e Docker",
       "shortTitle": "TICKETATLAS API",
       "who": "Você fez o primeiro fluxo em memória (ts-09) e estudou Node e SQL; agora quer uma API de verdade.",
-      "becomes": "Entrega a API de chamados com banco, autenticação, testes de contrato e ambiente Docker, e evolui um módulo em NestJS.",
+      "becomes": "Tem a API do TicketAtlas em NestJS, com dados no Postgres, acesso por papel e ambiente reproduzível.",
       "items": [
         {
-          "id": "f26-primeiro-fluxo",
-          "label": "Primeiro fluxo HTTP: especificação, testes e debugging em ts-09"
-        },
-        {
-          "id": "f26-express-http",
-          "label": "Rotas de chamados em TypeScript e Express"
+          "id": "f26-nest",
+          "label": "Evoluir um módulo em NestJS e preservar o contrato"
         },
         {
           "id": "f26-postgres",
@@ -1100,10 +1097,6 @@
         {
           "id": "f26-autonomia",
           "label": "Mudar uma regra, testar e depurar o fluxo com autonomia"
-        },
-        {
-          "id": "f26-nest",
-          "label": "Evoluir um módulo em NestJS e preservar o contrato"
         }
       ]
     },
@@ -1166,15 +1159,18 @@
         },
         {
           "id": "f28-css",
-          "label": "CSS, box model e layout responsivo"
+          "label": "CSS, box model e layout responsivo",
+          "optional": true
         },
         {
           "id": "f28-dom-events",
-          "label": "JS no navegador, DOM e eventos de clique"
+          "label": "JS no navegador, DOM e eventos de clique",
+          "optional": true
         },
         {
           "id": "f28-game",
-          "label": "Pedra/papel/tesoura com rodada, placar e reinício"
+          "label": "Pedra/papel/tesoura com rodada, placar e reinício",
+          "optional": true
         },
         {
           "id": "f28-form",
@@ -1186,7 +1182,8 @@
         },
         {
           "id": "f28-transfer",
-          "label": "Variação autônoma antes dos componentes React"
+          "label": "Variação autônoma antes dos componentes React",
+          "optional": true
         }
       ]
     },
@@ -1401,7 +1398,8 @@
         },
         {
           "id": "f34-sqlalchemy",
-          "label": "Persistência com SQLAlchemy"
+          "label": "Persistência com SQLAlchemy",
+          "optional": true
         },
         {
           "id": "f34-generators-decorators",
@@ -1409,7 +1407,13 @@
         },
         {
           "id": "f34-numpy-dados",
-          "label": "NumPy e processamento de dados"
+          "label": "NumPy e processamento de dados",
+          "optional": true
+        },
+        {
+          "id": "f34-mini-avaliador",
+          "label": "Miniprojeto 5 · Avaliador Python: rubrica e pytest",
+          "project": "mini-avaliador"
         }
       ]
     },
@@ -1420,11 +1424,15 @@
       "title": "Cérebro de IA do TicketAtlas: RAG com fontes e avaliação",
       "shortTitle": "CÉREBRO DE IA",
       "who": "O TicketAtlas funciona, mas a IA dele é uma chamada solta, sem fontes, sem medição e sem defesa.",
-      "becomes": "Opera um serviço Python que o backend TS chama: responde com fontes, usa tools, integra com sistemas externos, é medido por evals e está no ar na AWS.",
+      "becomes": "Opera um serviço Python que o backend TS chama: ingere guias, busca, cita a fonte e admite quando não sabe.",
       "items": [
         {
           "id": "f35-ingestao-docs",
           "label": "Ingestão de documentos: parsing, OCR e pipeline idempotente"
+        },
+        {
+          "id": "f35-chunking",
+          "label": "Chunking: tamanho, sobreposição e metadados"
         },
         {
           "id": "f35-embeddings-pgvector",
@@ -1435,24 +1443,17 @@
           "label": "RAG híbrido com citação de fonte"
         },
         {
+          "id": "f35-reranking",
+          "label": "Reranking: reordenar candidatos e medir o ganho"
+        },
+        {
+          "id": "f35-citacao-abstencao",
+          "label": "Resposta com fonte, permissão por documento e abstenção"
+        },
+        {
           "id": "f35-graphrag",
-          "label": "Grafo de conhecimento e GraphRAG: quando o grafo vence a busca vetorial"
-        },
-        {
-          "id": "f35-react-langgraph",
-          "label": "Agente ReAct feito à mão, depois LangGraph"
-        },
-        {
-          "id": "f35-guardrails",
-          "label": "Guardrails de entrada e saída (OWASP LLM Top 10)"
-        },
-        {
-          "id": "f35-langfuse-otel",
-          "label": "Langfuse e OpenTelemetry"
-        },
-        {
-          "id": "f35-evals-ci",
-          "label": "Evals com pytest e DeepEval no CI"
+          "label": "Grafo de conhecimento e GraphRAG: quando o grafo vence a busca vetorial",
+          "optional": true
         },
         {
           "id": "f35-contrato-ts-python",
@@ -1460,7 +1461,8 @@
         },
         {
           "id": "f35-integracao-externa",
-          "label": "Integrar com sistema externo: webhook assinado, API de terceiro e OAuth/SSO"
+          "label": "Integrar com sistema externo: webhook assinado, API de terceiro e OAuth/SSO",
+          "optional": true
         }
       ]
     },
@@ -1647,15 +1649,18 @@
         },
         {
           "id": "f40-probabilidade-estatistica",
-          "label": "Probabilidade e estatística aplicadas"
+          "label": "Probabilidade e estatística aplicadas",
+          "optional": true
         },
         {
           "id": "f40-ml-fundamentos",
-          "label": "Fundamentos de Machine Learning e métricas"
+          "label": "Fundamentos de Machine Learning e métricas",
+          "optional": true
         },
         {
           "id": "f40-redes-neurais",
-          "label": "Redes neurais e deep learning em nível conceitual"
+          "label": "Redes neurais e deep learning em nível conceitual",
+          "optional": true
         },
         {
           "id": "f40-tokenizacao-embeddings",
@@ -1663,15 +1668,18 @@
         },
         {
           "id": "f40-inferencia-custo",
-          "label": "Inferência, KV cache, quantização, custo e latência"
+          "label": "Inferência, KV cache, quantização, custo e latência",
+          "optional": true
         },
         {
           "id": "f40-tokenizador-similaridade",
-          "label": "Projeto: tokenizador didático e motor de similaridade textual"
+          "label": "Projeto: tokenizador didático e motor de similaridade textual",
+          "optional": true
         },
         {
           "id": "f40-comparador-modelos",
-          "label": "Projeto: comparador de modelos com métricas"
+          "label": "Projeto: comparador de modelos com métricas",
+          "optional": true
         }
       ]
     },
@@ -1679,18 +1687,14 @@
       "kind": "phase",
       "id": "f41",
       "phase": 41,
-      "title": "Agentes, MCP, evals e segurança de IA",
-      "shortTitle": "AGENTES+EVALS",
+      "title": "Agentes, MCP e segurança de IA",
+      "shortTitle": "AGENTES+MCP",
       "who": "Seu agente funciona na demonstração, mas você não consegue provar que continua correto nem seguro.",
-      "becomes": "Mede agentes com datasets e evals desde o começo, limita permissões e protege contra prompt injection.",
+      "becomes": "Limita permissões, protege contra prompt injection e avalia o caminho que o agente percorre.",
       "items": [
         {
-          "id": "f41-evals-primeiros-projetos",
-          "label": "Evals desde o primeiro projeto de IA"
-        },
-        {
-          "id": "f41-datasets-juiz",
-          "label": "Datasets de avaliação e LLM-as-a-Judge com seus limites"
+          "id": "f41-tool-use",
+          "label": "Tool use: chamada de função, validação de argumentos e limite de passos"
         },
         {
           "id": "f41-harness-contexto",
@@ -1710,7 +1714,24 @@
         },
         {
           "id": "f41-fine-tuning",
-          "label": "Fine-tuning como aprofundamento opcional"
+          "label": "Fine-tuning como aprofundamento opcional",
+          "optional": true
+        },
+        {
+          "id": "f35-react-langgraph",
+          "label": "Agente ReAct feito à mão, depois LangGraph"
+        },
+        {
+          "id": "f35-guardrails",
+          "label": "Guardrails de entrada e saída (OWASP LLM Top 10)"
+        },
+        {
+          "id": "f35-langfuse-otel",
+          "label": "Langfuse e OpenTelemetry"
+        },
+        {
+          "id": "f41-avaliar-caminho",
+          "label": "Avaliar o caminho do agente: passos, tools e custo, não só a resposta"
         }
       ]
     },
@@ -1725,19 +1746,23 @@
       "items": [
         {
           "id": "f11-solid-coesao",
-          "label": "SOLID, coesão e acoplamento"
+          "label": "SOLID, coesão e acoplamento",
+          "optional": true
         },
         {
           "id": "f11-hexagonal",
-          "label": "Arquitetura hexagonal (ports and adapters)"
+          "label": "Arquitetura hexagonal (ports and adapters)",
+          "optional": true
         },
         {
           "id": "f42-refatoracao-patterns",
-          "label": "Refatoração e design patterns"
+          "label": "Refatoração e design patterns",
+          "optional": true
         },
         {
           "id": "f42-ddd-monolito",
-          "label": "Domain-Driven Design e monólito modular"
+          "label": "Domain-Driven Design e monólito modular",
+          "optional": true
         },
         {
           "id": "f42-contratos-openapi",
@@ -1764,7 +1789,8 @@
       "items": [
         {
           "id": "f26-react-base",
-          "label": "React essencial: componentes, props, estado e efeitos (só o que o fluxo usa)"
+          "label": "React essencial: componentes, props, estado e efeitos (só o que o fluxo usa)",
+          "optional": true
         },
         {
           "id": "f06-componentes-props",
@@ -1812,8 +1838,8 @@
       "phase": 44,
       "title": "NestJS e Fastify: a API com módulos e injeção de dependência",
       "shortTitle": "NESTJS + FASTIFY",
-      "who": "Você já fez a API do TicketAtlas em Express e quer ver como um framework com módulos e injeção de dependência organiza o mesmo desenho.",
-      "becomes": "Organiza a API em módulos NestJS, valida com DTOs, testa services com fakes, consome filas e compara Express, Fastify e Nest pelo mesmo teste de contrato.",
+      "who": "Você já fez uma API simples em Express e quer ver como um framework com módulos e injeção de dependência organiza o mesmo desenho.",
+      "becomes": "Organiza a API em módulos NestJS sobre Fastify, valida com DTOs e testa services com fakes pelo mesmo contrato.",
       "items": [
         {
           "id": "f09-modulos-providers",
@@ -1828,16 +1854,326 @@
           "label": "DTOs e ValidationPipe"
         },
         {
-          "id": "f09-consumidor-fila",
-          "label": "Consumidor de fila no NestJS"
-        },
-        {
           "id": "f09-testes-nest",
           "label": "Testes de serviço no NestJS"
         },
         {
           "id": "f09-fastify-contrato",
           "label": "Fastify e testes de contrato HTTP"
+        },
+        {
+          "id": "f44-mini-nest",
+          "label": "Miniprojeto 2 · Balcão Nest: módulos e injeção de dependência",
+          "project": "mini-nest"
+        }
+      ]
+    },
+    {
+      "id": "f45",
+      "kind": "phase",
+      "phase": 45,
+      "title": "HTTP e Express: a primeira API, sem mágica",
+      "shortTitle": "HTTP+EXPRESS",
+      "who": "Você já escreve funções testadas, mas ainda não as colocou atrás de uma API.",
+      "becomes": "Explica rota, middleware e erro porque construiu a mesma API em HTTP puro e em Express.",
+      "items": [
+        {
+          "id": "f26-primeiro-fluxo",
+          "label": "Primeiro fluxo HTTP: especificação, testes e debugging em ts-09"
+        },
+        {
+          "id": "f26-express-http",
+          "label": "Rotas de chamados em TypeScript e Express"
+        },
+        {
+          "id": "f45-mini-express",
+          "label": "Miniprojeto 1 · Balcão Express: rota, middleware e erro",
+          "project": "mini-express"
+        },
+        {
+          "id": "f08-dev-spec-driven",
+          "label": "Desenvolvimento com IA guiado por spec: spec → plano → teste → código"
+        },
+        {
+          "id": "f45-revisao-diff",
+          "label": "Agentes de código: plano, revisão de diff e defeitos plantados (L1 e L2)"
+        }
+      ]
+    },
+    {
+      "id": "f46",
+      "kind": "phase",
+      "phase": 46,
+      "title": "Redis e BullMQ: limite, cache e trabalho em segundo plano",
+      "shortTitle": "REDIS+BULLMQ",
+      "who": "Cada chamada de IA custa dinheiro e segura a requisição até terminar.",
+      "becomes": "Limita o uso por usuário e processa a IA fora da requisição, com reprocesso.",
+      "items": [
+        {
+          "id": "f07-redis-cache-aside",
+          "label": "Cache-aside com Redis e TTL"
+        },
+        {
+          "id": "f07-rate-limit",
+          "label": "Rate limit com Redis"
+        },
+        {
+          "id": "f09-consumidor-fila",
+          "label": "Consumidor de fila no NestJS"
+        },
+        {
+          "id": "f46-mini-redis",
+          "label": "Miniprojeto 3 · Limitador Redis: contador atômico com expiração",
+          "project": "mini-redis"
+        },
+        {
+          "id": "f46-mini-bullmq",
+          "label": "Miniprojeto 4 · Fila de resumos: trabalho fora da requisição",
+          "project": "mini-bullmq"
+        },
+        {
+          "id": "f46-bullmq-operacao",
+          "label": "BullMQ em operação: worker separado, falhas, reprocesso e encerramento"
+        }
+      ]
+    },
+    {
+      "id": "f47",
+      "kind": "phase",
+      "phase": 47,
+      "title": "Etapa 2 na prática: IA no TicketAtlas, portfólio e gate",
+      "shortTitle": "PRÁTICA 2",
+      "who": "Sua API funciona, mas ainda não ajuda ninguém a resolver o chamado mais rápido.",
+      "becomes": "Integra IA sem depender dela para funcionar e começa a se candidatar.",
+      "items": [
+        {
+          "id": "f47-resumo-prioridade",
+          "label": "TicketAtlas: resumo e prioridade sugeridos, com o provedor fora do ar",
+          "project": "ticketatlas"
+        },
+        {
+          "id": "f08-contexto-agente",
+          "label": "Contexto para agentes de código: AGENTS.md, skills, MCP e grafo do repositório"
+        },
+        {
+          "id": "f47-desenhos",
+          "label": "Desenhos: pico de chamados com fila e rate limiter"
+        },
+        {
+          "id": "f47-agentes-hooks",
+          "label": "Agentes de código: testes antes e hooks (L2)"
+        },
+        {
+          "id": "f47-portfolio-vagas",
+          "label": "Portfólio: README, demo, currículo e primeiras candidaturas"
+        },
+        {
+          "id": "f47-gate",
+          "label": "Gate da Etapa 2: desligar o provedor e recuperar o trabalho pendente"
+        }
+      ]
+    },
+    {
+      "id": "f48",
+      "kind": "phase",
+      "phase": 48,
+      "title": "Estornos, outbox e Kafka",
+      "shortTitle": "ESTORNOS+EVENTOS",
+      "who": "O agente sabe sugerir, mas nada garante que uma ação aconteça uma única vez.",
+      "becomes": "Executa ações críticas uma vez só e publica eventos que podem ser relidos.",
+      "items": [
+        {
+          "id": "f48-estornos",
+          "label": "TicketAtlas: módulo de estornos com limite por papel e auditoria",
+          "project": "ticketatlas"
+        },
+        {
+          "id": "f48-idempotencia-concorrencia",
+          "label": "Dois pedidos simultâneos, um estorno: chave única, lock e transação"
+        },
+        {
+          "id": "f07-outbox",
+          "label": "Outbox pattern para consistência"
+        },
+        {
+          "id": "f07-kafka-topicos",
+          "label": "Kafka: tópicos, partições e consumer groups"
+        },
+        {
+          "id": "f07-service-identity",
+          "label": "Laboratório NestJS: identidade por serviço e REST/gRPC",
+          "optional": true
+        },
+        {
+          "id": "f48-mini-kafka",
+          "label": "Miniprojeto 7 · Histórico com Kafka: reler eventos antigos",
+          "project": "mini-kafka"
+        }
+      ]
+    },
+    {
+      "id": "f49",
+      "kind": "phase",
+      "phase": 49,
+      "title": "Avaliação de IA: provar que melhorou",
+      "shortTitle": "EVALS",
+      "who": "Você muda o prompt e decide no olho se a resposta ficou melhor.",
+      "becomes": "Aceita ou recusa mudanças de prompt, busca e modelo com números.",
+      "items": [
+        {
+          "id": "f41-evals-primeiros-projetos",
+          "label": "Evals desde o primeiro projeto de IA"
+        },
+        {
+          "id": "f41-datasets-juiz",
+          "label": "Datasets de avaliação e LLM-as-a-Judge com seus limites"
+        },
+        {
+          "id": "f35-evals-ci",
+          "label": "Evals com pytest e DeepEval no CI"
+        },
+        {
+          "id": "f49-metricas-busca",
+          "label": "Métricas de busca: recall@k, precision@k e MRR"
+        },
+        {
+          "id": "f49-rubricas",
+          "label": "Rubricas com critérios objetivos e juiz calibrado com notas humanas"
+        },
+        {
+          "id": "f49-analise-erros",
+          "label": "Análise de erros: ler falhas, agrupar causas e decidir o que corrigir"
+        }
+      ]
+    },
+    {
+      "id": "f50",
+      "kind": "phase",
+      "phase": 50,
+      "title": "Etapa 3 na prática: RAG do TicketAtlas e gate",
+      "shortTitle": "PRÁTICA 3",
+      "who": "As partes do RAG funcionam separadas, e você ainda não provou que o conjunto responde bem.",
+      "becomes": "Entrega respostas com fonte, medidas, e explica uma falha com números.",
+      "items": [
+        {
+          "id": "f50-ticketatlas-rag",
+          "label": "TicketAtlas: respostas com fonte, permissão e abstenção",
+          "project": "ticketatlas"
+        },
+        {
+          "id": "f50-desenhos",
+          "label": "Desenhos: ingestão e busca do RAG e sistema de notificações"
+        },
+        {
+          "id": "f50-agentes-paralelos",
+          "label": "Agentes de código: worktrees, skills e subagentes (L3)"
+        },
+        {
+          "id": "f50-revisao-ci",
+          "label": "Agentes de código: revisão automática no CI, com teste como barreira"
+        },
+        {
+          "id": "f50-gate",
+          "label": "Gate da Etapa 3: explicar e corrigir um erro do RAG com números"
+        }
+      ]
+    },
+    {
+      "id": "f51",
+      "kind": "phase",
+      "phase": 51,
+      "title": "Etapa 4 na prática: agente seguro em produção e gate",
+      "shortTitle": "PRÁTICA 4",
+      "who": "Seu agente funciona na demonstração, mas ninguém confiaria nele em produção.",
+      "becomes": "Opera um agente com permissão mínima, aprovação humana, custo medido e recuperação testada.",
+      "items": [
+        {
+          "id": "f51-ticketatlas-agente",
+          "label": "TicketAtlas: agente que consulta, propõe e espera aprovação",
+          "project": "ticketatlas"
+        },
+        {
+          "id": "f51-custo-latencia",
+          "label": "Custo e latência: cache de prompt, batch, roteamento e p95"
+        },
+        {
+          "id": "f51-operacao",
+          "label": "Operação: SLO, alerta, backup, restore e rollback"
+        },
+        {
+          "id": "f51-desenhos",
+          "label": "Desenhos: agente com permissões e chat em tempo real"
+        },
+        {
+          "id": "f51-agentes-seguranca",
+          "label": "Agentes de código: MCP, permissões, custo e dois agentes (L4)"
+        },
+        {
+          "id": "f51-gate",
+          "label": "Gate da Etapa 4: defesa da arquitetura e incidente simulado"
+        }
+      ]
+    },
+    {
+      "id": "f52",
+      "kind": "phase",
+      "phase": 52,
+      "title": "Projetos grandes em outros campos",
+      "shortTitle": "PROJETOS GRANDES",
+      "who": "Você tem um sistema fundo e quer provar que sabe levar o que aprendeu para outro problema.",
+      "becomes": "Especifica, constrói com agentes de código e defende um produto em outra área.",
+      "items": [
+        {
+          "id": "f52-notacerta",
+          "label": "NotaCerta · fiscal (recomendado)",
+          "project": "notacerta"
+        },
+        {
+          "id": "f52-patchlab",
+          "label": "PatchLab · ferramenta para desenvolvedores",
+          "project": "patchlab"
+        },
+        {
+          "id": "f52-diariovivo",
+          "label": "DiárioVivo · jurídico e público",
+          "project": "diariovivo"
+        },
+        {
+          "id": "f52-rotaviva",
+          "label": "RotaViva · logística",
+          "project": "rotaviva"
+        }
+      ]
+    },
+    {
+      "id": "f53",
+      "kind": "phase",
+      "phase": 53,
+      "title": "Etapa 1 na prática: API publicada e gate",
+      "shortTitle": "PRÁTICA 1",
+      "who": "Você estudou as peças da API, mas ainda não juntou tudo num serviço publicado.",
+      "becomes": "Publica uma API testada, refaz uma rota sem IA e explica cada decisão.",
+      "items": [
+        {
+          "id": "f53-ticketatlas-api",
+          "label": "TicketAtlas: abrir, listar e mudar status em NestJS e PostgreSQL",
+          "project": "ticketatlas"
+        },
+        {
+          "id": "f53-erros-paginacao",
+          "label": "Erros padronizados, paginação e contrato OpenAPI"
+        },
+        {
+          "id": "f53-deploy-ci",
+          "label": "Deploy da API: imagem, variáveis, health check e CI"
+        },
+        {
+          "id": "f53-desenhos",
+          "label": "Desenhos: API do TicketAtlas e encurtador de URL"
+        },
+        {
+          "id": "f53-gate",
+          "label": "Gate da Etapa 1: refazer uma rota sem IA e defender em 5 minutos"
         }
       ]
     }

@@ -13,16 +13,16 @@ sequenceDiagram
   participant A as API
   participant R as Redis
   participant DB as Postgres
-  A->>R: GET tickets:summary:open
+  A->>R: GET tickets:summary:v1
   alt hit
     R-->>A: valor
   else miss
     R-->>A: nil
     A->>DB: SELECT count(*) ... GROUP BY status
     DB-->>A: resultado
-    A->>R: SET tickets:summary:open valor EX 60
+    A->>R: SET tickets:summary:v1 valor EX 60
   end
-  Note over A,R: ao mudar status: DEL tickets:summary:*
+  Note over A,R: ao abrir chamado ou mudar status: DEL tickets:summary:v1
 ```
 
 ```mermaid
@@ -70,24 +70,32 @@ redis-cli MONITOR        # observa os comandos chegando
 ```ts
 async function getSummary(): Promise<StatusSummary> {
   const key = "tickets:summary:v1";
-  const cached = await redis.get(key);
+  const cached = await safely(() => redis.get(key));
   if (cached) return JSON.parse(cached);
   const summary = await repo.countByStatus();
-  await redis.set(key, JSON.stringify(summary), "EX", 60); // TTL de 60 s
+  await safely(() => redis.set(key, JSON.stringify(summary), "EX", 60)); // TTL de 60 s
   return summary;
+}
+
+// Redis fora do ar = miss. A API fica mais lenta, mas responde.
+async function safely<T>(command: () => Promise<T>): Promise<T | null> {
+  try { return await command(); }
+  catch (error) { log.warn({ error }, "cache indisponível"); return null; }
 }
 
 async function changeStatus(id: number, to: Status) {
   const ticket = await repo.updateStatus(id, to);
-  await redis.del("tickets:summary:v1");                    // invalida depois de gravar
-  return ticket;
+  await safely(() => redis.del("tickets:summary:v1"));      // invalida depois de gravar
+  return ticket;                                            // abrir chamado invalida igual
 }
 ```
 
 1. Cacheie leituras caras e frequentes; não cacheie tudo.
 2. Sempre com TTL: se a invalidação falhar, o dado velho expira sozinho.
 3. Inclua uma versão na chave (`v1`) para trocar o formato sem conflito.
-4. Meça: taxa de acerto (*hit rate*) e latência antes e depois.
+4. `DEL` recebe nomes exatos e não aceita `*`. Para invalidar um grupo, liste as chaves que você conhece ou troque a versão no nome.
+5. Configure o cliente para falhar rápido (`maxRetriesPerRequest` e tempo limite), senão a queda do Redis vira espera.
+6. Meça: taxa de acerto (*hit rate*) e latência antes e depois.
 
 > [!DICA]
 > Se o Redis cair, a API deve continuar funcionando, só mais lenta: trate erro do cache como miss.

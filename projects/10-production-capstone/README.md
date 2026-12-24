@@ -9,7 +9,7 @@ unlockAfter: null
 
 # Production Engineering Capstone
 
-**Na trilha:** LV5 · depois de Linux, CI/CD, IaC, observabilidade e performance. Leva o TicketAtlas para produção antes do App de treino.
+**Na trilha:** Opcional. Deploy, SLO e restore estão nas unidades 1.9 e 4.8 do TicketAtlas. Faça este projeto para ir mais fundo em operação.
 
 ## Negócio e problema
 
@@ -17,7 +17,7 @@ Um time precisa operar um sistema com metas de confiabilidade e recuperação ve
 
 ## Stack
 
-GCP, Cloud Run, Cloud SQL, IAM, Secret Manager, GitHub Actions, Terraform, OpenTelemetry, Prometheus, Grafana e k6; GKE em laboratório comparativo.
+AWS (ECS com Fargate, RDS, ECR, IAM e Secrets Manager), GitHub Actions, Terraform, OpenTelemetry, Prometheus, Grafana e k6.
 
 ## Requisitos
 
@@ -33,7 +33,7 @@ GCP, Cloud Run, Cloud SQL, IAM, Secret Manager, GitHub Actions, Terraform, OpenT
 flowchart LR
   Dev([Desenvolvedor]) --> PR[Abrir PR]
   PR --> CI[CI: testes, build, scan]
-  CI --> CD[Deploy canário no Cloud Run]
+  CI --> CD[Deploy canário no ECS]
   P([Plantonista]) --> AL[Receber alerta de SLO]
   P --> RB[Fazer rollback]
   P --> RS[Restaurar backup]
@@ -103,17 +103,17 @@ classDiagram
 
 ```mermaid
 flowchart LR
-  GH[GitHub Actions] -->|build + push| AR[(Artifact Registry)]
+  GH[GitHub Actions] -->|build + push| AR[(ECR)]
   GH -->|terraform apply| TF[Infra como código]
-  AR --> CR[Cloud Run · revisões e tráfego]
-  CR --> SQL[(Cloud SQL Postgres)]
-  CR --> SM[Secret Manager]
+  AR --> CR[ECS Fargate · revisões e tráfego]
+  CR --> SQL[(RDS PostgreSQL)]
+  CR --> SM[Secrets Manager]
   CR -->|OTel| OBS[Collector → Prometheus, Grafana, traces]
   K6[k6] -->|carga| CR
   OBS --> AL[Alertas de SLO]
 ```
 
-### Banco de dados (ER do TicketAtlas, que vai para o Cloud SQL)
+### Banco de dados (ER do TicketAtlas, que vai para o RDS)
 
 ```mermaid
 erDiagram
@@ -145,7 +145,7 @@ erDiagram
 ```text
 production-capstone/
 ├── app/                  serviço instrumentado (pode ser o TicketAtlas)
-├── infra/terraform/      módulos: rede, cloud-run, cloud-sql, iam, secrets
+├── infra/terraform/      módulos: rede, ecs, rds, iam, secrets
 ├── .github/workflows/    ci.yml, deploy.yml (canário + promoção)
 ├── observability/        dashboards Grafana, regras de alerta, collector OTel
 ├── load/                 cenários k6 (baseline, pico, soak)
@@ -154,26 +154,26 @@ production-capstone/
 
 ## Passo a passo
 
-### Passo 1 · Ferramentas e projeto GCP
+### Passo 1 · Ferramentas e conta AWS
 
 ```sh
-gcloud auth login
-gcloud projects create forge-capstone-<seu-sufixo>
-gcloud config set project forge-capstone-<seu-sufixo>
-gcloud services enable run.googleapis.com sqladmin.googleapis.com secretmanager.googleapis.com artifactregistry.googleapis.com
+aws configure sso              # acesso temporário, sem chave fixa no computador
+aws sts get-caller-identity    # confira a conta antes de criar qualquer coisa
 mkdir -p infra/terraform && cd infra/terraform && terraform init
 ```
 
-Defina **antes** um alerta de orçamento no billing. O capstone tem custo real.
+Crie **antes** um alerta no AWS Budgets. O capstone tem custo real: banco, balanceador e
+tarefas cobram mesmo sem uso. Rode `terraform destroy` ao fim de cada ensaio. O GitHub Actions
+entra na conta por OIDC, sem chave guardada no repositório.
 
 ### Passo 2 · Marcos
 
 | Marco | Faça | Pronto quando |
 |---|---|---|
 | Baseline | SLI (latência p95, taxa de erro), SLO e orçamento de erro escritos | dashboard mostra o SLI real |
-| Pipeline e IAM | CI com teste e scan; deploy com conta de serviço mínima | merge vira revisão nova sem chave no repositório |
+| Pipeline e IAM | CI com teste e scan; deploy com papel do IAM mínimo, por OIDC | merge vira revisão nova sem chave no repositório |
 | Carga e rollback | k6 + canário com 10% do tráfego | rollback em menos de 5 min, medido |
-| Restore e incidente | restore do Cloud SQL num banco novo; simulação de incidente | RPO e RTO medidos; postmortem sem culpados |
+| Restore e incidente | restore do RDS num banco novo; simulação de incidente | RPO e RTO medidos; postmortem sem culpados |
 | Defesa | apresentação de custo, riscos e decisões | defende 3 decisões sem anotações |
 
 ## Marcos
@@ -185,7 +185,7 @@ mudança e registre uma decisão antes de iniciar o próximo marco.
 
 ## Desafio e casos de erro
 
-- Desafio individual — Compare Cloud Run, GKE e alternativas AWS/Azure por custo operacional; avalie Pub/Sub no domínio escolhido.
+- Desafio individual — Compare ECS, Lambda e EKS por custo operacional no seu volume.
 - Casos a verificar — Migration incompatível, saturação do pool, fila acumulada e backup inválido.
 
 ## Testes, segurança e ambiente local

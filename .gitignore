@@ -23,3 +23,7 @@ __pycache__/
 
 # Permissões locais do Claude Code em subpastas
 **/.claude/settings.local.json
+
+# Gabaritos: ficam só neste computador
+solutions/locked/*
+!solutions/locked/.gitkeep

@@ -79,7 +79,9 @@ await producer.connect();
 await producer.send({ topic: "ticket-events", messages: [{ key: String(ticket.id), value: JSON.stringify(event) }] });
 
 const consumer = kafka.consumer({ groupId: "notificacoes" });
-await consumer.subscribe({ topic: "ticket-events" });
+await consumer.connect();
+// Grupo novo: true lê desde o início; false lê só o que chegar daqui em diante.
+await consumer.subscribe({ topic: "ticket-events", fromBeginning: true });
 await consumer.run({ eachMessage: async ({ partition, message }) => handle(JSON.parse(message.value!.toString())) });
 ```
 
@@ -88,7 +90,7 @@ await consumer.run({ eachMessage: async ({ partition, message }) => handle(JSON.
 3. O offset é confirmado depois do processamento: se cair, relê (por isso o consumidor precisa ser idempotente).
 
 > [!DICA]
-> Para reprocessar tudo depois de corrigir um bug, crie um novo consumer group, ou volte o offset do grupo (`kafka-consumer-groups.sh --reset-offsets`).
+> Para reprocessar tudo depois de corrigir um bug, crie um novo consumer group com `fromBeginning: true`, ou volte o offset do grupo (`kafka-consumer-groups.sh --reset-offsets`).
 
 > [!ATENCAO]
 > Sem chave, as mensagens se espalham pelas partições e a ordem entre eventos do mesmo chamado se perde.
@@ -97,6 +99,7 @@ await consumer.run({ eachMessage: async ({ partition, message }) => handle(JSON.
 
 - Usar Kafka como fila de tarefas simples.
 - Sem chave quando a ordem importa.
+- Esperar que `fromBeginning` faça um grupo antigo reler: ele continua do offset salvo.
 - Mais consumidores que partições (os extras ficam parados).
 - Confirmar offset antes de processar.
 

@@ -16,7 +16,7 @@ prerequisites:
 
 # Order Workbench CLI
 
-**Na trilha:** LV1 · JavaScript, logo depois do `js-06`. É o primeiro projeto: regras puras em JS, antes de TypeScript.
+**Na trilha:** Etapa 1 · JavaScript. Concluído: foi o primeiro projeto, com regras puras antes de TypeScript.
 
 Construa uma ferramenta de terminal para importar pedidos em JSON, validar os
 dados, calcular totais e gerar um resumo por status. Este projeto conecta as

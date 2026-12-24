@@ -44,7 +44,7 @@ function displayWeek(data: DashboardData, item?: string, front?: string): Screen
     const next = units.filter(outstanding);
     return next.length ? `${unitCount(units)} · Foco: ${next.map((unit) => unit.id).join(" → ")}` : unitCount(units);
   };
-  const projectStage = [...projectProgression].reverse().find((entry) => entry.from <= week.start)!;
+  const projectStage = projectProgression.find((entry) => entry.id === "ticketatlas")!;
   const stageProject = data.projects.find((entry) => projectSlug(entry.id) === projectStage.id);
   const projectLines = stageProject ? [
     `${marker(Boolean(stageProject.completed))} ${stageProject.title} · ${projectStage.scope}`,
@@ -176,18 +176,18 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
     const catalog = data.projects.find((entry) => projectSlug(entry.id) === item);
     if (milestone && project) return [milestone.title,
       `${marker(marks.includes(`${project.id}/${milestone.id}`))} ${project.name}`, "", milestone.evidence, "",
-      milestone.unitId ? `$ cd /unidade/${milestone.unitId}   Abrir prática em TypeScript` : `$ cd /roteiro/${milestone.day}`,
+      milestone.unitId ? `$ cd /unidade/${milestone.unitId}   Abrir prática em TypeScript` : `Etapa: ${milestone.stage}`,
       "$ check   $ uncheck   $ cd .."];
     if (catalog) return [catalog.title, ...(catalog.completed ? ["[x] Entrega concluída no seu progresso.", ""] : []), ...(project ? [project.description, "", ...project.milestones.map((entry) =>
       `${marker(marks.includes(`${project.id}/${entry.id}`))} ${entry.id.padEnd(10)} ${entry.title}`),
       "", "cd + Tab abre um marco."] : []), "$ cat README.md"];
-    const stages = [...projectProgression].sort((left, right) => left.size - right.size).flatMap((stage) => {
+    const stages = [...projectProgression].flatMap((stage) => {
       const entry = data.projects.find((candidate) => projectSlug(candidate.id) === stage.id);
       return entry ? [`${marker(Boolean(entry.completed))} ${entry.title} · ${stage.scope}`,
         `    ${stage.result}`, `    $ cd ${stage.id}`, ""] : [];
     });
     const delivered = data.projects.filter((entry) => entry.completed).length;
-    return ["Projetos", `Entregas concluídas: ${delivered} · Do menor escopo à operação em produção`, "", ...stages, "Outros projetos e laboratórios",
+    return ["Projetos", `Entregas concluídas: ${delivered} · Miniprojetos, projeto principal e projetos grandes`, "", ...stages, "Outros projetos e laboratórios",
       ...data.projects.filter((entry) => !projectProgression.some((stage) => stage.id === projectSlug(entry.id)))
         .map((entry) => `$ cd ${projectSlug(entry.id)}   ${entry.title}`)];
   }

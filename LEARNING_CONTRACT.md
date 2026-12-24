@@ -23,10 +23,13 @@ profissionais e fiscal de qualidade/segurança.
   gerar código. Revise a mudança, rode um teste independente e demonstre
   uma alteração sem IA. Consulte a [auditoria do MIT](docs/curriculum/auditoria-aprendizado-mit.md)
   para as fontes e as escolhas de aplicação.
-- Aprendizado guiado por [projetos](projects/README.md): TicketAtlas
-  (Estações 1 e 2) e App de treino (Estação 3). Java/Spring, LedgerFlow,
-  C, MuleSoft/Salesforce, .NET e Go são opcionais.
-- Base puxada, não empurrada: o fundamento entra quando a estação pede.
+- Aprendizado guiado por [projetos](projects/README.md): TicketAtlas nas
+  quatro etapas, um miniprojeto por novidade e um projeto grande no fim.
+  Java/Spring, LedgerFlow, C, MuleSoft/Salesforce, .NET e Go são opcionais.
+- O agente de código só escreve o que eu já fiz sozinho e sei reprovar. Os
+  níveis L1 a L4 estão em [03-agentes](docs/plano-reorg/03-agentes.md).
+  Miniprojetos, algoritmos e gates são sempre meus.
+- Base puxada, não empurrada: o fundamento entra quando a etapa pede.
   Unidades de 6 a 8 missões, a última aplicada no projeto da vez.
 - Concluir a trilha não garante o cargo — só desenvolve as competências
   associadas. Alvo: AI Engineer e FDE; Backend e Full Stack com IA também.

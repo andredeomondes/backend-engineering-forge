@@ -9,7 +9,7 @@ unlockAfter: null
 
 # SaaS de Agendamentos
 
-**Na trilha:** LV3 · último projeto do nível, depois da interface React do TicketAtlas (marco 5). Primeiro full stack do zero.
+**Na trilha:** Pausado · aprofundamento opcional. Não faz parte das quatro etapas.
 
 ## Negócio e problema
 
@@ -223,7 +223,7 @@ mudança e registre uma decisão antes de iniciar o próximo marco.
 
 - Testes — Testcontainers com concorrência e teste ponta a ponta do fluxo com React.
 - Segurança — Verificar autorização entre organizações, proteger credenciais e limitar dados pessoais.
-- Execução local — Compose para API, banco e UI; demo em Cloud Run quando viável.
+- Execução local — Compose para API, banco e UI; demo na AWS quando viável.
 
 ## Aceitação e conclusão
 

@@ -9,7 +9,7 @@ unlockAfter: null
 
 # Logística em Tempo Real
 
-**Na trilha:** LV6 · Caos e SRE, depois de capacidade: teste de carga, reconexão e limites.
+**Na trilha:** Pausado. O desenho foi substituído pelo [RotaViva](../16-rotaviva/README.md), que fica depois da Etapa 4.
 
 ## Negócio e problema
 

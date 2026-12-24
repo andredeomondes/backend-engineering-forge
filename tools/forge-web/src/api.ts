@@ -64,8 +64,14 @@ export const api = {
     request<DesktopAppearance>("/api/desktop-appearance", { method: "PUT", body: JSON.stringify(appearance) }),
   studySessions: () => request<import("./types").Session[]>("/api/study-sessions"),
   studyTimer: () => request<import("./types").StudyTimer>("/api/study-timer"),
-  updateStudyTimer: (action: import("./types").StudyTimerAction, unitId: string) =>
-    request<import("./types").StudyTimer>("/api/study-timer", { method: "POST", body: JSON.stringify({ action, unitId }) }),
+  updateStudyTimer: (action: import("./types").StudyTimerAction, unitId: string, confirmed = false) =>
+    request<import("./types").StudyTimer>("/api/study-timer", { method: "POST", body: JSON.stringify({ action, unitId, confirmed }) }),
+  agentLevel: () => request<import("./types").AgentLevel>("/api/agent-level"),
+  setAgentLevel: (level: string) =>
+    request<import("./types").AgentLevel>("/api/agent-level", { method: "PUT", body: JSON.stringify({ level }) }),
+  reviews: () => request<import("./types").Review[]>("/api/reviews"),
+  finishReview: (id: number, confidence: number) =>
+    request<import("./types").Review[]>(`/api/reviews/${id}/complete`, { method: "POST", body: JSON.stringify({ confidence }) }),
   unit: (unitId: string) => request<import("./types").UnitDetail>(`/api/units/${unitId}`),
   focus: (unitId: string) =>
     request<import("./types").UnitDetail>("/api/focus", {

@@ -228,25 +228,63 @@ export function setSetting(key, value) {
 const timerKey = "desktop_study_timer";
 const emptyTimer = { unitId: null, startedAt: null, elapsedMs: 0 };
 
-export function readStudyTimer() {
+// Sem atividade por 15 min, a sessão pausa e conta só até o último sinal.
+export const STUDY_IDLE_MS = 15 * 60 * 1000;
+export const LONG_SESSION_MS = 3 * 60 * 60 * 1000;
+
+/** Fecha a contagem no último sinal de atividade quando ele ficou velho demais. */
+export function settleStudyTimer(timer, now = Date.now(), idleMs = STUDY_IDLE_MS) {
+  if (timer.startedAt === null) return timer;
+  const lastSeen = Math.max(timer.startedAt, timer.lastSeenAt ?? timer.startedAt);
+  if (now - lastSeen <= idleMs) return timer;
+  return {
+    unitId: timer.unitId,
+    startedAt: null,
+    elapsedMs: timer.elapsedMs + (lastSeen - timer.startedAt),
+    pausedByIdle: true,
+  };
+}
+
+function storedStudyTimer() {
   return JSON.parse(getSetting(timerKey, JSON.stringify(emptyTimer)));
 }
 
-export function updateStudyTimer(action, unitId, now = Date.now()) {
-  if (!["start", "pause", "finish"].includes(action))
+export function readStudyTimer(now = Date.now()) {
+  return settleStudyTimer(storedStudyTimer(), now);
+}
+
+/** Ao abrir o app: uma contagem que ficou ligada vira pausa no último sinal de atividade. */
+export function pauseStudyTimerOnStartup(now = Date.now()) {
+  const timer = storedStudyTimer();
+  if (timer.startedAt === null) return timer;
+  const settled = settleStudyTimer(timer, now, -1);
+  setSetting(timerKey, JSON.stringify(settled));
+  return settled;
+}
+
+export function updateStudyTimer(action, unitId, now = Date.now(), { confirmed = false } = {}) {
+  if (!["start", "pause", "finish", "beat"].includes(action))
     throw new Error("Ação de estudo inválida.");
   const db = getDatabase();
   db.exec("BEGIN IMMEDIATE");
   try {
-    const timer = readStudyTimer();
+    const timer = { ...readStudyTimer(now) };
     if (action === "start") {
       if (timer.startedAt === null) timer.startedAt = now;
+      timer.lastSeenAt = now;
       timer.unitId ??= unitId;
+      delete timer.pausedByIdle;
+    } else if (action === "beat") {
+      if (timer.startedAt !== null) timer.lastSeenAt = now;
     } else {
       if (timer.startedAt !== null) timer.elapsedMs += Math.max(0, now - timer.startedAt);
       timer.startedAt = null;
+      delete timer.lastSeenAt;
     }
     const seconds = Math.floor(timer.elapsedMs / 1000);
+    if (action === "finish" && timer.elapsedMs > LONG_SESSION_MS && !confirmed) {
+      throw new Error("Sessão com mais de 3 horas: confirme a duração antes de salvar.");
+    }
     if (action === "finish" && seconds > 0) {
       db.prepare(
         `INSERT INTO study_sessions (study_date, minutes, duration_seconds, summary, unit_id)
@@ -267,6 +305,17 @@ export function updateStudyTimer(action, unitId, now = Date.now()) {
     db.exec("ROLLBACK");
     throw error;
   }
+}
+
+/** Minutos estudados de segunda a domingo da semana de `date`. */
+export function weekStudyMinutes(date = localDateString()) {
+  const monday = new Date(`${date}T12:00:00`);
+  monday.setDate(monday.getDate() - ((monday.getDay() + 6) % 7));
+  const sunday = new Date(monday);
+  sunday.setDate(sunday.getDate() + 6);
+  return getDatabase()
+    .prepare("SELECT COALESCE(SUM(minutes), 0) AS minutes FROM study_sessions WHERE study_date BETWEEN ? AND ?")
+    .get(localDateString(monday), localDateString(sunday)).minutes;
 }
 
 export function createStudySession({

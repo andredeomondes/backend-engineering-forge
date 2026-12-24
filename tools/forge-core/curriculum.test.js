@@ -90,6 +90,9 @@ test("currículo inclui os projetos da trilha; os de Java ficam no arquivo", () 
     "project-01-order-workbench", "project-04-postgres-marketplace-lab", "project-06-booking-saas",
     "project-07-nest-integration", "project-08-event-driven-orders", "project-09-realtime-logistics",
     "project-10-production-capstone", "project-11-ticketatlas", "project-12-app-treino",
+    "project-13-notacerta", "project-14-patchlab", "project-15-diariovivo", "project-16-rotaviva",
+    "project-17-mini-express", "project-18-mini-nest", "project-19-mini-redis", "project-20-mini-bullmq",
+    "project-21-mini-avaliador", "project-22-mini-rabbitmq", "project-23-mini-kafka",
   ]);
 });
 

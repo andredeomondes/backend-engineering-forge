@@ -10,7 +10,9 @@ import {
   exportSessionsCsv,
   finishReview,
   getDashboard,
+  getAgentLevel,
   getReviews,
+  setAgentLevel,
   getUnitDetail,
   markAllMissions,
   markMission,
@@ -23,7 +25,7 @@ import {
   setTrailItem,
   testUnit,
 } from "../forge-core/services.js";
-import { getDatabase, getSetting, listAllStudySessions, readStudyTimer, setSetting, updateStudyTimer } from "../forge-core/database.js";
+import { getDatabase, getSetting, listAllStudySessions, pauseStudyTimerOnStartup, readStudyTimer, setSetting, updateStudyTimer } from "../forge-core/database.js";
 import { getUnit } from "../forge-core/curriculum.js";
 import { getAlgorithms, markAlgorithmDay, recordAlgorithmAttempt } from "../forge-core/algorithms.js";
 import { algorithmCases, runAlgorithmPractice, runCode } from "../forge-core/algorithm-runner.js";
@@ -170,10 +172,12 @@ app.put("/api/desktop-appearance", requireLocalEditor, api((request) => {
 app.get("/api/study-sessions", api(() => listAllStudySessions().reverse()));
 app.get("/api/study-timer", requireLocalEditor, api(() => readStudyTimer()));
 app.post("/api/study-timer", requireLocalEditor, api((request) => {
-  const { action, unitId } = request.body ?? {};
+  const { action, unitId, confirmed } = request.body ?? {};
   if (action === "start" && !getUnit(unitId)) throw new Error("Unidade inválida para esta sessão de estudo.");
-  return updateStudyTimer(action, unitId);
+  return updateStudyTimer(action, unitId, Date.now(), { confirmed: confirmed === true });
 }));
+app.get("/api/agent-level", api(() => getAgentLevel()));
+app.put("/api/agent-level", requireLocalEditor, api((request) => setAgentLevel(request.body?.level)));
 app.delete(
   "/api/study-sessions/:id",
   api((request) => removeStudySession(request.params.id)),
@@ -290,6 +294,7 @@ if (isDesktop) {
 }
 
 await startSync();
+pauseStudyTimerOnStartup();
 app.listen(port, "127.0.0.1", () => {
   if (isDesktop) console.log("FORGE_DESKTOP_READY");
   console.log(`Forge Web disponível em http://127.0.0.1:${port}`);

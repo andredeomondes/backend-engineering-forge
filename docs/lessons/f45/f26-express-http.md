@@ -55,12 +55,18 @@ export function ticketRoutes(service: TicketService) {
 const app = express();
 app.use(express.json({ limit: "10kb" }));
 app.use(ticketRoutes(createTicketService(new InMemoryTicketRepository())));
-app.use((error, _req, res, _next) => { console.error(error); res.status(500).json({ error: "Erro interno" }); });
+app.use((error, _req, res, next) => {
+  if (res.headersSent) return next(error);
+  const status = error.status >= 400 && error.status < 500 ? error.status : 500;
+  if (status === 500) console.error(error);          // o detalhe fica no log, não na resposta
+  const message = { 400: "JSON inválido", 413: "Corpo grande demais" }[status];
+  res.status(status).json({ error: message ?? (status === 500 ? "Erro interno" : "Requisição inválida") });
+});
 app.listen(3000);
 ```
 
 1. **Injete dependências** (o serviço recebe o repositório): o teste troca por memória.
-2. Respostas de erro com o mesmo formato (`{ error: string }`).
+2. Respostas de erro com o mesmo formato (`{ error: string }`). O `express.json` já marca JSON malformado com `status` 400 e corpo grande com 413: respeite esse valor.
 3. `409 Conflict` para transição de status recusada: a requisição é válida, mas o estado atual não permite.
 4. Teste HTTP com `fetch` contra o servidor numa porta livre, ou com `supertest`.
 
@@ -75,7 +81,7 @@ app.listen(3000);
 - Regra de negócio dentro do handler.
 - `res.json` duas vezes no mesmo fluxo.
 - Confiar em `req.body` sem validar.
-- 500 para erro do cliente (deveria ser 4xx).
+- 500 para erro do cliente (deveria ser 4xx), inclusive JSON malformado.
 
 ## Teste-se
 

@@ -8,26 +8,22 @@
 
 ## Sequência recomendada
 
-| Nível | O que estuda (em ordem) | Projeto que aplica |
-| --- | --- | --- |
-| `lv1` | JavaScript → Git, terminal e HTTP → TypeScript | **Order Workbench CLI** (depois do `js-06`) e **TicketAtlas marco 1** (`ts-09`) |
-| `lv2` | Node e HTTP do zero → SQL e Postgres → API do TicketAtlas (Express, auth, Docker) → design e testes → cache e mensageria → TS aplicado | **Marketplace Database Lab** (depois do `sql-08`), **TicketAtlas marcos 1.5 a 4 e 7**, **Integrações com NestJS** (fecha o nível) |
-| `lv3` | HTML, CSS e DOM → React com TypeScript → qualidade web | **TicketAtlas marco 5** e **SaaS de agendamentos** (NestJS + Next.js, fecha o nível) |
-| `lv4` | Fundamentos de IA → Python → matemática e ML → cérebro de IA (RAG) → agentes e evals | **TicketAtlas marco 6 e Estação 2** |
-| `lv5` | Linux → CI/CD → IaC → observabilidade → performance → DR e FinOps → App de treino → confiabilidade | **Production Capstone** (TicketAtlas em produção) e **App de treino** |
-| `lv6` | Postgres avançado → mensageria avançada → APIs sem downtime → segurança → capacidade → caos e SRE → system design → arquitetura e portfólio → liderança → gates finais | **Pedidos orientados a eventos** e **Logística em tempo real** |
-| `lv7` | **Trilha paralela:** fundamentos de computação (C, redes e sockets, SO, algoritmos e matemática discreta). No seu ritmo, fora do percentual. | — |
-| `lv8` | Arquivo: Java e Spring (LedgerFlow, Estoque em Java, API Comercial). Opcional. | — |
+A trilha tem quatro etapas guiadas por projetos ([ADR 0011](docs/adr/0011-quatro-etapas-por-projetos.md)).
+As unidades e horas estão em [01-etapas](docs/plano-reorg/01-etapas.md).
 
-Cada nível segue o mesmo ritmo: **estuda a fase → aplica no projeto → o
-projeto pede a fase seguinte**. No LV6, os dados e a mensageria vêm antes de
-zero-downtime e segurança, porque esses dependem deles; capacidade vem antes de
-caos; system design, portfólio e liderança fecham, quando já há projetos para
-defender.
+| Etapa | O que estuda (em ordem) | Projeto que aplica | Horas |
+| --- | --- | --- | --- |
+| 1 · API | JavaScript que falta → TypeScript → HTTP puro → Express → NestJS com Fastify → SQL e PostgreSQL → autenticação → Docker e deploy | **Balcão Express**, **Balcão Nest** e a API do **TicketAtlas** | 91 |
+| 2 · Primeira IA | LLM e saída validada → React essencial → Redis → BullMQ → portfólio | **Limitador Redis**, **Fila de resumos** e resumo por IA no **TicketAtlas** | 70 |
+| 3 · RAG e evals | Python → FastAPI → ingestão, busca e resposta com fonte → avaliação no CI → RabbitMQ | **Avaliador Python**, **Guias com RabbitMQ** e as respostas do **TicketAtlas** | 109 |
+| 4 · Agente e produção | tools e MCP → aprovação → estornos e outbox → segurança → custo → Kafka → operação em AWS | **Histórico com Kafka** e o agente do **TicketAtlas** | 83 |
+| Depois | um projeto grande em outro campo | **NotaCerta** (recomendado) | 65 a 130 |
 
-A ordem segue os marcos do TicketAtlas: cada nível ensina o que o próximo marco
-do projeto usa. DSA em C++ e fundamentos de computação correm em paralelo; inglês
-complementa a prática.
+Linux avançado, dados distribuídos, confiabilidade, system design sênior e fundamentos de computação
+estão **pausados**: visíveis e fora do percentual. Java fica no arquivo.
+
+Em paralelo: 40 problemas de algoritmos em C++, cerca de 1 h por semana, e 8 desenhos de arquitetura.
+
 A seção abaixo é referência para aprofundamento. O [roteiro de 540 dias](docs/curriculum/study-sessions.md)
 preserva o histórico.
 

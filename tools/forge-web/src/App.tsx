@@ -25,6 +25,7 @@ import { EditorTabs } from "./components/ide/EditorTabs";
 import { Explorer } from "./components/ide/Explorer";
 import { OsBar } from "./components/ide/OsBar";
 import "./components/ide/ide.css";
+import { ConfirmDialog } from "./components/ConfirmDialog";
 import { projects } from "./components/ProjectsView";
 import {
   dsaDayOf,
@@ -224,6 +225,7 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
   const appearancePending = useRef<Promise<unknown> | undefined>(undefined);
   const [appearanceError, setAppearanceError] = useState("");
   const [studyTimer, setStudyTimer] = useState<StudyTimer>();
+  const [longSession, setLongSession] = useState(false);
   const [timerBusy, setTimerBusy] = useState(false);
   const [timerError, setTimerError] = useState("");
   const [now, setNow] = useState(() => new Date());
@@ -435,13 +437,46 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
       .catch((error: Error) => setAppearanceError(error.message));
   }
 
-  async function changeStudyTimer(action: StudyTimerAction) {
+  // Enquanto a sessão roda, avisa o servidor quando há atividade (no máximo 1 vez por minuto).
+  // Sem aviso por 15 minutos, o servidor pausa e conta só até o último sinal.
+  const studying = desktop && typeof studyTimer?.startedAt === "number";
+  useEffect(() => {
+    if (!studying) return;
+    let lastBeat = Date.now();
+    const beat = () => {
+      if (Date.now() - lastBeat < 60_000) return;
+      lastBeat = Date.now();
+      void api.updateStudyTimer("beat", "").then(setStudyTimer).catch(() => {});
+    };
+    const refresh = window.setInterval(() => {
+      void api.studyTimer().then(setStudyTimer).catch(() => {});
+    }, 60_000);
+    const pause = () => void api.updateStudyTimer("pause", "").catch(() => {});
+    const events = ["pointermove", "pointerdown", "keydown", "wheel"] as const;
+    events.forEach((name) => window.addEventListener(name, beat, { passive: true }));
+    window.addEventListener("beforeunload", pause);
+    return () => {
+      window.clearInterval(refresh);
+      events.forEach((name) => window.removeEventListener(name, beat));
+      window.removeEventListener("beforeunload", pause);
+    };
+  }, [studying]);
+
+  async function changeStudyTimer(action: StudyTimerAction, confirmed = false) {
     if (!data || timerBusy) return;
+    if (action === "finish" && !confirmed && studyTimer) {
+      const elapsed = studyTimer.elapsedMs + (studyTimer.startedAt ? Date.now() - studyTimer.startedAt : 0);
+      if (elapsed > 3 * 60 * 60 * 1000) {
+        setLongSession(true);
+        return;
+      }
+    }
+    setLongSession(false);
     setTimerBusy(true);
     setTimerError("");
     try {
       const unit = details?.unit?.id ?? data.currentUnit.id;
-      setStudyTimer(await api.updateStudyTimer(action, unit));
+      setStudyTimer(await api.updateStudyTimer(action, unit, confirmed));
       setNow(new Date());
       if (action === "finish") {
         const dashboard = await api.dashboard();
@@ -1482,6 +1517,14 @@ export function App({ desktopDashboard }: { desktopDashboard?: DashboardData }) 
             />
           )}
         </section>
+        <ConfirmDialog
+          open={longSession}
+          title="Salvar uma sessão de mais de 3 horas?"
+          description="Confira se você estudou mesmo todo esse tempo. Se cancelar, a sessão continua como está."
+          confirmLabel="Salvar sessão"
+          onConfirm={() => void changeStudyTimer("finish", true)}
+          onCancel={() => setLongSession(false)}
+        />
         {desktop && inspector && (
           <DesktopInspector
             sheet={trail?.sheet}

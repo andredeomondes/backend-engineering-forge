@@ -4,7 +4,7 @@
 
 ## Ideia central
 
-Algumas tarefas não precisam acontecer enquanto o cliente espera: gerar o resumo de um chamado com IA, mandar e-mail, sincronizar com outro sistema. A API **publica um job** numa fila e responde na hora (`202 Accepted`). Um **consumidor** (worker) pega o job depois e faz o trabalho. Se falhar, a fila tenta de novo com espera crescente (*backoff*). Se continuar falhando, o job vai para uma fila de falhas (*dead-letter*) para alguém olhar. No NestJS, isso costuma ser feito com **BullMQ** (fila sobre Redis).
+Algumas tarefas não precisam acontecer enquanto o cliente espera: gerar o resumo de um chamado com IA, mandar e-mail, sincronizar com outro sistema. A API **publica um job** numa fila e responde na hora: `201 Created` quando a rota criou algo (o chamado já existe, só o resumo fica para depois) ou `202 Accepted` quando o próprio pedido ainda será processado. Um **consumidor** (worker) pega o job depois e faz o trabalho. Se falhar, a fila tenta de novo com espera crescente (*backoff*). Se continuar falhando, o job vai para uma fila de falhas (*dead-letter*) para alguém olhar. No NestJS, isso costuma ser feito com **BullMQ** (fila sobre Redis).
 
 ## Modelo mental (UML)
 
@@ -65,7 +65,7 @@ sequenceDiagram
   API-->>API: 201 (não espera a IA)
   Q->>W: job 7 (tentativa 1)
   W--xQ: falha: provedor fora do ar
-  Q->>W: job 7 (tentativa 2, depois de 2 s)
+  Q->>W: job 7 (tentativa 2, depois da espera)
   W->>W: salva o resumo
   W-->>Q: concluído
 ```
@@ -99,7 +99,7 @@ export class SummaryProcessor extends WorkerHost {
 ```
 
 1. O job leva só o **id**, não o objeto inteiro: o consumidor lê o estado atual do banco.
-2. `jobId` fixo evita dois jobs para o mesmo chamado.
+2. `jobId` fixo evita dois jobs para o mesmo chamado. Cuidado: enquanto o job antigo estiver guardado, concluído ou com falha, um novo com o mesmo id é ignorado. Para reprocessar, use o retry do job que falhou.
 3. O consumidor precisa ser **idempotente**: rodar duas vezes não pode duplicar o efeito.
 4. Defina `attempts` e `backoff`; trate os jobs que esgotam as tentativas.
 
@@ -107,7 +107,7 @@ export class SummaryProcessor extends WorkerHost {
 > Teste o consumidor chamando `process()` direto com um job falso e um provedor falso. Não precisa subir Redis para testar a regra.
 
 > [!ATENCAO]
-> Publicar o job **antes** de o chamado estar salvo no banco gera um job para um id que ainda não existe. Publique depois do commit (ou use o padrão outbox do LV2).
+> Publicar o job **antes** de o chamado estar salvo no banco gera um job para um id que ainda não existe. Publique depois do commit (ou use o padrão outbox da Etapa 4).
 
 ## Erros comuns
 

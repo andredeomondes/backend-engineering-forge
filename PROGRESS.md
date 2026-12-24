@@ -5,17 +5,14 @@ Os registros por fase abaixo preservam o histórico do estudo.
 
 ## Próxima sessão
 
-Continue no exercício atual de JavaScript. Pratique ler e modificar uma função
-que recebe um array e devolve um resultado. Use um teste para conferir o que
-esperava.
+1. Feche a `js-13` (classes e protótipos).
+2. Faça o [diagnóstico de JavaScript assíncrono](assessments/phase-gates/diagnostico-js/README.md):
+   até 60 minutos, sem IA.
+3. Estude só as unidades de `js-18` a `js-23` que o diagnóstico indicar.
+4. Abra `ts-01`. Compare `sum` e `sumNumberArray` com o JS que você já escreveu e explique os tipos.
 
-Quando esse fluxo estiver familiar, abra `ts-01` na trilha. Comece por
-`sum` e `sumNumberArray`. Compare com o JS que você já escreveu e explique
-o tipo dos parâmetros e do retorno. Faça uma pequena variação por conta própria.
-
-Em seguida, abra o TicketAtlas (`ts-09`) e faça a primeira tentativa em
-`parseTicketInput`. Os exercícios de JS e TS continuam disponíveis para
-consultar e praticar conforme surgirem dúvidas.
+Depois vem o `ts-09`, a primeira fatia do TicketAtlas, e então o Balcão Express. A sequência segue as
+[quatro etapas](docs/plano-reorg/01-etapas.md) do [ADR 0011](docs/adr/0011-quatro-etapas-por-projetos.md).
 
 [Plano das próximas semanas](docs/curriculum/proximas-semanas.md) ·
 [Auditoria do MIT](docs/curriculum/auditoria-aprendizado-mit.md)

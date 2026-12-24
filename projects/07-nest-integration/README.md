@@ -9,7 +9,7 @@ unlockAfter: null
 
 # Integrações Comerciais com NestJS
 
-**Na trilha:** LV2 · último projeto do nível, depois da API do TicketAtlas, de Design e testes e de Cache e mensageria.
+**Na trilha:** Opcional. As ideias principais estão nos miniprojetos 2, 3 e 4 (Balcão Nest, Limitador Redis e Fila de resumos).
 
 ## Negócio e problema
 
@@ -17,7 +17,7 @@ Uma operação comercial precisa sincronizar alterações de catálogo com forne
 
 ## Stack
 
-NestJS com Fastify, TypeScript, ORM, PostgreSQL, Redis e Jest/Vitest para praticar integração e comparar contratos com Spring.
+NestJS com Fastify, TypeScript, ORM, PostgreSQL, Redis e Jest/Vitest para praticar integração com sistemas externos.
 
 ## Requisitos
 
@@ -135,7 +135,7 @@ erDiagram
   WEBHOOK_EVENTS {
     text id PK
     text supplier_id FK
-    text external_id UK "idempotência"
+    text external_id "único por fornecedor"
     text type
     jsonb payload
     timestamptz received_at
@@ -191,15 +191,15 @@ Em `main.ts`, troque para `NestFactory.create(AppModule, new FastifyAdapter())`.
 
 | Marco | Faça | Pronto quando |
 |---|---|---|
-| Webhook e contrato | assinatura HMAC, idempotência por `externalId` | o mesmo webhook duas vezes gera um job só |
-| Job e retry | BullMQ, backoff exponencial, estado `dead` | teste com API externa fora do ar chega a `dead` |
+| Webhook e contrato | assinatura HMAC, `UNIQUE (supplier_id, external_id)`; evento e job gravados na mesma transação | o mesmo webhook duas vezes gera um job só; o mesmo id de outro fornecedor é aceito |
+| Job e retry | BullMQ, backoff exponencial, estado `dead`; uma varredura enfileira jobs `pending` que não chegaram ao Redis | parar o Redis depois do commit não perde o job; teste com API externa fora do ar chega a `dead` |
 | Reprocesso e auditoria | endpoint do operador com JWT | auditoria registra quem reprocessou |
 | Cache e rate limit | Redis | limite atingido devolve 429 |
-| Comparação | mesma rota em Spring (projeto 05) | tabela de diferenças de código e de teste |
+| Contrato | teste com o fornecedor simulado | uma mudança de schema quebra o teste |
 
 ## Marcos
 
-Webhook/contrato → job e retry → cache/rate limit → comparação com Spring.
+Webhook/contrato → job e retry → cache/rate limit → contrato do fornecedor.
 
 Entregue cada marco em um PR com um caso de aceitação executável. Demonstre a
 mudança e registre uma decisão antes de iniciar o próximo marco.
@@ -227,7 +227,7 @@ critérios acima.
 
 ## Entrevista, extensão e portfólio
 
-- Entrevista — Onde ficam DI, validação e transação em Spring e NestJS?
+- Entrevista — Onde ficam a injeção de dependência, a validação e a transação no NestJS?
 - Extensão opcional — Compare event loop lag antes/depois de isolar trabalho de CPU.
 - Portfólio — README em inglês, ADR do adaptador HTTP e relatório de falhas/retries.
 

@@ -40,8 +40,8 @@ dominado são estados diferentes: marcar "concluído" não implica domínio.
 | AI-Assisted | Agente executa a partir de uma spec; o estudante valida | Requisitos, contexto, critérios de aceitação, revisão de diff, testes |
 | AI Review | Recebe código de IA ou defeituoso de propósito | Bugs, vulnerabilidades, arquitetura, requisitos violados, testes independentes |
 
-Distribuição de referência: LV1–LV2 majoritariamente Manual; LV3–LV5 mistos,
-com AI-Assisted em tarefas já dominadas; LV6–LV7 com AI Review em todo projeto.
+Distribuição de referência por etapa, com os critérios que liberam cada uso, em
+[Programar com agentes](../plano-reorg/03-agentes.md). Conceito novo é sempre Manual.
 
 ## Modalidades de aprendizado por módulo
 

@@ -33,3 +33,6 @@ estão no [ADR 0003](0003-competency-levels-and-gcp.md).
 - [`0010-dsa-programacao-competitiva-cpp.md`](0010-dsa-programacao-competitiva-cpp.md)
   — trilha paralela de algoritmos vira programação competitiva em C++, com 644
   sessões em 14 etapas e as aulas e listas da Maratona UFMG. Ajusta a 0009.
+- [`0011-quatro-etapas-por-projetos.md`](0011-quatro-etapas-por-projetos.md)
+  — quatro etapas guiadas pelo TicketAtlas, 7 miniprojetos, um projeto grande no fim e
+  agentes de código liberados por habilidade. Ajusta a 0007, a 0008, a 0009 e a 0010.

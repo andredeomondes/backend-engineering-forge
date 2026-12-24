@@ -12,6 +12,8 @@ export type UnitSummary = {
   testsFailed: number;
   activeExerciseId?: string;
   completedAt: string | null;
+  /** "tests": testes passaram; "manual": marcada pelo estudante; null: não concluída. */
+  evidence?: "tests" | "manual" | null;
 };
 
 export type Session = {
@@ -28,8 +30,18 @@ export type Session = {
 export type DesktopAccent = "neutral" | "emerald" | "glacier" | "amethyst" | "amber";
 export type DesktopAppearance = { accent: DesktopAccent; light: boolean };
 
-export type StudyTimer = { unitId: string | null; startedAt: number | null; elapsedMs: number };
-export type StudyTimerAction = "start" | "pause" | "finish";
+export type StudyTimer = { unitId: string | null; startedAt: number | null; elapsedMs: number; lastSeenAt?: number; pausedByIdle?: boolean };
+export type StudyTimerAction = "start" | "pause" | "finish" | "beat";
+export type AgentLevel = { id: string; unlocks: string; next: string | null };
+export type Review = {
+  id: number;
+  unitId: string;
+  unitTitle: string;
+  scheduledFor: string;
+  completedAt: string | null;
+  today: boolean;
+  due: boolean;
+};
 
 export type DashboardData = {
   currentUnit: UnitSummary;
@@ -42,6 +54,9 @@ export type DashboardData = {
     totalUnits: number;
     retention: number | null;
     autonomy: number | null;
+    weekMinutes?: number;
+    dueReviews?: number;
+    reviewBacklog?: number;
   };
   recentSessions: Session[];
   units: UnitSummary[];

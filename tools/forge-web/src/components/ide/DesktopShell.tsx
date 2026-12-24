@@ -329,7 +329,7 @@ export function DesktopInspector({
           </button>
         </div>
         <p className={running ? "desktop-studying" : undefined}>
-          {running ? "Estudando" : seconds ? "Sessão pausada" : "Pronto para estudar"}
+          {running ? "Estudando" : timer?.pausedByIdle ? "Pausada por 15 min sem atividade" : seconds ? "Sessão pausada" : "Pronto para estudar"}
         </p>
         {timerError && <p role="alert">{timerError}</p>}
         <button

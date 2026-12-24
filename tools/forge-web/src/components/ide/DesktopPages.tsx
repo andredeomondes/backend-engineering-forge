@@ -30,7 +30,7 @@ import { resolveForgePath } from "../../lib/forge-commands";
 import { screenMap } from "../../lib/forge-help";
 import type { Details } from "../../lib/forge-screen";
 import { formatStudyDuration } from "../../lib/ide-status";
-import { projectProgression } from "../../lib/project-progression";
+import { projectGroups, projectProgression, type ProjectGroup } from "../../lib/project-progression";
 import type { DashboardData } from "../../types";
 import { ExerciseTabs } from "./ExerciseTabs";
 import { TodayOverview } from "./TodayOverview";
@@ -121,7 +121,7 @@ export function DesktopPages({
             {
               id: "trilha",
               title: "Trilha completa",
-              description: "Níveis LV1 a LV7 e a trilha paralela de DSA",
+              description: "As 4 etapas, os projetos grandes e os conteúdos pausados",
               path: "/trilha",
             },
             {
@@ -184,38 +184,45 @@ export function DesktopPages({
       </>
     );
   } else if (route.section === "projetos" && !route.item) {
-    const ladder = [...projectProgression]
-      .sort((a, b) => a.size - b.size || a.from - b.from)
-      .flatMap((stage) => {
-        const item = data.projects.find((entry) => projectSlug(entry.id) === stage.id);
-        return item
-          ? [
-              {
-                id: stage.id,
-                title: item.title,
-                description: `${stage.scope} · ${stage.result}`,
-                path: go(stage.id),
-                done: item.completed,
-              },
-            ]
-          : [];
-      });
-    const other = data.projects.filter(
-      (entry) => !ladder.some((stage) => stage.id === projectSlug(entry.id)),
-    );
+    const rowsOf = (group: ProjectGroup) =>
+      projectProgression
+        .filter((stage) => stage.group === group)
+        .flatMap((stage) => {
+          const item = data.projects.find((entry) => projectSlug(entry.id) === stage.id);
+          return item
+            ? [
+                {
+                  id: stage.id,
+                  title: item.title,
+                  description: `${stage.scope} · ${stage.hours} h · ${stage.result} Pronto quando: ${stage.done}`,
+                  path: go(stage.id),
+                  done: item.completed,
+                },
+              ]
+            : [];
+        });
+    const listed = new Set<string>(projectProgression.map((stage) => stage.id));
+    const archived = data.projects.filter((entry) => !listed.has(projectSlug(entry.id)));
+    const active = [...rowsOf("mini"), ...rowsOf("principal")];
     content = (
       <>
         <p className="desktop-page-meta">
-          {ladder.filter((entry) => entry.done).length} de {ladder.length} entregas
-          concluídas
+          {active.filter((entry) => entry.done).length} de {active.length} entregas do
+          caminho principal. Abra um miniprojeto por vez e leve o que aprendeu para o
+          TicketAtlas.
         </p>
-        <StudyList rows={ladder} onOpen={onOpen} />
-        {other.length > 0 && (
+        {projectGroups.map(({ id, title }) => (
+          <section key={id}>
+            <h2>{title}</h2>
+            <StudyList rows={rowsOf(id)} onOpen={onOpen} />
+          </section>
+        ))}
+        {archived.length > 0 && (
           <section>
-            <h2>Outros projetos e laboratórios</h2>
+            <h2>Arquivo</h2>
             <StudyList
               onOpen={onOpen}
-              rows={other.map((entry) => ({
+              rows={archived.map((entry) => ({
                 id: entry.id,
                 title: entry.title,
                 path: go(projectSlug(entry.id)),
@@ -289,7 +296,9 @@ export function DesktopPages({
                     `${entry.exerciseCount} exercícios`,
                     `~${entry.estimatedHours}h`,
                     entry.testsPassed ? `${entry.testsPassed} testes passando` : "",
-                    entry.status === "completed" ? "concluída" : "",
+                    entry.status === "completed"
+                      ? entry.evidence === "tests" ? "concluída · testes passaram" : "concluída · marcada por mim"
+                      : "",
                   ]
                     .filter(Boolean)
                     .join(" · "),
