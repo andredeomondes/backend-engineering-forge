@@ -60,6 +60,15 @@ function useNow(intervalMs = 1000) {               // hook próprio
 > [!ATENCAO]
 > `useEffect(() => setX(algo))` sem dependências gera um laço infinito: o efeito muda o estado, o estado re-renderiza, o efeito roda de novo.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f43/f06-hooks-efeitos/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f06-hooks-efeitos
+```
+
 ## Erros comuns
 
 - Guardar no estado um valor que dá para calcular (e esquecer de atualizar).

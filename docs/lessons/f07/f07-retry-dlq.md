@@ -22,7 +22,9 @@ stateDiagram-v2
 
 ## Na prática
 
-Com RabbitMQ, a fila principal aponta para uma exchange de *dead-letter*:
+Com RabbitMQ, a fila principal aponta para uma exchange de *dead-letter*, e as esperas são filas
+com prazo (TTL). Quando o prazo vence, o próprio broker devolve a mensagem **só para a fila de
+origem**, pela exchange padrão (`""`), em que a routing key é o nome da fila:
 
 ```ts
 await channel.assertExchange("tickets.dlx", "fanout", { durable: true });
@@ -32,6 +34,17 @@ await channel.assertQueue("notificacoes", {
   durable: true,
   arguments: { "x-dead-letter-exchange": "tickets.dlx" },
 });
+const delays = [1000, 2000, 4000, 8000];
+for (const ms of delays) {
+  await channel.assertQueue(`notificacoes.espera.${ms}`, {
+    durable: true,
+    arguments: {
+      "x-message-ttl": ms,
+      "x-dead-letter-exchange": "",                  // exchange padrão
+      "x-dead-letter-routing-key": "notificacoes",   // volta só para esta fila
+    },
+  });
+}
 ```
 
 Classificar o erro e contar tentativas:
@@ -39,17 +52,20 @@ Classificar o erro e contar tentativas:
 ```ts
 class PermanentError extends Error {}
 
+// channel é um confirm channel: await connection.createConfirmChannel()
 await channel.consume("notificacoes", async (message) => {
+  if (!message) return;
   const attempt = Number(message.properties.headers?.["x-attempt"] ?? 1);
   try {
     await handle(JSON.parse(message.content.toString()));
     channel.ack(message);
   } catch (error) {
-    if (error instanceof PermanentError || attempt >= 5) return channel.nack(message, false, false); // → DLQ
-    const delay = 2 ** (attempt - 1) * 1000;
-    setTimeout(() => channel.publish("tickets", message.fields.routingKey, message.content,
-      { persistent: true, headers: { "x-attempt": attempt + 1 } }), delay);
-    channel.ack(message);
+    if (error instanceof PermanentError || attempt > delays.length)
+      return channel.nack(message, false, false);                       // → DLQ
+    channel.sendToQueue(`notificacoes.espera.${delays[attempt - 1]}`, message.content,
+      { persistent: true, headers: { ...message.properties.headers, "x-attempt": attempt + 1 } });
+    await channel.waitForConfirms();                 // a cópia está guardada no broker
+    channel.ack(message);                            // só então libera a original
   }
 });
 ```
@@ -65,9 +81,20 @@ await channel.consume("notificacoes", async (message) => {
 > [!ATENCAO]
 > Retry sem limite numa mensagem venenosa trava o consumidor (ou a partição, no Kafka) e atrasa todas as outras mensagens.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f07/f07-retry-dlq/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f07-retry-dlq
+```
+
 ## Erros comuns
 
 - Tentar de novo erro de validação.
+- Esperar com `setTimeout` e dar ack: se o processo cair, a mensagem some.
+- Republicar na exchange principal: as outras filas recebem de novo.
 - Backoff fixo e sem limite.
 - DLQ sem monitoramento.
 - Replay sem idempotência, duplicando efeitos.

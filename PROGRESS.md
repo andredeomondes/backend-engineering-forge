@@ -5,17 +5,15 @@ Os registros por fase abaixo preservam o histórico do estudo.
 
 ## Próxima sessão
 
-Continue no exercício atual de JavaScript. Pratique ler e modificar uma função
-que recebe um array e devolve um resultado. Use um teste para conferir o que
-esperava.
+1. Feche a `js-13` (classes e protótipos).
+2. Faça o [diagnóstico de JavaScript assíncrono](exercises/20-pratica/f01/f01-diagnostico-js/README.md):
+   até 60 minutos, sem IA.
+3. Estude só as unidades de `js-18` a `js-23` que o diagnóstico indicar.
+4. Abra `ts-01`. Compare `sum` e `sumNumberArray` com o JS que você já escreveu e explique os tipos.
 
-Quando esse fluxo estiver familiar, abra `ts-01` na trilha. Comece por
-`sum` e `sumNumberArray`. Compare com o JS que você já escreveu e explique
-o tipo dos parâmetros e do retorno. Faça uma pequena variação por conta própria.
-
-Em seguida, abra o TicketAtlas (`ts-09`) e faça a primeira tentativa em
-`parseTicketInput`. Os exercícios de JS e TS continuam disponíveis para
-consultar e praticar conforme surgirem dúvidas.
+Depois vem o `ts-09`, a sua primeira API, e então o Balcão Express. A sequência segue os
+[quatro blocos](docs/plano-reorg/01-etapas.md) do [ADR 0012](docs/adr/0012-quatro-blocos-plateia.md), e o projeto
+final é a [plate.ia](projects/24-plateia/README.md).
 
 [Plano das próximas semanas](docs/curriculum/proximas-semanas.md) ·
 [Auditoria do MIT](docs/curriculum/auditoria-aprendizado-mit.md)
@@ -109,7 +107,7 @@ de exercícios da Maratona UFMG. Guia: [`algorithm-practice.md`](docs/curriculum
 Próximo passo: sessão 1 no painel Algoritmos (DSA), em C++.
 
 - [ ] Etapa 1 — Fundamentos em C++ (sessões 1–60)
-- [ ] Sessão 01 da unidade antiga — Big O básico + arrays (`exercises/12-dsa-algorithms/session-01-big-o-arrays`), opcional como apoio
+- [ ] Unidade antiga, fora da trilha — Big O básico + arrays (`exercises/12-dsa-algorithms/session-01-big-o-arrays`), opcional como apoio
 
 ## Trilhas opcionais
 

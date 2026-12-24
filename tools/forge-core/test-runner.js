@@ -25,7 +25,7 @@ export function summarizeRun(code, output) {
   return { success: code === 0 && total > 0, passed, failed, total };
 }
 
-function runProcess(command, args, { timeoutMs = 30_000, ...options } = {}) {
+export function runProcess(command, args, { timeoutMs = 30_000, ...options } = {}) {
   return new Promise((resolve, reject) => {
     // Dentro de `node --test` o filho herdaria NODE_TEST_CONTEXT e mudaria o formato da saída.
     const env = { ...process.env };

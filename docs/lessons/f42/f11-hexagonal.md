@@ -105,6 +105,15 @@ npx depcruise src --include-only "^src" --validate .dependency-cruiser.cjs
 > [!ATENCAO]
 > Para um CRUD simples, hexagonal completa é exagero. Use quando houver regra de negócio de verdade ou mais de uma forma de entrada e saída.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f42/f11-hexagonal/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f11-hexagonal
+```
+
 ## Erros comuns
 
 - Núcleo importando tipos do ORM ou do framework.

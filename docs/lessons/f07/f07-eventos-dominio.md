@@ -1,4 +1,4 @@
-# Eventos de domínio do TicketAtlas: chamado criado e atribuído
+# Eventos de domínio: criado e atribuído
 
 > **Pergunta central:** como aviso o resto do sistema de que algo importante aconteceu, sem o módulo de chamados conhecer quem vai reagir?
 
@@ -95,6 +95,15 @@ class Ticket {
 
 > [!ATENCAO]
 > Evento não é comando. `ticket.created` diz o que aconteceu; `send-email` diz o que fazer. Misturar os dois acopla quem emite a quem reage.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f07/f07-eventos-dominio/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f07-eventos-dominio
+```
 
 ## Erros comuns
 

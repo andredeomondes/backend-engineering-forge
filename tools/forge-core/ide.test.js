@@ -23,27 +23,40 @@ test("o explorador segue JavaScript, depois TypeScript e só então o TicketAtla
   assert.match(current.unitId, /^js-/);
 });
 
-test("a DSA em C++ mostra o progresso das sessões em cada etapa", () => {
+test("a barra lateral mostra só os quatro blocos, a plate.ia e a DSA", () => {
   const trail = getTrail();
-  assert.equal(trail.sheet.dsa.sessionsTotal > 600, true);
-  const dsa = buildExplorer(trail).find(({ id }) => id === "dsa");
-  const stages = flatten(dsa.children).filter(({ kind, label }) => kind === "item" && label.startsWith("Etapa"));
-  assert.ok(stages.length >= 7);
-  assert.ok(stages.every(({ label }) => /\d+\/\d+ sessões$/.test(label)));
-  assert.equal(stages.filter(({ state }) => state === "current").length, 1);
+  const roots = buildExplorer(trail);
+  assert.deepEqual(roots.map(({ id }) => id), ["lv1", "lv2", "lv3", "lv4", "plateia", "dsa"]);
+  const paused = trail.levels.filter((level) => level.parallel).flatMap((level) => level.phases);
+  const nodes = flatten(roots).filter(({ kind }) => kind === "node").map(({ id }) => id);
+  for (const phase of paused) assert.ok(!nodes.includes(trail.nodes.find((node) => node.phase === phase).id));
+  assert.equal(roots.at(-1).count, `0/${trail.sheet.dsa.essentials.total}`);
 });
 
-test("explorer lista lv1…lv6, depois as paralelas (lv7 e DSA); o arquivo (lv8) fica oculto", () => {
-  const roots = buildExplorer(getTrail());
-  assert.deepEqual(
-    roots.map(({ id }) => id),
-    ["lv1", "lv2", "lv3", "lv4", "lv5", "lv6", "lv7", "dsa"],
-  );
-  assert.deepEqual(
-    roots.filter(({ dashed }) => dashed).map(({ id }) => id),
-    ["lv5", "lv6", "lv7", "dsa"],
-  );
-  assert.ok(roots.every(({ kind }) => kind === "level"));
+test("a fase mostra os próximos quatro; feitos e restantes ficam dobrados, sem sumir", () => {
+  const trail = structuredClone(getTrail());
+  const phase = trail.nodes.find((node) => node.id === "f01");
+  phase.items.slice(0, 5).forEach((item) => { item.done = true; });
+  const node = flatten(buildExplorer(trail)).find(({ id }) => id === "f01");
+  assert.equal(node.children[0].label, "5 concluídos");
+  assert.equal(node.children[0].children.length, 5);
+  assert.equal(node.children.length, 6);
+  assert.match(node.children.at(-1).label, /^Mais \d+$/);
+  assert.equal(flatten([node]).filter(({ kind }) => kind === "item").length, phase.items.length);
+  assert.ok(flatten([node]).every(({ label }) => !label.startsWith("Unidade ")));
+});
+
+test("os 40 problemas essenciais existem no calendário, 4 por padrão e sem repetir", async () => {
+  const { essentialDays, essentialPatterns, essentialProgress } = await import("./algorithm-essentials.js");
+  const { algorithmCalendar } = await import("./algorithm-calendar.js");
+  const { algorithmPractices } = await import("./algorithms.js");
+  assert.equal(essentialDays.length, 40);
+  assert.ok(essentialPatterns.every(({ days }) => days.length === 4));
+  const ids = essentialDays.map((day) => algorithmCalendar.find((entry) => entry.day === day).practiceId);
+  assert.equal(new Set(ids).size, 40);
+  assert.ok(ids.every((id) => algorithmPractices.some((practice) => practice.id === id)));
+  assert.deepEqual(essentialProgress([1, 2]), { done: 1, total: 40, nextDay: 3 });
+  assert.equal(essentialProgress(essentialDays).nextDay, null);
 });
 
 test("only the first pending item of the first pending level is current", () => {

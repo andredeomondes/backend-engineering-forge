@@ -57,6 +57,21 @@ function Counter() {
 > [!ATENCAO]
 > `tickets.push(novo); setTickets(tickets)` não redesenha a tela: é o mesmo array. Use `setTickets([...tickets, novo])`.
 
+## Como fica a tela
+
+![A lista de chamados que você vai construir](../../telas/ticketatlas-lista.png)
+
+As telas com medidas estão em [Telas do front](../../telas/README.md). Siga o conteúdo e os estados; o estilo pode ser seu.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f43/f06-componentes-props/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f06-componentes-props
+```
+
 ## Erros comuns
 
 - Copiar props para o estado "por garantia" e ficar com dois valores que divergem.

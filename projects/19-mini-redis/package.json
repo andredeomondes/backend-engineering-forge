@@ -1,0 +1,12 @@
+{
+  "name": "mini-redis",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.ts",
+    "test": "node --test tests/rule.test.ts",
+    "test:redis": "node --test tests/redis.test.ts"
+  },
+  "dependencies": { "ioredis": "^5.4.0" },
+  "devDependencies": { "@types/node": "^24.0.0" }
+}

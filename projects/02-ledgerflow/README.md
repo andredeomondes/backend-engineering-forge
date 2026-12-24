@@ -55,6 +55,12 @@ Invariantes que o sistema precisa garantir do M1 em diante:
 O front React (Fase 6) inclui: login, saldo, extrato com filtros e
 tela de transferência.
 
+## Telas
+
+![Conta](../../docs/telas/ledgerflow-inicio.png)
+
+![Transferir](../../docs/telas/ledgerflow-transferir.png)
+
 ## Guia do projeto
 
 ### Casos de uso

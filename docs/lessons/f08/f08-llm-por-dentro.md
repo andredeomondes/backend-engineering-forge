@@ -10,6 +10,16 @@ Entender as peças explica custo, latência e limites que você sentirá ao inte
 
 ## Modelo mental
 
+```mermaid
+flowchart LR
+  T[Texto] --> K[Tokens]
+  K --> E[Vetores]
+  E --> A["Camadas de atenção: cada token olha os anteriores"]
+  A --> P[Probabilidade do próximo token]
+  P --> S[Escolhe um e repete]
+  S --> K
+```
+
 ```text
 texto ──tokenizar──▶ [ids] ──embeddings──▶ camadas de transformer (atenção + MLP)
                                               │
@@ -38,6 +48,15 @@ texto ──tokenizar──▶ [ids] ──embeddings──▶ camadas de transf
 
 > [!DICA]
 > Ponha o conteúdo estável (instruções longas, documentos) no **início** do prompt e o variável no fim: favorece reaproveitamento por cache.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f08/f08-llm-por-dentro/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f08-llm-por-dentro
+```
 
 ## Erros comuns
 

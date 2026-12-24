@@ -101,6 +101,15 @@ export class ZodPipe<T> implements PipeTransform {
 > [!ATENCAO]
 > Sem `ValidationPipe` registrado, os decorators `@IsString()` não fazem nada: o dado passa sem validação.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f44/f09-dto-validation-pipe/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f09-dto-validation-pipe
+```
+
 ## Erros comuns
 
 - Validar dentro do service com `if` espalhado.

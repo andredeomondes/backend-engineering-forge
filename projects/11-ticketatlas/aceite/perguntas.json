@@ -1,0 +1,9 @@
+{
+  "comFonte": [
+    { "pergunta": "Qual é o prazo para pedir reembolso?", "guia": "reembolso" }
+  ],
+  "semResposta": ["Qual é a previsão do tempo para amanhã?"],
+  "soAtendente": [
+    { "pergunta": "Qual é o limite de estorno de um atendente?", "guia": "limites-internos" }
+  ]
+}

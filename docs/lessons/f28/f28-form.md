@@ -8,6 +8,16 @@ Formulário é a porta de entrada de dados do mundo externo, e dado externo é *
 
 ## Modelo mental
 
+```mermaid
+flowchart LR
+  S[submit] --> V{Título de 1 a 80?}
+  V -->|não| E["aria-invalid + mensagem ligada + foco no campo"]
+  V -->|sim| D[desabilita o botão]
+  D --> R{Servidor aceitou?}
+  R -->|sim| L[limpa e avisa]
+  R -->|não| M[mostra o motivo e mantém o texto digitado]
+```
+
 ```text
 <form> ─ submit ─▶ validar ─ erro ─▶ mostrar mensagem junto do campo
                        └─ ok ──▶ enviar / usar os dados
@@ -45,6 +55,21 @@ form.addEventListener("submit", (event) => {
 
 > [!DICA]
 > Escreva a mensagem dizendo **o que fazer** ("Informe um e-mail válido"), não o que falhou ("Campo inválido").
+
+## Como fica a tela
+
+![Abrir chamado: erro no campo, envio em andamento e falha de rede](../../telas/ticketatlas-abrir.png)
+
+As telas com medidas estão em [Telas do front](../../telas/README.md). Siga o conteúdo e os estados; o estilo pode ser seu.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f28/f28-form/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f28-form
+```
 
 ## Erros comuns
 

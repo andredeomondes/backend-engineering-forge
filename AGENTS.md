@@ -2,14 +2,15 @@
 
 ## Contexto mínimo
 
-O Forge segue a **trilha AI Engineer** ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)).
-Alvo do estudante: AI Engineer e FDE; Backend e Full Stack com IA também.
-TypeScript é a linguagem principal, da primeira API à integração inicial
-com IA. Python entra quando a prática de avaliação, busca ou agente pedir.
+O Forge segue a **trilha AI Engineer** ([ADR 0007](docs/adr/0007-ai-engineer-ts-python.md)), em
+quatro blocos guiados pela plate.ia, o projeto final ([ADR 0012](docs/adr/0012-quatro-blocos-plateia.md)).
+Alvo do estudante: engenheiro de IA e full stack, com o jeito de trabalhar do FDE.
+TypeScript é a linguagem do produto, e Python, a da IA, desde o Bloco 1.
+O TicketAtlas é só o sistema de treino das aulas.
 
 Fonte da verdade: `docs/curriculum/trilha.json` e a seção "Próxima sessão"
 de `PROGRESS.md`. Use a ponte de JavaScript para TypeScript em `ts-01` antes
-do `ts-09`, primeira fatia do TicketAtlas.
+do `ts-09`, a primeira API.
 O roteiro de 540 dias é legado. A matriz de
 módulos continua em `docs/curriculum/formation-plan.json`; rode
 `node tools/forge-core/render-formation.js` após alterá-la. Módulos com
@@ -42,6 +43,7 @@ Antes de qualquer alteração:
 | Trilha poliglota | `docs/tracks/` |
 | Projeto ativo | `projects/<projeto>/README.md` |
 | Painel local | `docs/architecture/forge-web-local.md` |
+| Blocos, destinos e níveis de agente | `docs/plano-reorg/` |
 | Decisões | `docs/adr/` |
 | Biblioteca técnica (livros) | skill `forge-knowledge`; `knowledge/INDEX.md`; `docs/knowledge-library.md` |
 
@@ -55,9 +57,14 @@ Não leia toda a documentação por padrão. `BACKEND_ENGINEERING_FORGE.md` é u
 - `PROGRESS.md` prevalece para o estado narrativo e de mentoria; `.forge/forge.db` para as marcações de progresso do painel.
 - Commits `sync: …` são automáticos do ForgeOS (progresso entre computadores). Não edite `progress/forge-state.json` à mão nem reescreva esses commits.
 - .NET ou Go pode ser ativada a qualquer momento, por escolha do estudante.
-- Exercícios completos são preparados para a unidade atual e, no máximo, as
-  duas seguintes. Para o restante, mantenha apenas catálogo, objetivo e gate.
+- Todo item dos quatro blocos tem teoria e exercício prático com testes que começam falhando
+  (`exercises/20-pratica/`); item de projeto tem código inicial ou testes de aceite. Item novo só
+  entra com os dois: `tools/forge-core/practice.test.js` confere. Níveis pausados ficam no catálogo.
+- IA liberada na plate.ia e proibida nos miniprojetos. Na plate.ia, reserva, papéis, pagamento, avaliação e limites do
+  agente são escritos pelo estudante; não os escreva por ele.
+- O agente só escreve código do estudante conforme o nível dele, de L1 a L4 ([critérios](docs/plano-reorg/03-agentes.md)).
 - Não altere exercícios concluídos nem forneça soluções antes da tentativa.
+- Gabaritos ficam em `solutions/locked/`, ignorada pelo Git. Não os cite em relatórios.
 
 ## Validação
 

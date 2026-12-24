@@ -10,6 +10,15 @@ Regra de ouro: **código e configuração são coisas separadas.** O que é segr
 
 ## Modelo mental
 
+```mermaid
+flowchart LR
+  E[".env no seu PC · fora do Git"] --> P[process.env]
+  S[Segredos do servidor ou do CI] --> P
+  P --> V{lerConfig valida na subida}
+  V -->|ok| A[App inicia com config tipada]
+  V -->|faltou algo| X[Para na hora e diz o nome, nunca o valor]
+```
+
 ```text
   sistema operacional ──▶ ambiente do processo ──▶ seu programa
   (PORT=3000, DB_URL=…)    (cópia herdada)          process.env.PORT
@@ -74,6 +83,15 @@ O `.env.example` documenta quais variáveis o projeto exige: quem clona copia pa
 
 > [!ATENCAO]
 > Um segredo que já foi para o repositório está **vazado**, mesmo que você apague o arquivo depois (a história guarda tudo). Troque a chave imediatamente.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f00/f00-env-dotenv/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f00-env-dotenv
+```
 
 ## Erros comuns
 

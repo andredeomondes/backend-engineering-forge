@@ -64,8 +64,14 @@ export const api = {
     request<DesktopAppearance>("/api/desktop-appearance", { method: "PUT", body: JSON.stringify(appearance) }),
   studySessions: () => request<import("./types").Session[]>("/api/study-sessions"),
   studyTimer: () => request<import("./types").StudyTimer>("/api/study-timer"),
-  updateStudyTimer: (action: import("./types").StudyTimerAction, unitId: string) =>
-    request<import("./types").StudyTimer>("/api/study-timer", { method: "POST", body: JSON.stringify({ action, unitId }) }),
+  updateStudyTimer: (action: import("./types").StudyTimerAction, unitId: string, confirmed = false) =>
+    request<import("./types").StudyTimer>("/api/study-timer", { method: "POST", body: JSON.stringify({ action, unitId, confirmed }) }),
+  agentLevel: () => request<import("./types").AgentLevel>("/api/agent-level"),
+  setAgentLevel: (level: string) =>
+    request<import("./types").AgentLevel>("/api/agent-level", { method: "PUT", body: JSON.stringify({ level }) }),
+  reviews: () => request<import("./types").Review[]>("/api/reviews"),
+  finishReview: (id: number, confidence: number) =>
+    request<import("./types").Review[]>(`/api/reviews/${id}/complete`, { method: "POST", body: JSON.stringify({ confidence }) }),
   unit: (unitId: string) => request<import("./types").UnitDetail>(`/api/units/${unitId}`),
   focus: (unitId: string) =>
     request<import("./types").UnitDetail>("/api/focus", {
@@ -115,6 +121,16 @@ export const api = {
   trail: () => request<import("./types").TrailData>("/api/trail"),
   theory: (itemId: string) =>
     request<import("./types").TheoryPage>(`/api/theory/${encodeURIComponent(itemId)}`),
+  practice: (itemId: string) =>
+    request<import("./types").Practice>(`/api/theory/${encodeURIComponent(itemId)}/practice`),
+  savePractice: (itemId: string, content: string, revision: string) =>
+    request<import("./types").PracticeFile>(`/api/theory/${encodeURIComponent(itemId)}/practice`, {
+      method: "PUT", body: JSON.stringify({ content, revision }),
+    }),
+  testPractice: (itemId: string) =>
+    request<import("./types").PracticeRun>(`/api/theory/${encodeURIComponent(itemId)}/practice/tests`, {
+      method: "POST", body: "{}",
+    }),
   saveTheoryNote: (itemId: string, note: { summary?: string; mindmap?: string }) =>
     request<import("./types").StudyNote>(`/api/theory/${encodeURIComponent(itemId)}/note`, {
       method: "PUT", body: JSON.stringify(note),

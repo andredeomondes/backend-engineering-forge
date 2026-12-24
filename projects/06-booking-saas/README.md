@@ -9,7 +9,7 @@ unlockAfter: null
 
 # SaaS de Agendamentos
 
-**Na trilha:** LV3 · último projeto do nível, depois da interface React do TicketAtlas (marco 5). Primeiro full stack do zero.
+**Na trilha:** Pausado · aprofundamento opcional. Não faz parte das quatro etapas.
 
 ## Negócio e problema
 
@@ -24,6 +24,10 @@ NestJS, PostgreSQL e Next.js, tudo em TypeScript, para integrar um fluxo comerci
 - Funcionais — Publicar disponibilidade, agendar, cancelar e administrar a agenda.
 - Não funcionais — Fuso horário explícito, isolamento por organização e interface funcional no celular.
 - História e tarefa técnica — Como cliente, quero reservar um horário; como administrador, quero limitar acesso à minha agenda.
+
+## Telas
+
+![Escolher horário](../../docs/telas/agendamentos-inicio.png)
 
 ## Guia do projeto
 
@@ -223,7 +227,7 @@ mudança e registre uma decisão antes de iniciar o próximo marco.
 
 - Testes — Testcontainers com concorrência e teste ponta a ponta do fluxo com React.
 - Segurança — Verificar autorização entre organizações, proteger credenciais e limitar dados pessoais.
-- Execução local — Compose para API, banco e UI; demo em Cloud Run quando viável.
+- Execução local — Compose para API, banco e UI; demo na AWS quando viável.
 
 ## Aceitação e conclusão
 

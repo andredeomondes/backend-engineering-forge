@@ -79,7 +79,7 @@ export function DesktopLesson({
   const openUnit = (id: string) => onOpen(`/unidade/${id}`);
 
   return (
-    <article className="desktop-lesson">
+    <article className="desktop-lesson" key={unit.id}>
       <div className="desktop-crumbs">
         <button type="button" onClick={() => onOpen("/trilha")}>
           Trilha

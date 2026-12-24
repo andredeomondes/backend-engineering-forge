@@ -62,6 +62,15 @@ npx eslint-plugin-security   # regras que acham padrões perigosos
 > [!ATENCAO]
 > Esconder o botão na tela não é controle de acesso. Toda regra de permissão é verificada no servidor, em toda rota.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f42/f42-seguranca-aplicacao/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f42-seguranca-aplicacao
+```
+
 ## Erros comuns
 
 - Autorizar só no front.

@@ -15,6 +15,7 @@ import {
   Palette,
   Pause,
   Play,
+  Sparkles,
   Square,
   Sun,
   Target,
@@ -26,6 +27,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { api } from "../../api";
 import { openBook } from "../../lib/books";
 import { formatStudyDuration } from "../../lib/ide-status";
+import { applyMotion, readMotion } from "../../lib/motion";
 import type {
   DashboardData,
   DesktopAccent,
@@ -35,6 +37,7 @@ import type {
   TrailData,
 } from "../../types";
 import "./desktop.css";
+import "../../styles/motion.css";
 
 const version = `v${__FORGE_VERSION__}`;
 export const accents = {
@@ -189,6 +192,8 @@ export function DesktopHeader({
   exerciseFocused: boolean;
   onExerciseFocus?: () => void;
 }) {
+  const [motion, setMotion] = useState(readMotion);
+  useEffect(() => applyMotion(motion), [motion]);
   return (
     <header className="desktop-header" data-tauri-drag-region>
       <div className="desktop-leading" data-tauri-drag-region>
@@ -261,6 +266,16 @@ export function DesktopHeader({
         <button
           type="button"
           className="desktop-mode"
+          aria-pressed={motion}
+          title="Animações"
+          aria-label={motion ? "Desligar animações" : "Ligar animações"}
+          onClick={() => setMotion(!motion)}
+        >
+          <Sparkles size={17} />
+        </button>
+        <button
+          type="button"
+          className="desktop-mode"
           onClick={onMode}
           aria-label={light ? "Ativar modo escuro" : "Ativar modo claro"}
         >
@@ -329,7 +344,7 @@ export function DesktopInspector({
           </button>
         </div>
         <p className={running ? "desktop-studying" : undefined}>
-          {running ? "Estudando" : seconds ? "Sessão pausada" : "Pronto para estudar"}
+          {running ? "Estudando" : timer?.pausedByIdle ? "Pausada por 15 min sem atividade" : seconds ? "Sessão pausada" : "Pronto para estudar"}
         </p>
         {timerError && <p role="alert">{timerError}</p>}
         <button
@@ -356,16 +371,16 @@ export function DesktopInspector({
             ? `${sheet.level.name} · ${sheet.phasesDone} de ${sheet.phasesTotal} fases`
             : "Lendo progresso…"}
         </p>
-        {sheet?.dsa.sessionsTotal ? (
+        {sheet?.dsa.essentials ? (
           <button
             type="button"
             className="desktop-goal"
-            onClick={() => onOpen("/trilha/f12")}
+            onClick={() => onOpen("/algoritmos")}
           >
             <span>
-              DSA C++ · {sheet.dsa.sessionsDone} de {sheet.dsa.sessionsTotal} sessões
+              DSA em C++ · {sheet.dsa.essentials.done} de {sheet.dsa.essentials.total}
             </span>
-            <strong>{sheet.dsa.percent}%</strong>
+            <ChevronRight size={15} />
           </button>
         ) : null}
       </section>
@@ -378,8 +393,8 @@ export function DesktopInspector({
           className="desktop-goal"
           onClick={() => onOpen("/algoritmos")}
         >
-          <span>Exercícios de DSA</span>
-          <strong>{Math.min(dsaToday, 2)}/2</strong>
+          <span>DSA · um problema por semana</span>
+          <strong>{dsaToday ? "feito" : ""}</strong>
         </button>
         <button type="button" className="desktop-goal" onClick={() => onOpen("/semana")}>
           Plano da semana <ChevronRight size={15} />

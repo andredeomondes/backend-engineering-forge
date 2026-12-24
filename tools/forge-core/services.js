@@ -9,6 +9,7 @@ import {
   listAllStudySessions,
   listAllHintReveals,
   listDueReviews,
+  weekStudyMinutes,
   listRevealedHints,
   listReviews,
   listStudySessions,
@@ -66,6 +67,14 @@ function computeStreak(dates, today = localDateString()) {
   return streak;
 }
 
+/** "tests": a suíte ou todas as missões passaram. "manual": concluída por marcação. */
+function completionEvidence(unit, progress, missionRows) {
+  if (progress?.status !== "completed") return null;
+  const passed = new Set(missionRows.filter((row) => row.lastResult === "pass").map((row) => row.exerciseId));
+  const allMissions = unit.exercises.length > 0 && unit.exercises.every((exercise) => passed.has(exercise.id));
+  return progress.lastTestSuccess || allMissions ? "tests" : "manual";
+}
+
 function unitSummary(unit, progress) {
   return {
     id: unit.id,
@@ -101,12 +110,26 @@ function completedProjects() {
  * trocar o foco). Nesse caso a próxima missão é a primeira unidade não
  * concluída depois dela, ou a primeira não concluída da trilha.
  */
-export function resolveCurrentUnit(units, progress, storedUnitId) {
+export function resolveCurrentUnit(units, progress, storedUnitId, order = units) {
   const done = (unit) => progress.get(unit.id)?.status === "completed";
   const stored = units.find((unit) => unit.id === storedUnitId) || units[0];
   if (!stored || !done(stored)) return stored;
-  const after = units.slice(units.indexOf(stored) + 1).find((unit) => !done(unit));
-  return after || units.find((unit) => !done(unit)) || stored;
+  const after = order.slice(order.findIndex((unit) => unit.id === stored.id) + 1).find((unit) => !done(unit));
+  return after || order.find((unit) => !done(unit)) || units.find((unit) => !done(unit)) || stored;
+}
+
+/** Unidades essenciais na ordem das etapas: pula as opcionais e os níveis pausados ou arquivados. */
+export function essentialUnits(units, content = loadTrailContent()) {
+  const phases = content.levels
+    .filter((level) => !level.parallel && !level.hidden)
+    .flatMap((level) => level.phases);
+  return phases.flatMap((phase) => {
+    const node = content.nodes.find((entry) => entry.phase === phase && entry.units);
+    if (!node) return [];
+    return buildNodeItems({ ...node, items: [] }, units, new Set())
+      .filter((item) => !item.optional)
+      .map((item) => units.find((unit) => unit.id === item.id));
+  });
 }
 
 export function getDashboard() {
@@ -115,7 +138,7 @@ export function getDashboard() {
   const progressRows = listUnitProgress();
   const progress = new Map(progressRows.map((row) => [row.unitId, row]));
   const storedUnitId = getSetting("current_unit", units[0]?.id || "js-01");
-  const currentUnit = resolveCurrentUnit(units, progress, storedUnitId);
+  const currentUnit = resolveCurrentUnit(units, progress, storedUnitId, essentialUnits(units));
   const stats = getStudyStats();
   const completed = progressRows.filter((row) => row.status === "completed").length;
   const assisted = progressRows.filter((row) => row.attempts > 0);
@@ -127,7 +150,8 @@ export function getDashboard() {
     : null;
 
   const activeExercises = new Map();
-  for (const exercise of listExerciseProgress()) {
+  const missionRows = Map.groupBy(listExerciseProgress(), (row) => row.unitId);
+  for (const exercise of [...missionRows.values()].flat()) {
     const timestamp = [exercise.lastRunAt, exercise.manualAt]
       .filter(Boolean)
       .sort()
@@ -138,7 +162,8 @@ export function getDashboard() {
     }
   }
   const unitSummaries = units.map((unit) => {
-    const summary = unitSummary(unit, progress.get(unit.id));
+    const row = progress.get(unit.id);
+    const summary = { ...unitSummary(unit, row), evidence: completionEvidence(unit, row, missionRows.get(unit.id) ?? []) };
     const active = activeExercises.get(unit.id);
     return active ? { ...summary, activeExerciseId: active.id } : summary;
   });
@@ -167,7 +192,9 @@ export function getDashboard() {
       totalUnits: units.length,
       retention: stats.reviewAverage ? Math.round((stats.reviewAverage / 5) * 100) : null,
       autonomy,
-      dueReviews: listDueReviews().length,
+      weekMinutes: weekStudyMinutes(),
+      dueReviews: todayReviews(units, currentUnit?.id).length,
+      reviewBacklog: listDueReviews().length,
     },
     recentSessions: listStudySessions(5),
     units: unitSummaries,
@@ -380,10 +407,50 @@ export async function testUnit(unitId, exerciseId, runTests = runUnitTests) {
   };
 }
 
+export const DAILY_REVIEWS = 3;
+
+/**
+ * Até 3 revisões por dia, uma por unidade: primeiro os pré-requisitos da unidade
+ * atual, depois as mais atrasadas. As demais continuam guardadas.
+ */
+export function todayReviews(units = listUnits(), currentUnitId = getDashboard().currentUnit?.id) {
+  const today = localDateString();
+  const doneToday = listReviews().filter(
+    (review) => review.completedAt && localDateString(new Date(`${review.completedAt.replace(" ", "T")}Z`)) === today,
+  );
+  const needed = new Set(units.find((unit) => unit.id === currentUnitId)?.prerequisites ?? []);
+  const seen = new Set(doneToday.map((review) => review.unitId));
+  return listDueReviews(today)
+    .sort((a, b) => Number(needed.has(b.unitId)) - Number(needed.has(a.unitId)))
+    .filter((review) => !seen.has(review.unitId) && seen.add(review.unitId))
+    .slice(0, Math.max(0, DAILY_REVIEWS - doneToday.length));
+}
+
+export const AGENT_LEVELS = [
+  { id: "L0", unlocks: "explicações e pistas", next: "Refazer uma rota sem IA, com os testes passando." },
+  { id: "L1", unlocks: "agente revisa meu código", next: "Escrever uma spec com 5 critérios, criar um teste que falha e achar 3 de 4 defeitos plantados." },
+  { id: "L2", unlocks: "agente edita um módulo", next: "5 entregas seguidas explicadas sem consulta e 1 bug corrigido sem IA." },
+  { id: "L3", unlocks: "várias tarefas ou worktrees", next: "CI que bloqueia merge, ameaças escritas e uma reversão ensaiada." },
+  { id: "L4", unlocks: "projeto grande", next: null },
+];
+
+export function getAgentLevel() {
+  const id = getSetting("agent_level", "L0");
+  return AGENT_LEVELS.find((level) => level.id === id) ?? AGENT_LEVELS[0];
+}
+
+export function setAgentLevel(id) {
+  if (!AGENT_LEVELS.some((level) => level.id === id)) throw new Error("Nível de agente inválido.");
+  setSetting("agent_level", id);
+  return getAgentLevel();
+}
+
 export function getReviews() {
   const units = new Map(listUnits().map((unit) => [unit.id, unit]));
+  const today = new Set(todayReviews().map((review) => review.id));
   return listReviews().map((review) => ({
     ...review,
+    today: today.has(review.id),
     unitTitle: units.get(review.unitId)?.title || review.unitId,
     due: !review.completedAt && review.scheduledFor <= localDateString(),
   }));
@@ -454,6 +521,7 @@ export function getTrail() {
       units,
       new Map(listUnitProgress().map((row) => [row.unitId, row])),
       getSetting("current_unit", units[0]?.id || "js-01"),
+      essentialUnits(units),
     )?.id,
     algorithm: trailAlgorithm(),
   });

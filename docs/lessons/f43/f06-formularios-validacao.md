@@ -72,6 +72,21 @@ function TicketForm({ onCreate }: { onCreate: (input: TicketInput) => Promise<vo
 > [!ATENCAO]
 > Validar só no front é decoração. O servidor sempre valida de novo.
 
+## Como fica a tela
+
+![Abrir chamado: erro no campo, envio em andamento e falha de rede](../../telas/ticketatlas-abrir.png)
+
+As telas com medidas estão em [Telas do front](../../telas/README.md). Siga o conteúdo e os estados; o estilo pode ser seu.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f43/f06-formularios-validacao/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f06-formularios-validacao
+```
+
 ## Erros comuns
 
 - Mensagem genérica ("Erro") sem dizer o que corrigir.

@@ -54,6 +54,15 @@ git diff                                       # revise cada linha antes do comm
 > [!ATENCAO]
 > Mudar só a tela e deixar o servidor recusar (ou o contrário) é o bug mais comum de regra duplicada. O teste HTTP pega isso.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f26/f26-autonomia/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f26-autonomia
+```
+
 ## Erros comuns
 
 - Implementar sem teste e "testar clicando".

@@ -72,6 +72,15 @@ psql postgres://postgres:dev@localhost:5432/postgres -f migrations/001_tickets.s
 > [!ATENCAO]
 > Montar SQL com template string (`` `WHERE status = '${status}'` ``) abre SQL injection.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f26/f26-postgres/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f26-postgres
+```
+
 ## Erros comuns
 
 - Regra só no código e banco aceitando qualquer coisa.

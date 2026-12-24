@@ -12,6 +12,20 @@ Quase toda a web é uma conversa entre dois papéis. O **cliente** (navegador, a
 
 ## Modelo mental
 
+```mermaid
+sequenceDiagram
+  participant C as Cliente
+  participant D as DNS
+  participant S as Servidor
+  C->>D: qual o IP de api.exemplo.com?
+  D-->>C: 203.0.113.7
+  C->>S: SYN
+  S-->>C: SYN + ACK
+  C->>S: ACK (conexão aberta)
+  C->>S: bytes do pedido, em um ou mais pedaços
+  S-->>C: bytes da resposta
+```
+
 ```text
  Navegador                         DNS                      Servidor
     │  "qual o IP de exemplo.com?"  │                           │
@@ -64,6 +78,15 @@ O `-v` imprime a resolução do nome, a conexão TCP e depois o pedido e a respo
 
 > [!NA PRATICA]
 > "Não consigo acessar a API" quase sempre cai em uma destas perguntas: o **nome** resolve? (DNS) A **porta** está aberta e o processo escutando? (TCP) O **protocolo** está certo, HTTP e não HTTPS? (aplicação). Investigue em ordem.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f00/f00-cliente-servidor-dns-tcp/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f00-cliente-servidor-dns-tcp
+```
 
 ## Erros comuns
 

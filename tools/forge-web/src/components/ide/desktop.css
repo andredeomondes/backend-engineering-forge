@@ -166,12 +166,17 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .ide--desktop .ide-tree-item.is-current > button:not([aria-current="page"]) { color: var(--foreground); background: none; }
 .ide--desktop .ide-tree-item.is-done > button .ide-tree-label { color: var(--muted); }
 .ide--desktop .ide-tree-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ide--desktop .ide-tree-count { margin-left: auto; padding-left: 8px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.desktop-folded { margin-top: 4px; border-top: 1px solid var(--line); }
+.desktop-page-meta + .desktop-folded, section + .desktop-folded { margin-top: 18px; }
+.desktop-folded > summary { min-height: 44px; display: flex; align-items: center; color: var(--muted); font-weight: 600; cursor: pointer; }
+.desktop-folded > summary::before { content: "▸"; width: 18px; }
+.desktop-folded[open] > summary::before { content: "▾"; }
 .ide--desktop .ide-tree-level > button { min-height: 34px; margin-top: 8px; font-weight: 650; }
 .ide--desktop .ide-tree-level > button .ide-tree-label {
   display: -webkit-box; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
 }
 .ide--desktop .ide-tree-glyph { display: inline-flex; align-items: center; width: 14px; min-height: 17px; color: var(--muted); }
-.ide--desktop .ide-tree-level.is-dashed > button { border-color: var(--line); color: var(--muted); }
 
 .ide--desktop .ide-main { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .ide--desktop .ide-editor { min-width: 0; padding: 20px clamp(14px, 1.8vw, 28px); scrollbar-color: var(--line) transparent; }
@@ -245,7 +250,16 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .desktop-today small { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; }
 .desktop-today strong { font-size: 20px; line-height: 1.25; }
 .desktop-today span { display: inline-flex; align-items: center; gap: 7px; margin-top: 6px; color: var(--green); }
-.ide--desktop .desktop-today:hover { border-color: var(--green); }
+.ide--desktop button.desktop-today:hover { border-color: var(--green); }
+.ide--desktop section.desktop-today { border-color: var(--line); background: var(--glass-raised, transparent); }
+.desktop-page .desktop-today-grid section.desktop-today { margin-top: 0; }
+.desktop-today-review { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
+.desktop-today-review > button { flex: 1 1 140px; text-align: left; }
+.desktop-today .desktop-today-review > span { gap: 4px; margin-top: 0; }
+.ide--desktop .desktop-today-review > span button, .ide--desktop .desktop-today-action { border: 1px solid var(--line); border-radius: 6px; }
+.ide--desktop .desktop-today-review > span button { min-width: 28px; padding: 3px 0; text-align: center; }
+.ide--desktop .desktop-today-action { justify-self: start; margin-top: 8px; padding: 6px 12px; }
+.ide--desktop .desktop-today-review > span button:hover, .ide--desktop .desktop-today-action:hover { border-color: var(--green); }
 .mermaid-diagram { margin: 16px 0; padding: 14px; overflow-x: auto; text-align: center; background: var(--glass-raised, transparent); border: 1px solid var(--line); border-radius: 10px; }
 .mermaid-diagram svg { max-width: 100%; height: auto; }
 .mermaid-loading { color: var(--muted); font-size: 13px; }
@@ -709,3 +723,22 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .git-sync-panel footer button:hover:not(:disabled) { background: var(--hover); }
 .git-sync-panel footer button:disabled { opacity: .55; cursor: default; }
 .git-sync-panel footer label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+
+/* Exercício prático dentro da aula */
+.theory-article img, .desktop-lesson-content img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+.practice { display: grid; grid-template-columns: minmax(280px, 5fr) minmax(0, 7fr); gap: 24px; padding-top: 20px; align-items: start; }
+.practice-text, .practice-code { min-width: 0; display: grid; gap: 14px; }
+.practice-hint, .practice-takeaway, .practice-setup { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.practice-hint p, .practice-takeaway p, .practice-setup p { margin: 6px 0 0; }
+.practice-code > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; color: var(--muted); font-size: 13px; }
+.practice-code > header code { overflow-wrap: anywhere; }
+.practice-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.practice-button { justify-self: start; min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--foreground); cursor: pointer; }
+.practice-button:hover:not(:disabled) { border-color: var(--green); }
+.practice-button:disabled { opacity: 0.5; cursor: default; }
+.practice pre { margin: 8px 0 0; max-height: 420px; overflow: auto; padding: 12px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.practice-error { color: var(--danger); margin: 0; }
+.practice-result p { margin: 0 0 8px; font-weight: 600; }
+.practice-result[data-state="ok"] p { color: var(--green); }
+.practice-support summary, .practice-result summary { cursor: pointer; color: var(--muted); }
+@media (max-width: 1100px) { .practice { grid-template-columns: minmax(0, 1fr); } }

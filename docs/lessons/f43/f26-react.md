@@ -75,6 +75,23 @@ function TicketsPage() {
 > [!ATENCAO]
 > Se a API está em outra origem sem proxy, o navegador bloqueia por **CORS**. Em desenvolvimento use o proxy do Vite. Em produção, configure CORS no servidor só para a origem do front.
 
+## Como fica a tela
+
+![A lista de chamados que você vai construir](../../telas/ticketatlas-lista.png)
+
+![Abrir chamado: erro no campo, envio em andamento e falha de rede](../../telas/ticketatlas-abrir.png)
+
+As telas com medidas estão em [Telas do front](../../telas/README.md). Siga o conteúdo e os estados; o estilo pode ser seu.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f43/f26-react/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f26-react
+```
+
 ## Erros comuns
 
 - `fetch` espalhado em vários componentes.

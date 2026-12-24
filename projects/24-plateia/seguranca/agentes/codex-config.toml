@@ -1,0 +1,5 @@
+# Escreve só na pasta do projeto e pergunta antes de sair dela. A rede fica desligada por padrão.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+# Para a sessão que só revisa ou ataca:  codex --sandbox read-only --ask-for-approval on-request

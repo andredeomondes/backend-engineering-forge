@@ -12,7 +12,6 @@ e registra o progresso.
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)
 ![Tauri](https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white)
-![Testes](https://img.shields.io/badge/suíte_de_sistema-131%2F131-2f9c6e)
 
 </div>
 
@@ -40,20 +39,20 @@ e registra o progresso.
 ## A trilha
 
 Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e o próximo
-passo em [`PROGRESS.md`](PROGRESS.md). Ritmo: 10 h/semana em sessões de 2 h,
-com programação competitiva em C++ em paralelo e 20 minutos de inglês. São 38 fases em 7 níveis,
-puxadas pelos projetos. Linguagens: C (base de computação), TypeScript (produto)
-e Python (IA, algoritmos e automação).
+passo em [`PROGRESS.md`](PROGRESS.md). Base de 5 h por semana, com 10 h como meta. São quatro
+blocos guiados por um projeto final, a **[plate.ia](projects/24-plateia/README.md)**
+([ADR 0012](docs/adr/0012-quatro-blocos-plateia.md)). TypeScript no produto, Python na IA e
+C++ só em algoritmos.
 
-| Nível | Foco | Fases | Entrega |
+| Bloco | Foco | Horas | Entrega |
 | --- | --- | --- | --- |
-| `lv1` Programming Foundations | Terminal, Git, JS, TS aplicado, HTML/CSS/DOM, introdução a IA | 5 | Autonomia em programação |
-| `lv2` Computer Science Foundations | C e memória, sockets e redes, SO e arquitetura, algoritmos e matemática discreta | 4 | Como o computador funciona |
-| `lv3` Software & Backend Engineering | Node, SQL, design e testes, TicketAtlas (Express, React, NestJS), cache e mensageria | 7 | Produto web profissional |
-| `lv4` Python & AI Foundations | Python intermediário, FastAPI, NumPy, matemática e ML para IA | 2 | Base do cérebro de IA |
-| `lv5` Applied AI Engineering | RAG, agentes, MCP, evals e segurança de IA | 2 | Cérebro de IA do TicketAtlas |
-| `lv6` Production Engineering | Linux, AWS, CI/CD, Terraform, observabilidade, performance, App de treino | 8 | Sistema em produção |
-| `lv7` Advanced Engineering | Arquitetura, sistemas distribuídos, SRE, segurança, system design, liderança | 10 | Sem prazo |
+| 1 · Base | JavaScript, TypeScript, HTTP, SQL, Python e descoberta | 60 | Escopo de uma página, aprovado por quem vai usar |
+| 2 · Produto | NestJS, PostgreSQL, papéis, Redis, BullMQ, React, Docker | 68 | plate.ia v1 no ar, sem venda dupla |
+| 3 · IA | RabbitMQ, embeddings, pgvector, busca híbrida, RAG, evals, MCP, LangGraph | 67 | plate.ia v2 com assistente medido |
+| 4 · Operação | Pagamento de teste, AWS, rastreamento, custo, memória, Telegram | 40 | plate.ia v3 e v4, com página de resultado |
+
+Aprofundamento (Linux, dados distribuídos, confiabilidade, system design) e fundamentos de
+computação ficam visíveis e **pausados**, fora do percentual.
 
 Níveis de carreira (Júnior, Pleno, Sênior) em
 [`definicao-de-niveis.md`](docs/curriculum/definicao-de-niveis.md) e no
@@ -63,20 +62,19 @@ Níveis de carreira (Júnior, Pleno, Sênior) em
 
 ## Estado atual
 
-Retrato de 2026-12-06. O estado narrativo oficial fica em
+Retrato de 2026-12-24. O estado narrativo oficial fica em
 [`PROGRESS.md`](PROGRESS.md) e as marcações do app em `.forge/forge.db`.
 Se este bloco divergir, valem essas fontes.
 
 | Frente | Situação |
 | --- | --- |
-| `lv1` JavaScript | Em andamento: unidades 1–9 concluídas; faltam as essenciais 12, 13 e 18–23 (erros, classes, promises, async, event loop) |
-| `lv3` SQL | Disponível: 8 unidades e ambiente Docker; `sql-01` concluída, suíte a revisar (SQL passou do `lv1` para o `lv3`, sem perder progresso) |
-| `lv1` Git e TS | Git no fluxo profissional (branch, commit pequeno, PR) é o próximo passo; 8 unidades de TS preparadas |
-| `lv2` C e CS | Catalogado (C, SO, redes, algoritmos, discreta); aulas e exercícios entram perto do bloco |
-| DSA em paralelo | Programação competitiva em C++: 644 sessões em 14 etapas, com aulas e listas da Maratona UFMG ([guia](docs/curriculum/algorithm-practice.md)) |
-| `lv3`–`lv7` | Planejados; 7 unidades de Node preparadas no `lv3` |
+| JavaScript | Em andamento, na `js-13`; depois, um diagnóstico decide o que estudar de `js-18` a `js-23` |
+| TypeScript | 8 unidades e o `ts-09` preparados |
+| SQL | 8 unidades e ambiente Docker preparados; `sql-01` concluída, suíte a revisar |
+| Projetos | Guia, telas e testes de aceite da plate.ia; 7 miniprojetos e 4 projetos grandes opcionais; o código entra perto de cada unidade |
+| Algoritmos em C++ | 40 problemas no caminho principal; em 10 padrões; 644 sessões como banco opcional ([guia](docs/curriculum/algorithm-practice.md)) |
 
-Suíte de sistema: 142/142 testes (`npm run test:system`).
+Suíte de sistema: `npm run test:system`.
 
 ## ForgeOS desktop
 
@@ -186,7 +184,7 @@ ler a aula → responder as perguntas iniciais → resolver as missões
 - Toda unidade, fase e projeto ficam abertos. O progresso é marcado livremente.
 - Gate é conquista, não bloqueio: suíte verde, reflexão de pelo menos 30
   caracteres e confiança 3 ou mais rendem um selo (★).
-- Fechar uma unidade agenda revisões em 2, 7 e 30 dias.
+- Fechar uma unidade agenda revisões em 2, 7 e 30 dias. O app mostra até 3 por dia.
 - A autonomia registra o nível mais alto de dica revelada. Não é nota.
 
 Regras completas em [`LEARNING_CONTRACT.md`](LEARNING_CONTRACT.md).
@@ -243,7 +241,7 @@ missão roda com padrão ancorado no nome do exercício. Detalhes em
 
 ```text
 exercises/      unidades por fase (JavaScript, TypeScript, Node, SQL, DSA)
-projects/       TicketAtlas (11), App de treino (12) e demais; ver projects/README.md
+projects/       plate.ia (24), miniprojetos (17 a 23), treino (11) e opcionais (13 a 16); ver projects/README.md
 labs/           laboratórios (http, database, node-runtime, queues, security, observability)
 assessments/    gates de fase, code review, debugging, system design, mock interviews
 docs/           currículo, trilha (trilha.json), arquitetura, ADRs
@@ -273,7 +271,7 @@ Mapa detalhado em [`docs/REPOSITORY_MAP.md`](docs/REPOSITORY_MAP.md).
 - [`PROGRESS.md`](PROGRESS.md) — estado narrativo e de mentoria.
 - [`ROADMAP.md`](ROADMAP.md) — fases completas da formação.
 - [`docs/curriculum/ai-engineering.md`](docs/curriculum/ai-engineering.md) — ementa de engenharia de IA.
-- [`docs/adr/`](docs/adr/README.md) — decisões (ADR 0007 trilha AI Engineer, ADR 0008 níveis por evidência).
+- [`docs/adr/`](docs/adr/README.md) — decisões (ADR 0012 quatro blocos e plate.ia, ADR 0011 quatro etapas, ADR 0008 níveis por evidência).
 - [`STUDY_LOG.md`](STUDY_LOG.md) — diário de sessões de estudo.
 - [`SKILLS_MATRIX.md`](SKILLS_MATRIX.md) — estado de cada competência.
 - [`LEARNING_CONTRACT.md`](LEARNING_CONTRACT.md) — regras do método e da mentoria.

@@ -60,6 +60,23 @@ export type Ticket = { id: number; title: string; status: Status };
 > [!ATENCAO]
 > Não instale bibliotecas "por precaução". Cada dependência a mais é algo para entender, atualizar e depurar.
 
+## Como fica a tela
+
+![A lista de chamados que você vai construir](../../telas/ticketatlas-lista.png)
+
+![Detalhe do chamado, com o resumo da IA](../../telas/ticketatlas-detalhe.png)
+
+As telas com medidas estão em [Telas do front](../../telas/README.md). Siga o conteúdo e os estados; o estilo pode ser seu.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f43/f26-react-base/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f26-react-base
+```
+
 ## Erros comuns
 
 - Começar pelo visual antes do fluxo funcionar.

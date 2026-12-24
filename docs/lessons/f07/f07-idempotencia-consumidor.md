@@ -83,6 +83,15 @@ test("o mesmo evento duas vezes gera uma notificação só", async () => {
 > [!ATENCAO]
 > Verificar "já processei?" num `SELECT` e só depois fazer o efeito, sem transação ou chave única, falha quando duas cópias chegam ao mesmo tempo.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f07/f07-idempotencia-consumidor/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f07-idempotencia-consumidor
+```
+
 ## Erros comuns
 
 - Achar que o broker entrega exatamente uma vez.

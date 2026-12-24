@@ -8,6 +8,16 @@ Código precisa de **dados**, não de prosa. Peça ao modelo um formato fixo (JS
 
 ## Modelo mental
 
+```mermaid
+flowchart LR
+  M[Texto do modelo] --> J{É JSON?}
+  J -->|não| R[Tenta uma vez mais, com o erro]
+  J -->|sim| Z{Passa no schema?}
+  Z -->|não| R
+  Z -->|sim| D[Dado tipado]
+  R --> F[Falhou de novo: erro tratado]
+```
+
 ```text
 prompt + schema ──▶ modelo ──▶ texto/JSON ──parse──▶ validar (Zod)
                                                   ├─ ok ──▶ dado tipado, segue o fluxo
@@ -42,6 +52,15 @@ function lerResumo(texto: string): Resumo {
 
 > [!ATENCAO]
 > JSON válido não é dado válido. `{"prioridade":"urgentíssima"}` faz parse sem erro e ainda assim viola o contrato.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f08/f08-saida-estruturada/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f08-saida-estruturada
+```
 
 ## Erros comuns
 

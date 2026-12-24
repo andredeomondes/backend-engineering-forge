@@ -99,6 +99,15 @@ export class Title {
 > [!ATENCAO]
 > DDD completo (agregados, eventos, contextos) num CRUD de 3 tabelas é cerimônia sem retorno. Use onde a regra de negócio é rica.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f42/f42-ddd-monolito/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f42-ddd-monolito
+```
+
 ## Erros comuns
 
 - Começar por microsserviços antes de conhecer as fronteiras.

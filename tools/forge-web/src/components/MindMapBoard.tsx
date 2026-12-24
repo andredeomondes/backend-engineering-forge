@@ -17,16 +17,20 @@ function parse(value: string): BoardProps["initialData"] {
 /** Mapa mental em Excalidraw salvo no banco (debounce), um por página de teoria. */
 export default function MindMapBoard({
   initial,
+  template = null,
   onSave,
 }: {
   initial: string;
+  /** Modelo mostrado enquanto o quadro está vazio. Só é gravado depois da primeira mudança. */
+  template?: string | null;
   onSave: (drawing: string) => Promise<unknown>;
 }) {
   const host = useRef<HTMLDivElement>(null);
-  const [initialData] = useState(() => parse(initial));
+  const [initialData] = useState(() => parse(initial || template || ""));
   const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [status, setStatus] = useState<"salvo" | "salvando" | "erro">("salvo");
   const latest = useRef(initial);
+  const opened = useRef(false);
   const pending = useRef<ReturnType<typeof setTimeout>>(undefined);
   const save = useRef(onSave);
   useEffect(() => {
@@ -69,6 +73,12 @@ export default function MindMapBoard({
         initialData={initialData}
         onChange={(elements, state, files) => {
           const drawing = serializeAsJSON(elements, state, files, "database");
+          if (!opened.current) {
+            // Abrir o quadro não é uma mudança: guarda o ponto de partida sem gravar.
+            opened.current = true;
+            latest.current = drawing;
+            return;
+          }
           if (drawing === latest.current) return;
           latest.current = drawing;
           setStatus("salvando");

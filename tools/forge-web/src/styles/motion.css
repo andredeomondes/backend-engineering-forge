@@ -1,0 +1,45 @@
+/* Movimento do ForgeOS: curto, com motivo e sempre opcional. */
+.scene { margin: 18px 0; padding: 14px 16px; border: 1px solid var(--line, currentColor); border-radius: 10px; background: var(--glass-raised, transparent); }
+.scene figcaption { font-weight: 650; }
+.scene > svg { display: block; width: 100%; height: auto; margin: 6px 0; }
+.scene > svg text { fill: var(--foreground); font: 600 14px var(--desktop-prose, system-ui, sans-serif); text-anchor: middle; }
+.scene > svg .scene-sub { font-weight: 400; font-size: 12px; fill: var(--muted-foreground, var(--muted)); }
+.ide--desktop .scene > svg .scene-sub { fill: var(--muted); }
+.scene-edge { stroke: var(--line, currentColor); stroke-width: 2; stroke-dasharray: 5 6; }
+.scene-edge[data-on] { stroke: var(--green, currentColor); }
+.scene-node rect, .scene-node circle { fill: var(--base, var(--background)); stroke: var(--muted); stroke-width: 1.5; transition: stroke 260ms ease, stroke-width 260ms ease; }
+.scene-node[data-state="on"] :is(rect, circle) { stroke: var(--green, currentColor); stroke-width: 3; }
+.scene-node[data-state="bad"] :is(rect, circle) { stroke: var(--danger, #e5484d); stroke-width: 3; }
+.scene-token { transition: transform 620ms cubic-bezier(.3, .8, .3, 1), opacity 260ms ease; }
+.scene-token[data-gone] { opacity: 0; }
+.scene-token rect { fill: var(--foreground); }
+.scene > svg .scene-token text { fill: var(--base, var(--background)); font-size: 12px; }
+.scene-text { min-height: 3em; margin: 4px 0 10px; font-size: 16px; }
+.scene-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.scene-controls button { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px; border: 1px solid var(--line, currentColor); border-radius: 8px; background: transparent; color: var(--foreground); font: inherit; cursor: pointer; }
+.scene-controls button:hover:not(:disabled) { border-color: var(--green, currentColor); }
+.scene-controls button:disabled { opacity: .45; cursor: default; }
+.scene-controls span { margin-left: auto; color: var(--muted-foreground, var(--muted)); font-size: 13px; }
+.ide--desktop .scene-controls span { color: var(--muted); }
+
+/* Troca de tela, avanço na trilha e exercício concluído */
+@keyframes forge-enter { from { opacity: 0; transform: translateY(10px); } }
+@keyframes forge-grow { from { transform: scaleX(0); } }
+@keyframes forge-check { from { transform: scale(.2) rotate(-25deg); opacity: 0; } 60% { transform: scale(1.25); } }
+@keyframes forge-spark { from { opacity: 1; transform: rotate(var(--a)) translateX(4px) scaleX(.3); } to { opacity: 0; transform: rotate(var(--a)) translateX(46px); } }
+.ide--desktop :is(.desktop-page, .desktop-lesson, .theory-article) { animation: forge-enter 240ms cubic-bezier(.2, .7, .3, 1); }
+.desktop-study-list li { animation: forge-enter 260ms both cubic-bezier(.2, .7, .3, 1); animation-delay: calc(min(sibling-index(), 10) * 22ms); }
+.desktop-study-list .desktop-complete { animation: forge-check 380ms 120ms both ease-out; }
+.desktop-progress { height: 6px; margin: -4px 0 14px; border-radius: 3px; overflow: hidden; background: var(--line); }
+.desktop-progress i { display: block; height: 100%; border-radius: 3px; background: var(--green); transform-origin: left; animation: forge-grow 700ms cubic-bezier(.2, .7, .2, 1); transition: width 500ms ease; }
+.ide--desktop .desktop-study-list button { transition: border-color 140ms ease, background-color 140ms ease, transform 140ms ease; }
+.ide--desktop .desktop-study-list button:hover { transform: translateX(3px); }
+.practice-result { position: relative; animation: forge-enter 240ms ease-out; }
+.practice-sparks { position: absolute; left: 14px; top: 12px; width: 0; height: 0; pointer-events: none; }
+.practice-sparks i { position: absolute; width: 14px; height: 3px; border-radius: 2px; background: var(--green); transform-origin: 0 50%; opacity: 0; animation: forge-spark 620ms ease-out; }
+
+:root[data-motion="off"] :is(.ide, .scene, .practice-result) :is(*, *::before, *::after),
+:root[data-motion="off"] :is(.scene, .practice-result) { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.ide, .scene) :is(*, *::before, *::after), .practice-result { animation: none !important; transition: none !important; }
+}

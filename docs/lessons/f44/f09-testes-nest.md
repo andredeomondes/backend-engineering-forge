@@ -99,6 +99,15 @@ await request(app.getHttpServer()).post("/tickets").send({ title: "" }).expect(4
 > [!ATENCAO]
 > `jest.mock` de módulo inteiro esconde acoplamento. Se precisa mockar meio mundo para testar uma regra, a classe está fazendo coisa demais.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f44/f09-testes-nest/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f09-testes-nest
+```
+
 ## Erros comuns
 
 - Testar o service subindo HTTP e banco.

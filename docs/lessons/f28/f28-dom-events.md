@@ -10,6 +10,18 @@ Fluxo de qualquer interface: **estado → tela → evento → novo estado → te
 
 ## Modelo mental
 
+```mermaid
+sequenceDiagram
+  actor U as Usuário
+  participant B as botão Assumir
+  participant L as lista (um só ouvinte)
+  participant D as DOM
+  U->>B: clique
+  B->>L: o evento sobe (bubbling)
+  L->>L: closest acha o botão e o data-id
+  L->>D: atualiza só aquele item
+```
+
 ```text
 HTML ──parse──▶ árvore DOM ──JS lê/altera──▶ tela redesenhada
                     ▲
@@ -44,6 +56,15 @@ function render() { resultado.textContent = `Cliques: ${cliques}`; }
 
 > [!DICA]
 > Prefira `addEventListener` a `onclick="…"` no HTML: separa estrutura e comportamento e permite vários ouvintes.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f28/f28-dom-events/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f28-dom-events
+```
 
 ## Erros comuns
 

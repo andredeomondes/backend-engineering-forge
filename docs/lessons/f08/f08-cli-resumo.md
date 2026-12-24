@@ -8,6 +8,15 @@ Este é o projeto-síntese do módulo: uma **CLI** que lê o texto de um chamado
 
 ## Modelo mental
 
+```mermaid
+flowchart LR
+  A[arquivo ou stdin] --> C[CLI]
+  C --> M[Modelo falso ou real]
+  M --> V{JSON válido?}
+  V -->|sim| O[JSON em stdout, código 0]
+  V -->|não| E[Mensagem em stderr, código 1]
+```
+
 ```text
 chamado.txt ─▶ ler e limitar ─▶ montar prompt (v2) ─▶ chamar modelo (timeout/retry)
                                                          │
@@ -45,6 +54,15 @@ echo $?    # 0 se deu certo
 
 > [!ATENCAO]
 > Limite o tamanho da entrada antes de enviar. Um arquivo enorme vira custo, lentidão e possivelmente erro de contexto.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f08/f08-cli-resumo/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f08-cli-resumo
+```
 
 ## Erros comuns
 

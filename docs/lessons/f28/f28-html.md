@@ -10,6 +10,16 @@ HTML descreve **significado**, não aparência. Uma `<button>` não é "um retâ
 
 ## Modelo mental
 
+```mermaid
+flowchart TB
+  B[body] --> H["header · nome do sistema e nav"]
+  B --> M["main · um só por página"]
+  M --> T[h1]
+  M --> S["section com h2 · lista de chamados"]
+  S --> L["ul → li → article"]
+  B --> F[footer]
+```
+
 ```text
 <main>                 ← o conteúdo principal da página (um por página)
   <h1>                 ← o assunto (um por página)
@@ -42,6 +52,21 @@ HTML descreve **significado**, não aparência. Uma `<button>` não é "um retâ
 
 > [!ATENCAO]
 > `<div>` e `<span>` não têm significado nenhum. Use-os quando nenhuma tag semântica servir, não por hábito.
+
+## Como fica a tela
+
+![A lista de chamados que você vai construir](../../telas/ticketatlas-lista.png)
+
+As telas com medidas estão em [Telas do front](../../telas/README.md). Siga o conteúdo e os estados; o estilo pode ser seu.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f28/f28-html/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f28-html
+```
 
 ## Erros comuns
 

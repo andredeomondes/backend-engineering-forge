@@ -83,6 +83,15 @@ const service = moduleRef.get(TicketsService);
 > [!ATENCAO]
 > Dependência circular (A injeta B, B injeta A) é sinal de responsabilidade mal dividida. Resolva extraindo a parte comum, não com `forwardRef` por padrão.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f44/f09-di-vs-spring/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f09-di-vs-spring
+```
+
 ## Erros comuns
 
 - `new PostgresTicketRepository()` dentro do service.

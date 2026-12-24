@@ -1,0 +1,10 @@
+{
+  "name": "mini-kafka",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/apply-event.test.ts",
+    "consumer": "node src/consumer.ts"
+  },
+  "devDependencies": { "@types/node": "^24.0.0" }
+}

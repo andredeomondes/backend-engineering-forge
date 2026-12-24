@@ -75,6 +75,15 @@ npx @redocly/cli lint openapi.yaml
 > [!ATENCAO]
 > Um `openapi.yaml` escrito à mão e nunca testado mente na primeira mudança. Contrato sem verificação automática vira documentação velha.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f42/f42-contratos-openapi/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f42-contratos-openapi
+```
+
 ## Erros comuns
 
 - Documentar só o caminho feliz.

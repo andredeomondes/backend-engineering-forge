@@ -8,6 +8,14 @@ Chamar um LLM é como chamar um banco de dados caro e lento: você só controla 
 
 ## Modelo mental
 
+```mermaid
+flowchart LR
+  E[Entrada nova] -->|preço cheio| C[Custo da chamada]
+  H[Entrada em cache] -->|preço menor| C
+  S[Saída gerada] -->|preço mais alto| C
+  C --> M["custo por resposta útil, e não só por chamada"]
+```
+
 ```text
 custo = (tokens_entrada × preço_entrada) + (tokens_saída × preço_saída)
 latência ≈ tempo_até_1º_token  +  tokens_saída × tempo_por_token
@@ -41,6 +49,15 @@ Para ver o efeito do cache, faça a **mesma** chamada duas vezes com um prefixo 
 
 > [!DICA]
 > Reduza custo antes de otimizar o modelo: encurte o prompt, limite `max_tokens`, reaproveite prefixo com cache e use um modelo menor onde a tarefa permite.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f08/f08-llm-custo-latencia/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f08-llm-custo-latencia
+```
 
 ## Erros comuns
 

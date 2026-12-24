@@ -87,6 +87,15 @@ docker compose down -v         # derruba e apaga o volume
 > [!ATENCAO]
 > `depends_on` sem `condition: service_healthy` só espera o container *iniciar*, não o Postgres aceitar conexões.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f26/f26-docker-compose/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f26-docker-compose
+```
+
 ## Erros comuns
 
 - Usar `localhost` para falar com outro container.

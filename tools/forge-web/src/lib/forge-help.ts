@@ -70,7 +70,7 @@ export function contextActions(
       ? ["check | uncheck atualiza o marco", "Abra o dia do roteiro indicado na tela"]
       : item ? ["cat README.md abre o material do projeto",
         ...(projectMilestones ? ["cd + Tab escolhe um marco", "check <marco> marca uma entrega"] : [])]
-        : ["cd + Tab escolhe um projeto", "cd ticketatlas abre o TicketAtlas"];
+        : ["cd + Tab escolhe um projeto", "cd plateia abre o projeto final"];
     case "unidade": return exercise ? (sql
       ? ["cat enunciado lê a missão", "test roda a suíte SQL da unidade", "check | uncheck atualiza a missão"]
       : ["ide ou edit abre o exercício atual", "test executa os testes da missão", "write salva a tentativa", "check | uncheck atualiza a missão", "hint 1 abre a primeira dica"])

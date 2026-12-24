@@ -66,6 +66,15 @@ router.patch("/tickets/:id/status", requireRole("agent"), changeStatusHandler);
 > [!ATENCAO]
 > `SHA-256(senha)` não é hash de senha: é rápido demais e permite força bruta. Use bcrypt ou argon2.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f26/f26-auth-backend/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f26-auth-backend
+```
+
 ## Erros comuns
 
 - Guardar senha em texto ou com hash rápido.

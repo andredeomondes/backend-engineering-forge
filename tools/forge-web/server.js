@@ -10,7 +10,9 @@ import {
   exportSessionsCsv,
   finishReview,
   getDashboard,
+  getAgentLevel,
   getReviews,
+  setAgentLevel,
   getUnitDetail,
   markAllMissions,
   markMission,
@@ -23,12 +25,12 @@ import {
   setTrailItem,
   testUnit,
 } from "../forge-core/services.js";
-import { getDatabase, getSetting, listAllStudySessions, readStudyTimer, setSetting, updateStudyTimer } from "../forge-core/database.js";
+import { getDatabase, getSetting, listAllStudySessions, pauseStudyTimerOnStartup, readStudyTimer, setSetting, updateStudyTimer } from "../forge-core/database.js";
 import { getUnit } from "../forge-core/curriculum.js";
 import { getAlgorithms, markAlgorithmDay, recordAlgorithmAttempt } from "../forge-core/algorithms.js";
 import { algorithmCases, runAlgorithmPractice, runCode } from "../forge-core/algorithm-runner.js";
 import { getExerciseSource, saveExerciseSource } from "../forge-core/exercise-source.js";
-import { getTheory, saveTheoryNote } from "../forge-core/theory.js";
+import { getTheory, readItemPractice, saveItemPractice, saveTheoryNote, testItemPractice } from "../forge-core/theory.js";
 import {
   addHighlight, deleteHighlight, getBook, getBookAsset, getChapter, listBooks, listHighlights,
   readingsFor, saveDrawing, setChapterStatus, updateHighlight,
@@ -112,6 +114,11 @@ app.get(
   api(() => getDashboard()),
 );
 app.get("/api/theory/:itemId", api((request) => getTheory(request.params.itemId)));
+app.get("/api/theory/:itemId/practice", requireLocalEditor, api((request) => readItemPractice(request.params.itemId)));
+app.put("/api/theory/:itemId/practice", requireLocalEditor, api((request) =>
+  withTestSlot(() => saveItemPractice(request.params.itemId, request.body))));
+app.post("/api/theory/:itemId/practice/tests", requireLocalEditor, api((request) =>
+  withTestSlot(() => testItemPractice(request.params.itemId))));
 app.put("/api/theory/:itemId/note", requireLocalEditor, api((request) => saveTheoryNote(request.params.itemId, request.body)));
 app.get("/api/books", api(() => listBooks()));
 app.get("/api/books/:slug", api((request) => getBook(request.params.slug)));
@@ -170,10 +177,12 @@ app.put("/api/desktop-appearance", requireLocalEditor, api((request) => {
 app.get("/api/study-sessions", api(() => listAllStudySessions().reverse()));
 app.get("/api/study-timer", requireLocalEditor, api(() => readStudyTimer()));
 app.post("/api/study-timer", requireLocalEditor, api((request) => {
-  const { action, unitId } = request.body ?? {};
+  const { action, unitId, confirmed } = request.body ?? {};
   if (action === "start" && !getUnit(unitId)) throw new Error("Unidade inválida para esta sessão de estudo.");
-  return updateStudyTimer(action, unitId);
+  return updateStudyTimer(action, unitId, Date.now(), { confirmed: confirmed === true });
 }));
+app.get("/api/agent-level", api(() => getAgentLevel()));
+app.put("/api/agent-level", requireLocalEditor, api((request) => setAgentLevel(request.body?.level)));
 app.delete(
   "/api/study-sessions/:id",
   api((request) => removeStudySession(request.params.id)),
@@ -290,6 +299,7 @@ if (isDesktop) {
 }
 
 await startSync();
+pauseStudyTimerOnStartup();
 app.listen(port, "127.0.0.1", () => {
   if (isDesktop) console.log("FORGE_DESKTOP_READY");
   console.log(`Forge Web disponível em http://127.0.0.1:${port}`);

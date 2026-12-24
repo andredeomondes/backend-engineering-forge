@@ -1,43 +1,46 @@
 # Próximas semanas
 
-Comece pelo exercício atual de JS. Pratique funções e arrays até conseguir
-explicar e testar uma mudança pequena. Em `ts-01`, anote os tipos de entrada
-e saída de `sum` e `sumNumberArray`. Quando conseguir fazer uma variação
-dessas funções, abra o `ts-09` no nível **LV1 · JavaScript, TypeScript e TicketAtlas**. Use as semanas
-como ordem de prática e ajuste a duração à agenda. Cada bloco termina com
-um teste, uma hipótese registrada ou uma mudança que você consegue explicar.
+Base de 5 h por semana. Ajuste à agenda: a ordem importa mais que a data. Cada bloco termina com um
+teste, uma hipótese registrada ou uma mudança que você consegue explicar. As horas vêm da
+conta dos [quatro blocos](../plano-reorg/01-etapas.md).
 
-## Semana 1 · Contrato e primeiro bug
+## Semana 1 · Classes e diagnóstico
 
-- Escreva o resultado esperado para um título que chega com espaços.
-- Rode `parseTicketInput`, faça a tentativa e repita o teste.
-- Em `listTickets`, compare o filtro esperado com o resultado observado.
-  Use a pista de debugging só depois de anotar a hipótese.
-- **Evidência:** entrada, esperado, observado, hipótese e teste final.
+- Feche a `js-13`.
+- Faça o [diagnóstico](../../exercises/20-pratica/f01/f01-diagnostico-js/README.md) sem IA, em até 60 minutos.
+- **Evidência:** tarefas que passaram, hipótese de cada falha e lista do que estudar.
 
-## Semana 2 · Regressão e autonomia
+## Semanas 2 e 3 · Lacunas de JavaScript assíncrono
 
-- Escreva `assertOpenTickets` e veja se o teste pega as três versões erradas.
-- Revise a integração simulada em `summarizeTicket`. Teste saída válida,
-  saída inválida e rejeição do provedor.
-- Faça `canChangeStatus` com a IA fechada e explique uma transição recusada.
-- **Evidência:** um teste de regressão que falha pelo motivo certo e uma
-  mudança pequena que você consegue explicar sem consulta.
+- Estude só as unidades que o diagnóstico indicou, de `js-18` a `js-23`.
+- Refaça a tarefa correspondente depois de cada unidade.
+- **Evidência:** as 8 tarefas passam, e você explica cada uma em voz alta.
 
-## Semana 3 · Primeira API
+## Semanas 4 e 5 · TypeScript essencial
 
-- Implemente o contrato de `handleTicketRequest` no mesmo laboratório.
-- Suba o servidor do exercício. Mostre POST aceito, POST recusado e GET.
-- Na sessão seguinte, acrescente um caso de fronteira sem IA.
-- **Evidência:** uma demonstração reproduzível com o comando e as respostas.
+- Faça `ts-01` e as partes de uniões, narrowing, generics e `unknown`. As unidades `ts-05` a `ts-07`
+  são opcionais.
+- **Evidência:** os tipos do domínio de chamados, sem `any`.
 
-## Semana 4 · Persistência
+## Semana 6 · Primeira API em HTTP puro
 
-- Prepare a próxima fatia do TicketAtlas em Express e PostgreSQL.
-- Mantenha o contrato HTTP ao trocar o armazenamento. Escolha uma regra de
-  integridade e escreva um teste de integração para ela.
-- **Evidência:** uma mudança pequena com o comportamento anterior preservado
-  e a regra do banco demonstrada por teste.
+- Faça o `ts-09`: `parseTicketInput`, `listTickets`, `canChangeStatus` e `handleTicketRequest`.
+- Mostre um POST aceito, um recusado e a listagem.
+- **Evidência:** um bug com entrada, esperado, observado, hipótese e teste de regressão.
+
+## Semana 7 · Balcão Express
+
+- Faça o [miniprojeto 1](../../projects/17-mini-express/README.md) com o mesmo contrato do `ts-09`.
+- **Evidência:** o contrato passa, e JSON inválido recebe 400.
+
+## Semanas 8 a 12 · SQL, Python e escopo
+
+- Feche `sql-02` a `sql-08` e a fase de Python, com o Avaliador Python no fim.
+- Converse com uma pessoa que organiza eventos e escreva o escopo da [plate.ia](../../projects/24-plateia/README.md).
+- **Evidência:** uma página lida e aprovada por essa pessoa.
+
+Em paralelo, cerca de 1 h por semana de algoritmos em C++: 35 minutos sem IA, explicação em voz alta
+e revisão depois de 7 dias.
 
 Use as unidades antigas de JS e TS como referência quando surgir uma
 dificuldade. Algoritmos e inglês podem entrar como complementos. O

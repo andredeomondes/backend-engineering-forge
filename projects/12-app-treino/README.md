@@ -9,7 +9,7 @@ unlockAfter: null
 
 # App de treino
 
-Projeto da **Estação 3** da trilha AI Engineer ([ADR 0007](../../docs/adr/0007-ai-engineer-ts-python.md)).
+Projeto **pausado** desde o [ADR 0011](../../docs/adr/0011-quatro-etapas-por-projetos.md): MCP e aprovação já estão no TicketAtlas.
 Um usuário conversa com um agente que conhece os treinos dele, lembra do
 histórico e consulta as regras do treino por MCP. Junta TS e Python num
 sistema só e é o projeto de system design do portfólio. Repositório público
@@ -28,6 +28,12 @@ API de regras (NestJS)    regras do treino
    ↓
 PostgreSQL                treinos · usuários
 ```
+
+## Telas
+
+![Hoje](../../docs/telas/treino-inicio.png)
+
+![Agente](../../docs/telas/treino-agente.png)
 
 ## Guia do projeto
 

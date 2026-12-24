@@ -69,6 +69,21 @@ function TicketsPage() {
 > [!ATENCAO]
 > `const data = await res.json() as Ticket[]` não valida nada: é só uma promessa para o compilador.
 
+## Como fica a tela
+
+![Os estados que toda tela precisa ter](../../telas/ticketatlas-estados.png)
+
+As telas com medidas estão em [Telas do front](../../telas/README.md). Siga o conteúdo e os estados; o estilo pode ser seu.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f43/f06-consumo-api/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f06-consumo-api
+```
+
 ## Erros comuns
 
 - Tratar só sucesso.

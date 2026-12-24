@@ -1,39 +1,76 @@
 # Projetos do Forge
 
-Sequência da trilha AI Engineer ([ADR 0007](../docs/adr/0007-ai-engineer-ts-python.md)):
+A trilha tem **um projeto final**, a plate.ia, que cresce com os quatro blocos, e miniprojetos que ensinam
+uma coisa nova por vez ([ADR 0012](../docs/adr/0012-quatro-blocos-plateia.md)). Tudo fica aberto; a ordem é uma
+recomendação.
 
-| Ordem | Projeto | Estações | Stack |
+```mermaid
+flowchart LR
+  M[Miniprojeto · sem IA] -->|leve para| T[plate.ia · com IA]
+  T --> V1[v1 · Bloco 2] --> V2[v2 · Bloco 3] --> V3[v3 e v4 · Bloco 4]
+```
+
+## Projeto final
+
+[plate.ia](24-plateia/README.md): ingressos para eventos pequenos, com mapa de lugares e assistente de IA. Tem
+telas, diagramas, contrato e testes de aceite por versão.
+
+O [TicketAtlas](11-ticketatlas/README.md), a central de chamados, continua como **sistema de treino** das aulas.
+
+## Miniprojetos
+
+Você escreve todo o código, sem IA. O próximo só abre depois que a ideia do anterior entrar na plate.ia. O do
+Kafka é opcional.
+
+| # | Projeto | Bloco | Única novidade | Horas |
+|---|---|---|---|---|
+| 1 | [Balcão Express](17-mini-express/README.md) | 1 | rota, middleware e erro | 5 |
+| 2 | [Balcão Nest](18-mini-nest/README.md) | 2 | módulos e injeção de dependência | 5 |
+| 3 | [Limitador Redis](19-mini-redis/README.md) | 2 | contador atômico com expiração | 4 |
+| 4 | [Fila de resumos](20-mini-bullmq/README.md) | 2 | trabalho fora da requisição | 6 |
+| 5 | [Avaliador Python](21-mini-avaliador/README.md) | 1 | Python com pytest | 4 |
+| 6 | [Guias com RabbitMQ](22-mini-rabbitmq/README.md) | 3 | mensagem entre linguagens | 8 |
+| 7 | [Histórico com Kafka](23-mini-kafka/README.md) | opcional | reler eventos | 6 |
+
+O servidor MCP de RAG (`f50-mcp-rag`) e o importador de planilha (`f54-planilha`) são feitos como exercícios da trilha.
+
+## Ideias guardadas
+
+Fora do caminho desde o [ADR 0014](../docs/adr/0014-foco-na-plate-ia.md): o foco é a plate.ia. Uma volta só se uma vaga
+que você quer pedir, ou se uma pessoa de verdade trouxer o problema.
+
+Cada um é um **aplicativo completo**: telas, API, empresas e papéis, RAG com fonte, agente com aprovação,
+guardrails, avaliação, observabilidade, filas e deploy. O NotaCerta traz a tabela que liga cada fase da
+trilha a uma parte do projeto. Aqui você pode usar Claude Code, Codex e ChatGPT; a regra está em
+[Programar com agentes](../docs/plano-reorg/03-agentes.md).
+
+| Projeto | Campo | Papel | O que tem de avançado |
 |---|---|---|---|
-| 1 | [TicketAtlas](11-ticketatlas/README.md) | 1 (produto) e 2 (cérebro de IA) | TS + Python |
-| 2 | [App de treino](12-app-treino/README.md) | 3 (ponta a ponta) | TS + Python |
+| [NotaCerta](13-notacerta/README.md) | fiscal | primeiro da lista | saber quando não confiar no modelo |
+| [PatchLab](14-patchlab/README.md) | ferramenta para devs | segundo, opcional | rodar código não confiável e avaliar o agente |
+| [DiárioVivo](15-diariovivo/README.md) | jurídico e público | alternativa | busca com vigência no tempo |
+| [RotaViva](16-rotaviva/README.md) | logística | alternativa | eventos fora de ordem e otimização |
 
-Cada estação vira um repositório público próprio, criado no início dela. O
-Forge guarda o brief e aponta para o repositório.
+**Para trocar o escolhido:** ele aparece em vagas que você quer, tem no máximo 2 tecnologias novas,
+reaproveita TypeScript e Python e permite uma demo em cerca de 40 h.
 
-## Catálogo opcional
+## Opcionais e pausados
 
-Os projetos abaixo continuam disponíveis, fora do caminho principal.
-LedgerFlow e os demais projetos Java são opcionais desde a ADR 0007.
+| Projeto | Situação |
+|---|---|
+| [Order Workbench](01-order-workbench-cli/README.md) | concluído |
+| [Marketplace Database Lab](04-postgres-marketplace-lab/README.md) | opcional no Bloco 1 |
+| [Integrações com NestJS](07-nest-integration/README.md) | opcional; ideias nos miniprojetos 2 a 4 |
+| [Pedidos orientados a eventos](08-event-driven-orders/README.md) | opcional; base do miniprojeto 7 |
+| [Production Capstone](10-production-capstone/README.md) | opcional; o essencial está nos Blocos 2 e 4 |
+| [SaaS de Agendamentos](06-booking-saas/README.md) | pausado |
+| [Logística em Tempo Real](09-realtime-logistics/README.md) | pausado; substituído pelo RotaViva |
+| [App de treino](12-app-treino/README.md) | pausado; MCP já está na plate.ia |
 
-| Ordem sugerida | Projeto | Nível | Evidência principal |
-|---|---|---|---|
-| 1 | [Gestão de estoque em Java](03-java-management-cli/README.md) | 0 | Regra de estoque testada sem framework |
-| 2 | [API Comercial](05-commercial-api/README.md) | 1 | REST e persistência reproduzível |
-| 3 | [SaaS de Agendamentos](06-booking-saas/README.md) ★ | 1–2 | Reserva concorrente e fluxo React/Next.js |
-| 4 | [Integrações Comerciais com NestJS](07-nest-integration/README.md) ★ | 2 | Integração resiliente, Redis e contrato |
-| 5 | [Plataforma de Pedidos Orientada a Eventos](08-event-driven-orders/README.md) | 3 | Outbox, replay e efeito único |
-| 6 | [Logística em Tempo Real](09-realtime-logistics/README.md) | 3 | Reconexão, geolocalização e carga |
-| 7 | [LedgerFlow](02-ledgerflow/README.md) ★ | 1–3 | Ledger financeiro e fluxo React |
-| 8 | [Production Engineering Capstone](10-production-capstone/README.md) | 4 | Operação, recuperação e análise de incidente |
+## Arquivo Java
 
-As fundações do LedgerFlow podem começar junto à API Comercial. O marco
-financeiro avançado vem depois de praticar processamento assíncrono. No
-Capstone, evolua um dos três projetos de portfólio. Os horários dos briefs
-são estimativas dos projetos e estão incluídos no [plano de estudo](../docs/curriculum/competency-levels.md).
-
-O [Order Workbench CLI](01-order-workbench-cli/README.md) permanece como
-evidência concluída. O [Marketplace Database Lab](04-postgres-marketplace-lab/README.md)
-continua como laboratório compartilhado para modelagem, transações e análise de consultas.
+[LedgerFlow](02-ledgerflow/README.md), [Gestão de estoque](03-java-management-cli/README.md) e
+[API Comercial](05-commercial-api/README.md) continuam no repositório, fora da trilha.
 
 ## Rubrica por projeto
 
@@ -48,28 +85,13 @@ recomendada soma pelo menos 8/10, com 2 em comportamento e confiabilidade.
 | Operação | Execução depende de ajustes manuais não descritos | Instruções parciais | Outra pessoa consegue executar e inspecionar a entrega |
 | Decisões e comunicação | Sem justificativa | Decisão descrita | Estudante defende alternativa, consequência e limite com evidência |
 
-## Portfólio, entrevistas e freelancing
+## Portfólio e entrevistas
 
-Prepare três repositórios demonstráveis no GitHub. O SaaS evidencia entrega
-fullstack comercial, o NestJS evidencia integração profissional e o LedgerFlow
-evidencia engenharia Java e consistência. Em cada README em inglês, descreva
-problema, escopo, diagrama, comandos para Compose e testes, contrato OpenAPI,
-ADRs, limitações e demo quando viável. Em projetos com carga medida, publique
-perfil, ambiente, p95, taxa de erro e limitações. Use dados sintéticos. No
-currículo e no LinkedIn, descreva o que implementou e o resultado medido com
-o contexto do ensaio.
+Um projeto fundo vale mais que muitos rasos. Mostre a plate.ia a partir da v1 e
+atualize com os números de cada versão. Cada repositório tem README em inglês, diagrama, um comando
+para rodar, testes, ADRs, limites conhecidos e uma demo curta. Use dados fictícios e escreva no
+currículo o que você fez e o resultado medido, com o contexto da medição.
 
-Alterne entrevistas de Java/Spring (JPA, locks e transações), Node/NestJS
-(event loop, contratos e backpressure) e Software Engineer (SQL, debugging,
-DSA, revisão de PR e system design). Em inglês, apresente um projeto em cinco
-minutos e defenda um trade-off, uma falha e o que mediria a seguir. Use a
-[preparação existente](../docs/curriculum/interview-preparation.md) para as sessões.
-
-Para freelancing, comece com uma agenda ou catálogo de escopo pequeno.
-Faça descoberta e registre escopo, exclusões, critérios de aceite, dependências
-e estimativa por marco. Entregue primeiro um fluxo em homologação e combine
-quem controla contas, domínio, deploy, backups e suporte. Encerre com aceite,
-manual curto e estimativa de manutenção. Use o SaaS de Agendamentos como
-demonstração e pratique uma solicitação de mudança com impacto em prazo e custo.
-
-Veja os [laboratórios planejados](../docs/curriculum/professional-year.md#laboratórios-planejados) para TicketAtlas e LedgerFlow.
+Para cada projeto, treine uma apresentação de cinco minutos: o problema, uma decisão com alternativa,
+uma falha que você achou e o que mediria a seguir. Veja a
+[preparação para entrevistas](../docs/curriculum/interview-preparation.md).

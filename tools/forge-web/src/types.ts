@@ -12,6 +12,8 @@ export type UnitSummary = {
   testsFailed: number;
   activeExerciseId?: string;
   completedAt: string | null;
+  /** "tests": testes passaram; "manual": marcada pelo estudante; null: não concluída. */
+  evidence?: "tests" | "manual" | null;
 };
 
 export type Session = {
@@ -28,8 +30,18 @@ export type Session = {
 export type DesktopAccent = "neutral" | "emerald" | "glacier" | "amethyst" | "amber";
 export type DesktopAppearance = { accent: DesktopAccent; light: boolean };
 
-export type StudyTimer = { unitId: string | null; startedAt: number | null; elapsedMs: number };
-export type StudyTimerAction = "start" | "pause" | "finish";
+export type StudyTimer = { unitId: string | null; startedAt: number | null; elapsedMs: number; lastSeenAt?: number; pausedByIdle?: boolean };
+export type StudyTimerAction = "start" | "pause" | "finish" | "beat";
+export type AgentLevel = { id: string; unlocks: string; next: string | null };
+export type Review = {
+  id: number;
+  unitId: string;
+  unitTitle: string;
+  scheduledFor: string;
+  completedAt: string | null;
+  today: boolean;
+  due: boolean;
+};
 
 export type DashboardData = {
   currentUnit: UnitSummary;
@@ -42,6 +54,9 @@ export type DashboardData = {
     totalUnits: number;
     retention: number | null;
     autonomy: number | null;
+    weekMinutes?: number;
+    dueReviews?: number;
+    reviewBacklog?: number;
   };
   recentSessions: Session[];
   units: UnitSummary[];
@@ -211,12 +226,15 @@ export type TrailData = {
     java: { percent: number };
     dsa: {
       percent: number; sessionsDone?: number; sessionsTotal?: number;
+      essentials?: DsaEssentials;
       currentDay?: number | null; stage?: string | null; practiceId?: string | null;
     };
   };
   levels: Array<{ id: TrailLevelId; name: string; phases: number[]; compact?: boolean; parallel?: boolean }>;
   nodes: TrailNode[];
 };
+
+export type DsaEssentials = { done: number; total: number; nextDay: number | null };
 
 export type AlgorithmResult = "attempted" | "helped" | "autonomous";
 export type AlgorithmsData = {
@@ -239,6 +257,7 @@ export type AlgorithmsData = {
   }>;
   completedDays: number[];
   currentDay: number | null;
+  essentials: DsaEssentials & { patterns: Array<{ id: string; title: string; days: number[] }> };
   dueIds: string[];
 };
 
@@ -251,6 +270,30 @@ export type TheoryPage = {
   markdown: string | null;
   readingMinutes: number;
   note: StudyNote;
+  practice: boolean;
+  /** Modelo do quadro (Excalidraw) para itens de desenho. */
+  board: string | null;
+};
+
+export type PracticeFile = { name: string; content: string; revision: string };
+export type Practice = {
+  statement: string;
+  hints: string[];
+  takeaway: string;
+  folder: string;
+  file: PracticeFile;
+  support: Array<{ name: string; content: string }>;
+  ready: boolean;
+  install: string;
+};
+export type PracticeRun = {
+  success: boolean;
+  passed: number;
+  failed: number;
+  total: number;
+  durationMs: number;
+  executionError: boolean;
+  output: string;
 };
 
 export type BookSummary = {

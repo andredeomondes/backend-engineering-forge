@@ -10,6 +10,17 @@ Git é local e funciona sem internet. GitHub é só um lugar compartilhado.
 
 ## Modelo mental
 
+```mermaid
+gitGraph
+  commit id: "inicio"
+  branch fechar-chamado
+  commit id: "teste que falha"
+  commit id: "regra"
+  checkout main
+  commit id: "ajuste no titulo"
+  merge fechar-chamado id: "conflito resolvido"
+```
+
 O código passa por três áreas:
 
 ```text
@@ -95,6 +106,15 @@ git restore arquivo        # descarta mudanças não preparadas (irreversível!)
 git restore --staged arquivo   # tira da área de preparação
 git revert abc1234         # cria um commit que desfaz o abc1234 (seguro em branch compartilhada)
 git reflog                 # histórico de onde o HEAD já esteve — salva commits "perdidos"
+```
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f00/f00-git-github/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f00-git-github
 ```
 
 ## Erros comuns
