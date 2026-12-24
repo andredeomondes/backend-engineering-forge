@@ -38,6 +38,25 @@ flowchart TB
 > [!ATENCAO]
 > Um pedido de tool e o resultado dela andam **juntos**. Se você cortar um e deixar o outro, a API recusa a conversa.
 
+## Teste a sua janela
+
+O tamanho anunciado diz quanto **cabe**, e não quanto o modelo **usa bem**. Descubra o seu limite de verdade:
+
+1. Pegue um texto grande, como as regras de 50 eventos.
+2. Esconda um fato único no começo, depois no meio e depois no fim: "o camarim 7 abre às 15h42".
+3. Pergunte por ele, 5 vezes em cada posição.
+4. Repita com metade e com um quarto do texto.
+
+| Posição | Texto inteiro | Metade | Um quarto |
+|---|---|---|---|
+| começo | ? de 5 | | |
+| meio | ? de 5 | | |
+| fim | ? de 5 | | |
+
+Se o meio falha com o texto inteiro e acerta com um quarto, buscar o trecho certo vale mais do que comprar uma janela maior.
+
+**Reserve a resposta.** Entrada e saída dividem o mesmo espaço. Se a entrada ocupar tudo, a resposta sai cortada.
+
 ## Exercício
 
 Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f41/f41-harness-contexto/`. Os testes começam falhando e só passam com o seu código:

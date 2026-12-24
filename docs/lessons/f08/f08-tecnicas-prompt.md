@@ -53,6 +53,25 @@ Responda só com uma palavra: high, normal ou low.
 2. Mude uma coisa por vez.
 3. Rode cada caso mais de uma vez: a resposta varia.
 
+## Temperatura e top-p
+
+O modelo não escolhe "a" próxima palavra. Ele calcula a chance de cada uma e **sorteia**. Dois ajustes mudam o sorteio:
+
+- **Temperatura** baixa favorece as mais prováveis; alta dá chance às outras.
+- **Top-p** corta a lista: com 0,9, só entram as mais prováveis que somam 90%.
+
+| Tarefa | Temperatura | Por quê |
+|---|---|---|
+| extrair, classificar | baixa | você quer a mesma resposta |
+| responder com fonte | baixa | criatividade aqui vira invenção |
+| sugerir títulos | média ou alta | você quer variedade |
+
+1. Mexa em **um** dos dois, nunca nos dois.
+2. Temperatura zero ainda pode variar. Por isso cada caso roda mais de uma vez.
+3. Alguns modelos novos recusam esses ajustes. Neles, o controle é o prompt e a saída estruturada. Confira na documentação do modelo.
+
+**Experimente:** peça 10 vezes um título para a mesma peça, com temperatura baixa e alta. Conte quantos títulos diferentes saem em cada uma.
+
 ## Exercício
 
 Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f08/f08-tecnicas-prompt/`. Os testes começam falhando e só passam com o seu código:

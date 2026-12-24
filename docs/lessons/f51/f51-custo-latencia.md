@@ -32,6 +32,8 @@ flowchart TB
 
 **Roteamento:** o barato tenta; se o schema falhar, a confiança verificável for baixa ou o caso for de um tipo difícil, passa para o caro. Conte o custo das **duas** chamadas: se metade sobe, talvez o roteador não compense.
 
+**Para praticar cada alavanca:** lote em `f49-lote`, cache de prefixo em `f55-cache-prompt` e modelo reserva em `f51-gateway-modelos`.
+
 **p95, e não média.** E olhe por etapa: cortar 200 ms de uma busca não muda nada quando o modelo leva 5 s.
 
 > [!ATENCAO]

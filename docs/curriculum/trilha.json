@@ -1996,6 +1996,11 @@
      "optional": true
     },
     {
+     "id": "f47-audio-video",
+     "label": "Áudio e vídeo na busca, com o minuto certo",
+     "optional": true
+    },
+    {
      "id": "f08-contexto-agente",
      "label": "Contexto para agentes de código: AGENTS.md, skills, MCP e grafo do repositório"
     },
@@ -2075,6 +2080,10 @@
     {
      "id": "f35-evals-ci",
      "label": "Evals com pytest e DeepEval no CI"
+    },
+    {
+     "id": "f49-lote",
+     "label": "Trabalho em lote: indexar e avaliar mais barato"
     },
     {
      "id": "f49-metricas-busca",
@@ -2170,8 +2179,7 @@
     },
     {
      "id": "f51-gateway-modelos",
-     "label": "Porta única para modelos: troca, limite de gasto e modelo local",
-     "optional": true
+     "label": "Porta única para modelos: modelo reserva, limite de gasto e modelo local"
     },
     {
      "id": "f51-operacao",
@@ -2324,6 +2332,10 @@
     {
      "id": "f55-cache-semantico",
      "label": "Cache de IA: exato, de prompt e semântico, sem resposta velha"
+    },
+    {
+     "id": "f55-cache-prompt",
+     "label": "Cache de prompt na prática: montar, medir e achar o que quebrou"
     },
     {
      "id": "f55-telegram",

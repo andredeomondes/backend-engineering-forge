@@ -44,3 +44,5 @@ estão no [ADR 0003](0003-competency-levels-and-gcp.md).
   — só a plate.ia no caminho, barra enxuta, 40 problemas de DSA e testes de carga. Ajusta a 0012 e a 0013.
 - [`0015-seguranca-e-red-team.md`](0015-seguranca-e-red-team.md)
   — testes de ataque, red team com IA, SSO e quatro aulas de segurança. Ajusta a 0014.
+- [`0016-foco-em-python-typescript-ia.md`](0016-foco-em-python-typescript-ia.md)
+  — foco em Python, TypeScript e IA; lote, cache de prompt e modelo reserva. Ajusta a 0014 e a 0015.

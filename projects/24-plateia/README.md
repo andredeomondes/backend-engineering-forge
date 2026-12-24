@@ -3,7 +3,7 @@ id: project-24-plateia
 title: plate.ia · ingressos com mapa de lugares e IA para cada pessoa
 status: available
 trail: true
-estimatedHours: 82
+estimatedHours: 83
 unlockAfter: null
 ---
 
@@ -11,7 +11,7 @@ unlockAfter: null
 
 **Na trilha:** projeto final, do Bloco 1 ao Bloco 4 ([ADR 0012](../../docs/adr/0012-quatro-blocos-plateia.md)
 , [ADR 0013](../../docs/adr/0013-plate-ia-para-cada-pessoa.md)
-e [ADR 0015](../../docs/adr/0015-seguranca-e-red-team.md)). Cerca de 82 h com agentes de código, em 5 versões.
+e [ADR 0015](../../docs/adr/0015-seguranca-e-red-team.md)). Cerca de 83 h com agentes de código, em 5 versões.
 A v1 já serve para se candidatar. A pasta e os IDs continuam `plateia`.
 
 ## Problema e usuário
@@ -41,7 +41,7 @@ flowchart LR
 | Escopo | 1 | 4 | uma pessoa que organiza eventos leu a página e concordou |
 | v1 | 2 | 23 | 200 pessoas disputam 50 lugares, e nenhum sai duas vezes |
 | v2 | 3 | 18 | uma piora plantada reprova o PR, e nenhum ataque segura lugar |
-| v3 | 4 | 13 | o aviso de pagamento repetido 20 vezes confirma uma vez |
+| v3 | 4 | 14 | o aviso de pagamento repetido 20 vezes confirma uma vez |
 | v4 | 4 | 10 | a memória ganha da versão simples, ou sai |
 | v5 | 4 | 14 | o copiloto propõe sem mudar nada, e o suporte recebe a conversa inteira |
 
@@ -393,6 +393,7 @@ uv add --dev pytest ruff
 5. Proposta e confirmação: o botão confirma o `argsHash` que a tela mostrou.
 6. Servidor MCP só de consulta (`f50-mcp-rag`).
 7. Evals nas quatro camadas (`f49-camadas`), no CI, e os primeiros ataques com `seguranca/redteam/rodar.ts` (`f49-red-team`).
+8. Indexação e avaliação grande **em lote**, com o id do lote no banco (`f49-lote`).
 
 | Tool do agente | Efeito | Confirmação |
 |---|---|---|
@@ -420,7 +421,10 @@ uv add --dev pytest ruff
 5. Testes de ponta a ponta com Playwright: comprar, disputar a cadeira em duas janelas, entrar na portaria e conversar com o
    Ponto. O axe confere a acessibilidade nas mesmas páginas.
 6. Backup, restauração cronometrada e volta de versão. `docs/ameacas.md` com 10 ataques testados.
-7. `VERSAO=3` passa em `aceite/seguranca.test.ts`: ninguém vê nem reembolsa pedido de outro evento.
+7. **Modelo reserva:** com o provedor principal desligado, o Ponto responde pelo segundo, com nota medida nos mesmos casos
+   (`f51-gateway-modelos`).
+8. **Cache de prompt** ligado, com o acerto por rota no painel e o custo antes e depois (`f55-cache-prompt`).
+9. `VERSAO=3` passa em `aceite/seguranca.test.ts`: ninguém vê nem reembolsa pedido de outro evento.
 
 | Rota | Sucesso | Recusas |
 |---|---|---|
@@ -491,6 +495,7 @@ Escreva a página de resultado com antes, depois e limites (`f54-resultado`). É
 | **Red team** | 19 ataques prontos, mais os criados por IA, com juiz em código | `docs/redteam.md` com zero vitórias | v2 e v5 |
 | Front | 41 telas, teclado, celular, estados de erro | Playwright e axe no CI | v1 e v3 |
 | IA | busca híbrida, agente, MCP, memória, copiloto e suporte | evals em quatro camadas e aceite da v2, v4 e v5 | v2, v4 e v5 |
+| Custo e queda | lote, cache de prompt e modelo reserva | painel com acerto do cache; provedor desligado e chat no ar | v2 e v3 |
 | Mensagens | BullMQ, RabbitMQ e outbox | derrubar um consumidor não perde nem duplica | v1 a v3 |
 | **Carga** | sete testes, do dia normal ao limite | `docs/carga.md` | v1 e v3 |
 | Operação | CI, deploy, `traceId`, custo, alerta | painel e restauração cronometrada | v3 |
