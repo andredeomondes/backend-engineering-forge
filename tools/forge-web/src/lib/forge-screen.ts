@@ -4,7 +4,7 @@ import { contentIdeas } from "./content-ideas";
 import { renderContent } from "./content-screen";
 import { contentSeries } from "./content-series";
 import { homeMenu } from "./home-menu";
-import { dsaSelection, practiceLanguageLabels } from "./dsa-practice";
+import { dsaSelection, nextDsaDay, practiceLanguageLabels } from "./dsa-practice";
 import { activeWeekKey, directoryAt, formation, listDirectory, milestoneStorageKey, projectSlug, readLocal, sessionChecksKey, studyDomains, studyWeeks, unitTracks, weekStorageKey } from "./forge-directories";
 import { screenBranches, screenMap } from "./forge-help";
 import { linuxChecksKey, linuxLabs } from "./linux-guide";
@@ -193,9 +193,10 @@ export function renderForgeScreen(path: string, data: DashboardData, details: De
   }
   if (section === "algoritmos" && details.algorithms) {
     const algorithms = details.algorithms;
-    const day = Number(item ?? algorithms.currentDay ?? algorithms.calendar.length);
+    const day = Number(item ?? nextDsaDay(algorithms));
     if (!item) return ["DSA / Exercícios", "Trilha de programação competitiva em C++, do básico ao nível de maratona, com as aulas e as listas de exercícios da Maratona UFMG. As práticas locais têm editor e testes aqui; as outras abrem no juiz original (CSES, Codeforces, AtCoder, SPOJ, beecrowd e outros).", "",
-      `$ cd ${day}   Abrir a sessão atual`, "$ cd /unidade/dsa/dsa-01   Big O e arrays", "",
+      `$ cd ${day}   Abrir a sessão atual`, "",
+      `Essenciais: ${algorithms.essentials.done} de ${algorithms.essentials.total}. O restante é banco opcional.`, "",
       ...algorithms.calendar.flatMap(({ day, concept, stage }, index) => [
         ...(stage !== algorithms.calendar[index - 1]?.stage ? [...(index ? [""] : []), `## ${stage}`] : []),
         `${marker(algorithms.completedDays.includes(day))} Sessão ${day} · ${concept}   $ cd ${day}`,

@@ -4,7 +4,7 @@ export type ProjectGroup = "mini" | "principal" | "grande" | "opcional";
 export const projectGroups: Array<{ id: ProjectGroup; title: string }> = [
   { id: "mini", title: "Miniprojetos" },
   { id: "principal", title: "Projeto final" },
-  { id: "grande", title: "Outros projetos grandes · opcionais" },
+  { id: "grande", title: "Ideias guardadas" },
   { id: "opcional", title: "Treino, opcionais e pausados" },
 ];
 
@@ -19,7 +19,7 @@ export const projectProgression: ProjectStage[] = [
   { id: "mini-bullmq", group: "mini", scope: "Bloco 2", hours: 6, result: "Novidade: trabalho fora da requisição.", done: "duas falhas do provedor ainda geram um único resumo." },
   { id: "mini-rabbitmq", group: "mini", scope: "Bloco 3", hours: 8, result: "Novidade: mensagem entre TypeScript e Python.", done: "derrubar o consumidor não perde nem duplica." },
   { id: "mini-kafka", group: "mini", scope: "Opcional", hours: 6, result: "Novidade: reler eventos antigos.", done: "um grupo novo relê tudo e chega ao mesmo total." },
-  { id: "plateia", group: "principal", scope: "Blocos 1 a 4 · com IA", hours: 77, result: "Ingressos com mapa de lugares e IA para cliente, organizador e admin, em 5 versões.", done: "200 pessoas disputam 50 lugares sem venda dupla, e a IA nunca age sem confirmação." },
+  { id: "plateia", group: "principal", scope: "Blocos 1 a 4 · com IA", hours: 80, result: "Ingressos com mapa de lugares e IA para cliente, organizador e admin, em 5 versões.", done: "200 pessoas disputam 50 lugares sem venda dupla, e a IA nunca age sem confirmação." },
   { id: "ticketatlas", group: "opcional", scope: "Sistema de treino das aulas", hours: 160, result: "Central de chamados usada nos exemplos e exercícios.", done: "não precisa ser construída por inteiro." },
   { id: "notacerta", group: "grande", scope: "Fiscal", hours: 150, result: "Aplicativo completo: telas, papéis, leitura de notas, RAG, agente, avaliação e operação.", done: "campos aprovados sozinhos erram no máximo 1%." },
   { id: "patchlab", group: "grande", scope: "Ferramenta para devs", hours: 150, result: "Agente que corrige testes quebrados em ambiente isolado.", done: "30 bugs medidos em sucesso, custo e passos." },

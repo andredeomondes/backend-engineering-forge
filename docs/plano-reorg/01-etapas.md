@@ -1,7 +1,7 @@
 # Os quatro blocos
 
-Cerca de 247 h. A 5 h por semana, são 49 semanas; a 10 h, 25. Conta usada: 1 h por item com aula e
-exercício, as horas de cada miniprojeto e 77 h da plate.ia. Corrija com o seu ritmo no fim de cada bloco. A
+Cerca de 251 h. A 5 h por semana, são 50 semanas; a 10 h, 25. Conta usada: 1 h por item com aula e
+exercício, as horas de cada miniprojeto e 80 h da plate.ia. Corrija com o seu ritmo no fim de cada bloco. A
 ordem que o app segue está em [trilha.json](../curriculum/trilha.json), e o motivo, no
 [ADR 0012](../adr/0012-quatro-blocos-plateia.md)
 e no [ADR 0013](../adr/0013-plate-ia-para-cada-pessoa.md).
@@ -11,9 +11,9 @@ e no [ADR 0013](../adr/0013-plate-ia-para-cada-pessoa.md).
 | 1 · Base | 60 | JavaScript assíncrono, TypeScript, HTTP, SQL, Git, Python e Pydantic, descoberta | Balcão Express, Avaliador Python | conversa, escopo e desenhos | o escopo de uma página foi aprovado por quem organiza eventos |
 | 2 · Produto | 68 | NestJS, PostgreSQL, login, papéis, Redis, BullMQ, React, testes, Docker, deploy | Balcão Nest, Limitador Redis, Fila de resumos | v1 no ar | 200 pessoas disputam 50 lugares sem venda dupla; candidaturas começam |
 | 3 · IA | 67 | LLMs, RabbitMQ, embeddings, pgvector, Qdrant, busca híbrida, rerank, RAG, evals, tools, MCP, LangGraph, guardrails | Guias com RabbitMQ, servidor MCP de RAG | v2 com assistente | uma piora plantada reprova o PR |
-| 4 · Operação | 52 | pagamento e outbox, AWS, rastreamento, custo, cache de IA, memória, Telegram, resultado | nenhum obrigatório | v3, v4 e v5 | aviso repetido confirma uma vez, e a página de resultado existe |
+| 4 · Operação | 56 | pagamento e outbox, AWS, rastreamento, testes de carga, custo, cache de IA, memória, Telegram, resultado | nenhum obrigatório | v3, v4 e v5 | aviso repetido confirma uma vez, e a página de resultado existe |
 
-Algoritmos correm em paralelo: um problema por semana, fora desta conta.
+Algoritmos correm ao lado: 40 problemas essenciais em C++, cerca de 1 h por semana, fora desta conta.
 
 ## Destino de cada fase
 
@@ -29,7 +29,7 @@ Algoritmos correm em paralelo: um problema por semana, fora desta conta.
 | `f07` | RabbitMQ e entrega confiável | Bloco 3 · IA |
 | `f08` | IA: fundamentos e integração (A0–A1) | Bloco 3 · IA |
 | `f09` | Node.js e fundamentos HTTP | Aprofundamento opcional (pausado) |
-| `f10` | AWS, CI/CD e observabilidade | Bloco 4 · Operação |
+| `f10` | AWS, CI/CD, observabilidade e carga | Bloco 4 · Operação |
 | `f11` | Arquitetura, portfólio e entrevistas | Aprofundamento opcional (pausado) |
 | `f13` | Performance Engineering & Profiling de Node.js e Python | Aprofundamento opcional (pausado) |
 | `f14` | Capacity Planning & Reliability Engineering | Aprofundamento opcional (pausado) |
@@ -82,6 +82,7 @@ O ID é o mesmo, e a aula foi movida junto.
 | Item | De | Para |
 |---|---|---|
 | `f07-redis-cache-aside` | `f07` | `f46` |
+| `f13-testes-carga` | `f13` | `f10` |
 | `f07-rate-limit` | `f07` | `f46` |
 | `f07-kafka-topicos` | `f07` | `f48` |
 | `f07-outbox` | `f07` | `f48` |

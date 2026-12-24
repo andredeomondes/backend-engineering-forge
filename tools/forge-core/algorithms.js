@@ -1,6 +1,7 @@
 import { getDatabase } from "./database.js";
 import { addDays, localDateString } from "./dates.js";
 import { algorithmCalendar, onlineAlgorithmPractices, roadmapPractices } from "./algorithm-calendar.js";
+import { essentialPatterns, essentialProgress } from "./algorithm-essentials.js";
 import companions from "./algorithm-companions.json" with { type: "json" };
 
 export const algorithmPractices = [
@@ -89,6 +90,7 @@ export function getAlgorithms() {
     calendar: algorithmCalendar,
     completedDays,
     currentDay,
+    essentials: { patterns: essentialPatterns, ...essentialProgress(completedDays) },
     dueIds: due.map((practice) => practice.id),
   };
 }

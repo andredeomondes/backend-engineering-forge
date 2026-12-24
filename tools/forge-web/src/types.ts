@@ -226,12 +226,15 @@ export type TrailData = {
     java: { percent: number };
     dsa: {
       percent: number; sessionsDone?: number; sessionsTotal?: number;
+      essentials?: DsaEssentials;
       currentDay?: number | null; stage?: string | null; practiceId?: string | null;
     };
   };
   levels: Array<{ id: TrailLevelId; name: string; phases: number[]; compact?: boolean; parallel?: boolean }>;
   nodes: TrailNode[];
 };
+
+export type DsaEssentials = { done: number; total: number; nextDay: number | null };
 
 export type AlgorithmResult = "attempted" | "helped" | "autonomous";
 export type AlgorithmsData = {
@@ -254,6 +257,7 @@ export type AlgorithmsData = {
   }>;
   completedDays: number[];
   currentDay: number | null;
+  essentials: DsaEssentials & { patterns: Array<{ id: string; title: string; days: number[] }> };
   dueIds: string[];
 };
 

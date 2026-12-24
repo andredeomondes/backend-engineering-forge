@@ -34,9 +34,10 @@ Kafka é opcional.
 
 O servidor MCP de RAG (`f50-mcp-rag`) e o importador de planilha (`f54-planilha`) são feitos como exercícios da trilha.
 
-## Outros projetos grandes
+## Ideias guardadas
 
-Opcionais, depois da plate.ia. Faça no máximo **um**, nunca dois ao mesmo tempo.
+Fora do caminho desde o [ADR 0014](../docs/adr/0014-foco-na-plate-ia.md): o foco é a plate.ia. Uma volta só se uma vaga
+que você quer pedir, ou se uma pessoa de verdade trouxer o problema.
 
 Cada um é um **aplicativo completo**: telas, API, empresas e papéis, RAG com fonte, agente com aprovação,
 guardrails, avaliação, observabilidade, filas e deploy. O NotaCerta traz a tabela que liga cada fase da

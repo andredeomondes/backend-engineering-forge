@@ -117,7 +117,7 @@
    "kind": "phase",
    "phase": 0,
    "title": "Ambiente profissional e fundamentos da Web",
-   "shortTitle": "AMBIENTE+WEB",
+   "shortTitle": "Ambiente e Web",
    "who": "Você usa o computador, mas ainda não tem o terminal, o Git e o HTTP como ferramentas do dia a dia.",
    "becomes": "Trabalha num repositório profissional e explica o caminho de uma requisição entre cliente e servidor.",
    "items": [
@@ -184,7 +184,7 @@
     "js-27"
    ],
    "title": "JavaScript essencial para backend",
-   "shortTitle": "JAVASCRIPT",
+   "shortTitle": "JavaScript",
    "who": "Você escreve JS que funciona, mas ainda depende de exemplo para resolver algo novo.",
    "becomes": "Lê e escreve JS de backend sem travar: arrays, erros, classes e código assíncrono.",
    "items": [
@@ -229,7 +229,7 @@
    "phase": 3,
    "units": true,
    "title": "SQL e PostgreSQL de verdade",
-   "shortTitle": "SQL+POSTGRES",
+   "shortTitle": "SQL e PostgreSQL",
    "who": "Você sabe que existe banco relacional, mas não modela nem escreve consultas com segurança.",
    "becomes": "Modela tabelas com constraints, escreve joins e transações e lê um EXPLAIN.",
    "items": [
@@ -293,7 +293,7 @@
    "phase": 6,
    "units": true,
    "title": "TypeScript na prática",
-   "shortTitle": "TYPESCRIPT",
+   "shortTitle": "TypeScript",
    "who": "Você quer dominar TypeScript construindo seu primeiro fluxo de chamados.",
    "becomes": "Tipa funções, objetos e classes com segurança e fecha a fase com a sua primeira API testada (ts-09).",
    "items": [],
@@ -309,7 +309,7 @@
    "kind": "phase",
    "phase": 7,
    "title": "RabbitMQ e entrega confiável",
-   "shortTitle": "RABBITMQ",
+   "shortTitle": "RabbitMQ",
    "who": "O TypeScript e o Python precisam trocar trabalho, e uma queda no meio não pode perder nem duplicar nada.",
    "becomes": "Entrega mensagens entre serviços com confirmação, fila de falhas e consumidor idempotente.",
    "items": [
@@ -350,7 +350,7 @@
    "kind": "phase",
    "phase": 8,
    "title": "IA: fundamentos e integração (A0–A1)",
-   "shortTitle": "IA FUNDAMENTOS",
+   "shortTitle": "Fundamentos de IA",
    "who": "Você usa IA só como chat e ainda não sabe o que acontece entre o prompt e a resposta.",
    "becomes": "Explica como um LLM funciona por dentro e integra a Claude API num CLI em TypeScript com saída validada.",
    "items": [
@@ -414,8 +414,8 @@
    "id": "f10",
    "kind": "phase",
    "phase": 10,
-   "title": "AWS, CI/CD e observabilidade",
-   "shortTitle": "CLOUD+CI/CD",
+   "title": "AWS, CI/CD, observabilidade e carga",
+   "shortTitle": "Nuvem, CI e carga",
    "who": "O produto roda em contêiner, mas o deploy é manual e você não sabe o que acontece em produção.",
    "becomes": "Publica com pipeline automático na AWS, roda evals no CI e enxerga o sistema por logs, métricas e traces.",
    "items": [
@@ -457,6 +457,10 @@
     {
      "id": "f10-recovery-validation",
      "label": "GitHub Actions com evals, smoke, rollback e alarme de gasto na AWS"
+    },
+    {
+     "id": "f13-testes-carga",
+     "label": "Testes de carga, stress, spike e soak"
     }
    ]
   },
@@ -503,10 +507,10 @@
    "id": "f12",
    "kind": "dsa",
    "phase": 12,
-   "title": "Estruturas de dados e algoritmos (paralelo)",
+   "title": "DSA em C++",
    "shortTitle": "DSA",
-   "who": "Você resolve problemas por tentativa e erro, sem medir o custo da solução. Meta: 40 problemas em C++, 4 por padrão, cerca de 1 h por semana. As 644 sessões são um banco opcional, útil para a maratona da faculdade.",
-   "becomes": "Reconhece o padrão certo (guloso, busca binária, grafos, DP, segment tree, strings, matemática) pelos limites do problema, implementa em C++ sob relógio e compete em contests e simulados da Maratona SBC.",
+   "who": "Você resolve por tentativa e erro, sem medir o custo. As 644 sessões são um banco opcional, útil para a maratona da faculdade.",
+   "becomes": "Resolve 40 problemas essenciais, 4 por padrão, e reconhece o padrão pelos limites do enunciado. Cerca de 1 h por semana.",
    "items": [
     {
      "id": "f12-python-dsa",
@@ -536,8 +540,7 @@
      "id": "f12-cp-avancado-maratona",
      "label": "Etapas 12 a 14 · Técnicas avançadas, tópicos da Maratona UFMG e simulados SBC"
     }
-   ],
-   "units": true
+   ]
   },
   {
    "id": "f13",
@@ -548,10 +551,6 @@
    "who": "Você otimiza por intuição e mede a latência pela média.",
    "becomes": "Mede, perfila e otimiza com baseline e evidência, olhando p99 e não só a média.",
    "items": [
-    {
-     "id": "f13-testes-carga",
-     "label": "Testes de carga, stress, spike e soak"
-    },
     {
      "id": "f13-baseline-performance",
      "label": "Baseline de performance (performance-baseline.md)"
@@ -1086,7 +1085,7 @@
    "kind": "phase",
    "phase": 26,
    "title": "API completa: NestJS, Postgres, autenticação e Docker",
-   "shortTitle": "API COMPLETA",
+   "shortTitle": "API completa",
    "who": "Você fez o primeiro fluxo em memória (ts-09) e estudou Node e SQL; agora quer uma API de verdade.",
    "becomes": "Tem uma API em NestJS, com dados no Postgres, acesso por papel e ambiente reproduzível.",
    "items": [
@@ -1162,7 +1161,7 @@
    "kind": "phase",
    "phase": 28,
    "title": "Ponte de navegador: HTML, CSS, DOM e eventos",
-   "shortTitle": "HTML + CSS + DOM",
+   "shortTitle": "HTML, CSS e DOM",
    "who": "Você já usa JavaScript no terminal e está aprendendo a montar uma interface.",
    "becomes": "Constrói um jogo com placar, um formulário e uma lista com fetch antes de usar React.",
    "items": [
@@ -1381,7 +1380,7 @@
    "kind": "phase",
    "phase": 34,
    "title": "Python para IA",
-   "shortTitle": "PYTHON",
+   "shortTitle": "Python",
    "who": "Você programa em TypeScript, mas o ecossistema de IA (agentes, evals, RAG) nasce em Python e você ainda não lê nem escreve Python.",
    "becomes": "Escreve Python idiomático e testado e sobe uma API FastAPI pequena com Pydantic e SQLAlchemy.",
    "items": [
@@ -1436,7 +1435,7 @@
    "kind": "phase",
    "phase": 35,
    "title": "Busca e RAG: embeddings, pgvector, busca híbrida e fonte",
-   "shortTitle": "BUSCA+RAG",
+   "shortTitle": "Busca e RAG",
    "who": "Sua IA é uma chamada solta, sem fontes, sem medição e sem defesa.",
    "becomes": "Opera um serviço Python que busca por sentido e por palavra, cita a fonte e admite quando não sabe.",
    "items": [
@@ -1657,7 +1656,7 @@
    "id": "f40",
    "phase": 40,
    "title": "Matemática e fundamentos de Machine Learning para IA",
-   "shortTitle": "MATEMÁTICA+ML",
+   "shortTitle": "Matemática e ML",
    "who": "Você usa embeddings e modelos como caixas-pretas e não consegue avaliar seus limites.",
    "becomes": "Explica vetores, similaridade, probabilidade, redes neurais e inferência o bastante para escolher e medir modelos.",
    "items": [
@@ -1706,7 +1705,7 @@
    "id": "f41",
    "phase": 41,
    "title": "Agentes, MCP e segurança de IA",
-   "shortTitle": "AGENTES+MCP",
+   "shortTitle": "Agentes e MCP",
    "who": "Seu agente funciona na demonstração, mas você não consegue provar que continua correto nem seguro.",
    "becomes": "Limita permissões, protege contra prompt injection e avalia o caminho que o agente percorre.",
    "items": [
@@ -1759,7 +1758,7 @@
    "id": "f42",
    "phase": 42,
    "title": "Design de software, testes e arquitetura base",
-   "shortTitle": "DESIGN+TESTES",
+   "shortTitle": "Design e testes",
    "who": "Seu código funciona, mas muda com dificuldade e quebra em lugares inesperados.",
    "becomes": "Aplica SOLID, padrões, testes em camadas e arquitetura hexagonal antes de adotar frameworks.",
    "items": [
@@ -1806,7 +1805,7 @@
    "kind": "phase",
    "phase": 43,
    "title": "React com TypeScript: telas que conversam com a API",
-   "shortTitle": "REACT + TS",
+   "shortTitle": "React",
    "who": "Você já tem uma API funcionando, mas ainda não construiu uma interface que conversa com ela.",
    "becomes": "Monta lista, formulário e detalhe em React com TypeScript, trata carregando, erro e vazio, protege rotas e testa os componentes.",
    "items": [
@@ -1864,7 +1863,7 @@
    "kind": "phase",
    "phase": 44,
    "title": "NestJS e Fastify: a API com módulos e injeção de dependência",
-   "shortTitle": "NESTJS + FASTIFY",
+   "shortTitle": "NestJS",
    "who": "Você já fez uma API simples em Express e quer ver como um framework com módulos e injeção de dependência organiza o mesmo desenho.",
    "becomes": "Organiza a API em módulos NestJS sobre Fastify, valida com DTOs e testa services com fakes pelo mesmo contrato.",
    "items": [
@@ -1901,7 +1900,7 @@
    "kind": "phase",
    "phase": 45,
    "title": "HTTP e Express: a primeira API, sem mágica",
-   "shortTitle": "HTTP+EXPRESS",
+   "shortTitle": "HTTP e Express",
    "who": "Você já escreve funções testadas, mas ainda não as colocou atrás de uma API.",
    "becomes": "Explica rota, middleware e erro porque construiu a mesma API em HTTP puro e em Express.",
    "items": [
@@ -1933,7 +1932,7 @@
    "kind": "phase",
    "phase": 46,
    "title": "Redis e BullMQ: limite, cache e trabalho em segundo plano",
-   "shortTitle": "REDIS+BULLMQ",
+   "shortTitle": "Redis e BullMQ",
    "who": "Cada chamada de IA custa dinheiro e segura a requisição até terminar.",
    "becomes": "Limita o uso por usuário e processa a IA fora da requisição, com reprocesso.",
    "items": [
@@ -1974,7 +1973,7 @@
    "kind": "phase",
    "phase": 47,
    "title": "Primeira IA dentro do produto",
-   "shortTitle": "IA NO PRODUTO",
+   "shortTitle": "IA no produto",
    "who": "Seu produto funciona, mas ainda não usa IA.",
    "becomes": "Integra IA sem depender dela para funcionar.",
    "items": [
@@ -2013,7 +2012,7 @@
    "kind": "phase",
    "phase": 48,
    "title": "Pagamento de teste, reembolso e outbox",
-   "shortTitle": "PAGAMENTO",
+   "shortTitle": "Pagamento",
    "who": "A reserva funciona, mas dinheiro repetido ou perdido ainda é possível.",
    "becomes": "Confirma e devolve pagamento uma vez só e publica eventos sem perder nenhum.",
    "items": [
@@ -2053,7 +2052,7 @@
    "kind": "phase",
    "phase": 49,
    "title": "Avaliação de IA: provar que melhorou",
-   "shortTitle": "EVALS",
+   "shortTitle": "Avaliação de IA",
    "who": "Você muda o prompt e decide no olho se a resposta ficou melhor.",
    "becomes": "Aceita ou recusa mudanças de prompt, busca e modelo com números.",
    "items": [
@@ -2097,7 +2096,7 @@
    "kind": "phase",
    "phase": 50,
    "title": "Bloco 3 na prática: plate.ia v2 com assistente",
-   "shortTitle": "PLATEIA V2",
+   "shortTitle": "plate.ia v2",
    "who": "As partes do RAG funcionam separadas, e você ainda não provou que o conjunto responde bem.",
    "becomes": "Entrega respostas com fonte, medidas, e explica uma falha com números.",
    "items": [
@@ -2136,7 +2135,7 @@
    "kind": "phase",
    "phase": 51,
    "title": "Bloco 4 na prática: plate.ia v3 em operação",
-   "shortTitle": "PLATEIA V3",
+   "shortTitle": "plate.ia v3",
    "who": "Seu agente funciona na demonstração, mas ninguém confiaria nele em produção.",
    "becomes": "Opera um agente com permissão mínima, aprovação humana, custo medido e recuperação testada.",
    "items": [
@@ -2226,7 +2225,7 @@
    "kind": "phase",
    "phase": 53,
    "title": "Bloco 2 na prática: plate.ia v1 no ar",
-   "shortTitle": "PLATEIA V1",
+   "shortTitle": "plate.ia v1",
    "who": "Você estudou as peças, mas ainda não juntou tudo num produto que alguém usa.",
    "becomes": "Publica reserva de lugares sem venda dupla, com telas, e começa a se candidatar.",
    "items": [
@@ -2266,7 +2265,7 @@
    "kind": "phase",
    "phase": 54,
    "title": "FDE: do problema da pessoa ao escopo",
-   "shortTitle": "DESCOBERTA",
+   "shortTitle": "Descoberta",
    "who": "Você sabe programar uma tarefa pronta, mas ninguém lhe entregou o problema mastigado.",
    "becomes": "Conversa com quem vai usar, separa fato de opinião e fecha um escopo de uma página.",
    "items": [
@@ -2298,7 +2297,7 @@
    "kind": "phase",
    "phase": 55,
    "title": "Versões 4 e 5: memória, Telegram e IA para todos",
-   "shortTitle": "MEMÓRIA+CANAIS",
+   "shortTitle": "plate.ia v4 e v5",
    "who": "O assistente responde bem, mas esquece tudo e só existe no site.",
    "becomes": "Lembra com permissão, economiza sem errar e prova o ganho com números.",
    "items": [

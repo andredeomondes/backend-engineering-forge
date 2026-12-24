@@ -1,3 +1,5 @@
+import { essentialProgress } from "./algorithm-essentials.js";
+
 // Pure trail computation: content + unit summaries + topic checks -> TrailData.
 // Fases e unidades vêm de trilha.json (`units: true`); nada de número fixo aqui.
 const JAVA_PHASE = 2;
@@ -61,6 +63,7 @@ export function dsaProgress(calendar = [], completedDays = []) {
     percent: percentOf(sessionsDone, calendar.length),
     sessionsDone,
     sessionsTotal: calendar.length,
+    essentials: essentialProgress(completedDays),
     currentDay: current?.day ?? null,
     stage: current?.stage ?? null,
     practiceId: current?.practiceId ?? null,

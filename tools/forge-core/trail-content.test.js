@@ -60,7 +60,7 @@ test("fases com unidades são declaradas no conteúdo", () => {
   const withUnits = loadTrailContent()
     .nodes.filter((n) => n.units)
     .map((n) => n.phase);
-  assert.deepEqual(withUnits, [1, 2, 3, 6, 9, 12]);
+  assert.deepEqual(withUnits, [1, 2, 3, 6, 9]);
 });
 
 test("unidades opcionais da Fase 1 existem e não incluem as essenciais", () => {

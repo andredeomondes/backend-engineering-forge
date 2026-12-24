@@ -72,7 +72,7 @@ Se este bloco divergir, valem essas fontes.
 | TypeScript | 8 unidades e o `ts-09` preparados |
 | SQL | 8 unidades e ambiente Docker preparados; `sql-01` concluída, suíte a revisar |
 | Projetos | Guia, telas e testes de aceite da plate.ia; 7 miniprojetos e 4 projetos grandes opcionais; o código entra perto de cada unidade |
-| Algoritmos em C++ | 40 problemas no caminho principal; 644 sessões como banco opcional ([guia](docs/curriculum/algorithm-practice.md)) |
+| Algoritmos em C++ | 40 problemas no caminho principal; em 10 padrões; 644 sessões como banco opcional ([guia](docs/curriculum/algorithm-practice.md)) |
 
 Suíte de sistema: `npm run test:system`.
 

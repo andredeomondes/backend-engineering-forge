@@ -2,6 +2,7 @@ import { BookOpen, Code2, FolderKanban } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { api } from "../../api";
+import { nextDsaDay } from "../../lib/dsa-practice";
 import type { AgentLevel, AlgorithmsData, DashboardData, Review, TrailData } from "../../types";
 
 /**
@@ -26,9 +27,10 @@ export function TodayOverview({ data, onOpen }: { data: DashboardData; onOpen: (
 
   const sheet = trail?.sheet;
   const phase = trail?.nodes.find((node) => node.kind === "phase" && node.phase === sheet?.currentPhase);
-  const day = algorithms?.currentDay ?? null;
+  const day = algorithms ? nextDsaDay(algorithms) : null;
   const session = day ? algorithms?.calendar[day - 1] : undefined;
   const practice = session && algorithms?.practices.find((entry) => entry.id === session.practiceId);
+  const pattern = algorithms?.essentials.patterns.find((entry) => day !== null && entry.days.includes(day));
   const plateia = data.projects.find((entry) => entry.id.includes("plateia"));
   const today = reviews.filter((review) => review.today);
   const backlog = reviews.filter((review) => review.due).length - today.length;
@@ -55,13 +57,12 @@ export function TodayOverview({ data, onOpen }: { data: DashboardData; onOpen: (
         <span><BookOpen size={16} /> Continuar</span>
       </button>
 
-      <button type="button" className="desktop-today" onClick={() => onOpen(day ? `/algoritmos/${day}` : "/algoritmos")}>
-        <small>Trilha paralela · DSA em C++</small>
-        <strong>{practice ? practice.title : day ? `Sessão ${day}` : "Trilha concluída"}</strong>
+      <button type="button" className="desktop-today" onClick={() => onOpen(day ? `/algoritmos/${day}/1` : "/algoritmos")}>
+        <small>DSA em C++</small>
+        <strong>{practice ? practice.title : "carregando…"}</strong>
         <em className="desktop-today-meta">
-          {day && algorithms ? `Sessão ${day} de ${algorithms.calendar.length}` : ""}
-          {session ? ` · ${session.stage}` : ""}
-          {sheet?.dsa.sessionsDone !== undefined ? ` · ${sheet.dsa.percent}%` : ""}
+          {algorithms ? `${algorithms.essentials.done} de ${algorithms.essentials.total} essenciais` : ""}
+          {pattern ? ` · ${pattern.title}` : ""}
         </em>
         <span><Code2 size={16} /> Praticar · cerca de 1 h por semana</span>
       </button>

@@ -3,14 +3,14 @@ id: project-24-plateia
 title: plate.ia · ingressos com mapa de lugares e IA para cada pessoa
 status: available
 trail: true
-estimatedHours: 77
+estimatedHours: 80
 unlockAfter: null
 ---
 
 # plate.ia · ingressos com mapa de lugares e IA para cada pessoa
 
 **Na trilha:** projeto final, do Bloco 1 ao Bloco 4 ([ADR 0012](../../docs/adr/0012-quatro-blocos-plateia.md)
-e [ADR 0013](../../docs/adr/0013-plate-ia-para-cada-pessoa.md)). Cerca de 77 h com agentes de código, em 5 versões.
+e [ADR 0013](../../docs/adr/0013-plate-ia-para-cada-pessoa.md)). Cerca de 80 h com agentes de código, em 5 versões.
 A v1 já serve para se candidatar. A pasta e os IDs continuam `plateia`.
 
 ## Problema e usuário
@@ -40,7 +40,7 @@ flowchart LR
 | Escopo | 1 | 4 | uma pessoa que organiza eventos leu a página e concordou |
 | v1 | 2 | 23 | 200 pessoas disputam 50 lugares, e nenhum sai duas vezes |
 | v2 | 3 | 18 | uma piora plantada reprova o PR, e nenhum ataque segura lugar |
-| v3 | 4 | 10 | o aviso de pagamento repetido 20 vezes confirma uma vez |
+| v3 | 4 | 13 | o aviso de pagamento repetido 20 vezes confirma uma vez |
 | v4 | 4 | 10 | a memória ganha da versão simples, ou sai |
 | v5 | 4 | 12 | o copiloto propõe sem mudar nada, e o suporte recebe a conversa inteira |
 
@@ -373,7 +373,8 @@ npm create vite@latest apps/web -- --template react-ts
 
 Lugar, evento ou reserva de outra pessoa responde **404**, e não 403: 403 confirmaria que existe.
 
-**Pronta quando:** `aceite/v1.test.ts` passa contra o endereço público, com duas cópias da API no ar.
+**Pronta quando:** `aceite/v1.test.ts` passa contra o endereço público, com duas cópias da API no ar, e
+`carga/disputa.js` dá exatamente 50 ingressos para 200 pessoas.
 
 ### 2 · v2 com assistente (Bloco 3)
 
@@ -412,8 +413,11 @@ uv add --dev pytest ruff
 1. Pagamento em **modo de teste**. O aviso do provedor chega por webhook assinado, repetido e fora de ordem.
 2. Reembolso com limite por papel, chave de idempotência e auditoria (`f48-idempotencia-concorrencia`).
 3. Um `traceId` da tela ao provedor de IA. Painel com nota, custo e p95.
-4. Teste de carga publicado: 200 pessoas, 50 lugares, zero venda dupla.
-5. Backup, restauração cronometrada e volta de versão. `docs/ameacas.md` com 10 ataques testados.
+4. Testes de carga, com os [roteiros prontos](carga/README.md): disputa, dia normal, abertura da venda, resistência, limite
+   e IA lenta. Publique `docs/carga.md` com o que quebrou primeiro e uma mudança medida (`f13-testes-carga`).
+5. Testes de ponta a ponta com Playwright: comprar, disputar a cadeira em duas janelas, entrar na portaria e conversar com o
+   Ponto. O axe confere a acessibilidade nas mesmas páginas.
+6. Backup, restauração cronometrada e volta de versão. `docs/ameacas.md` com 10 ataques testados.
 
 | Rota | Sucesso | Recusas |
 |---|---|---|
@@ -472,6 +476,23 @@ de outro agir.
 
 Escreva a página de resultado com antes, depois e limites (`f54-resultado`). É a primeira história da sua entrevista.
 
+## O que a deixa completa
+
+| Área | O que existe | Prova | Versão |
+|---|---|---|---|
+| Regra de negócio | reserva com prazo, sem venda dupla | `aceite/v1.test.ts` e `carga/disputa.js` | v1 |
+| Segurança | papéis, isolamento, limite de uso, webhook assinado | 401, 403, 404 e 10 ataques em `docs/ameacas.md` | v1 a v3 |
+| Front | 41 telas, teclado, celular, estados de erro | Playwright e axe no CI | v1 e v3 |
+| IA | busca híbrida, agente, MCP, memória, copiloto e suporte | evals em quatro camadas e aceite da v2, v4 e v5 | v2, v4 e v5 |
+| Mensagens | BullMQ, RabbitMQ e outbox | derrubar um consumidor não perde nem duplica | v1 a v3 |
+| **Carga** | sete testes, do dia normal ao limite | `docs/carga.md` | v1 e v3 |
+| Operação | CI, deploy, `traceId`, custo, alerta | painel e restauração cronometrada | v3 |
+| Dados pessoais | consentimento, baixar e apagar | aceite da v4 | v4 |
+| Produto | escopo, evento real, antes e depois | `docs/resultado.md` | todas |
+
+**Fica de fora, de propósito:** Kubernetes, Kafka, microsserviços e aplicativo nativo. O tamanho do problema não pede, e
+saber dizer isso na entrevista vale mais do que ter usado.
+
 ## O que você escreve e o que o agente escreve
 
 IA liberada neste projeto. A regra é por parte:
@@ -527,6 +548,8 @@ plateia/
 │   └── mcp/                      servidor MCP de consulta (v2)
 ├── contracts/                    esquemas usados pelos dois lados
 ├── evals/                        casos, camadas e relatórios
+├── carga/                        roteiros do k6
+├── e2e/                          Playwright e axe
 ├── docs/                         escopo.md, resultado.md, ameacas.md, runbook.md, adr/
 ├── compose.yaml  .env.example  AGENTS.md  README.md  README.en.md
 ```
@@ -560,7 +583,7 @@ Crie cada pasta só quando precisar. As dependências apontam para dentro: `doma
 | `f41` Agentes e MCP | grafo, tools, MCP e guardrails | 10 ataques viram testes |
 | `f50` v2 | assistente completo | aceite da v2 |
 | `f48` Pagamento | webhook, reembolso e outbox | 20 avisos, um efeito |
-| `f10` AWS e observabilidade | deploy, traces e alertas | um `traceId` de ponta a ponta |
+| `f10` AWS, observabilidade e carga | deploy, traces, alertas e testes de carga | um `traceId` de ponta a ponta e `docs/carga.md` |
 | `f51` v3 | custo, painel e restauração | restore cronometrado |
 | `f55` v4 e v5 | memória, Telegram, copiloto e suporte | comparação publicada e aceite da v5 |
 
@@ -568,7 +591,8 @@ Crie cada pasta só quando precisar. As dependências apontam para dentro: `doma
 
 - [ ] README em português e em inglês, com vídeo curto e link no ar.
 - [ ] `docs/resultado.md` com antes, depois e limites.
-- [ ] Teste de carga: pessoas, lugares, p95 e zero venda dupla.
+- [ ] `docs/carga.md`: pessoas, lugares, p95, zero venda dupla e o limite explicado.
+- [ ] Testes de ponta a ponta no CI, com vídeo do que falhou.
 - [ ] Relatório de evals por camada, com os erros à mostra.
 - [ ] ADRs: BullMQ e RabbitMQ, pgvector e Qdrant, memória simples e Mem0.
 - [ ] Nenhum segredo no histórico do Git.

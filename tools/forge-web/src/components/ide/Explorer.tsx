@@ -6,6 +6,8 @@ import {
   Circle,
   FileCode2,
   Folder,
+  FolderKanban,
+  GitFork,
   Layers,
 } from "lucide-react";
 import { useState, type KeyboardEvent } from "react";
@@ -19,14 +21,12 @@ export function explorerPath(node: ExplorerNode) {
   if (node.unitId) return `/unidade/${node.unitId}`;
   if (node.project) return `/projetos/${node.project}`;
   if (node.kind === "level") return node.id === "dsa" ? "/algoritmos" : "/trilha";
-  // Etapas de DSA abrem a sessão do dia; a etapa inteira fica em /trilha/f12.
-  if (node.kind === "item" && node.id.startsWith("f12/")) return "/algoritmos";
   return `/trilha/${node.id}`;
 }
 
 function containsPath(node: ExplorerNode, active: string): boolean {
   return (
-    (node.kind !== "level" && matchesPath(node, active)) ||
+    ((node.kind !== "level" || !node.children) && matchesPath(node, active)) ||
     Boolean(node.children?.some((child) => containsPath(child, active)))
   );
 }
@@ -55,9 +55,14 @@ function Branch({
       Boolean(active && containsPath(node, active)),
   );
   const folder = Boolean(node.children?.length);
-  const selected = node.kind !== "level" && Boolean(active && matchesPath(node, active));
+  const group = folder && (node.kind === "level" || /\/(?:feitos|depois)$/.test(node.id));
+  const selected = !group && (node.kind !== "level" || !folder) && Boolean(active && matchesPath(node, active));
   const Icon =
-    node.kind === "level"
+    node.id === "plateia"
+      ? FolderKanban
+      : node.id === "dsa"
+      ? GitFork
+      : node.kind === "level"
       ? Layers
       : folder
         ? Folder
@@ -70,7 +75,7 @@ function Branch({
               : Circle;
   return (
     <li
-      className={`ide-tree-${node.kind} is-${node.state}${node.dashed ? " is-dashed" : ""}`}
+      className={`ide-tree-${node.kind} is-${node.state}`}
     >
       <button
         type="button"
@@ -79,7 +84,7 @@ function Branch({
         title={node.label}
         aria-current={selected ? "page" : undefined}
         onClick={() =>
-          folder && node.kind === "level"
+          group
             ? setOpen(!open)
             : (folder && setOpen(!open), onOpen(explorerPath(node)))
         }
@@ -111,6 +116,7 @@ function Branch({
           {active ? <Icon size={13} /> : glyph[node.state]}
         </span>
         <span className="ide-tree-label">{node.label}</span>
+        {node.count && <span className="ide-tree-count">{node.count}</span>}
       </button>
       {folder && open ? (
         <ul>
@@ -161,7 +167,7 @@ export function Explorer({
       onKeyDown={move}
     >
       <header>
-        <span>Explorador</span>
+        <span>Seu caminho</span>
         <button
           type="button"
           className="ide-explorer-close"

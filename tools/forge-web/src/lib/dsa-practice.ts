@@ -16,6 +16,11 @@ export function dsaSelection(data: AlgorithmsData, day: number, slot?: string) {
   return { session, practice: data.practices.find((entry) => entry.id === id) };
 }
 
+/** Sessão a abrir: o próximo essencial; depois dos 40, a próxima do banco. */
+export function nextDsaDay(data: AlgorithmsData) {
+  return data.essentials.nextDay ?? data.currentDay ?? data.calendar.length;
+}
+
 /** Dados de uma submissão aceita, enviados ao servidor como tentativa resolvida. */
 export type DsaAccepted = { language: PracticeLanguage; passed: number; total: number; timeMs: number; minutes: number };
 
@@ -47,6 +52,12 @@ export function dsaSolved(practice: { id: string; result: string }, accepted = r
 
 export function dsaSessionPractices(data: AlgorithmsData, day: number) {
   return ["1", "2"].flatMap((slot) => dsaSelection(data, day, slot).practice ?? []);
+}
+
+/** No essencial, um problema fecha a sessão; a variação é treino a mais. */
+export function dsaRequired(data: AlgorithmsData, day: number) {
+  const practices = dsaSessionPractices(data, day);
+  return data.essentials.patterns.some((pattern) => pattern.days.includes(day)) ? practices.slice(0, 1) : practices;
 }
 
 export function dsaDayOf(data: AlgorithmsData, practiceId: string) {

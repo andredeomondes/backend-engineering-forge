@@ -166,12 +166,17 @@ html:has(.ide--desktop), html:has(.ide--desktop) body { background: transparent;
 .ide--desktop .ide-tree-item.is-current > button:not([aria-current="page"]) { color: var(--foreground); background: none; }
 .ide--desktop .ide-tree-item.is-done > button .ide-tree-label { color: var(--muted); }
 .ide--desktop .ide-tree-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ide--desktop .ide-tree-count { margin-left: auto; padding-left: 8px; color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.desktop-folded { margin-top: 4px; border-top: 1px solid var(--line); }
+.desktop-page-meta + .desktop-folded, section + .desktop-folded { margin-top: 18px; }
+.desktop-folded > summary { min-height: 44px; display: flex; align-items: center; color: var(--muted); font-weight: 600; cursor: pointer; }
+.desktop-folded > summary::before { content: "▸"; width: 18px; }
+.desktop-folded[open] > summary::before { content: "▾"; }
 .ide--desktop .ide-tree-level > button { min-height: 34px; margin-top: 8px; font-weight: 650; }
 .ide--desktop .ide-tree-level > button .ide-tree-label {
   display: -webkit-box; white-space: normal; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
 }
 .ide--desktop .ide-tree-glyph { display: inline-flex; align-items: center; width: 14px; min-height: 17px; color: var(--muted); }
-.ide--desktop .ide-tree-level.is-dashed > button { border-color: var(--line); color: var(--muted); }
 
 .ide--desktop .ide-main { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .ide--desktop .ide-editor { min-width: 0; padding: 20px clamp(14px, 1.8vw, 28px); scrollbar-color: var(--line) transparent; }

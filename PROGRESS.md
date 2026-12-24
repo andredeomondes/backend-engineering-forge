@@ -107,7 +107,7 @@ de exercícios da Maratona UFMG. Guia: [`algorithm-practice.md`](docs/curriculum
 Próximo passo: sessão 1 no painel Algoritmos (DSA), em C++.
 
 - [ ] Etapa 1 — Fundamentos em C++ (sessões 1–60)
-- [ ] Sessão 01 da unidade antiga — Big O básico + arrays (`exercises/12-dsa-algorithms/session-01-big-o-arrays`), opcional como apoio
+- [ ] Unidade antiga, fora da trilha — Big O básico + arrays (`exercises/12-dsa-algorithms/session-01-big-o-arrays`), opcional como apoio
 
 ## Trilhas opcionais
 

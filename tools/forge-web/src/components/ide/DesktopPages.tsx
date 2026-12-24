@@ -15,6 +15,7 @@ import Markdown from "react-markdown";
 import {
   dsaSelection,
   dsaSolved,
+  nextDsaDay,
   readDsaAccepted,
   type DsaAccepted,
 } from "../../lib/dsa-practice";
@@ -31,7 +32,7 @@ import { screenMap } from "../../lib/forge-help";
 import type { Details } from "../../lib/forge-screen";
 import { formatStudyDuration } from "../../lib/ide-status";
 import { projectGroups, projectProgression, type ProjectGroup } from "../../lib/project-progression";
-import type { DashboardData } from "../../types";
+import type { AlgorithmsData, DashboardData } from "../../types";
 import { ExerciseTabs } from "./ExerciseTabs";
 import { TodayOverview } from "./TodayOverview";
 import { RichMarkdown } from "../RichMarkdown";
@@ -88,6 +89,48 @@ function StudyList({
   );
 }
 
+/** Os 40 essenciais por padrão. O banco completo fica dobrado no fim. */
+function DsaList({ data, onOpen }: { data: AlgorithmsData; onOpen: (path: string) => void }) {
+  const completed = new Set(data.completedDays);
+  const { patterns, done, total, nextDay } = data.essentials;
+  const row = (day: number): LinkRow => {
+    const practice = dsaSelection(data, day).practice;
+    return {
+      id: String(day), title: practice?.title ?? `Sessão ${day}`,
+      description: practice?.source ? `Abre em ${practice.source}` : "Editor e testes aqui",
+      path: `/algoritmos/${day}/1`, done: completed.has(day), current: day === nextDay,
+    };
+  };
+  return (
+    <>
+      <p className="desktop-page-meta">
+        {done} de {total} problemas essenciais · 4 por padrão, cerca de 1 h por semana
+      </p>
+      <Progress label="Progresso nos essenciais" percent={Math.round((100 * done) / total)} />
+      {patterns.map((pattern) => {
+        const ready = pattern.days.filter((day) => completed.has(day)).length;
+        return (
+          <details key={pattern.id} className="desktop-folded" open={nextDay !== null && pattern.days.includes(nextDay)}>
+            <summary>{pattern.title} · {ready}/{pattern.days.length}</summary>
+            <StudyList onOpen={onOpen} rows={pattern.days.map(row)} />
+          </details>
+        );
+      })}
+      <details className="desktop-folded">
+        <summary>Banco para a maratona · {data.calendar.length} sessões, opcional</summary>
+        <StudyList
+          onOpen={onOpen}
+          rows={data.calendar.map((entry) => ({
+            id: String(entry.day), title: entry.concept,
+            description: `Sessão ${entry.day}${completed.has(entry.day) ? " · concluída" : ""}`,
+            path: `/algoritmos/${entry.day}`, done: completed.has(entry.day),
+          }))}
+        />
+      </details>
+    </>
+  );
+}
+
 type Props = {
   path: string;
   title: string;
@@ -130,7 +173,7 @@ export function DesktopPages({
             {
               id: "trilha",
               title: "Trilha completa",
-              description: "As 4 etapas, os projetos grandes e os conteúdos pausados",
+              description: "Os 4 blocos e, no fim, o conteúdo guardado",
               path: "/trilha",
             },
             {
@@ -213,32 +256,32 @@ export function DesktopPages({
     const listed = new Set<string>(projectProgression.map((stage) => stage.id));
     const archived = data.projects.filter((entry) => !listed.has(projectSlug(entry.id)));
     const active = [...rowsOf("mini"), ...rowsOf("principal")];
+    const kept = [
+      ...rowsOf("grande"),
+      ...rowsOf("opcional"),
+      ...archived.map((entry) => ({
+        id: entry.id,
+        title: entry.title,
+        path: go(projectSlug(entry.id)),
+        done: entry.completed,
+      })),
+    ];
     content = (
       <>
         <p className="desktop-page-meta">
           {active.filter((entry) => entry.done).length} de {active.length} entregas do
-          caminho principal. Abra um miniprojeto por vez e leve o que aprendeu para a plate.ia.
+          caminho principal. O foco é a plate.ia; cada miniprojeto ensina uma peça dela.
         </p>
-        {projectGroups.map(({ id, title }) => (
+        {(["principal", "mini"] as const).map((id) => (
           <section key={id}>
-            <h2>{title}</h2>
+            <h2>{projectGroups.find((group) => group.id === id)!.title}</h2>
             <StudyList rows={rowsOf(id)} onOpen={onOpen} />
           </section>
         ))}
-        {archived.length > 0 && (
-          <section>
-            <h2>Arquivo</h2>
-            <StudyList
-              onOpen={onOpen}
-              rows={archived.map((entry) => ({
-                id: entry.id,
-                title: entry.title,
-                path: go(projectSlug(entry.id)),
-                done: entry.completed,
-              }))}
-            />
-          </section>
-        )}
+        <details className="desktop-folded">
+          <summary>Ideias guardadas · {kept.length} projetos, fora do caminho</summary>
+          <StudyList rows={kept} onOpen={onOpen} />
+        </details>
       </>
     );
   } else if (route.section === "projetos" && project) {
@@ -342,14 +385,12 @@ export function DesktopPages({
         <Progress label={`Progresso: ${node.title}`} percent={node.percent} />
         <StudyList
           onOpen={onOpen}
-          rows={node.items.map((entry) => ({
+          rows={node.kind === "dsa" ? [{ id: "dsa", title: "Abrir os 40 problemas essenciais", path: "/algoritmos" }] : node.items.map((entry) => ({
             id: entry.id,
             title: entry.label,
             description: entry.detail,
             path:
-              node.kind === "dsa"
-                ? "/algoritmos"
-                : entry.project
+              entry.project
                   ? "/projetos/" + entry.project
                   : entry.unitId
                     ? "/unidade/" + entry.unitId
@@ -380,35 +421,36 @@ export function DesktopPages({
             </section>
           ))}
         <section>
-          <h2>Trilhas paralelas</h2>
-          <p className="desktop-page-meta">
-            No seu ritmo, ao lado da trilha principal. Não contam no percentual do nível.
-          </p>
+          <h2>Ao lado da trilha</h2>
           <StudyList
             onOpen={onOpen}
-            rows={[
-              ...trail.levels
-                .filter((level) => level.parallel)
-                .flatMap((level) =>
-                  level.phases.flatMap((phase) => {
-                    const entry = phaseNode(phase);
-                    return entry
-                      ? [
-                          {
-                            ...nodeRow(entry),
-                            description: `${level.name} · ${entry.percent}%`,
-                          },
-                        ]
-                      : [];
-                  }),
-                ),
-              ...dsaNodes.map((entry) => ({
-                ...nodeRow(entry),
-                title: "DSA em C++ · programação competitiva",
-              })),
-            ]}
+            rows={dsaNodes.map((entry) => ({
+              id: entry.id,
+              title: entry.title,
+              description: trail.sheet.dsa.essentials
+                ? `${trail.sheet.dsa.essentials.done} de ${trail.sheet.dsa.essentials.total} problemas · 1 h por semana`
+                : undefined,
+              path: "/algoritmos",
+            }))}
           />
         </section>
+        <details className="desktop-folded">
+          <summary>Conteúdo guardado · não conta no percentual</summary>
+          {trail.levels
+            .filter((level) => level.parallel)
+            .map((level) => (
+              <section key={level.id}>
+                <h2>{level.name}</h2>
+                <StudyList
+                  onOpen={onOpen}
+                  rows={level.phases.flatMap((phase) => {
+                    const entry = phaseNode(phase);
+                    return entry ? [{ ...nodeRow(entry), description: `${entry.percent}%` }] : [];
+                  })}
+                />
+              </section>
+            ))}
+        </details>
       </>
     );
   } else if (route.section === "trilha" && details?.trail) {
@@ -426,44 +468,31 @@ export function DesktopPages({
     );
   } else if (route.section === "algoritmos" && details?.algorithms) {
     const day = Number(
-      route.item ?? details.algorithms.currentDay ?? details.algorithms.calendar.length,
+      route.item ?? nextDsaDay(details.algorithms),
     );
     const { session, practice } = dsaSelection(details.algorithms, day, route.exercise);
     if (!route.item || !route.exercise || !practice) {
       const accepted = readDsaAccepted();
-      const completed = new Set(details.algorithms.completedDays);
-      content = (
+      if (!route.item) title = "DSA em C++";
+      content = !route.item ? (
+        <DsaList data={details.algorithms} onOpen={onOpen} />
+      ) : (
         <StudyList
           onOpen={onOpen}
-          rows={
-            route.item
-              ? ["1", "2"].flatMap((slot) => {
-                  const entry = dsaSelection(details.algorithms!, day, slot).practice;
-                  return entry
-                    ? [
-                        {
-                          id: slot,
-                          title: entry.title,
-                          description: dsaSolved(entry, accepted)
-                            ? `${entry.topic} · aceito`
-                            : entry.topic,
-                          path: go(slot),
-                          done: dsaSolved(entry, accepted),
-                        },
-                      ]
-                    : [];
-                })
-              : details.algorithms.calendar.map((entry) => ({
-                  id: String(entry.day),
-                  title: entry.concept,
-                  description: completed.has(entry.day)
-                    ? `Sessão ${entry.day} · concluída`
-                    : `Sessão ${entry.day}`,
-                  path: go(String(entry.day)),
-                  done: completed.has(entry.day),
-                  current: entry.day === details.algorithms!.currentDay,
-                }))
-          }
+          rows={["1", "2"].flatMap((slot) => {
+            const entry = dsaSelection(details.algorithms!, day, slot).practice;
+            return entry
+              ? [
+                  {
+                    id: slot,
+                    title: entry.title,
+                    description: dsaSolved(entry, accepted) ? `${entry.topic} · aceito` : entry.topic,
+                    path: go(slot),
+                    done: dsaSolved(entry, accepted),
+                  },
+                ]
+              : [];
+          })}
         />
       );
     } else {

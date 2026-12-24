@@ -40,3 +40,5 @@ estão no [ADR 0003](0003-competency-levels-and-gcp.md).
   — quatro blocos, Python mais cedo e a Plateia como projeto final em quatro versões. Ajusta a 0011.
 - [`0013-plate-ia-para-cada-pessoa.md`](0013-plate-ia-para-cada-pessoa.md)
   — nome plate.ia, versão 5 com copiloto e suporte, pôsteres e padrão visual. Ajusta a 0012.
+- [`0014-foco-na-plate-ia.md`](0014-foco-na-plate-ia.md)
+  — só a plate.ia no caminho, barra enxuta, 40 problemas de DSA e testes de carga. Ajusta a 0012 e a 0013.

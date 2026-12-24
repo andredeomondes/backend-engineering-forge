@@ -371,16 +371,16 @@ export function DesktopInspector({
             ? `${sheet.level.name} · ${sheet.phasesDone} de ${sheet.phasesTotal} fases`
             : "Lendo progresso…"}
         </p>
-        {sheet?.dsa.sessionsTotal ? (
+        {sheet?.dsa.essentials ? (
           <button
             type="button"
             className="desktop-goal"
-            onClick={() => onOpen("/trilha/f12")}
+            onClick={() => onOpen("/algoritmos")}
           >
             <span>
-              DSA C++ · {sheet.dsa.sessionsDone} de {sheet.dsa.sessionsTotal} sessões
+              DSA em C++ · {sheet.dsa.essentials.done} de {sheet.dsa.essentials.total}
             </span>
-            <strong>{sheet.dsa.percent}%</strong>
+            <ChevronRight size={15} />
           </button>
         ) : null}
       </section>
@@ -393,8 +393,8 @@ export function DesktopInspector({
           className="desktop-goal"
           onClick={() => onOpen("/algoritmos")}
         >
-          <span>Exercícios de DSA</span>
-          <strong>{Math.min(dsaToday, 2)}/2</strong>
+          <span>DSA · um problema por semana</span>
+          <strong>{dsaToday ? "feito" : ""}</strong>
         </button>
         <button type="button" className="desktop-goal" onClick={() => onOpen("/semana")}>
           Plano da semana <ChevronRight size={15} />
