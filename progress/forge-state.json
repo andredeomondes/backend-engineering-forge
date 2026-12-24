@@ -345,6 +345,7 @@
     "forge-drawing:dsa/algo-01-variation": "{\n  \"type\": \"excalidraw\",\n  \"version\": 2,\n  \"source\": \"http://127.0.0.1:1420\",\n  \"elements\": [],\n  \"appState\": {\n    \"gridSize\": 20,\n    \"gridStep\": 5,\n    \"gridModeEnabled\": false,\n    \"viewBackgroundColor\": \"#ffffff\"\n  },\n  \"files\": {}\n}",
     "forge-dsa-accepted-v1": "[\"algo-01\",\"algo-01-variation\",\"algo-02-variation\"]",
     "forge-dsa-solved-v1": "{\"day\":\"2026-12-17\",\"ids\":[\"algo-02-variation\"]}",
+    "forge-motion-v1": "on",
     "forge.books.lang": "en"
   }
 }
