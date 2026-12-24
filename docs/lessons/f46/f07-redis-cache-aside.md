@@ -103,6 +103,15 @@ async function changeStatus(id: number, to: Status) {
 > [!ATENCAO]
 > Quando uma chave muito usada expira, centenas de requisições vão ao banco ao mesmo tempo (*cache stampede*). Mitigue com TTL com variação aleatória ou um lock curto para recalcular.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f46/f07-redis-cache-aside/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f07-redis-cache-aside
+```
+
 ## Erros comuns
 
 - Cache sem TTL.

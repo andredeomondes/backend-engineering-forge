@@ -8,6 +8,17 @@ O provedor é uma **dependência externa**: pode demorar, limitar sua taxa (`429
 
 ## Modelo mental
 
+```mermaid
+stateDiagram-v2
+  [*] --> Tentando
+  Tentando --> Sucesso: resposta dentro do prazo
+  Tentando --> Esperando: 429, 5xx ou tempo esgotado
+  Esperando --> Tentando: depois do backoff
+  Tentando --> Desistiu: 400, 401 ou tentativas esgotadas
+  Sucesso --> [*]
+  Desistiu --> [*]
+```
+
 ```text
 chamada ─▶ timeout? ─▶ erro transitório (429, 5xx, rede)? ─▶ esperar com backoff + jitter ─▶ tentar de novo (limite)
                       └─ erro permanente (400, 401)? ─▶ NÃO repetir; falhar claro
@@ -42,6 +53,15 @@ async function comRetry<T>(fn: (sinal: AbortSignal) => Promise<T>, tentativas = 
 
 > [!ATENCAO]
 > Retry sem limite durante uma queda do provedor cria uma **tempestade de retentativas** que piora tudo. Tenha teto de tentativas e, em produção, um circuit breaker.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f08/f08-falha-provedor/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f08-falha-provedor
+```
 
 ## Erros comuns
 

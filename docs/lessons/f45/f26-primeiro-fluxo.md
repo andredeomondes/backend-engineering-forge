@@ -45,6 +45,15 @@ curl -i http://127.0.0.1:4325/tickets
 > [!ATENCAO]
 > Resposta `200` com corpo de erro engana o cliente. Use o status HTTP que descreve o que aconteceu.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f45/f26-primeiro-fluxo/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f26-primeiro-fluxo
+```
+
 ## Erros comuns
 
 - Começar pelo servidor antes de ter o teste.

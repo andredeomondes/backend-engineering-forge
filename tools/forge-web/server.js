@@ -30,7 +30,7 @@ import { getUnit } from "../forge-core/curriculum.js";
 import { getAlgorithms, markAlgorithmDay, recordAlgorithmAttempt } from "../forge-core/algorithms.js";
 import { algorithmCases, runAlgorithmPractice, runCode } from "../forge-core/algorithm-runner.js";
 import { getExerciseSource, saveExerciseSource } from "../forge-core/exercise-source.js";
-import { getTheory, saveTheoryNote } from "../forge-core/theory.js";
+import { getTheory, readItemPractice, saveItemPractice, saveTheoryNote, testItemPractice } from "../forge-core/theory.js";
 import {
   addHighlight, deleteHighlight, getBook, getBookAsset, getChapter, listBooks, listHighlights,
   readingsFor, saveDrawing, setChapterStatus, updateHighlight,
@@ -114,6 +114,11 @@ app.get(
   api(() => getDashboard()),
 );
 app.get("/api/theory/:itemId", api((request) => getTheory(request.params.itemId)));
+app.get("/api/theory/:itemId/practice", requireLocalEditor, api((request) => readItemPractice(request.params.itemId)));
+app.put("/api/theory/:itemId/practice", requireLocalEditor, api((request) =>
+  withTestSlot(() => saveItemPractice(request.params.itemId, request.body))));
+app.post("/api/theory/:itemId/practice/tests", requireLocalEditor, api((request) =>
+  withTestSlot(() => testItemPractice(request.params.itemId))));
 app.put("/api/theory/:itemId/note", requireLocalEditor, api((request) => saveTheoryNote(request.params.itemId, request.body)));
 app.get("/api/books", api(() => listBooks()));
 app.get("/api/books/:slug", api((request) => getBook(request.params.slug)));

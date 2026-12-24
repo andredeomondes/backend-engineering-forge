@@ -9,7 +9,7 @@ unlockAfter: null
 
 # Balcão Nest
 
-**Na trilha:** Etapa 1 · unidade 1.5, depois do Balcão Express.
+**Na trilha:** Bloco 2 · sem IA, depois do Balcão Express.
 
 ## O que você vai construir
 
@@ -111,8 +111,10 @@ O que você leva é o conceito.
 ├── src/tickets/ticket.repository.ts   interface, token e versão em memória
 ├── src/tickets/dto/
 ├── src/common/error.filter.ts         mantém { "error": "mensagem" }
+├── src/app.ts                         validação, filtro e limite, para main e testes
 ├── src/main.ts
-└── test/contract.test.ts              copiado do Balcão Express
+├── tests/contract.test.ts             o mesmo do Balcão Express
+└── tests/fake.test.ts                 troca o repositório por um falso
 ```
 
 ## Passo a passo
@@ -120,17 +122,18 @@ O que você leva é o conceito.
 ### Passo 1 · Criar (30 min)
 
 ```sh
-npx @nestjs/cli new 18-mini-nest --package-manager npm --skip-git
-cd 18-mini-nest
-npm install @nestjs/platform-fastify class-validator class-transformer
-npm uninstall @nestjs/platform-express
+cd exercises/20-pratica && npm install
+cd ../../projects/18-mini-nest && npm install
+npm test
 ```
 
-Em `main.ts`, crie o app com `new FastifyAdapter()`.
+A primeira linha instala o que entende os decorators nos testes. O adaptador do Fastify já
+está em `src/app.ts`: leia e explique por que ele não fica só em `main.ts`.
 
 ### Passo 2 · Contrato (30 min)
 
-Copie o teste do Balcão Express e faça-o falhar contra o app novo.
+O teste de contrato é o mesmo arquivo do Balcão Express, e falha contra o app novo. Só o
+`tests/start.ts` mudou.
 
 ### Passo 3 · Módulo, service e controller (120 min)
 
@@ -144,8 +147,8 @@ teste, não só o status, e ajuste com um exception filter.
 
 ### Passo 5 · Trocar a dependência (70 min)
 
-No teste, injete um repositório falso que falha de propósito e prove que a API responde 500
-sem mostrar detalhes.
+`tests/fake.test.ts` injeta um repositório que falha de propósito. Faça a API responder 500 sem
+mostrar detalhes e acrescente um caso seu com `find`.
 
 ## Pronto quando
 
@@ -176,5 +179,5 @@ sem mostrar detalhes.
 
 "O que a injeção de dependência resolve que um `import` não resolve?"
 
-Código inicial e testes entram na pasta quando a unidade estiver a no máximo duas
-de distância. O roteiro acima já pode ser estudado e desenhado.
+O código inicial e os testes já estão na pasta, e os testes começam falhando.
+Só este roteiro já pode ser estudado e desenhado antes de a unidade chegar.

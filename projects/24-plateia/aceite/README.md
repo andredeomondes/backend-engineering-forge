@@ -1,0 +1,37 @@
+# Testes de aceite da Plateia
+
+São os exercícios de cada versão. Eles conversam com a sua API por HTTP, como um usuário. No começo
+todos falham.
+
+```sh
+BASE_URL=http://localhost:3000 \
+AUTH_BUYER="Bearer ..." AUTH_OTHER="Bearer ..." \
+AUTH_ORGANIZER="Bearer ..." AUTH_RIVAL="Bearer ..." AUTH_STAFF="Bearer ..." \
+node --test projects/24-plateia/aceite/v1.test.ts
+```
+
+No PowerShell, use `$env:BASE_URL="http://localhost:3000"` antes do comando, e o mesmo para as outras.
+Ou grave num `.env` seu e rode com `node --env-file=caminho/.env --test ...`. Se você escolheu cookie, use
+`sid=...` como valor.
+
+## Pessoas do teste
+
+`BUYER` e `OTHER` são compradores. `ORGANIZER` e `RIVAL` são organizadores diferentes. `STAFF` é a portaria,
+escalada para os eventos de `ORGANIZER`.
+
+## Ajustes da API durante o teste
+
+| Variável | Para quê |
+|---|---|
+| `HOLD_SECONDS` | prazo da reserva. Suba a API com 2 e diga o mesmo ao teste |
+| `PAYMENT_SECRET` | segredo do webhook da v3, igual nos dois lados |
+| `STAFF_REFUND_LIMIT` | limite de reembolso da portaria, em centavos |
+
+| Arquivo | O que cobra |
+|---|---|
+| `v1.test.ts` | contrato, papéis, disputa, prazo, ingresso usado uma vez e isolamento |
+| `v2.test.ts` | fonte, abstenção, proposta que não segura nada e confirmação |
+| `v3.test.ts` | webhook assinado e repetido, reembolso sem duplicar |
+| `v4.test.ts` | consentimento, ver e apagar memória |
+
+Na v2, publique um evento com as regras de `regras-exemplo.md` e informe `EVENT_ID`.

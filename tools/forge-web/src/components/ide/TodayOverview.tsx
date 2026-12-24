@@ -29,7 +29,7 @@ export function TodayOverview({ data, onOpen }: { data: DashboardData; onOpen: (
   const day = algorithms?.currentDay ?? null;
   const session = day ? algorithms?.calendar[day - 1] : undefined;
   const practice = session && algorithms?.practices.find((entry) => entry.id === session.practiceId);
-  const ticketAtlas = data.projects.find((entry) => entry.id.includes("ticketatlas"));
+  const plateia = data.projects.find((entry) => entry.id.includes("plateia"));
   const today = reviews.filter((review) => review.today);
   const backlog = reviews.filter((review) => review.due).length - today.length;
   const delivered = (slug?: string) => Boolean(slug && data.projects.some((entry) => entry.completed && entry.id.endsWith(`-${slug}`)));
@@ -66,11 +66,11 @@ export function TodayOverview({ data, onOpen }: { data: DashboardData; onOpen: (
         <span><Code2 size={16} /> Praticar · cerca de 1 h por semana</span>
       </button>
 
-      {ticketAtlas && <button type="button" className="desktop-today" onClick={() => onOpen("/projetos/ticketatlas")}>
-        <small>Projeto da trilha</small>
-        <strong>{ticketAtlas.title}</strong>
+      {plateia && <button type="button" className="desktop-today" onClick={() => onOpen("/projetos/plateia")}>
+        <small>Projeto final</small>
+        <strong>{plateia.title}</strong>
         <em className="desktop-today-meta">
-          {ticketAtlas.completed ? "Entregue" : tsDone ? "Em andamento" : "Começa depois de JavaScript e TypeScript (ts-09)"}
+          {plateia.completed ? "Entregue" : tsDone ? "Em andamento" : "Começa pelo escopo, no Bloco 1"}
         </em>
         <span><FolderKanban size={16} /> Ver marcos</span>
       </button>}

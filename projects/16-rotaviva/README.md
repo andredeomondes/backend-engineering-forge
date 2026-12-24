@@ -3,13 +3,13 @@ id: project-16-rotaviva
 title: RotaViva · replanejamento de entregas
 status: planned
 trail: true
-estimatedHours: 80
+estimatedHours: 150
 unlockAfter: null
 ---
 
 # RotaViva · replanejamento de entregas
 
-**Na trilha:** Depois da Etapa 4 · alternativa, se as vagas pedirem tempo real. Cerca de 80 h com agentes ou 150 h à mão. Substitui o desenho da Logística (09).
+**Na trilha:** opcional, depois da Plateia · alternativa, se as vagas pedirem tempo real. Cerca de 150 h com agentes de código, com todas as partes. Substitui o desenho da Logística (09).
 
 ## Problema e usuário
 
@@ -163,7 +163,35 @@ rotaviva/
 └── evals/               30 cenários e 40 pedidos em português
 ```
 
+## O aplicativo completo
+
+Este projeto só conta como projeto final se tiver todas as partes abaixo. É a mesma lista do
+[NotaCerta](../13-notacerta/README.md#tudo-o-que-você-estudou-está-aqui), que mostra onde entra cada fase da trilha.
+Com todas elas, conte cerca de 150 h. As horas dos marcos abaixo cobrem só o núcleo.
+
+| Parte | Aqui |
+|---|---|
+| Telas | mapa simples, plano antes e depois, restrição entendida e aprovação |
+| Empresas e papéis | despachante, motorista e gestor, por transportadora |
+| RAG com fonte | regras de entrega e contratos dos clientes, citadas no plano |
+| Agente e aprovação | traduz o pedido em restrição e propõe; o otimizador decide, e a pessoa aprova |
+| Guardrails e dados | endereço e telefone mascarados antes do provedor |
+| Avaliação | 40 pedidos com a restrição certa e 30 cenários de rota |
+| Observabilidade e custo | tempo do replanejamento e custo por pedido |
+| Filas e eventos | é o centro do produto: posições repetidas e fora de ordem |
+| Operação | teste de carga, alerta de atraso e volta de versão |
+
+![Tela principal](../../docs/telas/rotaviva-plano.png)
+
 ## Passo a passo
+
+### Passo 0 · Núcleo com testes
+
+Comece por [`comece/`](comece/): estado da frota e conferência do plano. Os testes estão prontos e falhando.
+
+```sh
+node --test projects/16-rotaviva/comece/frota.test.ts
+```
 
 ### Passo 1 · Simulador e regra simples
 
@@ -196,17 +224,17 @@ O projeto usa agentes de código no nível L4. O agente só escreve o que você 
 sozinho e sabe reprovar.
 
 - **Você, sem IA:** o tratamento de ordem, as restrições do otimizador, os cenários e os pedidos de avaliação.
-- **Agente, com seu plano aprovado:** mapa, telas, simulador básico e gráficos.
+- **Claude Code, Codex ou ChatGPT, com seu plano aprovado:** mapa, telas, simulador básico e gráficos.
 - **Todo marco termina** com uma mudança pequena feita sem IA e uma explicação de 5 minutos.
 
 ## O que você reaproveita
 
 | Aprendido em | Onde aparece aqui |
 |---|---|
-| Etapa 1 | API, tempo e banco |
-| Etapa 2 | Redis, React e saída estruturada |
-| Etapa 3 | serviço Python e evals |
-| Etapa 4 | Kafka, aprovação e observabilidade |
+| API e banco | API, tempo e banco |
+| Filas e tela | Redis, React e saída estruturada |
+| RAG e evals | serviço Python e evals |
+| Agente e operação | Kafka, aprovação e observabilidade |
 
 ## Dados, limites e riscos
 
@@ -221,5 +249,4 @@ sozinho e sabe reprovar.
 - **Pergunta provável:** o que acontece se a posição das 10h05 chegar depois da das 10h10?
 - **Mostre:** o mesmo dia simulado com a regra simples e com o otimizador.
 
-Roteiro completo para estudo e planejamento. Código e testes nascem no repositório
-próprio do projeto, quando ele começar. Use a [rubrica do Forge](../README.md#rubrica-por-projeto).
+O núcleo em `comece/` já tem testes. O resto do código nasce no repositório próprio do projeto. Use a [rubrica do Forge](../README.md#rubrica-por-projeto).

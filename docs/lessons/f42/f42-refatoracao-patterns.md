@@ -97,6 +97,15 @@ class CachedSummaryProvider implements SummaryProvider {
 > [!ATENCAO]
 > Padrão aplicado sem o problema existir é complexidade extra: uma Factory que só faz `new` não ajuda ninguém.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f42/f42-refatoracao-patterns/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f42-refatoracao-patterns
+```
+
 ## Erros comuns
 
 - Refatorar sem testes.

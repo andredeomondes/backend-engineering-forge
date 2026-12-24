@@ -8,6 +8,14 @@ Um jogo é o melhor exemplo de **estado + regras + exibição**. O estado diz *o
 
 ## Modelo mental
 
+```mermaid
+stateDiagram-v2
+  [*] --> Jogando
+  Jogando --> Jogando: rodada sem vencedor final
+  Jogando --> Fim: alguém fez 3 pontos
+  Fim --> Jogando: reiniciar
+```
+
 ```text
 clique do jogador ──▶ jogar(escolha)
                          │  computador escolhe
@@ -49,6 +57,15 @@ export function jogar(estado, jogador, computador) {
 
 > [!NA PRATICA]
 > Teste `decidir` com os 9 pares possíveis. Uma tabela de casos pega qualquer regra invertida.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f28/f28-game/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f28-game
+```
 
 ## Erros comuns
 

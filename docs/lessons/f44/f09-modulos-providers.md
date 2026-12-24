@@ -106,6 +106,15 @@ export class TicketsController {
 > [!ATENCAO]
 > Se o Nest disser "Nest can't resolve dependencies of TicketsService", o provider pedido no construtor não está em `providers` do módulo nem foi importado de outro módulo que o exporte.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f44/f09-modulos-providers/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f09-modulos-providers
+```
+
 ## Erros comuns
 
 - Colocar regra de negócio no controller.

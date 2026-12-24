@@ -8,6 +8,15 @@ Um prompt define o comportamento do sistema tanto quanto uma função. Tratá-lo
 
 ## Modelo mental
 
+```mermaid
+flowchart LR
+  A["resumo@3 no Git"] --> P[PR com o motivo]
+  P --> E[Avaliação nos mesmos casos]
+  E --> V["resumo@4"]
+  V --> L["Cada resposta guarda: resumo@4 + modelo"]
+  L --> D[Dá para comparar e voltar]
+```
+
 ```text
 prompts/resumo.v3.md ──render(variáveis)──▶ prompt final ──▶ modelo
          │                                                      │
@@ -48,6 +57,15 @@ for (const caso of casos) {
 
 > [!ATENCAO]
 > Nunca concatene entrada do usuário nas **instruções** sem separá-la. Delimite o conteúdo (por exemplo, entre tags) para reduzir o risco de *prompt injection*.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f08/f08-prompt-versionado/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f08-prompt-versionado
+```
 
 ## Erros comuns
 

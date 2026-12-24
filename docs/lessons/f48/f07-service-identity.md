@@ -97,6 +97,15 @@ export class ServiceAuthGuard implements CanActivate {
 > [!ATENCAO]
 > "Está na rede interna, então é confiável" é como incidentes se espalham. Cada serviço verifica quem chama.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f48/f07-service-identity/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f07-service-identity
+```
+
 ## Erros comuns
 
 - Serviços chamando uns aos outros sem autenticação.

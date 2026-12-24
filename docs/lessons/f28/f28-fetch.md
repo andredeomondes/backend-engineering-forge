@@ -10,6 +10,15 @@ Chamar uma API é **assíncrono**: o pedido sai, a tela continua viva e a respos
 
 ## Modelo mental
 
+```mermaid
+stateDiagram-v2
+  [*] --> Carregando
+  Carregando --> Lista: 200 com itens
+  Carregando --> Vazio: 200 sem itens
+  Carregando --> Erro: rede ou status ruim
+  Erro --> Carregando: tentar de novo
+```
+
 ```text
 estado = "carregando"
    │ fetch(...)
@@ -43,6 +52,21 @@ async function carregarChamados() {
 
 > [!NA PRATICA]
 > Cancele pedidos antigos com `AbortController` quando o usuário muda o filtro; senão uma resposta lenta pode sobrescrever a nova.
+
+## Como fica a tela
+
+![Os estados que toda tela precisa ter](../../telas/ticketatlas-estados.png)
+
+As telas com medidas estão em [Telas do front](../../telas/README.md). Siga o conteúdo e os estados; o estilo pode ser seu.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f28/f28-fetch/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f28-fetch
+```
 
 ## Erros comuns
 

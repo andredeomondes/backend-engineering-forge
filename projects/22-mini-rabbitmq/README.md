@@ -9,7 +9,7 @@ unlockAfter: null
 
 # Guias com RabbitMQ
 
-**Na trilha:** Etapa 3 · unidade 3.9, depois da ingestão do RAG.
+**Na trilha:** Bloco 3 · sem IA, depois da aula `f07-rabbitmq-python`.
 
 ## O que você vai construir
 
@@ -110,10 +110,10 @@ Neste miniprojeto basta SQLite.
 ```text
 22-mini-rabbitmq/
 ├── compose.yaml              rabbitmq com painel
-├── contracts/guide-event.schema.json
-├── publisher-ts/
-├── indexer-py/
-└── tests/                    contrato e integração
+├── contracts/examples.json   eventos válidos e inválidos, usados pelos dois lados
+├── publisher-ts/             contrato e topologia
+├── indexer-py/               handler.py e o teste dele
+└── tests/publisher.test.ts
 ```
 
 ## Passo a passo
@@ -122,14 +122,17 @@ Neste miniprojeto basta SQLite.
 
 ```sh
 cd projects/22-mini-rabbitmq
-docker compose up -d
+npm install && npm test
+cd indexer-py && uv run pytest && cd ..
+docker compose up -d --wait
 ```
 
 Abra o painel, publique uma mensagem à mão e veja em qual fila ela para.
 
 ### Passo 2 · Contrato (60 min)
 
-Escreva o JSON Schema e valide os mesmos exemplos nos dois lados.
+Faça os dois lados aceitarem e recusarem os mesmos exemplos de `contracts/examples.json`.
+Depois registre o contrato em `contracts/guide-event.schema.json`.
 
 ### Passo 3 · Topologia completa (80 min)
 
@@ -142,7 +145,8 @@ Só considere publicado depois que o RabbitMQ confirmar.
 
 ### Passo 5 · Consumir sem duplicar (120 min)
 
-Grave os trechos e o `eventId` na mesma transação. Confirme a mensagem só depois disso.
+Comece por `indexer-py/test_handler.py`, que não precisa do RabbitMQ. Grave os trechos e o
+`eventId` na mesma transação. Confirme a mensagem só depois disso.
 
 ### Passo 6 · Quebrar de propósito (120 min)
 
@@ -170,12 +174,12 @@ Derrube o indexador antes da confirmação, envie um arquivo inválido e repita 
 
 ## Leve para o TicketAtlas
 
-- A ingestão de guias da Etapa 3 passa a ser disparada por evento.
+- A ingestão de guias do Bloco 3 passa a ser disparada por evento.
 - Escreva um ADR curto: por que RabbitMQ aqui e BullMQ nos resumos.
 
 ## Pergunta de entrevista
 
 "Por que não usar o BullMQ também nesta parte?"
 
-Código inicial e testes entram na pasta quando a unidade estiver a no máximo duas
-de distância. O roteiro acima já pode ser estudado e desenhado.
+O código inicial e os testes já estão na pasta, e os testes começam falhando.
+Só este roteiro já pode ser estudado e desenhado antes de a unidade chegar.

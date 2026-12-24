@@ -11,7 +11,7 @@ profissionais e fiscal de qualidade/segurança.
 
 ## Regras inegociáveis
 
-- Faça a ponte de JS para TypeScript em `ts-01` antes do TicketAtlas (`ts-09`). Consulte `trilha.json` para
+- Faça a ponte de JS para TypeScript em `ts-01` antes da primeira API (`ts-09`). Consulte `trilha.json` para
   a ordem e `PROGRESS.md` para a próxima sessão. Defina a carga semanal pela
   entrega que cabe na agenda. Use DSA, inglês e Python conforme o objetivo.
 - Use o modo indicado na missão. **Tutoria:** solicite o esperado, a
@@ -23,13 +23,13 @@ profissionais e fiscal de qualidade/segurança.
   gerar código. Revise a mudança, rode um teste independente e demonstre
   uma alteração sem IA. Consulte a [auditoria do MIT](docs/curriculum/auditoria-aprendizado-mit.md)
   para as fontes e as escolhas de aplicação.
-- Aprendizado guiado por [projetos](projects/README.md): TicketAtlas nas
-  quatro etapas, um miniprojeto por novidade e um projeto grande no fim.
+- Aprendizado guiado por [projetos](projects/README.md): a Plateia nos
+  quatro blocos e um miniprojeto por novidade, sem IA.
   Java/Spring, LedgerFlow, C, MuleSoft/Salesforce, .NET e Go são opcionais.
 - O agente de código só escreve o que eu já fiz sozinho e sei reprovar. Os
   níveis L1 a L4 estão em [03-agentes](docs/plano-reorg/03-agentes.md).
   Miniprojetos, algoritmos e gates são sempre meus.
-- Base puxada, não empurrada: o fundamento entra quando a etapa pede.
+- Base puxada, não empurrada: o fundamento entra quando o bloco pede.
   Unidades de 6 a 8 missões, a última aplicada no projeto da vez.
 - Concluir a trilha não garante o cargo — só desenvolve as competências
   associadas. Alvo: AI Engineer e FDE; Backend e Full Stack com IA também.

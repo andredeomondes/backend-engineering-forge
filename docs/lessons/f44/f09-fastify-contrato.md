@@ -95,6 +95,15 @@ npx autocannon -c 50 -d 10 http://localhost:3001/tickets       # mede requisiç�
 > [!ATENCAO]
 > Middlewares do Express (`app.use(cors())`) não funcionam no Fastify; ele usa plugins (`@fastify/cors`). Revise tudo o que está pendurado no servidor.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f44/f09-fastify-contrato/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f09-fastify-contrato
+```
+
 ## Erros comuns
 
 - Trocar o servidor sem teste de contrato.

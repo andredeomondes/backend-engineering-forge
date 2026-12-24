@@ -1,18 +1,18 @@
 # Programar com agentes de código
 
 **Regra central:** o agente só escreve o que você já fez sozinho e sabe reprovar. A regra vale por
-tarefa, não por projeto. Conceito novo é manual, mesmo dentro do TicketAtlas.
+tarefa, não por projeto. Conceito novo é manual, mesmo dentro da Plateia.
 
 O nível atual aparece na aba **Hoje**. Quem marca é você.
 
-## Quanto usar em cada etapa
+## Quanto usar em cada momento
 
 | Momento | Eu faço à mão | O agente pode | Código do agente (aproximado) |
 |---|---|---|---|
-| Etapa 1 | rotas, SQL, autenticação, testes | explicar, dar pista, revisar depois; no fim, 1 tarefa repetida | 0 a 10% |
-| Etapa 2 | primeira fila, primeiro limitador, primeira saída estruturada | CRUD já dominado, telas, testes extras | 30% |
-| Etapa 3 | chunking, métricas, gabarito das avaliações | código repetitivo, scripts, CI | 40 a 50% |
-| Etapa 4 | permissões, transação, outbox, ameaças | o restante, em tarefas pequenas | 60% |
+| Bloco 2, começo da v1 | rotas, SQL, autenticação, testes | explicar, dar pista, revisar depois; no fim, 1 tarefa repetida | 0 a 10% |
+| Bloco 2, resto da v1 | primeira fila, primeiro limitador, primeira saída estruturada | CRUD já dominado, telas, testes extras | 30% |
+| Bloco 3, v2 | chunking, métricas, gabarito das avaliações | código repetitivo, scripts, CI | 40 a 50% |
+| Bloco 4, v3 e v4 | permissões, transação, outbox, ameaças | o restante, em tarefas pequenas | 60% |
 | Projetos grandes | spec, arquitetura, regras críticas, avaliação, revisão | implementação | 70 a 80% |
 | Miniprojetos, C++, gates e entrevistas | tudo | nada | 0% |
 
@@ -29,9 +29,9 @@ Falhou no critério, volto um nível só naquele assunto.
 
 ## Conteúdo, em ordem
 
-Aproveite `f08-dev-spec-driven`, `f08-contexto-agente` e `f41-modos-ia`. São cerca de 14 h: 8 h próprias e 6 h em tarefas reais do TicketAtlas.
+Aproveite `f08-dev-spec-driven`, `f08-contexto-agente` e `f41-modos-ia`. São cerca de 14 h: 8 h próprias e 6 h em tarefas reais da Plateia.
 
-| Tema | Etapa | Exercício verificável |
+| Tema | Ordem | Exercício verificável |
 |---|---|---|
 | Spec | 1 | "Fechar chamado" com 5 critérios; cada um vira teste |
 | Plano | 1 | obter plano sem alterar arquivos e corrigir 1 falha antes de aprovar |

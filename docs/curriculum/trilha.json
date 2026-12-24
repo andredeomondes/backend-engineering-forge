@@ -1,2181 +1,2329 @@
 {
-  "levels": [
+ "levels": [
+  {
+   "id": "lv1",
+   "name": "Bloco 1 · Base",
+   "phases": [
+    1,
+    0,
+    6,
+    45,
+    3,
+    34,
+    54
+   ]
+  },
+  {
+   "id": "lv2",
+   "name": "Bloco 2 · Produto",
+   "phases": [
+    44,
+    26,
+    42,
+    46,
+    28,
+    43,
+    53
+   ]
+  },
+  {
+   "id": "lv3",
+   "name": "Bloco 3 · IA",
+   "phases": [
+    8,
+    47,
+    7,
+    40,
+    35,
+    49,
+    41,
+    50
+   ]
+  },
+  {
+   "id": "lv4",
+   "name": "Bloco 4 · Operação",
+   "phases": [
+    48,
+    10,
+    51,
+    55
+   ]
+  },
+  {
+   "id": "lv5",
+   "name": "Depois do Bloco 4 · Outros projetos grandes",
+   "compact": true,
+   "parallel": true,
+   "phases": [
+    52
+   ]
+  },
+  {
+   "id": "lv6",
+   "name": "Aprofundamento opcional (pausado)",
+   "compact": true,
+   "parallel": true,
+   "phases": [
+    9,
+    31,
+    27,
+    30,
+    33,
+    16,
+    13,
+    21,
+    36,
+    24,
+    17,
+    18,
+    20,
+    19,
+    14,
+    15,
+    22,
+    11,
+    23,
+    25
+   ]
+  },
+  {
+   "id": "lv7",
+   "name": "Fundamentos de computação (pausado)",
+   "parallel": true,
+   "phases": [
+    37,
+    29,
+    38,
+    39
+   ]
+  },
+  {
+   "id": "lv8",
+   "name": "Arquivo · Java, LedgerFlow e materiais históricos",
+   "compact": true,
+   "hidden": true,
+   "phases": [
+    2,
+    4,
+    5,
+    32
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "f00",
+   "kind": "phase",
+   "phase": 0,
+   "title": "Ambiente profissional e fundamentos da Web",
+   "shortTitle": "AMBIENTE+WEB",
+   "who": "Você usa o computador, mas ainda não tem o terminal, o Git e o HTTP como ferramentas do dia a dia.",
+   "becomes": "Trabalha num repositório profissional e explica o caminho de uma requisição entre cliente e servidor.",
+   "items": [
     {
-      "id": "lv1",
-      "name": "Etapa 1 · API",
-      "phases": [
-        1,
-        0,
-        6,
-        45,
-        44,
-        3,
-        26,
-        42,
-        53
-      ]
+     "id": "f00-terminal",
+     "label": "Terminal, processos, arquivos e permissões"
     },
     {
-      "id": "lv2",
-      "name": "Etapa 2 · Primeira IA",
-      "phases": [
-        8,
-        28,
-        43,
-        46,
-        47
-      ]
+     "id": "f00-git-github",
+     "label": "Git e GitHub (branches, commits, PRs, conflitos)"
     },
     {
-      "id": "lv3",
-      "name": "Etapa 3 · RAG e evals",
-      "phases": [
-        34,
-        40,
-        35,
-        49,
-        7,
-        50
-      ]
+     "id": "f00-npm-package-json",
+     "label": "Npm e `package.json`, versionamento semântico"
     },
     {
-      "id": "lv4",
-      "name": "Etapa 4 · Agente e produção",
-      "phases": [
-        41,
-        48,
-        10,
-        51
-      ]
+     "id": "f00-env-dotenv",
+     "label": "Variáveis de ambiente e `.env`"
     },
     {
-      "id": "lv5",
-      "name": "Depois da Etapa 4 · Projetos grandes",
-      "compact": true,
-      "parallel": true,
-      "phases": [
-        52
-      ]
+     "id": "f00-cliente-servidor-dns-tcp",
+     "label": "Cliente/servidor, DNS e TCP em nível conceitual"
     },
     {
-      "id": "lv6",
-      "name": "Aprofundamento opcional (pausado)",
-      "compact": true,
-      "parallel": true,
-      "phases": [
-        9,
-        31,
-        27,
-        30,
-        33,
-        16,
-        13,
-        21,
-        36,
-        24,
-        17,
-        18,
-        20,
-        19,
-        14,
-        15,
-        22,
-        11,
-        23,
-        25
-      ]
+     "id": "f00-http",
+     "label": "HTTP: métodos, headers, body, status codes, cookies, JSON, CORS"
     },
     {
-      "id": "lv7",
-      "name": "Fundamentos de computação (pausado)",
-      "parallel": true,
-      "phases": [
-        37,
-        29,
-        38,
-        39
-      ]
+     "id": "f00-repositorio-estrutura",
+     "label": "Repositório criado com estrutura canônica",
+     "optional": true
     },
     {
-      "id": "lv8",
-      "name": "Arquivo · Java, LedgerFlow e materiais históricos",
-      "compact": true,
-      "hidden": true,
-      "phases": [
-        2,
-        4,
-        5,
-        32
-      ]
+     "id": "f00-lint-formatter-testes",
+     "label": "Lint, formatter e test runner configurados"
+    },
+    {
+     "id": "f00-painel-web-local",
+     "label": "Painel web local com SQLite, diário, testes, dicas e revisões",
+     "optional": true
+    },
+    {
+     "id": "f00-testes-de-sistema",
+     "label": "Testes de sistema separados dos exercícios incompletos",
+     "optional": true
     }
-  ],
-  "nodes": [
+   ]
+  },
+  {
+   "id": "f01",
+   "kind": "phase",
+   "phase": 1,
+   "units": true,
+   "optionalUnits": [
+    "js-10",
+    "js-11",
+    "js-14",
+    "js-15",
+    "js-16",
+    "js-17",
+    "js-24",
+    "js-25",
+    "js-26",
+    "js-27"
+   ],
+   "title": "JavaScript essencial para backend",
+   "shortTitle": "JAVASCRIPT",
+   "who": "Você escreve JS que funciona, mas ainda depende de exemplo para resolver algo novo.",
+   "becomes": "Lê e escreve JS de backend sem travar: arrays, erros, classes e código assíncrono.",
+   "items": [
     {
-      "id": "f00",
-      "kind": "phase",
-      "phase": 0,
-      "title": "Ambiente profissional e fundamentos da Web",
-      "shortTitle": "AMBIENTE+WEB",
-      "who": "Você usa o computador, mas ainda não tem o terminal, o Git e o HTTP como ferramentas do dia a dia.",
-      "becomes": "Trabalha num repositório profissional e explica o caminho de uma requisição entre cliente e servidor.",
-      "items": [
-        {
-          "id": "f00-terminal",
-          "label": "Terminal, processos, arquivos e permissões"
-        },
-        {
-          "id": "f00-git-github",
-          "label": "Git e GitHub (branches, commits, PRs, conflitos)"
-        },
-        {
-          "id": "f00-npm-package-json",
-          "label": "Npm e `package.json`, versionamento semântico"
-        },
-        {
-          "id": "f00-env-dotenv",
-          "label": "Variáveis de ambiente e `.env`"
-        },
-        {
-          "id": "f00-cliente-servidor-dns-tcp",
-          "label": "Cliente/servidor, DNS e TCP em nível conceitual"
-        },
-        {
-          "id": "f00-http",
-          "label": "HTTP: métodos, headers, body, status codes, cookies, JSON, CORS"
-        },
-        {
-          "id": "f00-repositorio-estrutura",
-          "label": "Repositório criado com estrutura canônica"
-        },
-        {
-          "id": "f00-lint-formatter-testes",
-          "label": "Lint, formatter e test runner configurados"
-        },
-        {
-          "id": "f00-painel-web-local",
-          "label": "Painel web local com SQLite, diário, testes, dicas e revisões"
-        },
-        {
-          "id": "f00-testes-de-sistema",
-          "label": "Testes de sistema separados dos exercícios incompletos"
-        }
-      ]
+     "id": "f01-projeto-order-workbench",
+     "label": "Projeto · Order Workbench CLI (depois do js-06)",
+     "project": "order-workbench"
     },
     {
-      "id": "f01",
-      "kind": "phase",
-      "phase": 1,
-      "units": true,
-      "optionalUnits": [
-        "js-10",
-        "js-11",
-        "js-14",
-        "js-15",
-        "js-16",
-        "js-17",
-        "js-24",
-        "js-25",
-        "js-26",
-        "js-27"
-      ],
-      "title": "JavaScript essencial para backend",
-      "shortTitle": "JAVASCRIPT",
-      "who": "Você escreve JS que funciona, mas ainda depende de exemplo para resolver algo novo.",
-      "becomes": "Lê e escreve JS de backend sem travar: arrays, erros, classes e código assíncrono.",
-      "items": [
-        {
-          "id": "f01-projeto-order-workbench",
-          "label": "Projeto · Order Workbench CLI (depois do js-06)",
-          "project": "order-workbench"
-        },
-        {
-          "id": "f01-diagnostico-js",
-          "label": "Diagnóstico de JavaScript sem IA (js-18 a js-23)"
-        }
-      ]
-    },
-    {
-      "id": "f02",
-      "kind": "phase",
-      "phase": 2,
-      "units": true,
-      "title": "Java Core: linguagem, OO, biblioteca, testes e concorrência",
-      "shortTitle": "JAVA BASE",
-      "who": "Você pensa em JavaScript e nunca compilou um programa Java com testes.",
-      "becomes": "Escreve Java e testa regras sem Spring; três unidades iniciais preparadas, aprofundamentos catalogados antes do framework.",
-      "items": [
-        {
-          "id": "f02-maven-estrutura",
-          "label": "Projeto Maven: estrutura, dependências e ciclo de build"
-        },
-        {
-          "id": "f02-excecoes",
-          "label": "Exceções checked vs. unchecked"
-        },
-        {
-          "id": "f02-optional-null",
-          "label": "Optional e tratamento de ausência de valor"
-        }
-      ]
-    },
-    {
-      "id": "f03",
-      "kind": "phase",
-      "phase": 3,
-      "units": true,
-      "title": "SQL e PostgreSQL de verdade",
-      "shortTitle": "SQL+POSTGRES",
-      "who": "Você sabe que existe banco relacional, mas não modela nem escreve consultas com segurança.",
-      "becomes": "Modela tabelas com constraints, escreve joins e transações e lê um EXPLAIN.",
-      "items": [
-        {
-          "id": "f03-projeto-marketplace",
-          "label": "Projeto · Marketplace Database Lab (depois do sql-08)",
-          "project": "postgres-marketplace-lab",
-          "optional": true
-        }
-      ]
-    },
-    {
-      "id": "f04",
-      "kind": "phase",
-      "phase": 4,
-      "title": "LedgerFlow: Spring Boot, REST e PostgreSQL",
-      "shortTitle": "LEDGERFLOW",
-      "who": "Você domina Java base e SQL, mas ainda não montou uma API de verdade.",
-      "becomes": "Entrega contas e extrato com Spring Boot e testa a consistência das transferências.",
-      "items": [
-        {
-          "id": "f04-camadas-controller-service",
-          "label": "Camadas, injeção de dependência e beans"
-        },
-        {
-          "id": "f04-flyway-migrations",
-          "label": "Entidades JPA e migrations com Flyway"
-        },
-        {
-          "id": "f04-transacional",
-          "label": "Validação, erros com ProblemDetail e @Transactional"
-        },
-        {
-          "id": "f04-testes-integracao",
-          "label": "Testes com JUnit e Testcontainers"
-        }
-      ]
-    },
-    {
-      "id": "f05",
-      "kind": "phase",
-      "phase": 5,
-      "title": "Spring Security, Docker e deploy",
-      "shortTitle": "SEGURANÇA+DEPLOY",
-      "who": "Sua API funciona localmente, mas qualquer um acessa tudo e ela só roda na sua máquina.",
-      "becomes": "Protege a API com JWT e papéis, empacota em Docker e publica o LedgerFlow.",
-      "items": [
-        {
-          "id": "f05-jwt-filtro",
-          "label": "Senha com BCrypt, JWT e papéis no Spring Security"
-        },
-        {
-          "id": "f05-dockerfile",
-          "label": "Dockerfile multi-stage e deploy com Compose"
-        }
-      ]
-    },
-    {
-      "id": "f06",
-      "kind": "phase",
-      "phase": 6,
-      "units": true,
-      "title": "TypeScript na prática",
-      "shortTitle": "TYPESCRIPT",
-      "who": "Você quer dominar TypeScript construindo seu primeiro fluxo de chamados.",
-      "becomes": "Tipa funções, objetos e classes com segurança e fecha a fase com a primeira fatia do TicketAtlas (ts-09).",
-      "items": [],
-      "firstUnit": "ts-01",
-      "optionalUnits": [
-        "ts-05",
-        "ts-06",
-        "ts-07"
-      ]
-    },
-    {
-      "id": "f07",
-      "kind": "phase",
-      "phase": 7,
-      "title": "RabbitMQ e entrega confiável",
-      "shortTitle": "RABBITMQ",
-      "who": "O TypeScript e o Python precisam trocar trabalho, e uma queda no meio não pode perder nem duplicar nada.",
-      "becomes": "Entrega mensagens entre serviços com confirmação, fila de falhas e consumidor idempotente.",
-      "items": [
-        {
-          "id": "f07-rabbitmq-filas",
-          "label": "Filas no RabbitMQ: produtor e consumidor"
-        },
-        {
-          "id": "f07-retry-dlq",
-          "label": "Retry e dead-letter queue"
-        },
-        {
-          "id": "f07-eventos-dominio",
-          "label": "Eventos de domínio do TicketAtlas: chamado criado e atribuído"
-        },
-        {
-          "id": "f07-idempotencia-consumidor",
-          "label": "Consumidor idempotente"
-        },
-        {
-          "id": "f07-inbox-failures",
-          "label": "Inbox, falha parcial e tracing distribuído"
-        },
-        {
-          "id": "f07-mini-rabbitmq",
-          "label": "Miniprojeto 6 · Guias com RabbitMQ: mensagem entre TS e Python",
-          "project": "mini-rabbitmq"
-        }
-      ]
-    },
-    {
-      "id": "f08",
-      "kind": "phase",
-      "phase": 8,
-      "title": "IA: fundamentos e integração (A0–A1)",
-      "shortTitle": "IA FUNDAMENTOS",
-      "who": "Você usa IA só como chat e ainda não sabe o que acontece entre o prompt e a resposta.",
-      "becomes": "Explica como um LLM funciona por dentro e integra a Claude API num CLI em TypeScript com saída validada.",
-      "items": [
-        {
-          "id": "f08-llm-por-dentro",
-          "label": "LLM por dentro: transformers, atenção, tokenização e KV cache",
-          "optional": true
-        },
-        {
-          "id": "f08-llm-custo-latencia",
-          "label": "Medir custo, tokens e latência de um LLM, com prompt caching"
-        },
-        {
-          "id": "f08-claude-api",
-          "label": "Claude API em TypeScript: mensagens, papéis e tool use (function calling)"
-        },
-        {
-          "id": "f08-tecnicas-prompt",
-          "label": "Técnicas de prompt: instrução, exemplos, formato e medição"
-        },
-        {
-          "id": "f08-alucinacao",
-          "label": "Alucinação: por que acontece e como permitir \"não sei\""
-        },
-        {
-          "id": "f08-saida-estruturada",
-          "label": "Saída estruturada validada com schema (Zod)"
-        },
-        {
-          "id": "f08-streaming",
-          "label": "Streaming de respostas"
-        },
-        {
-          "id": "f08-falha-provedor",
-          "label": "Timeout, retry e falha do provedor de IA"
-        },
-        {
-          "id": "f08-prompt-versionado",
-          "label": "Prompt como código versionado"
-        },
-        {
-          "id": "f08-cli-resumo",
-          "label": "CLI que resume um chamado com JSON validado",
-          "optional": true
-        }
-      ]
-    },
-    {
-      "id": "f09",
-      "kind": "phase",
-      "phase": 9,
-      "units": true,
-      "title": "Node.js e fundamentos HTTP",
-      "shortTitle": "NODE + HTTP",
-      "who": "Você escreve TypeScript, mas ainda não sabe o que acontece no runtime do Node e no HTTP por baixo dos frameworks.",
-      "becomes": "Entende event loop, módulos, arquivos, streams, HTTP nativo e crypto, e escreve servidor e autenticação do zero antes de usar Express.",
-      "items": []
-    },
-    {
-      "id": "f10",
-      "kind": "phase",
-      "phase": 10,
-      "title": "AWS, CI/CD e observabilidade",
-      "shortTitle": "CLOUD+CI/CD",
-      "who": "O TicketAtlas roda em contêiner, mas o deploy é manual e você não sabe o que acontece em produção.",
-      "becomes": "Publica com pipeline automático na AWS, roda evals no CI e enxerga o sistema por logs, métricas e traces.",
-      "items": [
-        {
-          "id": "f10-github-actions",
-          "label": "Pipeline CI com GitHub Actions"
-        },
-        {
-          "id": "f10-aws-iam-vpc",
-          "label": "IAM e rede básica na AWS",
-          "optional": true
-        },
-        {
-          "id": "f10-aws-compute",
-          "label": "Deploy em ECS/Fargate"
-        },
-        {
-          "id": "f10-aws-rds-s3",
-          "label": "RDS, S3 e ECR",
-          "optional": true
-        },
-        {
-          "id": "f10-segredos",
-          "label": "Gestão de segredos"
-        },
-        {
-          "id": "f10-logs-estruturados",
-          "label": "Logs estruturados com correlation id"
-        },
-        {
-          "id": "f10-metricas-traces",
-          "label": "Métricas e traces com OpenTelemetry (TS → Python)"
-        },
-        {
-          "id": "f10-alertas",
-          "label": "Alertas e health checks"
-        },
-        {
-          "id": "f10-recovery-validation",
-          "label": "GitHub Actions com evals, smoke, rollback e alarme de gasto na AWS"
-        }
-      ]
-    },
-    {
-      "id": "f11",
-      "kind": "phase",
-      "phase": 11,
-      "title": "Arquitetura, portfólio e entrevistas",
-      "shortTitle": "ARQUITETURA",
-      "who": "Você tem sistemas completos, mas ainda não sabe defender as decisões deles numa entrevista.",
-      "becomes": "Explica a arquitetura do App de treino, registra decisões em ADR e passa em entrevista de AI Engineer, FDE ou backend.",
-      "items": [
-        {
-          "id": "f11-monolito-microsservicos",
-          "label": "Monólito modular vs. microsserviços"
-        },
-        {
-          "id": "f11-adr",
-          "label": "Decisões registradas em ADR"
-        },
-        {
-          "id": "f11-diagramas-c4",
-          "label": "Diagramas C4 do TicketAtlas e do App de treino"
-        },
-        {
-          "id": "f11-readme-portfolio",
-          "label": "README de portfólio com demo"
-        },
-        {
-          "id": "f11-entrevista-tecnica",
-          "label": "Simulação de entrevista: código, comportamental (STAR) e system design de LLM"
-        },
-        {
-          "id": "f11-system-design-junior",
-          "label": "System design de nível júnior/pleno"
-        },
-        {
-          "id": "f11-ai-code-review",
-          "label": "Engenharia assistida por IA: especificação, teste independente e review"
-        }
-      ]
-    },
-    {
-      "id": "f12",
-      "kind": "dsa",
-      "phase": 12,
-      "title": "Estruturas de dados e algoritmos (paralelo)",
-      "shortTitle": "DSA",
-      "who": "Você resolve problemas por tentativa e erro, sem medir o custo da solução. Meta: 40 problemas em C++, 4 por padrão, cerca de 1 h por semana. As 644 sessões são um banco opcional, útil para a maratona da faculdade.",
-      "becomes": "Reconhece o padrão certo (guloso, busca binária, grafos, DP, segment tree, strings, matemática) pelos limites do problema, implementa em C++ sob relógio e compete em contests e simulados da Maratona SBC.",
-      "items": [
-        {
-          "id": "f12-python-dsa",
-          "label": "Etapas 1 e 2 · Fundamentos em C++, STL, complexidade e busca completa"
-        },
-        {
-          "id": "f12-cp-busca-guloso",
-          "label": "Etapa 3 · Ordenação, busca binária, dois ponteiros e guloso"
-        },
-        {
-          "id": "f12-cp-grafos-dp",
-          "label": "Etapas 4 e 5 · Grafos I (DFS, BFS, Dijkstra, DSU, MST) e programação dinâmica"
-        },
-        {
-          "id": "f12-cp-matematica-intervalos",
-          "label": "Etapas 6 e 7 · Matemática e estruturas para intervalos (Fenwick, segment tree)"
-        },
-        {
-          "id": "f12-cp-arvores-strings",
-          "label": "Etapas 8 e 9 · Árvores (LCA, HLD, centroide) e strings (KMP, hashing, suffix array)"
-        },
-        {
-          "id": "f12-cp-fluxo-geometria",
-          "label": "Etapas 10 e 11 · Grafos avançados, fluxos e geometria computacional"
-        },
-        {
-          "id": "f12-cp-avancado-maratona",
-          "label": "Etapas 12 a 14 · Técnicas avançadas, tópicos da Maratona UFMG e simulados SBC"
-        }
-      ],
-      "units": true
-    },
-    {
-      "id": "f13",
-      "kind": "phase",
-      "phase": 13,
-      "title": "Performance Engineering & Profiling de Node.js e Python",
-      "shortTitle": "PERFORMANCE",
-      "who": "Você otimiza por intuição e mede a latência pela média.",
-      "becomes": "Mede, perfila e otimiza com baseline e evidência, olhando p99 e não só a média.",
-      "items": [
-        {
-          "id": "f13-testes-carga",
-          "label": "Testes de carga, stress, spike e soak"
-        },
-        {
-          "id": "f13-baseline-performance",
-          "label": "Baseline de performance (performance-baseline.md)"
-        },
-        {
-          "id": "f13-latencia-percentis",
-          "label": "Latência p50/p95/p99, throughput e error rate"
-        },
-        {
-          "id": "f13-profiling-flamegraph",
-          "label": "CPU e heap profiling com flamegraphs"
-        },
-        {
-          "id": "f13-event-loop-leaks",
-          "label": "Event loop lag e memory leaks"
-        },
-        {
-          "id": "f13-pool-keepalive",
-          "label": "Connection pool e keep-alive"
-        },
-        {
-          "id": "f13-benchmark-antes-depois",
-          "label": "Benchmark antes/depois de uma otimização"
-        }
-      ]
-    },
-    {
-      "id": "f14",
-      "kind": "phase",
-      "phase": 14,
-      "title": "Capacity Planning & Reliability Engineering",
-      "shortTitle": "CAPACIDADE",
-      "who": "Você sabe que o sistema aguenta hoje, mas não quanto nem por quê.",
-      "becomes": "Estima capacidade e aplica padrões de confiabilidade sem piorar uma degradação com retries.",
-      "items": [
-        {
-          "id": "f14-capacidade-gargalo",
-          "label": "Estimativa de capacidade e primeiro gargalo"
-        },
-        {
-          "id": "f14-timeout-retry-jitter",
-          "label": "Timeout, retry, backoff e jitter"
-        },
-        {
-          "id": "f14-circuit-bulkhead",
-          "label": "Circuit breaker, bulkhead e fallback"
-        },
-        {
-          "id": "f14-degradacao-graceful",
-          "label": "Graceful degradation e load shedding"
-        },
-        {
-          "id": "f14-rate-limit-health",
-          "label": "Rate limiting e health checks"
-        },
-        {
-          "id": "f14-idempotencia-dedup",
-          "label": "Idempotência e deduplicação"
-        },
-        {
-          "id": "f14-retry-storm",
-          "label": "Retry mal configurado derruba serviço degradado"
-        }
-      ]
-    },
-    {
-      "id": "f15",
-      "kind": "phase",
-      "phase": 15,
-      "title": "Chaos Engineering & Site Reliability Engineering (SRE)",
-      "shortTitle": "CAOS+SRE",
-      "who": "Você descobre as falhas quando elas acontecem em produção.",
-      "becomes": "Provoca falhas de forma segura, define SLOs e responde a incidentes com runbook e postmortem.",
-      "items": [
-        {
-          "id": "f15-failure-injection",
-          "label": "Failure injection local e seguro"
-        },
-        {
-          "id": "f15-experimento-falha",
-          "label": "Experimento de falha no TicketAtlas"
-        },
-        {
-          "id": "f15-sli-slo-sla",
-          "label": "SLI, SLO, SLA e error budget"
-        },
-        {
-          "id": "f15-mttd-mttr",
-          "label": "MTTD, MTTR e severidade de incidente"
-        },
-        {
-          "id": "f15-runbooks-alertas",
-          "label": "Runbooks e alertas sem fadiga"
-        },
-        {
-          "id": "f15-postmortem",
-          "label": "Postmortem sem culpa"
-        },
-        {
-          "id": "f15-mitigacao-proposta",
-          "label": "Proposta de mitigação a partir do experimento"
-        },
-        {
-          "id": "f15-projeto-realtime-logistics",
-          "label": "Projeto · Logística em tempo real (Redis GEO, WebSocket, carga)",
-          "project": "realtime-logistics"
-        }
-      ]
-    },
-    {
-      "id": "f16",
-      "kind": "phase",
-      "phase": 16,
-      "title": "Observabilidade avançada & Debugging de produção",
-      "shortTitle": "OBSERVABILIDADE",
-      "who": "Você investiga problema lendo log até achar alguma pista.",
-      "becomes": "Diagnostica incidentes com hipótese, evidência, causa, correção e validação.",
-      "items": [
-        {
-          "id": "f16-logs-correlation",
-          "label": "Logs estruturados, correlation ID e trace ID"
-        },
-        {
-          "id": "f16-metricas-tracing",
-          "label": "Métricas e tracing distribuído com OpenTelemetry"
-        },
-        {
-          "id": "f16-red-use-golden",
-          "label": "RED, USE e Golden Signals"
-        },
-        {
-          "id": "f16-dashboards-alertas",
-          "label": "Dashboards e alertas com cardinalidade controlada"
-        },
-        {
-          "id": "f16-seguranca-logs",
-          "label": "Segurança de logs: sem PII, segredos ou tokens"
-        },
-        {
-          "id": "f16-debugging-3-cenarios",
-          "label": "Diagnóstico de 3 cenários de production-debugging"
-        }
-      ]
-    },
-    {
-      "id": "f17",
-      "kind": "phase",
-      "phase": 17,
-      "title": "PostgreSQL avançado, Concorrência & Sistemas Distribuídos",
-      "shortTitle": "POSTGRES AVANÇADO",
-      "who": "Você usa transação e índice, mas ainda não sabe o que acontece quando dois pedidos chegam ao mesmo tempo.",
-      "becomes": "Reproduz e corrige condições de corrida e raciocina sobre consistência em sistemas distribuídos.",
-      "items": [
-        {
-          "id": "f17-mvcc-locks",
-          "label": "MVCC, locks e deadlocks"
-        },
-        {
-          "id": "f17-locking-otimista",
-          "label": "Locking otimista vs. pessimista"
-        },
-        {
-          "id": "f17-anomalias-isolamento",
-          "label": "Anomalias de isolamento"
-        },
-        {
-          "id": "f17-explain-analyze",
-          "label": "EXPLAIN ANALYZE e investigação de query lenta"
-        },
-        {
-          "id": "f17-indices-vacuum",
-          "label": "Índices parciais, covering e vacuum"
-        },
-        {
-          "id": "f17-replicas-pitr",
-          "label": "Réplicas, lag e backup com point-in-time recovery"
-        },
-        {
-          "id": "f17-consistencia-cap",
-          "label": "Consistência forte vs. eventual, CAP e PACELC"
-        },
-        {
-          "id": "f17-saga-outbox-inbox",
-          "label": "Saga, outbox e inbox"
-        },
-        {
-          "id": "f17-overselling-assento",
-          "label": "Overselling de assento corrigido com teste concorrente"
-        }
-      ]
-    },
-    {
-      "id": "f18",
-      "kind": "phase",
-      "phase": 18,
-      "title": "Mensageria avançada & Cache avançado",
-      "shortTitle": "MENSAGERIA+CACHE",
-      "who": "Você usa filas e cache, mas ainda sofre com mensagem duplicada e dado velho.",
-      "becomes": "Evolui eventos sem quebrar consumidores antigos e opera cache sem stampede nem dado velho.",
-      "items": [
-        {
-          "id": "f18-consumer-groups-dlq",
-          "label": "Consumer groups, retries e DLQ"
-        },
-        {
-          "id": "f18-poison-ordenacao",
-          "label": "Poison message e ordenação"
-        },
-        {
-          "id": "f18-consumer-idempotente",
-          "label": "Consumer idempotente e deduplicação"
-        },
-        {
-          "id": "f18-versionamento-replay",
-          "label": "Versionamento de eventos e replay"
-        },
-        {
-          "id": "f18-outbox-inbox",
-          "label": "Outbox, inbox e contratos de evento"
-        },
-        {
-          "id": "f18-write-through-invalidacao",
-          "label": "Write-through, write-behind e invalidação"
-        },
-        {
-          "id": "f18-stampede-avalanche",
-          "label": "Stampede, penetration e avalanche de cache"
-        },
-        {
-          "id": "f18-eviction-hot-keys",
-          "label": "Políticas de eviction e hot keys"
-        },
-        {
-          "id": "f18-projeto-event-driven-orders",
-          "label": "Projeto · Pedidos orientados a eventos (outbox, Kafka, DLQ)",
-          "project": "event-driven-orders"
-        }
-      ]
-    },
-    {
-      "id": "f19",
-      "kind": "phase",
-      "phase": 19,
-      "title": "Security Engineering avançada & Supply Chain",
-      "shortTitle": "SEC AVANÇADA",
-      "who": "Você aplica as proteções que conhece, mas ainda não modela como um atacante pensa.",
-      "becomes": "Produz threat models, protege a cadeia de dependências e responde a incidentes de segurança.",
-      "items": [
-        {
-          "id": "f19-stride-abuse-cases",
-          "label": "Threat modeling com STRIDE e abuse cases"
-        },
-        {
-          "id": "f19-tenant-escape",
-          "label": "Tenant escape e abuso de lógica de negócio"
-        },
-        {
-          "id": "f19-rotacao-kms-iam",
-          "label": "Rotação de segredos e chaves, KMS e IAM avançado"
-        },
-        {
-          "id": "f19-refresh-token-theft",
-          "label": "Roubo de refresh token e credential stuffing"
-        },
-        {
-          "id": "f19-audit-logs",
-          "label": "Audit logs e resposta a incidente de segurança"
-        },
-        {
-          "id": "f19-dependabot-sast",
-          "label": "Dependabot, SAST, DAST e scan de container"
-        },
-        {
-          "id": "f19-lockfiles-typosquatting",
-          "label": "Lockfiles, pinning e typosquatting"
-        },
-        {
-          "id": "f19-threat-model-p2p",
-          "label": "Threat-model.md da revenda P2P"
-        }
-      ]
-    },
-    {
-      "id": "f20",
-      "kind": "phase",
-      "phase": 20,
-      "title": "API Engineering avançada & Zero-Downtime Engineering",
-      "shortTitle": "ZERO-DOWNTIME",
-      "who": "Você publica mudanças torcendo para ninguém notar o deploy.",
-      "becomes": "Evolui APIs e bancos sem downtime e sem quebrar quem já consome.",
-      "items": [
-        {
-          "id": "f20-rate-limit-idempotency",
-          "label": "Rate limiting distribuído e idempotency keys"
-        },
-        {
-          "id": "f20-paginacao-cursor",
-          "label": "Paginação por cursor"
-        },
-        {
-          "id": "f20-versionamento-api",
-          "label": "Versionamento e deprecation de API"
-        },
-        {
-          "id": "f20-cancelamento-retry",
-          "label": "Cancelamento, timeout e retry seguro"
-        },
-        {
-          "id": "f20-webhook-assinatura",
-          "label": "Assinatura de webhook e proteção contra replay"
-        },
-        {
-          "id": "f20-contract-testing",
-          "label": "Contract testing e consumer-driven contracts"
-        },
-        {
-          "id": "f20-deploy-strategies",
-          "label": "Rolling, blue/green, canary e feature flags"
-        },
-        {
-          "id": "f20-expand-contract",
-          "label": "Migration expand/contract sem downtime"
-        },
-        {
-          "id": "f20-rollback-migration",
-          "label": "Rollback e roll-forward de migration falha"
-        }
-      ]
-    },
-    {
-      "id": "f21",
-      "kind": "phase",
-      "phase": 21,
-      "title": "Disaster Recovery, Cloud avançado & FinOps",
-      "shortTitle": "DR+CLOUD+FINOPS",
-      "who": "Você tem backup configurado, mas nunca provou que consegue restaurar.",
-      "becomes": "Prova a recuperação com restore real, define RTO e RPO e investiga custo de nuvem com método.",
-      "items": [
-        {
-          "id": "f21-backup-restore",
-          "label": "Estratégia de backup e restore testado"
-        },
-        {
-          "id": "f21-rto-rpo-pitr",
-          "label": "RTO, RPO e point-in-time recovery"
-        },
-        {
-          "id": "f21-runbook-desastre",
-          "label": "Runbook de desastre"
-        },
-        {
-          "id": "f21-corrupcao-recuperacao",
-          "label": "Corrupção de dados e recuperação de serviço"
-        },
-        {
-          "id": "f21-outage-regional",
-          "label": "Outage regional em nível de design"
-        },
-        {
-          "id": "f21-cloud-avancado",
-          "label": "Cloud avançado sobre a base da Fase 11"
-        },
-        {
-          "id": "f21-finops-custos",
-          "label": "Investigação e controle de custo (FinOps)"
-        },
-        {
-          "id": "f21-dr-plan-custos",
-          "label": "Disaster-recovery-plan.md e cost-analysis.md"
-        },
-        {
-          "id": "f21-projeto-production-capstone",
-          "label": "Projeto · Production Capstone: TicketAtlas em produção",
-          "project": "production-capstone"
-        }
-      ]
-    },
-    {
-      "id": "f22",
-      "kind": "phase",
-      "phase": 22,
-      "title": "System Design avançado, RFCs & Code Review sênior",
-      "shortTitle": "SYSTEM DESIGN",
-      "who": "Você desenha soluções boas, mas raramente as escreve para outras pessoas avaliarem.",
-      "becomes": "Propõe mudanças arquiteturais por RFC e revisa design e código dos outros apontando risco e severidade.",
-      "items": [
-        {
-          "id": "f22-system-design-tradeoffs",
-          "label": "System design com requisitos e trade-offs explícitos"
-        },
-        {
-          "id": "f22-estimativas-gargalos",
-          "label": "Estimativas e gargalos de um sistema"
-        },
-        {
-          "id": "f22-estrutura-rfc",
-          "label": "Estrutura de um RFC"
-        },
-        {
-          "id": "f22-alternativas-riscos",
-          "label": "Alternativas e riscos num RFC"
-        },
-        {
-          "id": "f22-rfc-ticketatlas",
-          "label": "RFC completo para o TicketAtlas"
-        },
-        {
-          "id": "f22-code-review-senior",
-          "label": "Code review de nível sênior"
-        },
-        {
-          "id": "f22-simular-pr",
-          "label": "SIMULAR_PR com 8 problemas por severidade"
-        }
-      ]
-    },
-    {
-      "id": "f23",
-      "kind": "phase",
-      "phase": 23,
-      "title": "Liderança técnica",
-      "shortTitle": "LIDERANÇA",
-      "who": "Você entrega bem o que lhe pedem, mas ainda não decompõe uma iniciativa nem negocia escopo.",
-      "becomes": "Conduz uma entrega do começo ao fim, comunica risco a quem não é técnico e orienta outra pessoa.",
-      "items": [
-        {
-          "id": "f23-decompor-iniciativas",
-          "label": "Decompor iniciativas e escrever propostas"
-        },
-        {
-          "id": "f23-estimar-priorizar",
-          "label": "Estimar, priorizar e negociar escopo"
-        },
-        {
-          "id": "f23-comunicar-divida",
-          "label": "Comunicar dívida técnica e trade-offs a produto"
-        },
-        {
-          "id": "f23-orientar-revisar",
-          "label": "Revisar código e orientar outro desenvolvedor"
-        },
-        {
-          "id": "f23-incidentes-postmortem",
-          "label": "Responder a incidentes e conduzir postmortems"
-        },
-        {
-          "id": "f23-decidir-incerteza",
-          "label": "Decidir com informação incompleta"
-        },
-        {
-          "id": "f23-simular-trabalho",
-          "label": "SIMULAR_TRABALHO de ponta a ponta"
-        }
-      ]
-    },
-    {
-      "id": "f24",
-      "kind": "phase",
-      "phase": 24,
-      "title": "Engenharia de produção e confiabilidade do App de treino",
-      "shortTitle": "PRODUÇÃO",
-      "who": "Você aplicou técnicas isoladas em várias fases, mas ainda não as juntou sobre um sistema só.",
-      "becomes": "Apresenta o sistema como se estivesse em produção, com capacidade, SLOs e planos apoiados em evidência.",
-      "items": [
-        {
-          "id": "f24-slos",
-          "label": "SLOs e primeiro gargalo medido"
-        },
-        {
-          "id": "f24-plano-incidente",
-          "label": "Plano de incidente e de recuperação"
-        },
-        {
-          "id": "f24-apresentacao-producao",
-          "label": "Apresentação do App de treino como em produção"
-        }
-      ]
-    },
-    {
-      "id": "f25",
-      "kind": "phase",
-      "phase": 25,
-      "title": "Cenários obrigatórios de senioridade & Gates finais",
-      "shortTitle": "GATES FINAIS",
-      "who": "Você já fez cada parte do caminho, mas ainda não resolveu um sistema quebrado do zero.",
-      "becomes": "Mostra competência sênior sob cenários reais. Isso não garante o cargo, que depende também de experiência real.",
-      "items": [
-        {
-          "id": "f25-p99-sobe",
-          "label": "P99 que sobe de 150 ms para 3 s"
-        },
-        {
-          "id": "f25-cpu-95",
-          "label": "Banco com CPU a 95%"
-        },
-        {
-          "id": "f25-fila-atrasada",
-          "label": "Fila com 1.000.000 de jobs atrasados"
-        },
-        {
-          "id": "f25-tenant-vazou",
-          "label": "Tenant que viu dado de outro tenant"
-        },
-        {
-          "id": "f25-deploy-500",
-          "label": "Deploy que aumenta HTTP 500 em 300%"
-        },
-        {
-          "id": "f25-migration-gigante",
-          "label": "Migration em tabela gigante sem downtime"
-        },
-        {
-          "id": "f25-evento-alterado",
-          "label": "Evento alterado sem quebrar consumidores"
-        },
-        {
-          "id": "f25-ultimo-item",
-          "label": "Dois pedidos vendem o último item"
-        },
-        {
-          "id": "f25-conta-aws",
-          "label": "Conta da AWS que triplica"
-        },
-        {
-          "id": "f25-incidente-0200",
-          "label": "Incidente às 02:00 sob sua responsabilidade"
-        }
-      ]
-    },
-    {
-      "id": "f26",
-      "kind": "phase",
-      "phase": 26,
-      "title": "TicketAtlas · API: NestJS, Postgres, autenticação e Docker",
-      "shortTitle": "TICKETATLAS API",
-      "who": "Você fez o primeiro fluxo em memória (ts-09) e estudou Node e SQL; agora quer uma API de verdade.",
-      "becomes": "Tem a API do TicketAtlas em NestJS, com dados no Postgres, acesso por papel e ambiente reproduzível.",
-      "items": [
-        {
-          "id": "f26-nest",
-          "label": "Evoluir um módulo em NestJS e preservar o contrato"
-        },
-        {
-          "id": "f26-postgres",
-          "label": "Schema, persistência e filtros em PostgreSQL"
-        },
-        {
-          "id": "f26-docker-compose",
-          "label": "Docker: Dockerfile multi-stage e Compose com Postgres e Redis"
-        },
-        {
-          "id": "f26-auth-backend",
-          "label": "Autenticação no backend: hash de senha, sessão ou JWT e autorização por papel"
-        },
-        {
-          "id": "f26-autonomia",
-          "label": "Mudar uma regra, testar e depurar o fluxo com autonomia"
-        }
-      ]
-    },
-    {
-      "id": "f27",
-      "kind": "phase",
-      "phase": 27,
-      "title": "Qualidade web e integração opcional do TicketAtlas",
-      "shortTitle": "QUALIDADE WEB",
-      "who": "Você já tem um fluxo React conectado à API.",
-      "becomes": "Demonstra recuperação de falhas no navegador e pode estender o fluxo ao Salesforce via MuleSoft.",
-      "items": [
-        {
-          "id": "f27-web-detalhe",
-          "label": "Navegar da lista para o detalhe no React"
-        },
-        {
-          "id": "f27-web-estados",
-          "label": "Verificar carregamento, lista vazia e erro"
-        },
-        {
-          "id": "f27-chat-streaming",
-          "label": "Tela de chat com a resposta da IA em streaming"
-        },
-        {
-          "id": "f27-web-acesso",
-          "label": "Testar recurso inexistente e acesso negado"
-        },
-        {
-          "id": "f27-web-rede",
-          "label": "Simular falha e recuperar sem duplicar ações"
-        },
-        {
-          "id": "f27-web-demo",
-          "label": "Demonstrar o fluxo e registrar como reproduzir"
-        },
-        {
-          "id": "f27-better-auth-lab",
-          "label": "TicketAtlas: comparação da autenticação local com Better Auth"
-        },
-        {
-          "id": "f27-projeto-booking-saas",
-          "label": "Projeto · SaaS de agendamentos com NestJS e Next.js (fecha o LV3)",
-          "project": "booking-saas"
-        }
-      ]
-    },
-    {
-      "id": "f28",
-      "kind": "phase",
-      "phase": 28,
-      "title": "Ponte de navegador: HTML, CSS, DOM e eventos",
-      "shortTitle": "HTML + CSS + DOM",
-      "who": "Você já usa JavaScript no terminal e está aprendendo a montar uma interface.",
-      "becomes": "Constrói um jogo com placar, um formulário e uma lista com fetch antes de usar React.",
-      "items": [
-        {
-          "id": "f28-html",
-          "label": "HTML semântico: botões, instruções e resultado"
-        },
-        {
-          "id": "f28-css",
-          "label": "CSS, box model e layout responsivo",
-          "optional": true
-        },
-        {
-          "id": "f28-dom-events",
-          "label": "JS no navegador, DOM e eventos de clique",
-          "optional": true
-        },
-        {
-          "id": "f28-game",
-          "label": "Pedra/papel/tesoura com rodada, placar e reinício",
-          "optional": true
-        },
-        {
-          "id": "f28-form",
-          "label": "Formulário, labels e validação"
-        },
-        {
-          "id": "f28-fetch",
-          "label": "Lista de chamados e API com loading e erro"
-        },
-        {
-          "id": "f28-transfer",
-          "label": "Variação autônoma antes dos componentes React",
-          "optional": true
-        }
-      ]
-    },
-    {
-      "id": "f29",
-      "kind": "phase",
-      "phase": 29,
-      "title": "C avançado, redes e HTTP por TCP",
-      "shortTitle": "SOCKETS+REDES",
-      "who": "Você usa HTTP e bancos como caixas-pretas e ainda não vê o que acontece abaixo da API.",
-      "becomes": "Aloca memória à mão, depura com sanitizers e serve HTTP por socket em C, entendendo TCP, DNS e processos.",
-      "items": [
-        {
-          "id": "f29-topico-2",
-          "label": "Ponteiros, stack, heap e malloc/free"
-        },
-        {
-          "id": "f29-topico-4",
-          "label": "Debugger e sanitizers"
-        },
-        {
-          "id": "f29-topico-8",
-          "label": "Servidor HTTP mínimo com socket"
-        },
-        {
-          "id": "f29-tcp-ip-dns",
-          "label": "TCP/IP, DNS e o caminho de uma requisição"
-        },
-        {
-          "id": "f29-alocador-didatico",
-          "label": "Alocador de memória didático"
-        },
-        {
-          "id": "f29-mini-shell",
-          "label": "Mini Shell: fork, exec e pipes"
-        }
-      ]
-    },
-    {
-      "id": "f30",
-      "kind": "phase",
-      "phase": 30,
-      "title": "Linux e operação de aplicações",
-      "shortTitle": "LINUX OPS",
-      "who": "Você roda a aplicação no seu computador, mas trava quando precisa operar um servidor Linux pelo terminal.",
-      "becomes": "Opera um servidor Linux com segurança: usuários e permissões, processos, serviços com systemd, logs, SSH, DNS, Nginx e TLS.",
-      "items": [
-        {
-          "id": "f30-topico-1",
-          "label": "Usuários, grupos e permissões"
-        },
-        {
-          "id": "f30-topico-2",
-          "label": "Pacotes, processos e sinais"
-        },
-        {
-          "id": "f30-topico-3",
-          "label": "CPU, memória, disco e portas"
-        },
-        {
-          "id": "f30-topico-4",
-          "label": "Bash e SSH"
-        },
-        {
-          "id": "f30-topico-5",
-          "label": "systemd e journal: serviços e logs"
-        },
-        {
-          "id": "f30-topico-6",
-          "label": "Agendamento com cron e timers, e DNS"
-        },
-        {
-          "id": "f30-topico-7",
-          "label": "Proxy reverso (Nginx) e TLS"
-        }
-      ]
-    },
-    {
-      "id": "f31",
-      "kind": "phase",
-      "phase": 31,
-      "title": "TypeScript aplicado e contratos",
-      "shortTitle": "TS APLICADO",
-      "who": "Seu TypeScript compila, mas os tipos ainda não protegem os contratos e os estados do TicketAtlas.",
-      "becomes": "Usa generics, tipos utilitários, mapped e conditional types e uniões discriminadas para que estados inválidos nem compilem.",
-      "items": [
-        {
-          "id": "f31-debugging",
-          "label": "Debugging: reproduzir, formular hipótese e teste de regressão"
-        },
-        {
-          "id": "f31-topico-1",
-          "label": "Generics com constraints, keyof e typeof"
-        },
-        {
-          "id": "f31-topico-2",
-          "label": "Indexed access types e utility types"
-        },
-        {
-          "id": "f31-topico-3",
-          "label": "Mapped types, conditional types e overloads"
-        },
-        {
-          "id": "f31-topico-4",
-          "label": "Arquivos de declaração (.d.ts) e módulos"
-        },
-        {
-          "id": "f31-topico-5",
-          "label": "tsconfig strict e contratos com sistemas externos"
-        },
-        {
-          "id": "f31-topico-6",
-          "label": "Estados de domínio com uniões discriminadas"
-        },
-        {
-          "id": "f31-projeto-nest-integration",
-          "label": "Projeto · Integrações com NestJS e Fastify (fecha o LV2)",
-          "project": "nest-integration"
-        }
-      ]
-    },
-    {
-      "id": "f32",
-      "kind": "phase",
-      "phase": 32,
-      "title": "Java sem Spring: arquivos, JDBC e HTTP",
-      "shortTitle": "JAVA PURO",
-      "who": "Você usa Spring, mas não sabe o que ele faz por baixo com arquivos, banco e HTTP.",
-      "becomes": "Escreve em Java puro o acesso a arquivos, JDBC com transação e um servidor HTTP sem framework.",
-      "items": [
-        {
-          "id": "f32-topico-2",
-          "label": "JDBC, PreparedStatement e transação explícita"
-        },
-        {
-          "id": "f32-topico-4",
-          "label": "HttpClient e HttpServer sem framework"
-        }
-      ]
-    },
-    {
-      "id": "f33",
-      "kind": "phase",
-      "phase": 33,
-      "title": "Cloud e infraestrutura como código",
-      "shortTitle": "CLOUD + IAC",
-      "who": "Você já faz deploy por pipeline, mas a infraestrutura na nuvem ainda é criada à mão no console.",
-      "becomes": "Descreve a infraestrutura do TicketAtlas na AWS com Terraform (rede, ECS, RDS, S3, segredos) e faz deploy, rollback e restore.",
-      "items": [
-        {
-          "id": "f33-topico-1",
-          "label": "AWS: contas, regiões e IAM"
-        },
-        {
-          "id": "f33-topico-2",
-          "label": "Rede (VPC, subnets) e ECS com Fargate"
-        },
-        {
-          "id": "f33-topico-3",
-          "label": "RDS (Postgres gerenciado) e ECR (registro de imagens)"
-        },
-        {
-          "id": "f33-topico-4",
-          "label": "S3 e Secrets Manager"
-        },
-        {
-          "id": "f33-topico-5",
-          "label": "CloudWatch e alerta de orçamento"
-        },
-        {
-          "id": "f33-topico-6",
-          "label": "Deploy, rollback e restore com Terraform (state, plan, apply)"
-        },
-        {
-          "id": "f33-topico-7",
-          "label": "Kubernetes como extensão"
-        }
-      ]
-    },
-    {
-      "id": "f34",
-      "kind": "phase",
-      "phase": 34,
-      "title": "Python para IA",
-      "shortTitle": "PYTHON",
-      "who": "Você programa em TypeScript, mas o ecossistema de IA (agentes, evals, RAG) nasce em Python e você ainda não lê nem escreve Python.",
-      "becomes": "Escreve Python idiomático e testado e sobe uma API FastAPI pequena com Pydantic e SQLAlchemy.",
-      "items": [
-        {
-          "id": "f34-sintaxe-tipos",
-          "label": "Sintaxe, tipos e type hints"
-        },
-        {
-          "id": "f34-uv-ambientes",
-          "label": "Uv, ambientes e dependências"
-        },
-        {
-          "id": "f34-pytest",
-          "label": "Testes com pytest"
-        },
-        {
-          "id": "f34-pydantic",
-          "label": "Validação com Pydantic"
-        },
-        {
-          "id": "f34-async",
-          "label": "Async/await em Python"
-        },
-        {
-          "id": "f34-fastapi",
-          "label": "API com FastAPI"
-        },
-        {
-          "id": "f34-sqlalchemy",
-          "label": "Persistência com SQLAlchemy",
-          "optional": true
-        },
-        {
-          "id": "f34-generators-decorators",
-          "label": "Iteradores, generators, decorators e context managers"
-        },
-        {
-          "id": "f34-numpy-dados",
-          "label": "NumPy e processamento de dados",
-          "optional": true
-        },
-        {
-          "id": "f34-mini-avaliador",
-          "label": "Miniprojeto 5 · Avaliador Python: rubrica e pytest",
-          "project": "mini-avaliador"
-        }
-      ]
-    },
-    {
-      "id": "f35",
-      "kind": "phase",
-      "phase": 35,
-      "title": "Cérebro de IA do TicketAtlas: RAG com fontes e avaliação",
-      "shortTitle": "CÉREBRO DE IA",
-      "who": "O TicketAtlas funciona, mas a IA dele é uma chamada solta, sem fontes, sem medição e sem defesa.",
-      "becomes": "Opera um serviço Python que o backend TS chama: ingere guias, busca, cita a fonte e admite quando não sabe.",
-      "items": [
-        {
-          "id": "f35-ingestao-docs",
-          "label": "Ingestão de documentos: parsing, OCR e pipeline idempotente"
-        },
-        {
-          "id": "f35-chunking",
-          "label": "Chunking: tamanho, sobreposição e metadados"
-        },
-        {
-          "id": "f35-embeddings-pgvector",
-          "label": "Embeddings e pgvector"
-        },
-        {
-          "id": "f35-rag-hibrido",
-          "label": "RAG híbrido com citação de fonte"
-        },
-        {
-          "id": "f35-reranking",
-          "label": "Reranking: reordenar candidatos e medir o ganho"
-        },
-        {
-          "id": "f35-citacao-abstencao",
-          "label": "Resposta com fonte, permissão por documento e abstenção"
-        },
-        {
-          "id": "f35-graphrag",
-          "label": "Grafo de conhecimento e GraphRAG: quando o grafo vence a busca vetorial",
-          "optional": true
-        },
-        {
-          "id": "f35-contrato-ts-python",
-          "label": "Contrato entre o backend TS e o serviço Python"
-        },
-        {
-          "id": "f35-integracao-externa",
-          "label": "Integrar com sistema externo: webhook assinado, API de terceiro e OAuth/SSO",
-          "optional": true
-        }
-      ]
-    },
-    {
-      "id": "f36",
-      "kind": "phase",
-      "phase": 36,
-      "title": "App de treino: agente ponta a ponta (TS + Python)",
-      "shortTitle": "APP DE TREINO",
-      "who": "Você já tem um agente no ar, mas ainda não desenhou um sistema de IA ponta a ponta com memória, MCP e controle de custo.",
-      "becomes": "Constrói o app de treino ponta a ponta, valida o problema com usuário real e defende o system design: memória, MCP, AI Gateway, agentes longos e multi-tenant.",
-      "items": [
-        {
-          "id": "f36-api-nestjs",
-          "label": "API de regras em NestJS"
-        },
-        {
-          "id": "f36-front-next",
-          "label": "Front em Next.js: login, chat do agente e painel do treino"
-        },
-        {
-          "id": "f36-mcp-server",
-          "label": "Servidor MCP em TypeScript"
-        },
-        {
-          "id": "f36-mem0-redis",
-          "label": "Memória curta (Redis) e longa (Mem0)"
-        },
-        {
-          "id": "f36-roteador-skills",
-          "label": "Roteador de skills"
-        },
-        {
-          "id": "f36-agentes-longos",
-          "label": "Agentes de longa duração com aprovação humana"
-        },
-        {
-          "id": "f36-ai-gateway",
-          "label": "AI Gateway: fallback, cache semântico, roteamento e orçamento"
-        },
-        {
-          "id": "f36-terraform-aws",
-          "label": "Terraform na AWS"
-        },
-        {
-          "id": "f36-multitenant-lgpd",
-          "label": "Multi-tenant e LGPD"
-        },
-        {
-          "id": "f36-discovery-demo",
-          "label": "Discovery com usuário real, spec do problema e demo gravada (FDE)"
-        }
-      ]
-    },
-    {
-      "kind": "phase",
-      "id": "f37",
-      "phase": 37,
-      "title": "Linguagem C e memória",
-      "shortTitle": "C BÁSICO",
-      "who": "Você programa em linguagens de alto nível sem saber como o dado vive na memória.",
-      "becomes": "Escreve C com ponteiros, structs e alocação dinâmica, e acha vazamentos com debugger e sanitizers.",
-      "items": [
-        {
-          "id": "f37-binario-compilacao",
-          "label": "Binário e hexadecimal, compilação e linkedição"
-        },
-        {
-          "id": "f37-tipos-arrays-strings",
-          "label": "Tipos, arrays e strings em C"
-        },
-        {
-          "id": "f37-ponteiros-stack-heap",
-          "label": "Endereços, ponteiros, stack e heap"
-        },
-        {
-          "id": "f37-structs-malloc",
-          "label": "Structs e malloc, calloc, realloc e free"
-        },
-        {
-          "id": "f37-leaks-ub",
-          "label": "Memory leaks e undefined behavior"
-        },
-        {
-          "id": "f37-crud-arquivos",
-          "label": "Projeto: CRUD em C com persistência em arquivos"
-        },
-        {
-          "id": "f37-lib-estruturas",
-          "label": "Projeto: lista, pilha, fila e hash table em C"
-        }
-      ]
-    },
-    {
-      "kind": "phase",
-      "id": "f38",
-      "phase": 38,
-      "title": "Computadores e sistemas operacionais",
-      "shortTitle": "SO+ARQUITETURA",
-      "who": "Você sabe que o programa roda, mas não como o processador e o sistema operacional o executam.",
-      "becomes": "Explica instruções, hierarquia de memória, processos, threads, memória virtual e concorrência.",
-      "items": [
-        {
-          "id": "f38-cpu-instrucoes",
-          "label": "Processador e execução de instruções"
-        },
-        {
-          "id": "f38-hierarquia-memoria",
-          "label": "Hierarquia de memória e cache"
-        },
-        {
-          "id": "f38-processos-threads",
-          "label": "Processos e threads"
-        },
-        {
-          "id": "f38-memoria-virtual",
-          "label": "Memória virtual e paginação"
-        },
-        {
-          "id": "f38-concorrencia",
-          "label": "Concorrência, paralelismo e sincronização"
-        },
-        {
-          "id": "f38-sistema-arquivos",
-          "label": "Sistemas de arquivos"
-        },
-        {
-          "id": "f38-interpretacao-programas",
-          "label": "Abstração e interpretação de programas"
-        }
-      ]
-    },
-    {
-      "kind": "phase",
-      "id": "f39",
-      "phase": 39,
-      "title": "Algoritmos, estruturas de dados e matemática discreta",
-      "shortTitle": "ALGORITMOS+DISCRETA",
-      "who": "Você resolve exercícios isolados, mas ainda escolhe a estrutura de dados por tentativa.",
-      "becomes": "Escolhe estrutura e algoritmo pela complexidade e justifica com lógica, conjuntos, grafos e combinatória.",
-      "items": [
-        {
-          "id": "f39-complexidade",
-          "label": "Complexidade computacional e recorrências"
-        },
-        {
-          "id": "f39-lineares-hash",
-          "label": "Estruturas lineares e hash tables"
-        },
-        {
-          "id": "f39-arvores-heaps",
-          "label": "Árvores, heaps e busca"
-        },
-        {
-          "id": "f39-grafos",
-          "label": "Grafos: BFS, DFS e caminhos"
-        },
-        {
-          "id": "f39-ordenacao-recursao",
-          "label": "Ordenação, recursividade e algoritmos gulosos"
-        },
-        {
-          "id": "f39-dp",
-          "label": "Programação dinâmica"
-        },
-        {
-          "id": "f39-discreta",
-          "label": "Lógica, conjuntos, relações e combinatória aplicadas"
-        }
-      ]
-    },
-    {
-      "kind": "phase",
-      "id": "f40",
-      "phase": 40,
-      "title": "Matemática e fundamentos de Machine Learning para IA",
-      "shortTitle": "MATEMÁTICA+ML",
-      "who": "Você usa embeddings e modelos como caixas-pretas e não consegue avaliar seus limites.",
-      "becomes": "Explica vetores, similaridade, probabilidade, redes neurais e inferência o bastante para escolher e medir modelos.",
-      "items": [
-        {
-          "id": "f40-algebra-linear",
-          "label": "Vetores, matrizes, produto escalar e similaridade de cosseno"
-        },
-        {
-          "id": "f40-probabilidade-estatistica",
-          "label": "Probabilidade e estatística aplicadas",
-          "optional": true
-        },
-        {
-          "id": "f40-ml-fundamentos",
-          "label": "Fundamentos de Machine Learning e métricas",
-          "optional": true
-        },
-        {
-          "id": "f40-redes-neurais",
-          "label": "Redes neurais e deep learning em nível conceitual",
-          "optional": true
-        },
-        {
-          "id": "f40-tokenizacao-embeddings",
-          "label": "Tokenização, embeddings e transformers"
-        },
-        {
-          "id": "f40-inferencia-custo",
-          "label": "Inferência, KV cache, quantização, custo e latência",
-          "optional": true
-        },
-        {
-          "id": "f40-tokenizador-similaridade",
-          "label": "Projeto: tokenizador didático e motor de similaridade textual",
-          "optional": true
-        },
-        {
-          "id": "f40-comparador-modelos",
-          "label": "Projeto: comparador de modelos com métricas",
-          "optional": true
-        }
-      ]
-    },
-    {
-      "kind": "phase",
-      "id": "f41",
-      "phase": 41,
-      "title": "Agentes, MCP e segurança de IA",
-      "shortTitle": "AGENTES+MCP",
-      "who": "Seu agente funciona na demonstração, mas você não consegue provar que continua correto nem seguro.",
-      "becomes": "Limita permissões, protege contra prompt injection e avalia o caminho que o agente percorre.",
-      "items": [
-        {
-          "id": "f41-tool-use",
-          "label": "Tool use: chamada de função, validação de argumentos e limite de passos"
-        },
-        {
-          "id": "f41-harness-contexto",
-          "label": "Engenharia de contexto e Harness Engineering"
-        },
-        {
-          "id": "f41-mcp-servidor-cliente",
-          "label": "Model Context Protocol: servidor e cliente"
-        },
-        {
-          "id": "f41-prompt-injection",
-          "label": "Prompt injection e controle de permissões de agentes"
-        },
-        {
-          "id": "f41-modos-ia",
-          "label": "Modos Manual, AI-Assisted e AI Review na prática"
-        },
-        {
-          "id": "f41-fine-tuning",
-          "label": "Fine-tuning como aprofundamento opcional",
-          "optional": true
-        },
-        {
-          "id": "f35-react-langgraph",
-          "label": "Agente ReAct feito à mão, depois LangGraph"
-        },
-        {
-          "id": "f35-guardrails",
-          "label": "Guardrails de entrada e saída (OWASP LLM Top 10)"
-        },
-        {
-          "id": "f35-langfuse-otel",
-          "label": "Langfuse e OpenTelemetry"
-        },
-        {
-          "id": "f41-avaliar-caminho",
-          "label": "Avaliar o caminho do agente: passos, tools e custo, não só a resposta"
-        }
-      ]
-    },
-    {
-      "kind": "phase",
-      "id": "f42",
-      "phase": 42,
-      "title": "Design de software, testes e arquitetura base",
-      "shortTitle": "DESIGN+TESTES",
-      "who": "Seu código funciona, mas muda com dificuldade e quebra em lugares inesperados.",
-      "becomes": "Aplica SOLID, padrões, testes em camadas e arquitetura hexagonal antes de adotar frameworks.",
-      "items": [
-        {
-          "id": "f11-solid-coesao",
-          "label": "SOLID, coesão e acoplamento",
-          "optional": true
-        },
-        {
-          "id": "f11-hexagonal",
-          "label": "Arquitetura hexagonal (ports and adapters)",
-          "optional": true
-        },
-        {
-          "id": "f42-refatoracao-patterns",
-          "label": "Refatoração e design patterns",
-          "optional": true
-        },
-        {
-          "id": "f42-ddd-monolito",
-          "label": "Domain-Driven Design e monólito modular",
-          "optional": true
-        },
-        {
-          "id": "f42-contratos-openapi",
-          "label": "Contratos de API e OpenAPI"
-        },
-        {
-          "id": "f42-testes-camadas",
-          "label": "Testes unitários, de integração e E2E"
-        },
-        {
-          "id": "f42-seguranca-aplicacao",
-          "label": "Segurança de aplicações web"
-        }
-      ]
-    },
-    {
-      "id": "f43",
-      "kind": "phase",
-      "phase": 43,
-      "title": "React com TypeScript: a interface do TicketAtlas",
-      "shortTitle": "REACT + TS",
-      "who": "Você já tem a API do TicketAtlas funcionando, mas ainda não construiu uma interface que conversa com ela.",
-      "becomes": "Monta lista, formulário e detalhe em React com TypeScript, trata carregando, erro e vazio, protege rotas e testa os componentes.",
-      "items": [
-        {
-          "id": "f26-react-base",
-          "label": "React essencial: componentes, props, estado e efeitos (só o que o fluxo usa)",
-          "optional": true
-        },
-        {
-          "id": "f06-componentes-props",
-          "label": "Componentes, props e estado",
-          "optional": true
-        },
-        {
-          "id": "f06-hooks-efeitos",
-          "label": "Hooks e efeitos colaterais",
-          "optional": true
-        },
-        {
-          "id": "f06-formularios-validacao",
-          "label": "Formulários com validação",
-          "optional": true
-        },
-        {
-          "id": "f06-consumo-api",
-          "label": "Consumo de API e estados de carregamento/erro",
-          "optional": true
-        },
-        {
-          "id": "f26-react",
-          "label": "Lista e formulário React conectados à API"
-        },
-        {
-          "id": "f26-react-dados",
-          "label": "Dados da API com TanStack Query e formulário validado com Zod"
-        },
-        {
-          "id": "f06-rotas-autenticacao",
-          "label": "Rotas protegidas e sessão",
-          "optional": true
-        },
-        {
-          "id": "f06-testes-front",
-          "label": "Testes de componente",
-          "optional": true
-        }
-      ]
-    },
-    {
-      "id": "f44",
-      "kind": "phase",
-      "phase": 44,
-      "title": "NestJS e Fastify: a API com módulos e injeção de dependência",
-      "shortTitle": "NESTJS + FASTIFY",
-      "who": "Você já fez uma API simples em Express e quer ver como um framework com módulos e injeção de dependência organiza o mesmo desenho.",
-      "becomes": "Organiza a API em módulos NestJS sobre Fastify, valida com DTOs e testa services com fakes pelo mesmo contrato.",
-      "items": [
-        {
-          "id": "f09-modulos-providers",
-          "label": "Módulos, controllers e providers"
-        },
-        {
-          "id": "f09-di-vs-spring",
-          "label": "Injeção de dependência: container, escopos e testes com mocks"
-        },
-        {
-          "id": "f09-dto-validation-pipe",
-          "label": "DTOs e ValidationPipe"
-        },
-        {
-          "id": "f09-testes-nest",
-          "label": "Testes de serviço no NestJS"
-        },
-        {
-          "id": "f09-fastify-contrato",
-          "label": "Fastify e testes de contrato HTTP"
-        },
-        {
-          "id": "f44-mini-nest",
-          "label": "Miniprojeto 2 · Balcão Nest: módulos e injeção de dependência",
-          "project": "mini-nest"
-        }
-      ]
-    },
-    {
-      "id": "f45",
-      "kind": "phase",
-      "phase": 45,
-      "title": "HTTP e Express: a primeira API, sem mágica",
-      "shortTitle": "HTTP+EXPRESS",
-      "who": "Você já escreve funções testadas, mas ainda não as colocou atrás de uma API.",
-      "becomes": "Explica rota, middleware e erro porque construiu a mesma API em HTTP puro e em Express.",
-      "items": [
-        {
-          "id": "f26-primeiro-fluxo",
-          "label": "Primeiro fluxo HTTP: especificação, testes e debugging em ts-09"
-        },
-        {
-          "id": "f26-express-http",
-          "label": "Rotas de chamados em TypeScript e Express"
-        },
-        {
-          "id": "f45-mini-express",
-          "label": "Miniprojeto 1 · Balcão Express: rota, middleware e erro",
-          "project": "mini-express"
-        },
-        {
-          "id": "f08-dev-spec-driven",
-          "label": "Desenvolvimento com IA guiado por spec: spec → plano → teste → código"
-        },
-        {
-          "id": "f45-revisao-diff",
-          "label": "Agentes de código: plano, revisão de diff e defeitos plantados (L1 e L2)"
-        }
-      ]
-    },
-    {
-      "id": "f46",
-      "kind": "phase",
-      "phase": 46,
-      "title": "Redis e BullMQ: limite, cache e trabalho em segundo plano",
-      "shortTitle": "REDIS+BULLMQ",
-      "who": "Cada chamada de IA custa dinheiro e segura a requisição até terminar.",
-      "becomes": "Limita o uso por usuário e processa a IA fora da requisição, com reprocesso.",
-      "items": [
-        {
-          "id": "f07-redis-cache-aside",
-          "label": "Cache-aside com Redis e TTL"
-        },
-        {
-          "id": "f07-rate-limit",
-          "label": "Rate limit com Redis"
-        },
-        {
-          "id": "f09-consumidor-fila",
-          "label": "Consumidor de fila no NestJS"
-        },
-        {
-          "id": "f46-mini-redis",
-          "label": "Miniprojeto 3 · Limitador Redis: contador atômico com expiração",
-          "project": "mini-redis"
-        },
-        {
-          "id": "f46-mini-bullmq",
-          "label": "Miniprojeto 4 · Fila de resumos: trabalho fora da requisição",
-          "project": "mini-bullmq"
-        },
-        {
-          "id": "f46-bullmq-operacao",
-          "label": "BullMQ em operação: worker separado, falhas, reprocesso e encerramento"
-        }
-      ]
-    },
-    {
-      "id": "f47",
-      "kind": "phase",
-      "phase": 47,
-      "title": "Etapa 2 na prática: IA no TicketAtlas, portfólio e gate",
-      "shortTitle": "PRÁTICA 2",
-      "who": "Sua API funciona, mas ainda não ajuda ninguém a resolver o chamado mais rápido.",
-      "becomes": "Integra IA sem depender dela para funcionar e começa a se candidatar.",
-      "items": [
-        {
-          "id": "f47-resumo-prioridade",
-          "label": "TicketAtlas: resumo e prioridade sugeridos, com o provedor fora do ar",
-          "project": "ticketatlas"
-        },
-        {
-          "id": "f08-contexto-agente",
-          "label": "Contexto para agentes de código: AGENTS.md, skills, MCP e grafo do repositório"
-        },
-        {
-          "id": "f47-desenhos",
-          "label": "Desenhos: pico de chamados com fila e rate limiter"
-        },
-        {
-          "id": "f47-agentes-hooks",
-          "label": "Agentes de código: testes antes e hooks (L2)"
-        },
-        {
-          "id": "f47-portfolio-vagas",
-          "label": "Portfólio: README, demo, currículo e primeiras candidaturas"
-        },
-        {
-          "id": "f47-gate",
-          "label": "Gate da Etapa 2: desligar o provedor e recuperar o trabalho pendente"
-        }
-      ]
-    },
-    {
-      "id": "f48",
-      "kind": "phase",
-      "phase": 48,
-      "title": "Estornos, outbox e Kafka",
-      "shortTitle": "ESTORNOS+EVENTOS",
-      "who": "O agente sabe sugerir, mas nada garante que uma ação aconteça uma única vez.",
-      "becomes": "Executa ações críticas uma vez só e publica eventos que podem ser relidos.",
-      "items": [
-        {
-          "id": "f48-estornos",
-          "label": "TicketAtlas: módulo de estornos com limite por papel e auditoria",
-          "project": "ticketatlas"
-        },
-        {
-          "id": "f48-idempotencia-concorrencia",
-          "label": "Dois pedidos simultâneos, um estorno: chave única, lock e transação"
-        },
-        {
-          "id": "f07-outbox",
-          "label": "Outbox pattern para consistência"
-        },
-        {
-          "id": "f07-kafka-topicos",
-          "label": "Kafka: tópicos, partições e consumer groups"
-        },
-        {
-          "id": "f07-service-identity",
-          "label": "Laboratório NestJS: identidade por serviço e REST/gRPC",
-          "optional": true
-        },
-        {
-          "id": "f48-mini-kafka",
-          "label": "Miniprojeto 7 · Histórico com Kafka: reler eventos antigos",
-          "project": "mini-kafka"
-        }
-      ]
-    },
-    {
-      "id": "f49",
-      "kind": "phase",
-      "phase": 49,
-      "title": "Avaliação de IA: provar que melhorou",
-      "shortTitle": "EVALS",
-      "who": "Você muda o prompt e decide no olho se a resposta ficou melhor.",
-      "becomes": "Aceita ou recusa mudanças de prompt, busca e modelo com números.",
-      "items": [
-        {
-          "id": "f41-evals-primeiros-projetos",
-          "label": "Evals desde o primeiro projeto de IA"
-        },
-        {
-          "id": "f41-datasets-juiz",
-          "label": "Datasets de avaliação e LLM-as-a-Judge com seus limites"
-        },
-        {
-          "id": "f35-evals-ci",
-          "label": "Evals com pytest e DeepEval no CI"
-        },
-        {
-          "id": "f49-metricas-busca",
-          "label": "Métricas de busca: recall@k, precision@k e MRR"
-        },
-        {
-          "id": "f49-rubricas",
-          "label": "Rubricas com critérios objetivos e juiz calibrado com notas humanas"
-        },
-        {
-          "id": "f49-analise-erros",
-          "label": "Análise de erros: ler falhas, agrupar causas e decidir o que corrigir"
-        }
-      ]
-    },
-    {
-      "id": "f50",
-      "kind": "phase",
-      "phase": 50,
-      "title": "Etapa 3 na prática: RAG do TicketAtlas e gate",
-      "shortTitle": "PRÁTICA 3",
-      "who": "As partes do RAG funcionam separadas, e você ainda não provou que o conjunto responde bem.",
-      "becomes": "Entrega respostas com fonte, medidas, e explica uma falha com números.",
-      "items": [
-        {
-          "id": "f50-ticketatlas-rag",
-          "label": "TicketAtlas: respostas com fonte, permissão e abstenção",
-          "project": "ticketatlas"
-        },
-        {
-          "id": "f50-desenhos",
-          "label": "Desenhos: ingestão e busca do RAG e sistema de notificações"
-        },
-        {
-          "id": "f50-agentes-paralelos",
-          "label": "Agentes de código: worktrees, skills e subagentes (L3)"
-        },
-        {
-          "id": "f50-revisao-ci",
-          "label": "Agentes de código: revisão automática no CI, com teste como barreira"
-        },
-        {
-          "id": "f50-gate",
-          "label": "Gate da Etapa 3: explicar e corrigir um erro do RAG com números"
-        }
-      ]
-    },
-    {
-      "id": "f51",
-      "kind": "phase",
-      "phase": 51,
-      "title": "Etapa 4 na prática: agente seguro em produção e gate",
-      "shortTitle": "PRÁTICA 4",
-      "who": "Seu agente funciona na demonstração, mas ninguém confiaria nele em produção.",
-      "becomes": "Opera um agente com permissão mínima, aprovação humana, custo medido e recuperação testada.",
-      "items": [
-        {
-          "id": "f51-ticketatlas-agente",
-          "label": "TicketAtlas: agente que consulta, propõe e espera aprovação",
-          "project": "ticketatlas"
-        },
-        {
-          "id": "f51-custo-latencia",
-          "label": "Custo e latência: cache de prompt, batch, roteamento e p95"
-        },
-        {
-          "id": "f51-operacao",
-          "label": "Operação: SLO, alerta, backup, restore e rollback"
-        },
-        {
-          "id": "f51-desenhos",
-          "label": "Desenhos: agente com permissões e chat em tempo real"
-        },
-        {
-          "id": "f51-agentes-seguranca",
-          "label": "Agentes de código: MCP, permissões, custo e dois agentes (L4)"
-        },
-        {
-          "id": "f51-gate",
-          "label": "Gate da Etapa 4: defesa da arquitetura e incidente simulado"
-        }
-      ]
-    },
-    {
-      "id": "f52",
-      "kind": "phase",
-      "phase": 52,
-      "title": "Projetos grandes em outros campos",
-      "shortTitle": "PROJETOS GRANDES",
-      "who": "Você tem um sistema fundo e quer provar que sabe levar o que aprendeu para outro problema.",
-      "becomes": "Especifica, constrói com agentes de código e defende um produto em outra área.",
-      "items": [
-        {
-          "id": "f52-notacerta",
-          "label": "NotaCerta · fiscal (recomendado)",
-          "project": "notacerta"
-        },
-        {
-          "id": "f52-patchlab",
-          "label": "PatchLab · ferramenta para desenvolvedores",
-          "project": "patchlab"
-        },
-        {
-          "id": "f52-diariovivo",
-          "label": "DiárioVivo · jurídico e público",
-          "project": "diariovivo"
-        },
-        {
-          "id": "f52-rotaviva",
-          "label": "RotaViva · logística",
-          "project": "rotaviva"
-        }
-      ]
-    },
-    {
-      "id": "f53",
-      "kind": "phase",
-      "phase": 53,
-      "title": "Etapa 1 na prática: API publicada e gate",
-      "shortTitle": "PRÁTICA 1",
-      "who": "Você estudou as peças da API, mas ainda não juntou tudo num serviço publicado.",
-      "becomes": "Publica uma API testada, refaz uma rota sem IA e explica cada decisão.",
-      "items": [
-        {
-          "id": "f53-ticketatlas-api",
-          "label": "TicketAtlas: abrir, listar e mudar status em NestJS e PostgreSQL",
-          "project": "ticketatlas"
-        },
-        {
-          "id": "f53-erros-paginacao",
-          "label": "Erros padronizados, paginação e contrato OpenAPI"
-        },
-        {
-          "id": "f53-deploy-ci",
-          "label": "Deploy da API: imagem, variáveis, health check e CI"
-        },
-        {
-          "id": "f53-desenhos",
-          "label": "Desenhos: API do TicketAtlas e encurtador de URL"
-        },
-        {
-          "id": "f53-gate",
-          "label": "Gate da Etapa 1: refazer uma rota sem IA e defender em 5 minutos"
-        }
-      ]
+     "id": "f01-diagnostico-js",
+     "label": "Diagnóstico de JavaScript sem IA (js-18 a js-23)"
     }
-  ]
+   ]
+  },
+  {
+   "id": "f02",
+   "kind": "phase",
+   "phase": 2,
+   "units": true,
+   "title": "Java Core: linguagem, OO, biblioteca, testes e concorrência",
+   "shortTitle": "JAVA BASE",
+   "who": "Você pensa em JavaScript e nunca compilou um programa Java com testes.",
+   "becomes": "Escreve Java e testa regras sem Spring; três unidades iniciais preparadas, aprofundamentos catalogados antes do framework.",
+   "items": [
+    {
+     "id": "f02-maven-estrutura",
+     "label": "Projeto Maven: estrutura, dependências e ciclo de build"
+    },
+    {
+     "id": "f02-excecoes",
+     "label": "Exceções checked vs. unchecked"
+    },
+    {
+     "id": "f02-optional-null",
+     "label": "Optional e tratamento de ausência de valor"
+    }
+   ]
+  },
+  {
+   "id": "f03",
+   "kind": "phase",
+   "phase": 3,
+   "units": true,
+   "title": "SQL e PostgreSQL de verdade",
+   "shortTitle": "SQL+POSTGRES",
+   "who": "Você sabe que existe banco relacional, mas não modela nem escreve consultas com segurança.",
+   "becomes": "Modela tabelas com constraints, escreve joins e transações e lê um EXPLAIN.",
+   "items": [
+    {
+     "id": "f03-projeto-marketplace",
+     "label": "Projeto · Marketplace Database Lab (depois do sql-08)",
+     "project": "postgres-marketplace-lab",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "f04",
+   "kind": "phase",
+   "phase": 4,
+   "title": "LedgerFlow: Spring Boot, REST e PostgreSQL",
+   "shortTitle": "LEDGERFLOW",
+   "who": "Você domina Java base e SQL, mas ainda não montou uma API de verdade.",
+   "becomes": "Entrega contas e extrato com Spring Boot e testa a consistência das transferências.",
+   "items": [
+    {
+     "id": "f04-camadas-controller-service",
+     "label": "Camadas, injeção de dependência e beans"
+    },
+    {
+     "id": "f04-flyway-migrations",
+     "label": "Entidades JPA e migrations com Flyway"
+    },
+    {
+     "id": "f04-transacional",
+     "label": "Validação, erros com ProblemDetail e @Transactional"
+    },
+    {
+     "id": "f04-testes-integracao",
+     "label": "Testes com JUnit e Testcontainers"
+    }
+   ]
+  },
+  {
+   "id": "f05",
+   "kind": "phase",
+   "phase": 5,
+   "title": "Spring Security, Docker e deploy",
+   "shortTitle": "SEGURANÇA+DEPLOY",
+   "who": "Sua API funciona localmente, mas qualquer um acessa tudo e ela só roda na sua máquina.",
+   "becomes": "Protege a API com JWT e papéis, empacota em Docker e publica o LedgerFlow.",
+   "items": [
+    {
+     "id": "f05-jwt-filtro",
+     "label": "Senha com BCrypt, JWT e papéis no Spring Security"
+    },
+    {
+     "id": "f05-dockerfile",
+     "label": "Dockerfile multi-stage e deploy com Compose"
+    }
+   ]
+  },
+  {
+   "id": "f06",
+   "kind": "phase",
+   "phase": 6,
+   "units": true,
+   "title": "TypeScript na prática",
+   "shortTitle": "TYPESCRIPT",
+   "who": "Você quer dominar TypeScript construindo seu primeiro fluxo de chamados.",
+   "becomes": "Tipa funções, objetos e classes com segurança e fecha a fase com a sua primeira API testada (ts-09).",
+   "items": [],
+   "firstUnit": "ts-01",
+   "optionalUnits": [
+    "ts-05",
+    "ts-06",
+    "ts-07"
+   ]
+  },
+  {
+   "id": "f07",
+   "kind": "phase",
+   "phase": 7,
+   "title": "RabbitMQ e entrega confiável",
+   "shortTitle": "RABBITMQ",
+   "who": "O TypeScript e o Python precisam trocar trabalho, e uma queda no meio não pode perder nem duplicar nada.",
+   "becomes": "Entrega mensagens entre serviços com confirmação, fila de falhas e consumidor idempotente.",
+   "items": [
+    {
+     "id": "f07-rabbitmq-filas",
+     "label": "Filas no RabbitMQ: produtor e consumidor"
+    },
+    {
+     "id": "f07-retry-dlq",
+     "label": "Retry e dead-letter queue"
+    },
+    {
+     "id": "f07-eventos-dominio",
+     "label": "Eventos de domínio: criado e atribuído"
+    },
+    {
+     "id": "f07-idempotencia-consumidor",
+     "label": "Consumidor idempotente"
+    },
+    {
+     "id": "f07-rabbitmq-python",
+     "label": "RabbitMQ no Python: confirmar, repetir ou separar"
+    },
+    {
+     "id": "f07-inbox-failures",
+     "label": "Inbox, falha parcial e tracing distribuído",
+     "optional": true
+    },
+    {
+     "id": "f07-mini-rabbitmq",
+     "label": "Miniprojeto 6 · Guias com RabbitMQ: mensagem entre TS e Python",
+     "project": "mini-rabbitmq"
+    }
+   ]
+  },
+  {
+   "id": "f08",
+   "kind": "phase",
+   "phase": 8,
+   "title": "IA: fundamentos e integração (A0–A1)",
+   "shortTitle": "IA FUNDAMENTOS",
+   "who": "Você usa IA só como chat e ainda não sabe o que acontece entre o prompt e a resposta.",
+   "becomes": "Explica como um LLM funciona por dentro e integra a Claude API num CLI em TypeScript com saída validada.",
+   "items": [
+    {
+     "id": "f08-llm-por-dentro",
+     "label": "LLM por dentro: transformers, atenção, tokenização e KV cache",
+     "optional": true
+    },
+    {
+     "id": "f08-llm-custo-latencia",
+     "label": "Medir custo, tokens e latência de um LLM, com prompt caching"
+    },
+    {
+     "id": "f08-claude-api",
+     "label": "Claude API em TypeScript: mensagens, papéis e tool use (function calling)"
+    },
+    {
+     "id": "f08-tecnicas-prompt",
+     "label": "Técnicas de prompt: instrução, exemplos, formato e medição"
+    },
+    {
+     "id": "f08-alucinacao",
+     "label": "Alucinação: por que acontece e como permitir \"não sei\""
+    },
+    {
+     "id": "f08-saida-estruturada",
+     "label": "Saída estruturada validada com schema (Zod)"
+    },
+    {
+     "id": "f08-streaming",
+     "label": "Streaming de respostas"
+    },
+    {
+     "id": "f08-falha-provedor",
+     "label": "Timeout, retry e falha do provedor de IA"
+    },
+    {
+     "id": "f08-prompt-versionado",
+     "label": "Prompt como código versionado",
+     "optional": true
+    },
+    {
+     "id": "f08-cli-resumo",
+     "label": "CLI que resume um chamado com JSON validado",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "f09",
+   "kind": "phase",
+   "phase": 9,
+   "units": true,
+   "title": "Node.js e fundamentos HTTP",
+   "shortTitle": "NODE + HTTP",
+   "who": "Você escreve TypeScript, mas ainda não sabe o que acontece no runtime do Node e no HTTP por baixo dos frameworks.",
+   "becomes": "Entende event loop, módulos, arquivos, streams, HTTP nativo e crypto, e escreve servidor e autenticação do zero antes de usar Express.",
+   "items": []
+  },
+  {
+   "id": "f10",
+   "kind": "phase",
+   "phase": 10,
+   "title": "AWS, CI/CD e observabilidade",
+   "shortTitle": "CLOUD+CI/CD",
+   "who": "O produto roda em contêiner, mas o deploy é manual e você não sabe o que acontece em produção.",
+   "becomes": "Publica com pipeline automático na AWS, roda evals no CI e enxerga o sistema por logs, métricas e traces.",
+   "items": [
+    {
+     "id": "f10-github-actions",
+     "label": "Pipeline CI com GitHub Actions"
+    },
+    {
+     "id": "f10-aws-iam-vpc",
+     "label": "IAM e rede básica na AWS",
+     "optional": true
+    },
+    {
+     "id": "f10-aws-compute",
+     "label": "Deploy em ECS/Fargate"
+    },
+    {
+     "id": "f10-aws-rds-s3",
+     "label": "RDS, S3 e ECR",
+     "optional": true
+    },
+    {
+     "id": "f10-segredos",
+     "label": "Gestão de segredos"
+    },
+    {
+     "id": "f10-logs-estruturados",
+     "label": "Logs estruturados com correlation id"
+    },
+    {
+     "id": "f10-metricas-traces",
+     "label": "Métricas e traces com OpenTelemetry (TS → Python)"
+    },
+    {
+     "id": "f10-alertas",
+     "label": "Alertas e health checks",
+     "optional": true
+    },
+    {
+     "id": "f10-recovery-validation",
+     "label": "GitHub Actions com evals, smoke, rollback e alarme de gasto na AWS"
+    }
+   ]
+  },
+  {
+   "id": "f11",
+   "kind": "phase",
+   "phase": 11,
+   "title": "Arquitetura, portfólio e entrevistas",
+   "shortTitle": "ARQUITETURA",
+   "who": "Você tem sistemas completos, mas ainda não sabe defender as decisões deles numa entrevista.",
+   "becomes": "Explica a arquitetura do App de treino, registra decisões em ADR e passa em entrevista de AI Engineer, FDE ou backend.",
+   "items": [
+    {
+     "id": "f11-monolito-microsservicos",
+     "label": "Monólito modular vs. microsserviços"
+    },
+    {
+     "id": "f11-adr",
+     "label": "Decisões registradas em ADR"
+    },
+    {
+     "id": "f11-diagramas-c4",
+     "label": "Diagramas C4 do TicketAtlas e do App de treino"
+    },
+    {
+     "id": "f11-readme-portfolio",
+     "label": "README de portfólio com demo"
+    },
+    {
+     "id": "f11-entrevista-tecnica",
+     "label": "Simulação de entrevista: código, comportamental (STAR) e system design de LLM"
+    },
+    {
+     "id": "f11-system-design-junior",
+     "label": "System design de nível júnior/pleno"
+    },
+    {
+     "id": "f11-ai-code-review",
+     "label": "Engenharia assistida por IA: especificação, teste independente e review"
+    }
+   ]
+  },
+  {
+   "id": "f12",
+   "kind": "dsa",
+   "phase": 12,
+   "title": "Estruturas de dados e algoritmos (paralelo)",
+   "shortTitle": "DSA",
+   "who": "Você resolve problemas por tentativa e erro, sem medir o custo da solução. Meta: 40 problemas em C++, 4 por padrão, cerca de 1 h por semana. As 644 sessões são um banco opcional, útil para a maratona da faculdade.",
+   "becomes": "Reconhece o padrão certo (guloso, busca binária, grafos, DP, segment tree, strings, matemática) pelos limites do problema, implementa em C++ sob relógio e compete em contests e simulados da Maratona SBC.",
+   "items": [
+    {
+     "id": "f12-python-dsa",
+     "label": "Etapas 1 e 2 · Fundamentos em C++, STL, complexidade e busca completa"
+    },
+    {
+     "id": "f12-cp-busca-guloso",
+     "label": "Etapa 3 · Ordenação, busca binária, dois ponteiros e guloso"
+    },
+    {
+     "id": "f12-cp-grafos-dp",
+     "label": "Etapas 4 e 5 · Grafos I (DFS, BFS, Dijkstra, DSU, MST) e programação dinâmica"
+    },
+    {
+     "id": "f12-cp-matematica-intervalos",
+     "label": "Etapas 6 e 7 · Matemática e estruturas para intervalos (Fenwick, segment tree)"
+    },
+    {
+     "id": "f12-cp-arvores-strings",
+     "label": "Etapas 8 e 9 · Árvores (LCA, HLD, centroide) e strings (KMP, hashing, suffix array)"
+    },
+    {
+     "id": "f12-cp-fluxo-geometria",
+     "label": "Etapas 10 e 11 · Grafos avançados, fluxos e geometria computacional"
+    },
+    {
+     "id": "f12-cp-avancado-maratona",
+     "label": "Etapas 12 a 14 · Técnicas avançadas, tópicos da Maratona UFMG e simulados SBC"
+    }
+   ],
+   "units": true
+  },
+  {
+   "id": "f13",
+   "kind": "phase",
+   "phase": 13,
+   "title": "Performance Engineering & Profiling de Node.js e Python",
+   "shortTitle": "PERFORMANCE",
+   "who": "Você otimiza por intuição e mede a latência pela média.",
+   "becomes": "Mede, perfila e otimiza com baseline e evidência, olhando p99 e não só a média.",
+   "items": [
+    {
+     "id": "f13-testes-carga",
+     "label": "Testes de carga, stress, spike e soak"
+    },
+    {
+     "id": "f13-baseline-performance",
+     "label": "Baseline de performance (performance-baseline.md)"
+    },
+    {
+     "id": "f13-latencia-percentis",
+     "label": "Latência p50/p95/p99, throughput e error rate"
+    },
+    {
+     "id": "f13-profiling-flamegraph",
+     "label": "CPU e heap profiling com flamegraphs"
+    },
+    {
+     "id": "f13-event-loop-leaks",
+     "label": "Event loop lag e memory leaks"
+    },
+    {
+     "id": "f13-pool-keepalive",
+     "label": "Connection pool e keep-alive"
+    },
+    {
+     "id": "f13-benchmark-antes-depois",
+     "label": "Benchmark antes/depois de uma otimização"
+    }
+   ]
+  },
+  {
+   "id": "f14",
+   "kind": "phase",
+   "phase": 14,
+   "title": "Capacity Planning & Reliability Engineering",
+   "shortTitle": "CAPACIDADE",
+   "who": "Você sabe que o sistema aguenta hoje, mas não quanto nem por quê.",
+   "becomes": "Estima capacidade e aplica padrões de confiabilidade sem piorar uma degradação com retries.",
+   "items": [
+    {
+     "id": "f14-capacidade-gargalo",
+     "label": "Estimativa de capacidade e primeiro gargalo"
+    },
+    {
+     "id": "f14-timeout-retry-jitter",
+     "label": "Timeout, retry, backoff e jitter"
+    },
+    {
+     "id": "f14-circuit-bulkhead",
+     "label": "Circuit breaker, bulkhead e fallback"
+    },
+    {
+     "id": "f14-degradacao-graceful",
+     "label": "Graceful degradation e load shedding"
+    },
+    {
+     "id": "f14-rate-limit-health",
+     "label": "Rate limiting e health checks"
+    },
+    {
+     "id": "f14-idempotencia-dedup",
+     "label": "Idempotência e deduplicação"
+    },
+    {
+     "id": "f14-retry-storm",
+     "label": "Retry mal configurado derruba serviço degradado"
+    }
+   ]
+  },
+  {
+   "id": "f15",
+   "kind": "phase",
+   "phase": 15,
+   "title": "Chaos Engineering & Site Reliability Engineering (SRE)",
+   "shortTitle": "CAOS+SRE",
+   "who": "Você descobre as falhas quando elas acontecem em produção.",
+   "becomes": "Provoca falhas de forma segura, define SLOs e responde a incidentes com runbook e postmortem.",
+   "items": [
+    {
+     "id": "f15-failure-injection",
+     "label": "Failure injection local e seguro"
+    },
+    {
+     "id": "f15-experimento-falha",
+     "label": "Experimento de falha no TicketAtlas"
+    },
+    {
+     "id": "f15-sli-slo-sla",
+     "label": "SLI, SLO, SLA e error budget"
+    },
+    {
+     "id": "f15-mttd-mttr",
+     "label": "MTTD, MTTR e severidade de incidente"
+    },
+    {
+     "id": "f15-runbooks-alertas",
+     "label": "Runbooks e alertas sem fadiga"
+    },
+    {
+     "id": "f15-postmortem",
+     "label": "Postmortem sem culpa"
+    },
+    {
+     "id": "f15-mitigacao-proposta",
+     "label": "Proposta de mitigação a partir do experimento"
+    },
+    {
+     "id": "f15-projeto-realtime-logistics",
+     "label": "Projeto · Logística em tempo real (Redis GEO, WebSocket, carga)",
+     "project": "realtime-logistics"
+    }
+   ]
+  },
+  {
+   "id": "f16",
+   "kind": "phase",
+   "phase": 16,
+   "title": "Observabilidade avançada & Debugging de produção",
+   "shortTitle": "OBSERVABILIDADE",
+   "who": "Você investiga problema lendo log até achar alguma pista.",
+   "becomes": "Diagnostica incidentes com hipótese, evidência, causa, correção e validação.",
+   "items": [
+    {
+     "id": "f16-logs-correlation",
+     "label": "Logs estruturados, correlation ID e trace ID"
+    },
+    {
+     "id": "f16-metricas-tracing",
+     "label": "Métricas e tracing distribuído com OpenTelemetry"
+    },
+    {
+     "id": "f16-red-use-golden",
+     "label": "RED, USE e Golden Signals"
+    },
+    {
+     "id": "f16-dashboards-alertas",
+     "label": "Dashboards e alertas com cardinalidade controlada"
+    },
+    {
+     "id": "f16-seguranca-logs",
+     "label": "Segurança de logs: sem PII, segredos ou tokens"
+    },
+    {
+     "id": "f16-debugging-3-cenarios",
+     "label": "Diagnóstico de 3 cenários de production-debugging"
+    }
+   ]
+  },
+  {
+   "id": "f17",
+   "kind": "phase",
+   "phase": 17,
+   "title": "PostgreSQL avançado, Concorrência & Sistemas Distribuídos",
+   "shortTitle": "POSTGRES AVANÇADO",
+   "who": "Você usa transação e índice, mas ainda não sabe o que acontece quando dois pedidos chegam ao mesmo tempo.",
+   "becomes": "Reproduz e corrige condições de corrida e raciocina sobre consistência em sistemas distribuídos.",
+   "items": [
+    {
+     "id": "f17-mvcc-locks",
+     "label": "MVCC, locks e deadlocks"
+    },
+    {
+     "id": "f17-locking-otimista",
+     "label": "Locking otimista vs. pessimista"
+    },
+    {
+     "id": "f17-anomalias-isolamento",
+     "label": "Anomalias de isolamento"
+    },
+    {
+     "id": "f17-explain-analyze",
+     "label": "EXPLAIN ANALYZE e investigação de query lenta"
+    },
+    {
+     "id": "f17-indices-vacuum",
+     "label": "Índices parciais, covering e vacuum"
+    },
+    {
+     "id": "f17-replicas-pitr",
+     "label": "Réplicas, lag e backup com point-in-time recovery"
+    },
+    {
+     "id": "f17-consistencia-cap",
+     "label": "Consistência forte vs. eventual, CAP e PACELC"
+    },
+    {
+     "id": "f17-saga-outbox-inbox",
+     "label": "Saga, outbox e inbox"
+    },
+    {
+     "id": "f17-overselling-assento",
+     "label": "Overselling de assento corrigido com teste concorrente"
+    }
+   ]
+  },
+  {
+   "id": "f18",
+   "kind": "phase",
+   "phase": 18,
+   "title": "Mensageria avançada & Cache avançado",
+   "shortTitle": "MENSAGERIA+CACHE",
+   "who": "Você usa filas e cache, mas ainda sofre com mensagem duplicada e dado velho.",
+   "becomes": "Evolui eventos sem quebrar consumidores antigos e opera cache sem stampede nem dado velho.",
+   "items": [
+    {
+     "id": "f18-consumer-groups-dlq",
+     "label": "Consumer groups, retries e DLQ"
+    },
+    {
+     "id": "f18-poison-ordenacao",
+     "label": "Poison message e ordenação"
+    },
+    {
+     "id": "f18-consumer-idempotente",
+     "label": "Consumer idempotente e deduplicação"
+    },
+    {
+     "id": "f18-versionamento-replay",
+     "label": "Versionamento de eventos e replay"
+    },
+    {
+     "id": "f18-outbox-inbox",
+     "label": "Outbox, inbox e contratos de evento"
+    },
+    {
+     "id": "f18-write-through-invalidacao",
+     "label": "Write-through, write-behind e invalidação"
+    },
+    {
+     "id": "f18-stampede-avalanche",
+     "label": "Stampede, penetration e avalanche de cache"
+    },
+    {
+     "id": "f18-eviction-hot-keys",
+     "label": "Políticas de eviction e hot keys"
+    },
+    {
+     "id": "f18-projeto-event-driven-orders",
+     "label": "Projeto · Pedidos orientados a eventos (outbox, Kafka, DLQ)",
+     "project": "event-driven-orders"
+    }
+   ]
+  },
+  {
+   "id": "f19",
+   "kind": "phase",
+   "phase": 19,
+   "title": "Security Engineering avançada & Supply Chain",
+   "shortTitle": "SEC AVANÇADA",
+   "who": "Você aplica as proteções que conhece, mas ainda não modela como um atacante pensa.",
+   "becomes": "Produz threat models, protege a cadeia de dependências e responde a incidentes de segurança.",
+   "items": [
+    {
+     "id": "f19-stride-abuse-cases",
+     "label": "Threat modeling com STRIDE e abuse cases"
+    },
+    {
+     "id": "f19-tenant-escape",
+     "label": "Tenant escape e abuso de lógica de negócio"
+    },
+    {
+     "id": "f19-rotacao-kms-iam",
+     "label": "Rotação de segredos e chaves, KMS e IAM avançado"
+    },
+    {
+     "id": "f19-refresh-token-theft",
+     "label": "Roubo de refresh token e credential stuffing"
+    },
+    {
+     "id": "f19-audit-logs",
+     "label": "Audit logs e resposta a incidente de segurança"
+    },
+    {
+     "id": "f19-dependabot-sast",
+     "label": "Dependabot, SAST, DAST e scan de container"
+    },
+    {
+     "id": "f19-lockfiles-typosquatting",
+     "label": "Lockfiles, pinning e typosquatting"
+    },
+    {
+     "id": "f19-threat-model-p2p",
+     "label": "Threat-model.md da revenda P2P"
+    }
+   ]
+  },
+  {
+   "id": "f20",
+   "kind": "phase",
+   "phase": 20,
+   "title": "API Engineering avançada & Zero-Downtime Engineering",
+   "shortTitle": "ZERO-DOWNTIME",
+   "who": "Você publica mudanças torcendo para ninguém notar o deploy.",
+   "becomes": "Evolui APIs e bancos sem downtime e sem quebrar quem já consome.",
+   "items": [
+    {
+     "id": "f20-rate-limit-idempotency",
+     "label": "Rate limiting distribuído e idempotency keys"
+    },
+    {
+     "id": "f20-paginacao-cursor",
+     "label": "Paginação por cursor"
+    },
+    {
+     "id": "f20-versionamento-api",
+     "label": "Versionamento e deprecation de API"
+    },
+    {
+     "id": "f20-cancelamento-retry",
+     "label": "Cancelamento, timeout e retry seguro"
+    },
+    {
+     "id": "f20-webhook-assinatura",
+     "label": "Assinatura de webhook e proteção contra replay"
+    },
+    {
+     "id": "f20-contract-testing",
+     "label": "Contract testing e consumer-driven contracts"
+    },
+    {
+     "id": "f20-deploy-strategies",
+     "label": "Rolling, blue/green, canary e feature flags"
+    },
+    {
+     "id": "f20-expand-contract",
+     "label": "Migration expand/contract sem downtime"
+    },
+    {
+     "id": "f20-rollback-migration",
+     "label": "Rollback e roll-forward de migration falha"
+    }
+   ]
+  },
+  {
+   "id": "f21",
+   "kind": "phase",
+   "phase": 21,
+   "title": "Disaster Recovery, Cloud avançado & FinOps",
+   "shortTitle": "DR+CLOUD+FINOPS",
+   "who": "Você tem backup configurado, mas nunca provou que consegue restaurar.",
+   "becomes": "Prova a recuperação com restore real, define RTO e RPO e investiga custo de nuvem com método.",
+   "items": [
+    {
+     "id": "f21-backup-restore",
+     "label": "Estratégia de backup e restore testado"
+    },
+    {
+     "id": "f21-rto-rpo-pitr",
+     "label": "RTO, RPO e point-in-time recovery"
+    },
+    {
+     "id": "f21-runbook-desastre",
+     "label": "Runbook de desastre"
+    },
+    {
+     "id": "f21-corrupcao-recuperacao",
+     "label": "Corrupção de dados e recuperação de serviço"
+    },
+    {
+     "id": "f21-outage-regional",
+     "label": "Outage regional em nível de design"
+    },
+    {
+     "id": "f21-cloud-avancado",
+     "label": "Cloud avançado sobre a base da Fase 11"
+    },
+    {
+     "id": "f21-finops-custos",
+     "label": "Investigação e controle de custo (FinOps)"
+    },
+    {
+     "id": "f21-dr-plan-custos",
+     "label": "Disaster-recovery-plan.md e cost-analysis.md"
+    },
+    {
+     "id": "f21-projeto-production-capstone",
+     "label": "Projeto · Production Capstone: TicketAtlas em produção",
+     "project": "production-capstone"
+    }
+   ]
+  },
+  {
+   "id": "f22",
+   "kind": "phase",
+   "phase": 22,
+   "title": "System Design avançado, RFCs & Code Review sênior",
+   "shortTitle": "SYSTEM DESIGN",
+   "who": "Você desenha soluções boas, mas raramente as escreve para outras pessoas avaliarem.",
+   "becomes": "Propõe mudanças arquiteturais por RFC e revisa design e código dos outros apontando risco e severidade.",
+   "items": [
+    {
+     "id": "f22-system-design-tradeoffs",
+     "label": "System design com requisitos e trade-offs explícitos"
+    },
+    {
+     "id": "f22-estimativas-gargalos",
+     "label": "Estimativas e gargalos de um sistema"
+    },
+    {
+     "id": "f22-estrutura-rfc",
+     "label": "Estrutura de um RFC"
+    },
+    {
+     "id": "f22-alternativas-riscos",
+     "label": "Alternativas e riscos num RFC"
+    },
+    {
+     "id": "f22-rfc-ticketatlas",
+     "label": "RFC completo para o TicketAtlas"
+    },
+    {
+     "id": "f22-code-review-senior",
+     "label": "Code review de nível sênior"
+    },
+    {
+     "id": "f22-simular-pr",
+     "label": "SIMULAR_PR com 8 problemas por severidade"
+    }
+   ]
+  },
+  {
+   "id": "f23",
+   "kind": "phase",
+   "phase": 23,
+   "title": "Liderança técnica",
+   "shortTitle": "LIDERANÇA",
+   "who": "Você entrega bem o que lhe pedem, mas ainda não decompõe uma iniciativa nem negocia escopo.",
+   "becomes": "Conduz uma entrega do começo ao fim, comunica risco a quem não é técnico e orienta outra pessoa.",
+   "items": [
+    {
+     "id": "f23-decompor-iniciativas",
+     "label": "Decompor iniciativas e escrever propostas"
+    },
+    {
+     "id": "f23-estimar-priorizar",
+     "label": "Estimar, priorizar e negociar escopo"
+    },
+    {
+     "id": "f23-comunicar-divida",
+     "label": "Comunicar dívida técnica e trade-offs a produto"
+    },
+    {
+     "id": "f23-orientar-revisar",
+     "label": "Revisar código e orientar outro desenvolvedor"
+    },
+    {
+     "id": "f23-incidentes-postmortem",
+     "label": "Responder a incidentes e conduzir postmortems"
+    },
+    {
+     "id": "f23-decidir-incerteza",
+     "label": "Decidir com informação incompleta"
+    },
+    {
+     "id": "f23-simular-trabalho",
+     "label": "SIMULAR_TRABALHO de ponta a ponta"
+    }
+   ]
+  },
+  {
+   "id": "f24",
+   "kind": "phase",
+   "phase": 24,
+   "title": "Engenharia de produção e confiabilidade do App de treino",
+   "shortTitle": "PRODUÇÃO",
+   "who": "Você aplicou técnicas isoladas em várias fases, mas ainda não as juntou sobre um sistema só.",
+   "becomes": "Apresenta o sistema como se estivesse em produção, com capacidade, SLOs e planos apoiados em evidência.",
+   "items": [
+    {
+     "id": "f24-slos",
+     "label": "SLOs e primeiro gargalo medido"
+    },
+    {
+     "id": "f24-plano-incidente",
+     "label": "Plano de incidente e de recuperação"
+    },
+    {
+     "id": "f24-apresentacao-producao",
+     "label": "Apresentação do App de treino como em produção"
+    }
+   ]
+  },
+  {
+   "id": "f25",
+   "kind": "phase",
+   "phase": 25,
+   "title": "Cenários obrigatórios de senioridade & Gates finais",
+   "shortTitle": "GATES FINAIS",
+   "who": "Você já fez cada parte do caminho, mas ainda não resolveu um sistema quebrado do zero.",
+   "becomes": "Mostra competência sênior sob cenários reais. Isso não garante o cargo, que depende também de experiência real.",
+   "items": [
+    {
+     "id": "f25-p99-sobe",
+     "label": "P99 que sobe de 150 ms para 3 s"
+    },
+    {
+     "id": "f25-cpu-95",
+     "label": "Banco com CPU a 95%"
+    },
+    {
+     "id": "f25-fila-atrasada",
+     "label": "Fila com 1.000.000 de jobs atrasados"
+    },
+    {
+     "id": "f25-tenant-vazou",
+     "label": "Tenant que viu dado de outro tenant"
+    },
+    {
+     "id": "f25-deploy-500",
+     "label": "Deploy que aumenta HTTP 500 em 300%"
+    },
+    {
+     "id": "f25-migration-gigante",
+     "label": "Migration em tabela gigante sem downtime"
+    },
+    {
+     "id": "f25-evento-alterado",
+     "label": "Evento alterado sem quebrar consumidores"
+    },
+    {
+     "id": "f25-ultimo-item",
+     "label": "Dois pedidos vendem o último item"
+    },
+    {
+     "id": "f25-conta-aws",
+     "label": "Conta da AWS que triplica"
+    },
+    {
+     "id": "f25-incidente-0200",
+     "label": "Incidente às 02:00 sob sua responsabilidade"
+    }
+   ]
+  },
+  {
+   "id": "f26",
+   "kind": "phase",
+   "phase": 26,
+   "title": "API completa: NestJS, Postgres, autenticação e Docker",
+   "shortTitle": "API COMPLETA",
+   "who": "Você fez o primeiro fluxo em memória (ts-09) e estudou Node e SQL; agora quer uma API de verdade.",
+   "becomes": "Tem uma API em NestJS, com dados no Postgres, acesso por papel e ambiente reproduzível.",
+   "items": [
+    {
+     "id": "f26-nest",
+     "label": "Evoluir um módulo em NestJS e preservar o contrato"
+    },
+    {
+     "id": "f26-postgres",
+     "label": "Schema, persistência e filtros em PostgreSQL"
+    },
+    {
+     "id": "f26-docker-compose",
+     "label": "Docker: Dockerfile multi-stage e Compose com Postgres e Redis"
+    },
+    {
+     "id": "f26-auth-backend",
+     "label": "Autenticação no backend: hash de senha, sessão ou JWT e autorização por papel"
+    },
+    {
+     "id": "f26-autonomia",
+     "label": "Mudar uma regra, testar e depurar o fluxo com autonomia",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "f27",
+   "kind": "phase",
+   "phase": 27,
+   "title": "Qualidade web e integração opcional do TicketAtlas",
+   "shortTitle": "QUALIDADE WEB",
+   "who": "Você já tem um fluxo React conectado à API.",
+   "becomes": "Demonstra recuperação de falhas no navegador e pode estender o fluxo ao Salesforce via MuleSoft.",
+   "items": [
+    {
+     "id": "f27-web-detalhe",
+     "label": "Navegar da lista para o detalhe no React"
+    },
+    {
+     "id": "f27-web-estados",
+     "label": "Verificar carregamento, lista vazia e erro"
+    },
+    {
+     "id": "f27-chat-streaming",
+     "label": "Tela de chat com a resposta da IA em streaming"
+    },
+    {
+     "id": "f27-web-acesso",
+     "label": "Testar recurso inexistente e acesso negado"
+    },
+    {
+     "id": "f27-web-rede",
+     "label": "Simular falha e recuperar sem duplicar ações"
+    },
+    {
+     "id": "f27-web-demo",
+     "label": "Demonstrar o fluxo e registrar como reproduzir"
+    },
+    {
+     "id": "f27-better-auth-lab",
+     "label": "TicketAtlas: comparação da autenticação local com Better Auth"
+    },
+    {
+     "id": "f27-projeto-booking-saas",
+     "label": "Projeto · SaaS de agendamentos com NestJS e Next.js (fecha o LV3)",
+     "project": "booking-saas"
+    }
+   ]
+  },
+  {
+   "id": "f28",
+   "kind": "phase",
+   "phase": 28,
+   "title": "Ponte de navegador: HTML, CSS, DOM e eventos",
+   "shortTitle": "HTML + CSS + DOM",
+   "who": "Você já usa JavaScript no terminal e está aprendendo a montar uma interface.",
+   "becomes": "Constrói um jogo com placar, um formulário e uma lista com fetch antes de usar React.",
+   "items": [
+    {
+     "id": "f28-html",
+     "label": "HTML semântico: botões, instruções e resultado"
+    },
+    {
+     "id": "f28-css",
+     "label": "CSS, box model e layout responsivo",
+     "optional": true
+    },
+    {
+     "id": "f28-dom-events",
+     "label": "JS no navegador, DOM e eventos de clique",
+     "optional": true
+    },
+    {
+     "id": "f28-game",
+     "label": "Pedra/papel/tesoura com rodada, placar e reinício",
+     "optional": true
+    },
+    {
+     "id": "f28-form",
+     "label": "Formulário, labels e validação"
+    },
+    {
+     "id": "f28-fetch",
+     "label": "Lista de chamados e API com loading e erro"
+    },
+    {
+     "id": "f28-transfer",
+     "label": "Variação autônoma antes dos componentes React",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "f29",
+   "kind": "phase",
+   "phase": 29,
+   "title": "C avançado, redes e HTTP por TCP",
+   "shortTitle": "SOCKETS+REDES",
+   "who": "Você usa HTTP e bancos como caixas-pretas e ainda não vê o que acontece abaixo da API.",
+   "becomes": "Aloca memória à mão, depura com sanitizers e serve HTTP por socket em C, entendendo TCP, DNS e processos.",
+   "items": [
+    {
+     "id": "f29-topico-2",
+     "label": "Ponteiros, stack, heap e malloc/free"
+    },
+    {
+     "id": "f29-topico-4",
+     "label": "Debugger e sanitizers"
+    },
+    {
+     "id": "f29-topico-8",
+     "label": "Servidor HTTP mínimo com socket"
+    },
+    {
+     "id": "f29-tcp-ip-dns",
+     "label": "TCP/IP, DNS e o caminho de uma requisição"
+    },
+    {
+     "id": "f29-alocador-didatico",
+     "label": "Alocador de memória didático"
+    },
+    {
+     "id": "f29-mini-shell",
+     "label": "Mini Shell: fork, exec e pipes"
+    }
+   ]
+  },
+  {
+   "id": "f30",
+   "kind": "phase",
+   "phase": 30,
+   "title": "Linux e operação de aplicações",
+   "shortTitle": "LINUX OPS",
+   "who": "Você roda a aplicação no seu computador, mas trava quando precisa operar um servidor Linux pelo terminal.",
+   "becomes": "Opera um servidor Linux com segurança: usuários e permissões, processos, serviços com systemd, logs, SSH, DNS, Nginx e TLS.",
+   "items": [
+    {
+     "id": "f30-topico-1",
+     "label": "Usuários, grupos e permissões"
+    },
+    {
+     "id": "f30-topico-2",
+     "label": "Pacotes, processos e sinais"
+    },
+    {
+     "id": "f30-topico-3",
+     "label": "CPU, memória, disco e portas"
+    },
+    {
+     "id": "f30-topico-4",
+     "label": "Bash e SSH"
+    },
+    {
+     "id": "f30-topico-5",
+     "label": "systemd e journal: serviços e logs"
+    },
+    {
+     "id": "f30-topico-6",
+     "label": "Agendamento com cron e timers, e DNS"
+    },
+    {
+     "id": "f30-topico-7",
+     "label": "Proxy reverso (Nginx) e TLS"
+    }
+   ]
+  },
+  {
+   "id": "f31",
+   "kind": "phase",
+   "phase": 31,
+   "title": "TypeScript aplicado e contratos",
+   "shortTitle": "TS APLICADO",
+   "who": "Seu TypeScript compila, mas os tipos ainda não protegem os contratos e os estados do TicketAtlas.",
+   "becomes": "Usa generics, tipos utilitários, mapped e conditional types e uniões discriminadas para que estados inválidos nem compilem.",
+   "items": [
+    {
+     "id": "f31-debugging",
+     "label": "Debugging: reproduzir, formular hipótese e teste de regressão"
+    },
+    {
+     "id": "f31-topico-1",
+     "label": "Generics com constraints, keyof e typeof"
+    },
+    {
+     "id": "f31-topico-2",
+     "label": "Indexed access types e utility types"
+    },
+    {
+     "id": "f31-topico-3",
+     "label": "Mapped types, conditional types e overloads"
+    },
+    {
+     "id": "f31-topico-4",
+     "label": "Arquivos de declaração (.d.ts) e módulos"
+    },
+    {
+     "id": "f31-topico-5",
+     "label": "tsconfig strict e contratos com sistemas externos"
+    },
+    {
+     "id": "f31-topico-6",
+     "label": "Estados de domínio com uniões discriminadas"
+    },
+    {
+     "id": "f31-projeto-nest-integration",
+     "label": "Projeto · Integrações com NestJS e Fastify (fecha o LV2)",
+     "project": "nest-integration"
+    }
+   ]
+  },
+  {
+   "id": "f32",
+   "kind": "phase",
+   "phase": 32,
+   "title": "Java sem Spring: arquivos, JDBC e HTTP",
+   "shortTitle": "JAVA PURO",
+   "who": "Você usa Spring, mas não sabe o que ele faz por baixo com arquivos, banco e HTTP.",
+   "becomes": "Escreve em Java puro o acesso a arquivos, JDBC com transação e um servidor HTTP sem framework.",
+   "items": [
+    {
+     "id": "f32-topico-2",
+     "label": "JDBC, PreparedStatement e transação explícita"
+    },
+    {
+     "id": "f32-topico-4",
+     "label": "HttpClient e HttpServer sem framework"
+    }
+   ]
+  },
+  {
+   "id": "f33",
+   "kind": "phase",
+   "phase": 33,
+   "title": "Cloud e infraestrutura como código",
+   "shortTitle": "CLOUD + IAC",
+   "who": "Você já faz deploy por pipeline, mas a infraestrutura na nuvem ainda é criada à mão no console.",
+   "becomes": "Descreve a infraestrutura do TicketAtlas na AWS com Terraform (rede, ECS, RDS, S3, segredos) e faz deploy, rollback e restore.",
+   "items": [
+    {
+     "id": "f33-topico-1",
+     "label": "AWS: contas, regiões e IAM"
+    },
+    {
+     "id": "f33-topico-2",
+     "label": "Rede (VPC, subnets) e ECS com Fargate"
+    },
+    {
+     "id": "f33-topico-3",
+     "label": "RDS (Postgres gerenciado) e ECR (registro de imagens)"
+    },
+    {
+     "id": "f33-topico-4",
+     "label": "S3 e Secrets Manager"
+    },
+    {
+     "id": "f33-topico-5",
+     "label": "CloudWatch e alerta de orçamento"
+    },
+    {
+     "id": "f33-topico-6",
+     "label": "Deploy, rollback e restore com Terraform (state, plan, apply)"
+    },
+    {
+     "id": "f33-topico-7",
+     "label": "Kubernetes como extensão"
+    }
+   ]
+  },
+  {
+   "id": "f34",
+   "kind": "phase",
+   "phase": 34,
+   "title": "Python para IA",
+   "shortTitle": "PYTHON",
+   "who": "Você programa em TypeScript, mas o ecossistema de IA (agentes, evals, RAG) nasce em Python e você ainda não lê nem escreve Python.",
+   "becomes": "Escreve Python idiomático e testado e sobe uma API FastAPI pequena com Pydantic e SQLAlchemy.",
+   "items": [
+    {
+     "id": "f34-sintaxe-tipos",
+     "label": "Sintaxe, tipos e type hints"
+    },
+    {
+     "id": "f34-uv-ambientes",
+     "label": "Uv, ambientes e dependências"
+    },
+    {
+     "id": "f34-pytest",
+     "label": "Testes com pytest"
+    },
+    {
+     "id": "f34-pydantic",
+     "label": "Validação com Pydantic"
+    },
+    {
+     "id": "f34-async",
+     "label": "Async/await em Python"
+    },
+    {
+     "id": "f34-fastapi",
+     "label": "API com FastAPI"
+    },
+    {
+     "id": "f34-sqlalchemy",
+     "label": "Persistência com SQLAlchemy",
+     "optional": true
+    },
+    {
+     "id": "f34-generators-decorators",
+     "label": "Iteradores, generators, decorators e context managers",
+     "optional": true
+    },
+    {
+     "id": "f34-numpy-dados",
+     "label": "NumPy e processamento de dados",
+     "optional": true
+    },
+    {
+     "id": "f34-mini-avaliador",
+     "label": "Miniprojeto 5 · Avaliador Python: rubrica e pytest",
+     "project": "mini-avaliador"
+    }
+   ]
+  },
+  {
+   "id": "f35",
+   "kind": "phase",
+   "phase": 35,
+   "title": "Busca e RAG: embeddings, pgvector, busca híbrida e fonte",
+   "shortTitle": "BUSCA+RAG",
+   "who": "Sua IA é uma chamada solta, sem fontes, sem medição e sem defesa.",
+   "becomes": "Opera um serviço Python que busca por sentido e por palavra, cita a fonte e admite quando não sabe.",
+   "items": [
+    {
+     "id": "f35-ingestao-docs",
+     "label": "Ingestão de documentos: parsing, OCR e pipeline idempotente"
+    },
+    {
+     "id": "f35-chunking",
+     "label": "Chunking: tamanho, sobreposição e metadados"
+    },
+    {
+     "id": "f35-embeddings-pgvector",
+     "label": "Embeddings e pgvector"
+    },
+    {
+     "id": "f35-qdrant",
+     "label": "Bancos vetoriais: Qdrant ao lado do pgvector, com filtro e medida"
+    },
+    {
+     "id": "f35-rag-hibrido",
+     "label": "RAG híbrido com citação de fonte"
+    },
+    {
+     "id": "f35-reranking",
+     "label": "Reranking: reordenar candidatos e medir o ganho"
+    },
+    {
+     "id": "f35-citacao-abstencao",
+     "label": "Resposta com fonte, permissão por documento e abstenção"
+    },
+    {
+     "id": "f35-graphrag",
+     "label": "Grafo de conhecimento e GraphRAG: quando o grafo vence a busca vetorial",
+     "optional": true
+    },
+    {
+     "id": "f35-contrato-ts-python",
+     "label": "Contrato entre o backend TS e o serviço Python"
+    },
+    {
+     "id": "f35-integracao-externa",
+     "label": "Integrar com sistema externo: webhook assinado, API de terceiro e OAuth/SSO",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "f36",
+   "kind": "phase",
+   "phase": 36,
+   "title": "App de treino: agente ponta a ponta (TS + Python)",
+   "shortTitle": "APP DE TREINO",
+   "who": "Você já tem um agente no ar, mas ainda não desenhou um sistema de IA ponta a ponta com memória, MCP e controle de custo.",
+   "becomes": "Constrói o app de treino ponta a ponta, valida o problema com usuário real e defende o system design: memória, MCP, AI Gateway, agentes longos e multi-tenant.",
+   "items": [
+    {
+     "id": "f36-api-nestjs",
+     "label": "API de regras em NestJS"
+    },
+    {
+     "id": "f36-front-next",
+     "label": "Front em Next.js: login, chat do agente e painel do treino"
+    },
+    {
+     "id": "f36-mcp-server",
+     "label": "Servidor MCP em TypeScript"
+    },
+    {
+     "id": "f36-mem0-redis",
+     "label": "Memória curta (Redis) e longa (Mem0)"
+    },
+    {
+     "id": "f36-roteador-skills",
+     "label": "Roteador de skills"
+    },
+    {
+     "id": "f36-agentes-longos",
+     "label": "Agentes de longa duração com aprovação humana"
+    },
+    {
+     "id": "f36-ai-gateway",
+     "label": "AI Gateway: fallback, cache semântico, roteamento e orçamento"
+    },
+    {
+     "id": "f36-terraform-aws",
+     "label": "Terraform na AWS"
+    },
+    {
+     "id": "f36-multitenant-lgpd",
+     "label": "Multi-tenant e LGPD"
+    },
+    {
+     "id": "f36-discovery-demo",
+     "label": "Discovery com usuário real, spec do problema e demo gravada (FDE)"
+    }
+   ]
+  },
+  {
+   "kind": "phase",
+   "id": "f37",
+   "phase": 37,
+   "title": "Linguagem C e memória",
+   "shortTitle": "C BÁSICO",
+   "who": "Você programa em linguagens de alto nível sem saber como o dado vive na memória.",
+   "becomes": "Escreve C com ponteiros, structs e alocação dinâmica, e acha vazamentos com debugger e sanitizers.",
+   "items": [
+    {
+     "id": "f37-binario-compilacao",
+     "label": "Binário e hexadecimal, compilação e linkedição"
+    },
+    {
+     "id": "f37-tipos-arrays-strings",
+     "label": "Tipos, arrays e strings em C"
+    },
+    {
+     "id": "f37-ponteiros-stack-heap",
+     "label": "Endereços, ponteiros, stack e heap"
+    },
+    {
+     "id": "f37-structs-malloc",
+     "label": "Structs e malloc, calloc, realloc e free"
+    },
+    {
+     "id": "f37-leaks-ub",
+     "label": "Memory leaks e undefined behavior"
+    },
+    {
+     "id": "f37-crud-arquivos",
+     "label": "Projeto: CRUD em C com persistência em arquivos"
+    },
+    {
+     "id": "f37-lib-estruturas",
+     "label": "Projeto: lista, pilha, fila e hash table em C"
+    }
+   ]
+  },
+  {
+   "kind": "phase",
+   "id": "f38",
+   "phase": 38,
+   "title": "Computadores e sistemas operacionais",
+   "shortTitle": "SO+ARQUITETURA",
+   "who": "Você sabe que o programa roda, mas não como o processador e o sistema operacional o executam.",
+   "becomes": "Explica instruções, hierarquia de memória, processos, threads, memória virtual e concorrência.",
+   "items": [
+    {
+     "id": "f38-cpu-instrucoes",
+     "label": "Processador e execução de instruções"
+    },
+    {
+     "id": "f38-hierarquia-memoria",
+     "label": "Hierarquia de memória e cache"
+    },
+    {
+     "id": "f38-processos-threads",
+     "label": "Processos e threads"
+    },
+    {
+     "id": "f38-memoria-virtual",
+     "label": "Memória virtual e paginação"
+    },
+    {
+     "id": "f38-concorrencia",
+     "label": "Concorrência, paralelismo e sincronização"
+    },
+    {
+     "id": "f38-sistema-arquivos",
+     "label": "Sistemas de arquivos"
+    },
+    {
+     "id": "f38-interpretacao-programas",
+     "label": "Abstração e interpretação de programas"
+    }
+   ]
+  },
+  {
+   "kind": "phase",
+   "id": "f39",
+   "phase": 39,
+   "title": "Algoritmos, estruturas de dados e matemática discreta",
+   "shortTitle": "ALGORITMOS+DISCRETA",
+   "who": "Você resolve exercícios isolados, mas ainda escolhe a estrutura de dados por tentativa.",
+   "becomes": "Escolhe estrutura e algoritmo pela complexidade e justifica com lógica, conjuntos, grafos e combinatória.",
+   "items": [
+    {
+     "id": "f39-complexidade",
+     "label": "Complexidade computacional e recorrências"
+    },
+    {
+     "id": "f39-lineares-hash",
+     "label": "Estruturas lineares e hash tables"
+    },
+    {
+     "id": "f39-arvores-heaps",
+     "label": "Árvores, heaps e busca"
+    },
+    {
+     "id": "f39-grafos",
+     "label": "Grafos: BFS, DFS e caminhos"
+    },
+    {
+     "id": "f39-ordenacao-recursao",
+     "label": "Ordenação, recursividade e algoritmos gulosos"
+    },
+    {
+     "id": "f39-dp",
+     "label": "Programação dinâmica"
+    },
+    {
+     "id": "f39-discreta",
+     "label": "Lógica, conjuntos, relações e combinatória aplicadas"
+    }
+   ]
+  },
+  {
+   "kind": "phase",
+   "id": "f40",
+   "phase": 40,
+   "title": "Matemática e fundamentos de Machine Learning para IA",
+   "shortTitle": "MATEMÁTICA+ML",
+   "who": "Você usa embeddings e modelos como caixas-pretas e não consegue avaliar seus limites.",
+   "becomes": "Explica vetores, similaridade, probabilidade, redes neurais e inferência o bastante para escolher e medir modelos.",
+   "items": [
+    {
+     "id": "f40-algebra-linear",
+     "label": "Vetores, matrizes, produto escalar e similaridade de cosseno"
+    },
+    {
+     "id": "f40-probabilidade-estatistica",
+     "label": "Probabilidade e estatística aplicadas",
+     "optional": true
+    },
+    {
+     "id": "f40-ml-fundamentos",
+     "label": "Fundamentos de Machine Learning e métricas",
+     "optional": true
+    },
+    {
+     "id": "f40-redes-neurais",
+     "label": "Redes neurais e deep learning em nível conceitual",
+     "optional": true
+    },
+    {
+     "id": "f40-tokenizacao-embeddings",
+     "label": "Tokenização, embeddings e transformers"
+    },
+    {
+     "id": "f40-inferencia-custo",
+     "label": "Inferência, KV cache, quantização, custo e latência",
+     "optional": true
+    },
+    {
+     "id": "f40-tokenizador-similaridade",
+     "label": "Projeto: tokenizador didático e motor de similaridade textual",
+     "optional": true
+    },
+    {
+     "id": "f40-comparador-modelos",
+     "label": "Projeto: comparador de modelos com métricas",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "kind": "phase",
+   "id": "f41",
+   "phase": 41,
+   "title": "Agentes, MCP e segurança de IA",
+   "shortTitle": "AGENTES+MCP",
+   "who": "Seu agente funciona na demonstração, mas você não consegue provar que continua correto nem seguro.",
+   "becomes": "Limita permissões, protege contra prompt injection e avalia o caminho que o agente percorre.",
+   "items": [
+    {
+     "id": "f41-tool-use",
+     "label": "Tool use: chamada de função, validação de argumentos e limite de passos"
+    },
+    {
+     "id": "f41-harness-contexto",
+     "label": "Engenharia de contexto e Harness Engineering"
+    },
+    {
+     "id": "f41-mcp-servidor-cliente",
+     "label": "Model Context Protocol: servidor e cliente"
+    },
+    {
+     "id": "f41-prompt-injection",
+     "label": "Prompt injection e controle de permissões de agentes"
+    },
+    {
+     "id": "f41-modos-ia",
+     "label": "Modos Manual, AI-Assisted e AI Review na prática",
+     "optional": true
+    },
+    {
+     "id": "f41-fine-tuning",
+     "label": "Fine-tuning como aprofundamento opcional",
+     "optional": true
+    },
+    {
+     "id": "f35-react-langgraph",
+     "label": "Agente ReAct feito à mão, depois LangGraph"
+    },
+    {
+     "id": "f35-guardrails",
+     "label": "Guardrails de entrada e saída (OWASP LLM Top 10)"
+    },
+    {
+     "id": "f35-langfuse-otel",
+     "label": "Langfuse e OpenTelemetry"
+    },
+    {
+     "id": "f41-avaliar-caminho",
+     "label": "Avaliar o caminho do agente: passos, tools e custo, não só a resposta"
+    }
+   ]
+  },
+  {
+   "kind": "phase",
+   "id": "f42",
+   "phase": 42,
+   "title": "Design de software, testes e arquitetura base",
+   "shortTitle": "DESIGN+TESTES",
+   "who": "Seu código funciona, mas muda com dificuldade e quebra em lugares inesperados.",
+   "becomes": "Aplica SOLID, padrões, testes em camadas e arquitetura hexagonal antes de adotar frameworks.",
+   "items": [
+    {
+     "id": "f11-solid-coesao",
+     "label": "SOLID, coesão e acoplamento",
+     "optional": true
+    },
+    {
+     "id": "f11-hexagonal",
+     "label": "Arquitetura hexagonal (ports and adapters)",
+     "optional": true
+    },
+    {
+     "id": "f42-refatoracao-patterns",
+     "label": "Refatoração e design patterns",
+     "optional": true
+    },
+    {
+     "id": "f42-ddd-monolito",
+     "label": "Domain-Driven Design e monólito modular",
+     "optional": true
+    },
+    {
+     "id": "f42-contratos-openapi",
+     "label": "Contratos de API e OpenAPI"
+    },
+    {
+     "id": "f42-testes-camadas",
+     "label": "Testes unitários, de integração e E2E"
+    },
+    {
+     "id": "f42-seguranca-aplicacao",
+     "label": "Segurança de aplicações web"
+    },
+    {
+     "id": "f42-rbac-rls",
+     "label": "RBAC, empresas separadas e segurança por linha (RLS)"
+    }
+   ]
+  },
+  {
+   "id": "f43",
+   "kind": "phase",
+   "phase": 43,
+   "title": "React com TypeScript: telas que conversam com a API",
+   "shortTitle": "REACT + TS",
+   "who": "Você já tem uma API funcionando, mas ainda não construiu uma interface que conversa com ela.",
+   "becomes": "Monta lista, formulário e detalhe em React com TypeScript, trata carregando, erro e vazio, protege rotas e testa os componentes.",
+   "items": [
+    {
+     "id": "f26-react-base",
+     "label": "React essencial: componentes, props, estado e efeitos (só o que o fluxo usa)",
+     "optional": true
+    },
+    {
+     "id": "f06-componentes-props",
+     "label": "Componentes, props e estado",
+     "optional": true
+    },
+    {
+     "id": "f06-hooks-efeitos",
+     "label": "Hooks e efeitos colaterais",
+     "optional": true
+    },
+    {
+     "id": "f06-formularios-validacao",
+     "label": "Formulários com validação",
+     "optional": true
+    },
+    {
+     "id": "f06-consumo-api",
+     "label": "Consumo de API e estados de carregamento/erro",
+     "optional": true
+    },
+    {
+     "id": "f26-react",
+     "label": "Lista e formulário React conectados à API"
+    },
+    {
+     "id": "f26-react-dados",
+     "label": "Dados da API com TanStack Query e formulário validado com Zod"
+    },
+    {
+     "id": "f43-chat-ia",
+     "label": "Tela de chat com IA: resposta aos poucos, fonte e parada"
+    },
+    {
+     "id": "f06-rotas-autenticacao",
+     "label": "Rotas protegidas e sessão",
+     "optional": true
+    },
+    {
+     "id": "f06-testes-front",
+     "label": "Testes de componente",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "f44",
+   "kind": "phase",
+   "phase": 44,
+   "title": "NestJS e Fastify: a API com módulos e injeção de dependência",
+   "shortTitle": "NESTJS + FASTIFY",
+   "who": "Você já fez uma API simples em Express e quer ver como um framework com módulos e injeção de dependência organiza o mesmo desenho.",
+   "becomes": "Organiza a API em módulos NestJS sobre Fastify, valida com DTOs e testa services com fakes pelo mesmo contrato.",
+   "items": [
+    {
+     "id": "f09-modulos-providers",
+     "label": "Módulos, controllers e providers"
+    },
+    {
+     "id": "f09-di-vs-spring",
+     "label": "Injeção de dependência: container, escopos e testes com mocks"
+    },
+    {
+     "id": "f09-dto-validation-pipe",
+     "label": "DTOs e ValidationPipe"
+    },
+    {
+     "id": "f09-testes-nest",
+     "label": "Testes de serviço no NestJS"
+    },
+    {
+     "id": "f09-fastify-contrato",
+     "label": "Fastify e testes de contrato HTTP",
+     "optional": true
+    },
+    {
+     "id": "f44-mini-nest",
+     "label": "Miniprojeto 2 · Balcão Nest: módulos e injeção de dependência",
+     "project": "mini-nest"
+    }
+   ]
+  },
+  {
+   "id": "f45",
+   "kind": "phase",
+   "phase": 45,
+   "title": "HTTP e Express: a primeira API, sem mágica",
+   "shortTitle": "HTTP+EXPRESS",
+   "who": "Você já escreve funções testadas, mas ainda não as colocou atrás de uma API.",
+   "becomes": "Explica rota, middleware e erro porque construiu a mesma API em HTTP puro e em Express.",
+   "items": [
+    {
+     "id": "f26-primeiro-fluxo",
+     "label": "Primeiro fluxo HTTP: especificação, testes e debugging em ts-09"
+    },
+    {
+     "id": "f26-express-http",
+     "label": "Rotas de chamados em TypeScript e Express"
+    },
+    {
+     "id": "f45-mini-express",
+     "label": "Miniprojeto 1 · Balcão Express: rota, middleware e erro",
+     "project": "mini-express"
+    },
+    {
+     "id": "f08-dev-spec-driven",
+     "label": "Desenvolvimento com IA guiado por spec: spec → plano → teste → código"
+    },
+    {
+     "id": "f45-revisao-diff",
+     "label": "Agentes de código: plano, revisão de diff e defeitos plantados (L1 e L2)"
+    }
+   ]
+  },
+  {
+   "id": "f46",
+   "kind": "phase",
+   "phase": 46,
+   "title": "Redis e BullMQ: limite, cache e trabalho em segundo plano",
+   "shortTitle": "REDIS+BULLMQ",
+   "who": "Cada chamada de IA custa dinheiro e segura a requisição até terminar.",
+   "becomes": "Limita o uso por usuário e processa a IA fora da requisição, com reprocesso.",
+   "items": [
+    {
+     "id": "f07-redis-cache-aside",
+     "label": "Cache-aside com Redis e TTL"
+    },
+    {
+     "id": "f07-rate-limit",
+     "label": "Rate limit com Redis"
+    },
+    {
+     "id": "f09-consumidor-fila",
+     "label": "Consumidor de fila no NestJS"
+    },
+    {
+     "id": "f46-mini-redis",
+     "label": "Miniprojeto 3 · Limitador Redis: contador atômico com expiração",
+     "project": "mini-redis"
+    },
+    {
+     "id": "f46-mini-bullmq",
+     "label": "Miniprojeto 4 · Fila de resumos: trabalho fora da requisição",
+     "project": "mini-bullmq"
+    },
+    {
+     "id": "f46-bullmq-operacao",
+     "label": "BullMQ em operação: worker separado, falhas, reprocesso e encerramento"
+    },
+    {
+     "id": "f46-reserva-expira",
+     "label": "Job com hora marcada: soltar o lugar que ninguém confirmou"
+    }
+   ]
+  },
+  {
+   "id": "f47",
+   "kind": "phase",
+   "phase": 47,
+   "title": "Primeira IA dentro do produto",
+   "shortTitle": "IA NO PRODUTO",
+   "who": "Seu produto funciona, mas ainda não usa IA.",
+   "becomes": "Integra IA sem depender dela para funcionar.",
+   "items": [
+    {
+     "id": "f47-resumo-prioridade",
+     "label": "Plateia: descrição de evento sugerida por IA, com o provedor fora do ar",
+     "project": "plateia"
+    },
+    {
+     "id": "f08-imagem-pdf",
+     "label": "Imagem e PDF: modelo de visão com validação",
+     "optional": true
+    },
+    {
+     "id": "f08-contexto-agente",
+     "label": "Contexto para agentes de código: AGENTS.md, skills, MCP e grafo do repositório"
+    },
+    {
+     "id": "f47-desenhos",
+     "label": "Desenhos: pico de chamados com fila e rate limiter",
+     "optional": true
+    },
+    {
+     "id": "f47-agentes-hooks",
+     "label": "Agentes de código: testes antes e hooks (L2)",
+     "optional": true
+    },
+    {
+     "id": "f47-gate",
+     "label": "Gate: desligar o provedor de IA e recuperar o trabalho pendente"
+    }
+   ]
+  },
+  {
+   "id": "f48",
+   "kind": "phase",
+   "phase": 48,
+   "title": "Pagamento de teste, reembolso e outbox",
+   "shortTitle": "PAGAMENTO",
+   "who": "A reserva funciona, mas dinheiro repetido ou perdido ainda é possível.",
+   "becomes": "Confirma e devolve pagamento uma vez só e publica eventos sem perder nenhum.",
+   "items": [
+    {
+     "id": "f48-estornos",
+     "label": "Plateia v3: pagamento de teste e reembolso com limite por papel",
+     "project": "plateia"
+    },
+    {
+     "id": "f48-idempotencia-concorrencia",
+     "label": "Dois pedidos simultâneos, um estorno: chave única, lock e transação"
+    },
+    {
+     "id": "f07-outbox",
+     "label": "Outbox pattern para consistência"
+    },
+    {
+     "id": "f07-kafka-topicos",
+     "label": "Kafka: tópicos, partições e consumer groups",
+     "optional": true
+    },
+    {
+     "id": "f07-service-identity",
+     "label": "Laboratório NestJS: identidade por serviço e REST/gRPC",
+     "optional": true
+    },
+    {
+     "id": "f48-mini-kafka",
+     "label": "Miniprojeto 7 · Histórico com Kafka: reler eventos antigos",
+     "project": "mini-kafka",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "f49",
+   "kind": "phase",
+   "phase": 49,
+   "title": "Avaliação de IA: provar que melhorou",
+   "shortTitle": "EVALS",
+   "who": "Você muda o prompt e decide no olho se a resposta ficou melhor.",
+   "becomes": "Aceita ou recusa mudanças de prompt, busca e modelo com números.",
+   "items": [
+    {
+     "id": "f41-evals-primeiros-projetos",
+     "label": "Evals desde o primeiro projeto de IA"
+    },
+    {
+     "id": "f41-datasets-juiz",
+     "label": "Datasets de avaliação e LLM-as-a-Judge com seus limites"
+    },
+    {
+     "id": "f35-evals-ci",
+     "label": "Evals com pytest e DeepEval no CI"
+    },
+    {
+     "id": "f49-metricas-busca",
+     "label": "Métricas de busca: recall@k, precision@k e MRR"
+    },
+    {
+     "id": "f49-rubricas",
+     "label": "Rubricas com critérios objetivos e juiz calibrado com notas humanas"
+    },
+    {
+     "id": "f49-analise-erros",
+     "label": "Análise de erros: ler falhas, agrupar causas e decidir o que corrigir"
+    },
+    {
+     "id": "f49-evals-producao",
+     "label": "Avaliação em produção: amostra, feedback e canário",
+     "optional": true
+    },
+    {
+     "id": "f49-camadas",
+     "label": "Evals em quatro camadas: busca, resposta, agente e segurança"
+    }
+   ]
+  },
+  {
+   "id": "f50",
+   "kind": "phase",
+   "phase": 50,
+   "title": "Bloco 3 na prática: Plateia v2 com assistente",
+   "shortTitle": "PLATEIA V2",
+   "who": "As partes do RAG funcionam separadas, e você ainda não provou que o conjunto responde bem.",
+   "becomes": "Entrega respostas com fonte, medidas, e explica uma falha com números.",
+   "items": [
+    {
+     "id": "f50-ticketatlas-rag",
+     "label": "Plateia v2: assistente com fonte, permissão e abstenção",
+     "project": "plateia"
+    },
+    {
+     "id": "f50-mcp-rag",
+     "label": "Miniprojeto · Servidor MCP de RAG: busca com fonte e permissão"
+    },
+    {
+     "id": "f50-desenhos",
+     "label": "Desenhos: ingestão e busca do RAG e sistema de notificações",
+     "optional": true
+    },
+    {
+     "id": "f50-agentes-paralelos",
+     "label": "Agentes de código: worktrees, skills e subagentes (L3)",
+     "optional": true
+    },
+    {
+     "id": "f50-revisao-ci",
+     "label": "Agentes de código: revisão automática no CI, com teste como barreira",
+     "optional": true
+    },
+    {
+     "id": "f50-gate",
+     "label": "Gate do Bloco 3: explicar e corrigir um erro do RAG com números"
+    }
+   ]
+  },
+  {
+   "id": "f51",
+   "kind": "phase",
+   "phase": 51,
+   "title": "Bloco 4 na prática: Plateia v3 em operação",
+   "shortTitle": "PLATEIA V3",
+   "who": "Seu agente funciona na demonstração, mas ninguém confiaria nele em produção.",
+   "becomes": "Opera um agente com permissão mínima, aprovação humana, custo medido e recuperação testada.",
+   "items": [
+    {
+     "id": "f41-langchain",
+     "label": "LangChain: agente com middleware, papel e aprovação"
+    },
+    {
+     "id": "f41-dados-pessoais",
+     "label": "Dados pessoais na IA: mascarar, devolver e apagar"
+    },
+    {
+     "id": "f51-ticketatlas-agente",
+     "label": "Plateia v2 e v3: agente que segura lugares e espera confirmação",
+     "project": "plateia"
+    },
+    {
+     "id": "f51-custo-latencia",
+     "label": "Custo e latência: cache de prompt, batch, roteamento e p95"
+    },
+    {
+     "id": "f51-gateway-modelos",
+     "label": "Porta única para modelos: troca, limite de gasto e modelo local",
+     "optional": true
+    },
+    {
+     "id": "f51-operacao",
+     "label": "Operação: SLO, alerta, backup, restore e rollback"
+    },
+    {
+     "id": "f54-resultado",
+     "label": "Resultado: antes e depois, com o tamanho da amostra"
+    },
+    {
+     "id": "f51-desenhos",
+     "label": "Desenhos: agente com permissões e chat em tempo real",
+     "optional": true
+    },
+    {
+     "id": "f51-agentes-seguranca",
+     "label": "Agentes de código: MCP, permissões, custo e dois agentes (L4)",
+     "optional": true
+    },
+    {
+     "id": "f51-gate",
+     "label": "Gate do Bloco 4: defesa da arquitetura e incidente simulado"
+    }
+   ]
+  },
+  {
+   "id": "f52",
+   "kind": "phase",
+   "phase": 52,
+   "title": "Outros projetos grandes",
+   "shortTitle": "PROJETOS GRANDES",
+   "who": "Você tem um sistema fundo e quer provar que sabe levar o que aprendeu para outro problema.",
+   "becomes": "Especifica, constrói com agentes de código e defende um produto em outra área.",
+   "items": [
+    {
+     "id": "f52-notacerta",
+     "label": "NotaCerta · fiscal (recomendado)",
+     "project": "notacerta",
+     "optional": true
+    },
+    {
+     "id": "f52-patchlab",
+     "label": "PatchLab · ferramenta para desenvolvedores",
+     "project": "patchlab",
+     "optional": true
+    },
+    {
+     "id": "f52-diariovivo",
+     "label": "DiárioVivo · jurídico e público",
+     "project": "diariovivo",
+     "optional": true
+    },
+    {
+     "id": "f52-rotaviva",
+     "label": "RotaViva · logística",
+     "project": "rotaviva",
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "f53",
+   "kind": "phase",
+   "phase": 53,
+   "title": "Bloco 2 na prática: Plateia v1 no ar",
+   "shortTitle": "PLATEIA V1",
+   "who": "Você estudou as peças, mas ainda não juntou tudo num produto que alguém usa.",
+   "becomes": "Publica reserva de lugares sem venda dupla, com telas, e começa a se candidatar.",
+   "items": [
+    {
+     "id": "f53-reserva-lugar",
+     "label": "Reserva de lugar: duas pessoas, uma cadeira"
+    },
+    {
+     "id": "f53-ticketatlas-api",
+     "label": "Plateia v1: evento, mapa de lugares, reserva e ingresso",
+     "project": "plateia"
+    },
+    {
+     "id": "f53-erros-paginacao",
+     "label": "Erros padronizados, paginação e contrato OpenAPI"
+    },
+    {
+     "id": "f53-deploy-ci",
+     "label": "Deploy da API: imagem, variáveis, health check e CI"
+    },
+    {
+     "id": "f53-desenhos",
+     "label": "Desenhos: API com carga calculada e encurtador de URL"
+    },
+    {
+     "id": "f47-portfolio-vagas",
+     "label": "Portfólio: README, demo, currículo e primeiras candidaturas"
+    },
+    {
+     "id": "f53-gate",
+     "label": "Gate do Bloco 2: refazer a reserva sem IA e defender em 5 minutos"
+    }
+   ]
+  },
+  {
+   "id": "f54",
+   "kind": "phase",
+   "phase": 54,
+   "title": "FDE: do problema da pessoa ao escopo",
+   "shortTitle": "DESCOBERTA",
+   "who": "Você sabe programar uma tarefa pronta, mas ninguém lhe entregou o problema mastigado.",
+   "becomes": "Conversa com quem vai usar, separa fato de opinião e fecha um escopo de uma página.",
+   "items": [
+    {
+     "id": "f54-descoberta",
+     "label": "Descoberta: ouvir o organizador e medir a dor"
+    },
+    {
+     "id": "f54-opcoes",
+     "label": "Apresentar opções: custo, prazo, risco e uma recomendação"
+    },
+    {
+     "id": "f54-escopo",
+     "label": "Escopo de uma página: o que entra, o que fica fora e a meta"
+    },
+    {
+     "id": "f54-planilha",
+     "label": "Importar a planilha do cliente, com erro por linha"
+    },
+    {
+     "id": "f54-plateia-escopo",
+     "label": "Plateia: escopo aprovado, telas escolhidas e banco desenhado",
+     "project": "plateia"
+    }
+   ]
+  },
+  {
+   "id": "f55",
+   "kind": "phase",
+   "phase": 55,
+   "title": "Versão 4: memória, cache de IA e Telegram",
+   "shortTitle": "MEMÓRIA+CANAIS",
+   "who": "O assistente responde bem, mas esquece tudo e só existe no site.",
+   "becomes": "Lembra com permissão, economiza sem errar e prova o ganho com números.",
+   "items": [
+    {
+     "id": "f55-memoria",
+     "label": "Memória simples no PostgreSQL: lembrar, mostrar e apagar"
+    },
+    {
+     "id": "f55-mem0",
+     "label": "Mem0: memória entre conversas, comparada com a versão simples"
+    },
+    {
+     "id": "f55-cache-semantico",
+     "label": "Cache de IA: exato, de prompt e semântico, sem resposta velha"
+    },
+    {
+     "id": "f55-telegram",
+     "label": "Telegram: webhook, conta ligada e mensagem repetida"
+    },
+    {
+     "id": "f55-plateia-assistente",
+     "label": "Plateia v4: o mesmo assistente no site e no Telegram, com memória",
+     "project": "plateia"
+    }
+   ]
+  }
+ ]
 }

@@ -105,6 +105,29 @@ Para pedidos "não simples" (métodos como `PUT`, ou `Content-Type: application/
 > [!NA PRATICA]
 > "Erro de CORS" no console quase sempre é a API **sem** o header, ou respondendo ao `OPTIONS` com erro. Abra a aba Rede do navegador e veja o pedido de preflight.
 
+## Em um diagrama
+
+```mermaid
+sequenceDiagram
+  participant C as Cliente
+  participant S as Servidor
+  C->>S: POST /tickets + Content-Type + corpo JSON
+  alt corpo válido
+    S-->>C: 201 Created + Location: /tickets/7
+  else corpo inválido
+    S-->>C: 400 Bad Request + motivo
+  end
+```
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f00/f00-http/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f00-http
+```
+
 ## Erros comuns
 
 - Usar `GET` para operações que alteram dados.

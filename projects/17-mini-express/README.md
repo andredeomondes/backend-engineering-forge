@@ -9,7 +9,7 @@ unlockAfter: ts-09
 
 # Balcão Express
 
-**Na trilha:** Etapa 1 · unidade 1.4, logo depois do `ts-09`.
+**Na trilha:** Bloco 1 · sem IA, logo depois do `ts-09`.
 
 ## O que você vai construir
 
@@ -103,6 +103,7 @@ Todo erro responde `{ "error": "mensagem" }`.
 ├── src/http/errors.ts       middleware de erro
 ├── src/app.ts               monta o app e não abre porta
 ├── src/server.ts            abre a porta
+├── tests/start.ts           sobe o app numa porta livre
 └── tests/contract.test.ts   o contrato, chamado por HTTP
 ```
 
@@ -112,14 +113,14 @@ Todo erro responde `{ "error": "mensagem" }`.
 
 ```sh
 cd projects/17-mini-express
-npm install express
-npm install -D @types/express
+npm install
+npm test
 ```
 
 ### Passo 2 · Contrato primeiro (60 min)
 
-Escreva um teste por linha da tabela, usando `fetch` contra o app em uma porta livre.
-Todos devem falhar.
+Os 7 testes de `tests/contract.test.ts` já estão escritos e falham. Ligue cada um a uma
+linha da tabela. Depois escreva **o seu**: um erro inesperado responde 500 sem stack.
 
 ### Passo 3 · Rotas (90 min)
 
@@ -165,5 +166,5 @@ middlewares para ver o que quebra.
 
 "Por que o middleware de erro precisa vir por último e ter quatro parâmetros?"
 
-Código inicial e testes entram na pasta quando a unidade estiver a no máximo duas
-de distância. O roteiro acima já pode ser estudado e desenhado.
+O código inicial e os testes já estão na pasta, e os testes começam falhando.
+Só este roteiro já pode ser estudado e desenhado antes de a unidade chegar.

@@ -8,6 +8,15 @@ Um agente de código tem **contexto limitado**: só o que está na janela. Resul
 
 ## Modelo mental
 
+```mermaid
+flowchart LR
+  A["AGENTS.md · regras curtas, sempre lidas"] --> G[Agente]
+  S["Skills · passo a passo, lidos quando precisa"] --> G
+  M["MCP · ferramentas com permissão"] --> G
+  C[Código e testes] --> G
+  G --> D[Diff pequeno para você revisar]
+```
+
 ```text
 sempre carregado ──▶ AGENTS.md / CLAUDE.md   (regras curtas do projeto)
 sob demanda     ──▶ skills                   (instruções por tarefa, carregadas quando o tema aparece)
@@ -38,6 +47,15 @@ Um `AGENTS.md` útil cabe numa tela:
 
 > [!ATENCAO]
 > Ferramentas via MCP executam ações reais. Dê o **mínimo de permissão** necessário e desconfie de conteúdo externo: texto de uma página ou issue pode conter instruções maliciosas (*prompt injection*).
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f47/f08-contexto-agente/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f08-contexto-agente
+```
 
 ## Erros comuns
 

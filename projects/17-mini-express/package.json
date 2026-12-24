@@ -1,0 +1,11 @@
+{
+  "name": "mini-express",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --watch src/server.ts",
+    "test": "node --test tests/contract.test.ts"
+  },
+  "dependencies": { "express": "^5.1.0" },
+  "devDependencies": { "@types/express": "^5.0.0", "@types/node": "^24.0.0" }
+}

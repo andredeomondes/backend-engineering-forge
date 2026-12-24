@@ -76,6 +76,15 @@ app.listen(3000);
 > [!ATENCAO]
 > Erro não tratado numa rota `async` pode derrubar o processo em versões antigas do Express. Use `try/catch` + `next(error)` ou Express 5, que repassa a rejeição.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f45/f26-express-http/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f26-express-http
+```
+
 ## Erros comuns
 
 - Regra de negócio dentro do handler.

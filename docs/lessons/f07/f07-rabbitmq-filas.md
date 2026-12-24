@@ -106,6 +106,15 @@ await channel.consume("notificacoes", async (message) => {
 > [!ATENCAO]
 > Ack antes de processar perde a mensagem se o consumidor cair no meio. Ack nunca enviado faz a mensagem voltar para sempre.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f07/f07-rabbitmq-filas/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f07-rabbitmq-filas
+```
+
 ## Erros comuns
 
 - Fila não durável ou mensagem não persistente.

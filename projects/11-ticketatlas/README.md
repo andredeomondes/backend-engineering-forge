@@ -9,7 +9,10 @@ unlockAfter: null
 
 # TicketAtlas
 
-Projeto principal da trilha ([ADR 0011](../../docs/adr/0011-quatro-etapas-por-projetos.md)).
+> **Sistema de treino.** As aulas e os exercícios usam esta central de chamados como exemplo. O projeto final
+> agora é a [Plateia](../24-plateia/README.md) ([ADR 0012](../../docs/adr/0012-quatro-blocos-plateia.md)). Você não precisa construir este por inteiro.
+
+Foi o projeto principal do [ADR 0011](../../docs/adr/0011-quatro-etapas-por-projetos.md).
 É uma central de chamados com respostas baseadas em guias internos e um agente que
 propõe ações. Ele cresce junto com as quatro etapas:
 
@@ -20,7 +23,7 @@ flowchart LR
   E3 --> E4[Etapa 4 · Agente com aprovação, estornos e operação]
 ```
 
-**Na trilha:** Etapas 1 a 4 · começa no `ts-09` (unidade 1.3) e termina no gate da Etapa 4.
+**Na trilha:** opcional, usado como treino · começa no `ts-09` (unidade 1.3) e termina no gate da Etapa 4.
 As horas são estimativa e já contam a integração dos miniprojetos.
 
 Um time precisa abrir, listar e acompanhar chamados, saber por que uma mudança
@@ -357,7 +360,7 @@ testes verdes, um commit e uma linha no `README.md` do projeto dizendo o que mud
 
 ### Marcos
 
-São os mesmos da aba **Projetos** do app.
+As marcações antigas da aba **Projetos** continuam valendo.
 
 | Marco | Unidade | Pronto quando |
 |---|---|---|
@@ -375,6 +378,11 @@ São os mesmos da aba **Projetos** do app.
 | Agente com aprovação | 4.1 a 4.3 e 4.5 | ação sem aprovação é recusada pelo código |
 | Estornos sem duplicar | 4.4 | dois pedidos iguais e simultâneos geram um estorno |
 | Custo e recuperação | 4.6 e 4.8 | custo e p95 antes e depois, e um restore cronometrado |
+
+### Testes de aceite
+
+Cada etapa tem testes prontos em [`aceite/`](aceite/README.md). Eles chamam a sua API por HTTP e começam
+todos falhando. São o exercício prático de cada item do TicketAtlas na trilha.
 
 ## Etapa 1 · A API
 
@@ -469,6 +477,10 @@ PostgreSQL.
 
 ### 1.8 · Autenticação e autorização
 
+Os papéis viram permissões (`ticket:update`, `refund:approve`), e a segurança por linha do PostgreSQL é a
+segunda trava. O exercício `f42-rbac-rls` tem as duas partes. Para treinar mais de uma empresa, dê um
+`tenant_id` às tabelas desde a primeira migration.
+
 ```sh
 npm install argon2 jose
 ```
@@ -517,6 +529,12 @@ npm create vite@latest apps/web -- --template react-ts
 cd apps/web
 npm install @tanstack/react-query react-router zod
 ```
+
+![Lista de chamados, com filtro, situação e estados](../../docs/telas/ticketatlas-lista.png)
+
+![Detalhe do chamado, com resumo da IA e histórico](../../docs/telas/ticketatlas-detalhe.png)
+
+As outras telas estão em [Telas do front](../../docs/telas/README.md).
 
 Primeiro um formulário em HTML com `fetch`, para ver o que o React resolve. Depois três telas:
 lista, detalhe e abertura. Todas mostram carregando, vazio e erro. Desabilite o botão enquanto
@@ -608,6 +626,9 @@ flowchart LR
 2. O filtro de permissão fica **dentro** da consulta. Filtrar depois ainda leva texto proibido ao modelo.
 3. O código confere se cada citação aponta para um trecho que foi mesmo recuperado.
 4. Sem evidência suficiente, responda que não encontrou.
+5. Na tela, a resposta aparece aos poucos, mostra a fonte e aceita "não ajudou" (`f43-chat-ia`).
+
+![Pergunta aos guias, com fonte, e o caso sem evidência](../../docs/telas/ticketatlas-respostas.png)
 
 ### 3.8 · Avaliação
 
@@ -650,6 +671,9 @@ argumentos, executa e devolve o resultado. Limite passos, tempo e custo por exec
 Depois exponha as tools de leitura num servidor MCP em TypeScript. O agente age com a permissão
 de quem pediu, nunca com uma conta que pode tudo.
 
+Com o laço à mão funcionando, refaça em LangChain e LangGraph (`f41-langchain`) e escreva um ADR: o que
+o framework tirou de você e o que passou a esconder.
+
 ### 4.3 · Aprovação
 
 ```mermaid
@@ -673,6 +697,8 @@ sequenceDiagram
 Quem recusa é o código, não o prompt. O agente não tem uma tool que executa. Se os argumentos
 mudarem depois da aprovação, o hash não bate, e a API recusa.
 
+![Cartão de aprovação: o que muda, quem pediu e o prazo](../../docs/telas/ticketatlas-aprovacao.png)
+
 ### 4.4 · Estornos
 
 Dinheiro **simulado**, em centavos inteiros. Regras: a soma dos estornos nunca passa do valor do
@@ -689,13 +715,17 @@ juntos passam do valor, geram só um.
 
 Escreva `docs/ameacas.md` e tente 10 ataques: instrução escondida num guia, num chamado e num
 comentário; pedido para revelar chamado alheio; argumento fora do limite; aprovação falsa no texto;
-dado pessoal na resposta, entre outros. Cada um vira teste.
+dado pessoal na resposta, entre outros. Cada um vira teste. Antes de chegar ao provedor, e-mail e CPF viram
+etiquetas (`f41-dados-pessoais`).
 
 ### 4.6 · Custo e observabilidade
 
 Um só `traceId` atravessa API, worker, Python e provedor. Meça custo por resposta e p95, faça
 **uma** mudança (cache de prompt, modelo menor numa parte ou menos contexto) e rode as mesmas
 avaliações. Só fica se a qualidade não cair além do limite que você definiu antes.
+
+Toda chamada a modelo passa por uma porta única, com provedor reserva e orçamento (`f51-gateway-modelos`).
+Em produção, avalie uma amostra e solte versões por canário (`f49-evals-producao`).
 
 ### 4.7 · Kafka
 

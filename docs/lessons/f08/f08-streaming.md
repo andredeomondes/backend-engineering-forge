@@ -8,6 +8,21 @@ Como o modelo gera **um token por vez**, esperar a resposta inteira faz o usuár
 
 ## Modelo mental
 
+```mermaid
+sequenceDiagram
+  participant T as Tela
+  participant A as API
+  participant M as Modelo
+  T->>A: pergunta
+  A->>M: stream: true
+  loop cada pedaço
+    M-->>A: evento com um trecho
+    A-->>T: repassa na hora
+  end
+  T->>A: usuário fecha a página
+  A->>M: cancela (para de gastar)
+```
+
 ```text
 modelo ─token─token─token─▶ seu backend ─evento─evento─▶ navegador (acumula e desenha)
                                   │
@@ -44,6 +59,15 @@ No cliente, `EventSource` ou `fetch` com leitura do corpo (`response.body.getRea
 
 > [!DICA]
 > Valide a saída **depois** do fim do stream. JSON parcial não faz parse; para saída estruturada, acumule tudo antes de validar.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f08/f08-streaming/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f08-streaming
+```
 
 ## Erros comuns
 

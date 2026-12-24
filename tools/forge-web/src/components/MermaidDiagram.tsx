@@ -29,12 +29,12 @@ export function MermaidDiagram({ code }: { code: string }) {
     dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
-/** Texto de um bloco ```mermaid dentro do <pre> do react-markdown, ou null. */
-export function mermaidSource(children: unknown): string | null {
+/** Texto de um bloco ```mermaid (ou de outra linguagem) dentro do <pre> do react-markdown, ou null. */
+export function mermaidSource(children: unknown, language = "mermaid"): string | null {
   const child = Array.isArray(children) ? children[0] : children;
   if (!child || typeof child !== "object" || !("props" in child)) return null;
   const props = (child as { props: { className?: string; children?: unknown } }).props;
-  if (!/language-mermaid/.test(props.className ?? "")) return null;
+  if (!(props.className ?? "").split(" ").includes(`language-${language}`)) return null;
   const content = Array.isArray(props.children) ? props.children.join("") : String(props.children ?? "");
   return content.replace(/\n$/, "");
 }

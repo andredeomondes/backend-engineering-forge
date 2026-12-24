@@ -9,7 +9,7 @@ unlockAfter: null
 
 # Histórico com Kafka
 
-**Na trilha:** Etapa 4 · unidade 4.7. É o primeiro corte se faltar tempo.
+**Na trilha:** opcional no Bloco 4. A Plateia não usa Kafka.
 
 ## O que você vai construir
 
@@ -88,7 +88,7 @@ para você aprender releitura, ordem por chave e grupos.
 ├── src/seed.ts             gera eventos com semente fixa
 ├── src/apply-event.ts      regra pura
 ├── src/consumer.ts         recebe o nome do grupo
-└── tests/
+└── tests/                  a regra e a semente, sem Kafka
 ```
 
 ## Passo a passo
@@ -97,6 +97,7 @@ para você aprender releitura, ordem por chave e grupos.
 
 ```sh
 cd projects/23-mini-kafka
+npm install && npm test
 docker compose up -d
 docker compose exec kafka /opt/kafka/bin/kafka-topics.sh --create --topic agent-events --partitions 3 --bootstrap-server localhost:9092
 ```
@@ -105,7 +106,7 @@ Antes de escolher a biblioteca Node, confira na documentação qual está mantid
 
 ### Passo 2 · Regra pura (60 min)
 
-Aplique uma lista de eventos, com um repetido no meio, e confira o total.
+Faça passar `tests/apply-event.test.ts`: soma por dia, repetido que não conta e semente fixa.
 
 ### Passo 3 · Produzir e consumir (110 min)
 
@@ -147,5 +148,5 @@ Uma página: quando BullMQ, quando RabbitMQ, quando Kafka e quando só o banco.
 
 "O que você perde e o que ganha trocando uma fila por um log?"
 
-Código inicial e testes entram na pasta quando a unidade estiver a no máximo duas
-de distância. O roteiro acima já pode ser estudado e desenhado.
+O código inicial e os testes já estão na pasta, e os testes começam falhando.
+Só este roteiro já pode ser estudado e desenhado antes de a unidade chegar.

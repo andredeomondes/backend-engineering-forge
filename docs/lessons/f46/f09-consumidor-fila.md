@@ -107,7 +107,16 @@ export class SummaryProcessor extends WorkerHost {
 > Teste o consumidor chamando `process()` direto com um job falso e um provedor falso. Não precisa subir Redis para testar a regra.
 
 > [!ATENCAO]
-> Publicar o job **antes** de o chamado estar salvo no banco gera um job para um id que ainda não existe. Publique depois do commit (ou use o padrão outbox da Etapa 4).
+> Publicar o job **antes** de o chamado estar salvo no banco gera um job para um id que ainda não existe. Publique depois do commit (ou use o padrão outbox do Bloco 4).
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f46/f09-consumidor-fila/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f09-consumidor-fila
+```
 
 ## Erros comuns
 

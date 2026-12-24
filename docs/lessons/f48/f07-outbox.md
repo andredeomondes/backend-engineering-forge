@@ -101,6 +101,15 @@ try {
 > [!ATENCAO]
 > Se o relay publica e cai antes do `UPDATE`, o evento sai de novo. Isso é esperado no outbox: o consumidor tem que aguentar duplicatas (próxima lição).
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f48/f07-outbox/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f07-outbox
+```
+
 ## Erros comuns
 
 - Publicar direto no broker dentro da transação.

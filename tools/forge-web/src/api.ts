@@ -121,6 +121,16 @@ export const api = {
   trail: () => request<import("./types").TrailData>("/api/trail"),
   theory: (itemId: string) =>
     request<import("./types").TheoryPage>(`/api/theory/${encodeURIComponent(itemId)}`),
+  practice: (itemId: string) =>
+    request<import("./types").Practice>(`/api/theory/${encodeURIComponent(itemId)}/practice`),
+  savePractice: (itemId: string, content: string, revision: string) =>
+    request<import("./types").PracticeFile>(`/api/theory/${encodeURIComponent(itemId)}/practice`, {
+      method: "PUT", body: JSON.stringify({ content, revision }),
+    }),
+  testPractice: (itemId: string) =>
+    request<import("./types").PracticeRun>(`/api/theory/${encodeURIComponent(itemId)}/practice/tests`, {
+      method: "POST", body: "{}",
+    }),
   saveTheoryNote: (itemId: string, note: { summary?: string; mindmap?: string }) =>
     request<import("./types").StudyNote>(`/api/theory/${encodeURIComponent(itemId)}/note`, {
       method: "PUT", body: JSON.stringify(note),

@@ -9,7 +9,7 @@ unlockAfter: null
 
 # Fila de resumos
 
-**Na trilha:** Etapa 2 · unidade 2.5, depois do Limitador Redis.
+**Na trilha:** Bloco 2 · sem IA, depois do Limitador Redis.
 
 ## O que você vai construir
 
@@ -101,7 +101,8 @@ sequenceDiagram
 ├── src/worker.ts           processo 2
 ├── src/process-summary.ts  regra pura, testada sem Redis
 ├── src/fake-provider.ts    falha N vezes e depois responde
-└── tests/
+├── src/queue.ts            tentativas, espera e id do trabalho
+└── tests/                  a regra sem Redis e a fila com Redis
 ```
 
 ## Passo a passo
@@ -110,13 +111,15 @@ sequenceDiagram
 
 ```sh
 cd projects/20-mini-bullmq
-docker compose up -d
-npm install bullmq ioredis
+npm install
+npm test
+docker compose up -d --wait
+npm run test:fila
 ```
 
 ### Passo 2 · Regra sem fila (80 min)
 
-Teste `processSummary` com o provedor falso: resumo novo, resumo que já existe e erro.
+Faça passar `tests/process-summary.test.ts`: resumo novo, resumo que já existe e erro.
 
 ### Passo 3 · Fila e worker (120 min)
 
@@ -159,12 +162,12 @@ Ao receber `SIGTERM`, o worker termina o trabalho atual antes de sair.
 
 ## Leve para o TicketAtlas
 
-- O worker de resumo e prioridade da unidade 2.6.
-- O mesmo desenho servirá para gerar embeddings na Etapa 3.
+- A mesma forma do worker da Plateia, para lembretes e reservas que vencem.
+- O mesmo desenho servirá para gerar embeddings no Bloco 3.
 
 ## Pergunta de entrevista
 
 "O que acontece se o worker gravar o resumo e cair antes de avisar a fila?"
 
-Código inicial e testes entram na pasta quando a unidade estiver a no máximo duas
-de distância. O roteiro acima já pode ser estudado e desenhado.
+O código inicial e os testes já estão na pasta, e os testes começam falhando.
+Só este roteiro já pode ser estudado e desenhado antes de a unidade chegar.

@@ -8,6 +8,17 @@ A API de mensagens é **sem estado**: você envia a lista de mensagens a cada ch
 
 ## Modelo mental
 
+```mermaid
+sequenceDiagram
+  participant A as Seu código
+  participant M as Modelo
+  A->>M: mensagens + lista de tools
+  M-->>A: stop_reason tool_use (nome e argumentos)
+  A->>A: valida e executa a função
+  A->>M: tool_result com o mesmo id
+  M-->>A: stop_reason end_turn + texto
+```
+
 ```text
 você ──{system, messages, tools}──▶ modelo
 modelo ──resposta (texto)──────────▶ fim
@@ -57,6 +68,15 @@ tools: [{
 
 > [!DICA]
 > Descrições claras de ferramenta pesam mais que nomes bonitos: é por elas que o modelo decide quando e como chamar.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f08/f08-claude-api/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f08-claude-api
+```
 
 ## Erros comuns
 

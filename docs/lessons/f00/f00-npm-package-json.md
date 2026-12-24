@@ -8,6 +8,14 @@
 
 ## Modelo mental
 
+```mermaid
+flowchart LR
+  P["package.json · faixa aceita: ^2.3.0"] --> I[npm install]
+  L["package-lock.json · versão exata: 2.4.1"] --> C[npm ci]
+  I -->|resolve e grava| L
+  C --> N[node_modules igual em toda máquina]
+```
+
 Três peças trabalham juntas:
 
 | Peça | Papel | Vai para o Git? |
@@ -80,6 +88,15 @@ Os prefixos no `package.json` dizem o quanto você aceita atualizar:
 
 > [!NA PRATICA]
 > `npm outdated` mostra o que está defasado e `npm audit` lista vulnerabilidades conhecidas. Atualize aos poucos, rode os testes e faça um commit por atualização relevante.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f00/f00-npm-package-json/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f00-npm-package-json
+```
 
 ## Erros comuns
 

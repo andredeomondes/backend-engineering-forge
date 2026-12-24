@@ -106,6 +106,15 @@ class TicketService {
 > [!ATENCAO]
 > SOLID é bússola, não lei. Dividir uma função de 10 linhas em cinco classes também deixa o código difícil de mudar.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f42/f11-solid-coesao/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f11-solid-coesao
+```
+
 ## Erros comuns
 
 - Classe "Manager" ou "Utils" que faz de tudo.

@@ -40,17 +40,16 @@ e registra o progresso.
 
 Fonte da verdade: [`trilha.json`](docs/curriculum/trilha.json) e o próximo
 passo em [`PROGRESS.md`](PROGRESS.md). Base de 5 h por semana, com 10 h como meta. São quatro
-etapas guiadas por um projeto principal, o **TicketAtlas**
-([ADR 0011](docs/adr/0011-quatro-etapas-por-projetos.md)). TypeScript no produto, Python na IA e
+blocos guiados por um projeto final, a **[Plateia](projects/24-plateia/README.md)**
+([ADR 0012](docs/adr/0012-quatro-blocos-plateia.md)). TypeScript no produto, Python na IA e
 C++ só em algoritmos.
 
-| Etapa | Foco | Horas | Entrega |
+| Bloco | Foco | Horas | Entrega |
 | --- | --- | --- | --- |
-| 1 · API | JavaScript, TypeScript, HTTP, Express, NestJS com Fastify, PostgreSQL, Docker | 91 | API publicada, com testes e acesso por papel |
-| 2 · Primeira IA | LLM, saída validada, React, Redis e BullMQ | 70 | Resumo por IA que não derruba o chamado |
-| 3 · RAG e evals | Python, FastAPI, busca híbrida, avaliação e RabbitMQ | 109 | Respostas com fonte, medidas no CI |
-| 4 · Agente e produção | Tools, MCP, aprovação, segurança, custo, Kafka e AWS | 83 | Agente que não age sem aprovação |
-| Depois | Um projeto grande em outro campo | 65 a 130 | [NotaCerta](projects/13-notacerta/README.md), recomendado |
+| 1 · Base | JavaScript, TypeScript, HTTP, SQL, Python e descoberta | 60 | Escopo de uma página, aprovado por quem vai usar |
+| 2 · Produto | NestJS, PostgreSQL, papéis, Redis, BullMQ, React, Docker | 68 | Plateia v1 no ar, sem venda dupla |
+| 3 · IA | RabbitMQ, embeddings, pgvector, busca híbrida, RAG, evals, MCP, LangGraph | 67 | Plateia v2 com assistente medido |
+| 4 · Operação | Pagamento de teste, AWS, rastreamento, custo, memória, Telegram | 40 | Plateia v3 e v4, com página de resultado |
 
 Aprofundamento (Linux, dados distribuídos, confiabilidade, system design) e fundamentos de
 computação ficam visíveis e **pausados**, fora do percentual.
@@ -63,7 +62,7 @@ Níveis de carreira (Júnior, Pleno, Sênior) em
 
 ## Estado atual
 
-Retrato de 2026-12-23. O estado narrativo oficial fica em
+Retrato de 2026-12-24. O estado narrativo oficial fica em
 [`PROGRESS.md`](PROGRESS.md) e as marcações do app em `.forge/forge.db`.
 Se este bloco divergir, valem essas fontes.
 
@@ -72,7 +71,7 @@ Se este bloco divergir, valem essas fontes.
 | JavaScript | Em andamento, na `js-13`; depois, um diagnóstico decide o que estudar de `js-18` a `js-23` |
 | TypeScript | 8 unidades e o `ts-09` preparados |
 | SQL | 8 unidades e ambiente Docker preparados; `sql-01` concluída, suíte a revisar |
-| Projetos | Guias completos do TicketAtlas, de 7 miniprojetos e de 4 projetos grandes; o código entra perto de cada unidade |
+| Projetos | Guia, telas e testes de aceite da Plateia; 7 miniprojetos e 4 projetos grandes opcionais; o código entra perto de cada unidade |
 | Algoritmos em C++ | 40 problemas no caminho principal; 644 sessões como banco opcional ([guia](docs/curriculum/algorithm-practice.md)) |
 
 Suíte de sistema: `npm run test:system`.
@@ -242,7 +241,7 @@ missão roda com padrão ancorado no nome do exercício. Detalhes em
 
 ```text
 exercises/      unidades por fase (JavaScript, TypeScript, Node, SQL, DSA)
-projects/       TicketAtlas (11), miniprojetos (17 a 23) e grandes (13 a 16); ver projects/README.md
+projects/       Plateia (24), miniprojetos (17 a 23), treino (11) e opcionais (13 a 16); ver projects/README.md
 labs/           laboratórios (http, database, node-runtime, queues, security, observability)
 assessments/    gates de fase, code review, debugging, system design, mock interviews
 docs/           currículo, trilha (trilha.json), arquitetura, ADRs
@@ -272,7 +271,7 @@ Mapa detalhado em [`docs/REPOSITORY_MAP.md`](docs/REPOSITORY_MAP.md).
 - [`PROGRESS.md`](PROGRESS.md) — estado narrativo e de mentoria.
 - [`ROADMAP.md`](ROADMAP.md) — fases completas da formação.
 - [`docs/curriculum/ai-engineering.md`](docs/curriculum/ai-engineering.md) — ementa de engenharia de IA.
-- [`docs/adr/`](docs/adr/README.md) — decisões (ADR 0011 quatro etapas por projetos, ADR 0008 níveis por evidência).
+- [`docs/adr/`](docs/adr/README.md) — decisões (ADR 0012 quatro blocos e Plateia, ADR 0011 quatro etapas, ADR 0008 níveis por evidência).
 - [`STUDY_LOG.md`](STUDY_LOG.md) — diário de sessões de estudo.
 - [`SKILLS_MATRIX.md`](SKILLS_MATRIX.md) — estado de cada competência.
 - [`LEARNING_CONTRACT.md`](LEARNING_CONTRACT.md) — regras do método e da mentoria.

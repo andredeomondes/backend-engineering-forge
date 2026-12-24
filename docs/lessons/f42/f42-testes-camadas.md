@@ -70,6 +70,15 @@ test("abre um chamado pela tela", async ({ page }) => {
 > [!ATENCAO]
 > Cobertura de 100% não prova nada se os asserts forem fracos. Um teste sem `assert` relevante passa sempre.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f42/f42-testes-camadas/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f42-testes-camadas
+```
+
 ## Erros comuns
 
 - Só E2E: suíte lenta e frágil.

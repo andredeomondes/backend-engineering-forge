@@ -266,6 +266,30 @@ export type TheoryPage = {
   markdown: string | null;
   readingMinutes: number;
   note: StudyNote;
+  practice: boolean;
+  /** Modelo do quadro (Excalidraw) para itens de desenho. */
+  board: string | null;
+};
+
+export type PracticeFile = { name: string; content: string; revision: string };
+export type Practice = {
+  statement: string;
+  hints: string[];
+  takeaway: string;
+  folder: string;
+  file: PracticeFile;
+  support: Array<{ name: string; content: string }>;
+  ready: boolean;
+  install: string;
+};
+export type PracticeRun = {
+  success: boolean;
+  passed: number;
+  failed: number;
+  total: number;
+  durationMs: number;
+  executionError: boolean;
+  output: string;
 };
 
 export type BookSummary = {

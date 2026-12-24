@@ -6,12 +6,12 @@ import { loadTrailContent, validateTrailContent } from "./trail-content.js";
 const clone = () => structuredClone(loadTrailContent());
 const node = (c, id) => c.nodes.find((n) => n.id === id);
 
-test("trilha cobre fases 0–53, Java arquivado na Fase 2 e DSA paralela na 12", () => {
+test("trilha cobre fases 0–55, Java arquivado na Fase 2 e DSA paralela na 12", () => {
   const c = loadTrailContent();
   const phases = c.nodes.map((n) => n.phase).sort((a, b) => a - b);
   assert.deepEqual(
     phases,
-    Array.from({ length: 54 }, (_, i) => i),
+    Array.from({ length: 56 }, (_, i) => i),
   );
   assert.equal(node(c, "f02").units, true);
   assert.match(node(c, "f02").title, /Java/);
@@ -21,7 +21,7 @@ test("trilha cobre fases 0–53, Java arquivado na Fase 2 e DSA paralela na 12",
   );
 });
 
-test("níveis seguem as quatro etapas do ADR 0011: aprende e aplica no projeto", () => {
+test("níveis seguem os quatro blocos do ADR 0012: aprende e aplica no projeto", () => {
   const { levels, nodes } = loadTrailContent();
   const phases = nodes.filter((node) => node.kind === "phase").map((node) => node.phase);
   assert.deepEqual(levels.map((level) => level.id), ["lv1", "lv2", "lv3", "lv4", "lv5", "lv6", "lv7", "lv8"]);
@@ -29,19 +29,19 @@ test("níveis seguem as quatro etapas do ADR 0011: aprende e aplica no projeto",
   assert.deepEqual([...all].sort((a, b) => a - b), phases);
   const order = levels.filter((level) => !level.parallel && !level.hidden).flatMap((level) => level.phases);
   const at = (phase) => order.indexOf(phase);
-  // JS → TS (ts-09 é o marco 1) → Express → NestJS → SQL → API do TicketAtlas.
+  // Bloco 1: JS → TS (ts-09) → Express → SQL → Python → descoberta.
   assert.deepEqual(order.slice(0, 3), [1, 0, 6]);
-  assert.ok(at(6) < at(45) && at(3) < at(26));
-  // node:http (ts-09, f06) → Express (f45) → NestJS (f44).
-  assert.ok(at(45) < at(44) && at(44) < at(26));
+  assert.ok(at(6) < at(45) && at(45) < at(3) && at(3) < at(34) && at(34) < at(54));
   assert.ok(node(loadTrailContent(), "f45").items.some((item) => item.project === "mini-express"));
   assert.ok(!node(loadTrailContent(), "f09").items.some((item) => /nest/i.test(item.label)));
-  // HTML/CSS → React (f43) só depois da API.
-  assert.ok(at(26) < at(28) && at(28) < at(43));
-  // Etapa 2: a primeira chamada a um LLM vem antes da tela; Redis e BullMQ antes de pôr a IA no TicketAtlas.
-  assert.ok(at(26) < at(8) && at(8) < at(43) && at(43) < at(46) && at(46) < at(47));
-  // Etapa 3: Python → RAG → avaliação. Etapa 4: agentes depois da avaliação.
-  assert.ok(at(47) < at(34) && at(34) < at(35) && at(35) < at(49) && at(49) < at(41));
+  // Bloco 2: Nest → API → Redis e BullMQ → HTML → React → Plateia v1.
+  assert.ok(at(54) < at(44) && at(44) < at(26) && at(26) < at(46) && at(46) < at(28) && at(28) < at(43) && at(43) < at(53));
+  // Bloco 3: LLM → RabbitMQ → embeddings → RAG → avaliação → agentes → Plateia v2.
+  assert.ok(at(53) < at(8) && at(8) < at(7) && at(7) < at(40) && at(40) < at(35) && at(35) < at(49) && at(49) < at(41) && at(41) < at(50));
+  // Bloco 4: pagamento → operação → memória e canais.
+  assert.ok(at(50) < at(48) && at(48) < at(51) && at(51) < at(55));
+  const plateia = loadTrailContent().nodes.filter((entry) => entry.items.some((item) => item.project === "plateia")).map((entry) => at(entry.phase));
+  assert.ok(plateia.length >= 5 && plateia.every((index) => index >= 0));
   assert.equal(node(loadTrailContent(), "f06").firstUnit, "ts-01");
   assert.deepEqual(levels.filter((level) => level.compact).map((level) => level.id), ["lv5", "lv6", "lv8"]);
   assert.deepEqual(levels.filter((level) => level.parallel).map((level) => level.id), ["lv5", "lv6", "lv7"]);

@@ -60,6 +60,21 @@ const router = createBrowserRouter([
 > [!ATENCAO]
 > Token em `localStorage` pode ser lido por qualquer script injetado na página. Prefira cookie httpOnly com `SameSite` e proteção contra CSRF.
 
+## Como fica a tela
+
+![Os estados que toda tela precisa ter](../../telas/ticketatlas-estados.png)
+
+As telas com medidas estão em [Telas do front](../../telas/README.md). Siga o conteúdo e os estados; o estilo pode ser seu.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f43/f06-rotas-autenticacao/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f06-rotas-autenticacao
+```
+
 ## Erros comuns
 
 - Confiar no front para autorizar.

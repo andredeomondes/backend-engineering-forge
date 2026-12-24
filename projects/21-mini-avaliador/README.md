@@ -9,7 +9,7 @@ unlockAfter: null
 
 # Avaliador Python
 
-**Na trilha:** Etapa 3 · unidade 3.2, depois do básico de Python.
+**Na trilha:** Bloco 1 · sem IA, depois do básico de Python.
 
 ## O que você vai construir
 
@@ -88,7 +88,7 @@ classDiagram
 ├── data/cases.jsonl
 ├── data/answers_good.jsonl
 ├── data/answers_bad.jsonl       tem erros plantados por você
-└── tests/
+└── tests/                       critérios, leitura e código de saída
 ```
 
 ## Passo a passo
@@ -97,14 +97,14 @@ classDiagram
 
 ```sh
 cd projects/21-mini-avaliador
-uv init --package --name avaliador .
-uv add --dev pytest
+uv sync
 uv run pytest
 ```
 
 ### Passo 2 · Critérios (90 min)
 
-Escreva um teste que passa e um que falha para cada critério, antes da função.
+`tests/test_criteria.py` traz um caso que passa e um que falha por critério. Faça-os passar
+e acrescente um caso seu a cada critério. Depois crie `data/answers_bad.jsonl`.
 
 ### Passo 3 · Leitura e relatório (80 min)
 
@@ -141,12 +141,12 @@ O programa sai com 1 quando a nota fica abaixo do mínimo. É isso que fará o C
 
 ## Leve para o TicketAtlas
 
-- O formato dos casos e o relatório viram a base dos evals da unidade 3.8.
+- O formato dos casos e o relatório viram a base dos evals da Plateia v2.
 - O código de saída entra no CI do TicketAtlas.
 
 ## Pergunta de entrevista
 
 "Como você sabe que o avaliador está certo?"
 
-Código inicial e testes entram na pasta quando a unidade estiver a no máximo duas
-de distância. O roteiro acima já pode ser estudado e desenhado.
+O código inicial e os testes já estão na pasta, e os testes começam falhando.
+Só este roteiro já pode ser estudado e desenhado antes de a unidade chegar.

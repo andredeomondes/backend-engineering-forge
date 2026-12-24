@@ -6,13 +6,14 @@ Os registros por fase abaixo preservam o histórico do estudo.
 ## Próxima sessão
 
 1. Feche a `js-13` (classes e protótipos).
-2. Faça o [diagnóstico de JavaScript assíncrono](assessments/phase-gates/diagnostico-js/README.md):
+2. Faça o [diagnóstico de JavaScript assíncrono](exercises/20-pratica/f01/f01-diagnostico-js/README.md):
    até 60 minutos, sem IA.
 3. Estude só as unidades de `js-18` a `js-23` que o diagnóstico indicar.
 4. Abra `ts-01`. Compare `sum` e `sumNumberArray` com o JS que você já escreveu e explique os tipos.
 
-Depois vem o `ts-09`, a primeira fatia do TicketAtlas, e então o Balcão Express. A sequência segue as
-[quatro etapas](docs/plano-reorg/01-etapas.md) do [ADR 0011](docs/adr/0011-quatro-etapas-por-projetos.md).
+Depois vem o `ts-09`, a sua primeira API, e então o Balcão Express. A sequência segue os
+[quatro blocos](docs/plano-reorg/01-etapas.md) do [ADR 0012](docs/adr/0012-quatro-blocos-plateia.md), e o projeto
+final é a [Plateia](projects/24-plateia/README.md).
 
 [Plano das próximas semanas](docs/curriculum/proximas-semanas.md) ·
 [Auditoria do MIT](docs/curriculum/auditoria-aprendizado-mit.md)

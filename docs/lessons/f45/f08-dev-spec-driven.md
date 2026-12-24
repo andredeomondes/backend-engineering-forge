@@ -10,6 +10,16 @@ A IA acelera a digitação; a responsabilidade de saber o que é correto continu
 
 ## Modelo mental
 
+```mermaid
+flowchart LR
+  S[Spec · critérios verificáveis] --> P[Plano · sem mexer em arquivo]
+  P --> T[Teste que falha]
+  T --> C[Código em diff pequeno]
+  C --> R[Você lê o diff]
+  R -->|não explico| P
+  R -->|explico| M[Integra]
+```
+
 ```text
 spec (o quê e por quê) ─▶ plano (passos, arquivos) ─▶ testes (o que prova que funciona)
                                                           │
@@ -38,6 +48,15 @@ Antes de codar: me mostre o plano.
 
 > [!ATENCAO]
 > O assistente pode inventar APIs que não existem, ignorar convenções do projeto ou "consertar" um teste em vez do código. Rode tudo e leia o diff.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f45/f08-dev-spec-driven/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f08-dev-spec-driven
+```
 
 ## Erros comuns
 

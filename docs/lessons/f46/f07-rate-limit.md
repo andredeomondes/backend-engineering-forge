@@ -58,6 +58,15 @@ for i in 1 2 3 4 5 6; do curl -s -o /dev/null -w "%{http_code}\n" -X POST localh
 > [!ATENCAO]
 > Atrás de proxy ou load balancer, `req.ip` pode ser sempre o IP do proxy. Configure `trust proxy` corretamente, senão todos os usuários dividem o mesmo limite.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f46/f07-rate-limit/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f07-rate-limit
+```
+
 ## Erros comuns
 
 - Contador na memória de uma instância só.

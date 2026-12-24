@@ -1,10 +1,10 @@
-# Dois desenhos de arquitetura da Etapa 1
+# Dois desenhos de arquitetura do Bloco 2
 
 > **Pergunta central:** você consegue desenhar um sistema pequeno, fazer uma conta de carga e defender cada caixa?
 
 ## Ideia central
 
-Um desenho de arquitetura é um argumento. Cada caixa existe por causa de um requisito, e cada seta pode falhar. Nesta etapa você faz dois desenhos: um do **seu projeto**, que você conhece por dentro, e um **clássico de entrevista**. Cada um leva cerca de 2 horas. Use a aba **Mapa mental** desta página, que é um quadro do Excalidraw.
+Um desenho de arquitetura é um argumento. Cada caixa existe por causa de um requisito, e cada seta pode falhar. Nesta etapa você faz dois desenhos de treino. Cada um leva cerca de 2 horas. O desenho do **seu projeto**, com o banco e a reserva da Plateia, fica no quadro da aula `f53-reserva-lugar`. Use a aba **Mapa mental** desta página, que é um quadro do Excalidraw.
 
 ## Modelo mental
 
@@ -18,7 +18,7 @@ flowchart LR
 
 ## Na prática
 
-### Desenho 1 · API do TicketAtlas
+### Desenho 1 · Central de chamados (treino)
 
 **Enunciado:** uma empresa com 40 atendentes e 5.000 funcionários vai usar a central de chamados.
 
@@ -56,6 +56,15 @@ flowchart LR
 
 > [!ATENCAO]
 > A média esconde o pico. Quem dimensiona pela média cai às 9 da manhã.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f53/f53-desenhos/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f53-desenhos
+```
 
 ## Erros comuns
 

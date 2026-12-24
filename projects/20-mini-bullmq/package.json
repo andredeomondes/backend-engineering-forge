@@ -1,0 +1,13 @@
+{
+  "name": "mini-bullmq",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "api": "node src/api.ts",
+    "worker": "node src/worker.ts",
+    "test": "node --test tests/process-summary.test.ts",
+    "test:fila": "node --test tests/queue.test.ts"
+  },
+  "dependencies": { "bullmq": "^5.34.0", "ioredis": "^5.4.0" },
+  "devDependencies": { "@types/node": "^24.0.0" }
+}

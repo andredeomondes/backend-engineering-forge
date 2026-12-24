@@ -2,12 +2,12 @@
 
 Base de 5 h por semana. Ajuste à agenda: a ordem importa mais que a data. Cada bloco termina com um
 teste, uma hipótese registrada ou uma mudança que você consegue explicar. As horas vêm da
-[Etapa 1](../plano-reorg/01-etapas.md).
+conta dos [quatro blocos](../plano-reorg/01-etapas.md).
 
 ## Semana 1 · Classes e diagnóstico
 
 - Feche a `js-13`.
-- Faça o [diagnóstico](../../assessments/phase-gates/diagnostico-js/README.md) sem IA, em até 60 minutos.
+- Faça o [diagnóstico](../../exercises/20-pratica/f01/f01-diagnostico-js/README.md) sem IA, em até 60 minutos.
 - **Evidência:** tarefas que passaram, hipótese de cada falha e lista do que estudar.
 
 ## Semanas 2 e 3 · Lacunas de JavaScript assíncrono
@@ -32,6 +32,12 @@ teste, uma hipótese registrada ou uma mudança que você consegue explicar. As 
 
 - Faça o [miniprojeto 1](../../projects/17-mini-express/README.md) com o mesmo contrato do `ts-09`.
 - **Evidência:** o contrato passa, e JSON inválido recebe 400.
+
+## Semanas 8 a 12 · SQL, Python e escopo
+
+- Feche `sql-02` a `sql-08` e a fase de Python, com o Avaliador Python no fim.
+- Converse com uma pessoa que organiza eventos e escreva o escopo da [Plateia](../../projects/24-plateia/README.md).
+- **Evidência:** uma página lida e aprovada por essa pessoa.
 
 Em paralelo, cerca de 1 h por semana de algoritmos em C++: 35 minutos sem IA, explicação em voz alta
 e revisão depois de 7 dias.

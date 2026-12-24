@@ -10,6 +10,14 @@ React vem a seguir e automatiza justamente o ciclo *estado → tela*. Quem fez i
 
 ## Modelo mental
 
+```mermaid
+flowchart LR
+  E["estado = { itens, filtro }"] --> R[desenhar]
+  R --> D[DOM]
+  D -->|evento| A[ação muda o estado]
+  A --> E
+```
+
 ```text
 exercício guiado ──▶ variação autônoma ──▶ componentes React
  (você copia)        (você decide)          (a lib automatiza o que você já fez)
@@ -36,6 +44,21 @@ Siga um roteiro curto antes de escrever código:
 
 > [!NA PRATICA]
 > Registre no Resumo o que foi difícil. É esse trecho que o próximo módulo (React) vai tornar mais fácil — e você saberá por quê.
+
+## Como fica a tela
+
+![A lista de chamados que você vai construir](../../telas/ticketatlas-lista.png)
+
+As telas com medidas estão em [Telas do front](../../telas/README.md). Siga o conteúdo e os estados; o estilo pode ser seu.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f28/f28-transfer/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f28-transfer
+```
 
 ## Erros comuns
 

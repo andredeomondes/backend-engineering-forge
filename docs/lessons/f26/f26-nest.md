@@ -88,6 +88,15 @@ export class TicketsController {
 > [!ATENCAO]
 > Migrar tudo de uma vez esconde regressões. Migre um módulo (`tickets`), prove o contrato e só então continue.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f26/f26-nest/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f26-nest
+```
+
 ## Erros comuns
 
 - Reescrever as regras junto com o framework.

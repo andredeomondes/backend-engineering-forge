@@ -9,7 +9,7 @@ const db = await import("./database.js");
 const services = await import("./services.js");
 
 test("item sem página de teoria devolve markdown nulo e nota vazia", () => {
-  const page = theory.getTheory("f00-painel-web-local");
+  const page = theory.getTheory("f02-maven-estrutura");
   assert.equal(page.markdown, null);
   assert.equal(page.readingMinutes, 0);
   assert.deepEqual(page.note, { summary: "", mindmap: "", updatedAt: null });

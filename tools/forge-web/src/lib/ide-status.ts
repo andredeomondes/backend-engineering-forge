@@ -43,7 +43,7 @@ export function paletteCommands(): Array<{ id: string; label: string; path: stri
   return [
     { id: "inicio", label: "Início", path: "/" },
     { id: "typescript-fundamentos", label: "Primeiros passos em TypeScript", path: "/unidade/ts-01" },
-    { id: "ticketatlas-pratica", label: "TicketAtlas · primeira API em TypeScript", path: "/unidade/ts-09" },
+    { id: "ticketatlas-pratica", label: "Primeira API em TypeScript", path: "/unidade/ts-09" },
     { id: "trilha", label: "Trilha · níveis e estações", path: "/trilha" },
     { id: "semana", label: "Semana · metas por frente", path: "/semana" },
     { id: "algoritmos", label: "DSA · exercícios do dia", path: "/algoritmos" },

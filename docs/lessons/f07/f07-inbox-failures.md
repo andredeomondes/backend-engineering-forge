@@ -81,6 +81,15 @@ node --import ./tracing.mjs src/server.ts        # abra http://localhost:16686
 > [!ATENCAO]
 > Não existe transação distribuída barata entre serviços. Desenhe para falha parcial com idempotência, nova tentativa e compensação, em vez de tentar um commit global.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f07/f07-inbox-failures/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f07-inbox-failures
+```
+
 ## Erros comuns
 
 - Supor que todos os serviços respondem sempre.

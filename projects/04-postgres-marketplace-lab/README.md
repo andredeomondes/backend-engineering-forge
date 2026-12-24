@@ -9,7 +9,7 @@ estimatedHours: 24
 
 # Projeto 4 — Marketplace Database Lab
 
-**Na trilha:** Etapa 1 · opcional na unidade 1.6. Use as partes de índices, `EXPLAIN` e concorrência; o resto fica para quando quiser aprofundar.
+**Na trilha:** opcional no Bloco 1. Use as partes de índices, `EXPLAIN` e concorrência; o resto fica para quando quiser aprofundar.
 
 Projete o banco de um marketplace de pedidos sem ORM. O projeto consolida
 modelagem, consultas, transações, concorrência, índices, migrations, segurança

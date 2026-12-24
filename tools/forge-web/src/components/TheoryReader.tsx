@@ -4,6 +4,7 @@ import {
   BookOpen,
   Check,
   Clock,
+  Code2,
   Copy,
   Lightbulb,
   Network,
@@ -35,8 +36,11 @@ import {
   type CalloutKind,
 } from "../lib/theory";
 import type { TheoryPage } from "../types";
+import { LessonScene } from "./LessonScene";
 import { MermaidDiagram, mermaidSource } from "./MermaidDiagram";
 import { Readings } from "./Readings";
+import { PracticeWorkbench } from "./PracticeWorkbench";
+import { imageUrl } from "./RichMarkdown";
 import { TechIcon, techFor } from "./TechIcon";
 
 const MarkdownEditor = lazy(() => import("./MarkdownEditor"));
@@ -44,6 +48,7 @@ const MindMapBoard = lazy(() => import("./MindMapBoard"));
 
 const tabs = [
   { id: "teoria", label: "Teoria", icon: BookOpen },
+  { id: "exercicio", label: "Exercício", icon: Code2 },
   { id: "livros", label: "Livros", icon: BookMarked },
   { id: "resumo", label: "Resumo", icon: NotebookPen },
   { id: "mapa", label: "Mapa mental", icon: Network },
@@ -149,6 +154,8 @@ function Article({ markdown }: { markdown: string }) {
       h2: heading("h2"),
       h3: heading("h3"),
       pre: ({ children }) => {
+        const scene = mermaidSource(children, "animacao");
+        if (scene) return <LessonScene id={scene.trim()} />;
         const diagram = mermaidSource(children);
         return diagram ? <MermaidDiagram code={diagram} /> : <CodeBlock>{children}</CodeBlock>;
       },
@@ -164,13 +171,13 @@ function Article({ markdown }: { markdown: string }) {
   const [body, answers] = markdown.split(/\n## Gabarito[^\n]*\n/);
   return (
     <>
-      <Markdown remarkPlugins={[remarkGfm]} components={components}>
+      <Markdown remarkPlugins={[remarkGfm]} components={components} urlTransform={imageUrl}>
         {body}
       </Markdown>
       {answers && (
         <details className="theory-answers">
           <summary>Ver gabarito do Teste-se</summary>
-          <Markdown remarkPlugins={[remarkGfm]} components={components}>
+          <Markdown remarkPlugins={[remarkGfm]} components={components} urlTransform={imageUrl}>
             {answers}
           </Markdown>
         </details>
@@ -332,7 +339,7 @@ export function TheoryReader({
         </button>
       </header>
       <div className="theory-tabs" role="tablist" aria-label="Material de estudo">
-        {tabs.map(({ id, label, icon: Icon }) => (
+        {tabs.filter(({ id }) => id !== "exercicio" || page.practice).map(({ id, label, icon: Icon }) => (
           <button
             key={id}
             type="button"
@@ -368,6 +375,7 @@ export function TheoryReader({
             </p>
           </div>
         ))}
+      {tab === "exercicio" && <PracticeWorkbench itemId={page.itemId} />}
       {tab === "livros" && <Readings id={page.itemId} />}
       {tab === "resumo" && (
         <SummaryEditor itemId={page.itemId} initial={page.note.summary} />
@@ -382,6 +390,7 @@ export function TheoryReader({
         >
           <MindMapBoard
             initial={page.note.mindmap}
+            template={page.board}
             onSave={(drawing) => api.saveTheoryNote(page.itemId, { mindmap: drawing })}
           />
         </Suspense>
@@ -428,6 +437,7 @@ export function StudyNote({ itemId, kind }: { itemId: string; kind: "resumo" | "
     >
       <MindMapBoard
         initial={page.note.mindmap}
+            template={page.board}
         onSave={(drawing) => api.saveTheoryNote(page.itemId, { mindmap: drawing })}
       />
     </Suspense>

@@ -81,6 +81,15 @@ await channel.consume("notificacoes", async (message) => {
 > [!ATENCAO]
 > Retry sem limite numa mensagem venenosa trava o consumidor (ou a partição, no Kafka) e atrasa todas as outras mensagens.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f07/f07-retry-dlq/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f07-retry-dlq
+```
+
 ## Erros comuns
 
 - Tentar de novo erro de validação.

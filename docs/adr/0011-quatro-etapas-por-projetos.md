@@ -1,6 +1,6 @@
 # ADR 0011 — Quatro etapas guiadas por projetos
 
-Status: aceito · Data: 2026-12-23 · Ajusta a ordem dos ADRs [0007](0007-ai-engineer-ts-python.md)
+Status: aceito · Ajustado pelo [ADR 0012](0012-quatro-blocos-plateia.md) · Data: 2026-12-23 · Ajusta a ordem dos ADRs [0007](0007-ai-engineer-ts-python.md)
 e [0009](0009-sete-niveis-c-ts-python.md), a regra de IA do [0008](0008-niveis-por-evidencia-era-ia.md)
 e o ritmo do [0010](0010-dsa-programacao-competitiva-cpp.md).
 
@@ -44,7 +44,11 @@ apareciam longe do projeto que as usaria.
 - O percentual muda porque agora conta menos fases. As marcações são as mesmas.
 - Testes que fixavam a ordem antiga foram atualizados; a lista está em
   [ESTADO](../plano-reorg/ESTADO.md).
-- Guias completos existem para os 11 projetos novos. Código inicial e testes entram perto da unidade.
+- Guias completos existem para os 11 projetos novos.
+- **Ajuste de 2026-12-24:** todo item das quatro etapas passou a ter teoria e exercício com testes, em vez
+  de só a unidade atual e as duas seguintes. Entraram sete assuntos que as vagas pedem, entre eles
+  LangChain, RBAC com RLS e avaliação em produção. O projeto final é um aplicativo completo que usa
+  todas as fases. A estimativa das etapas sobe cerca de 14 h.
 
 ## Quando revisar
 

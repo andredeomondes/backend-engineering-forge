@@ -8,6 +8,17 @@ Todo elemento é uma **caixa** com quatro camadas: conteúdo, `padding`, `border
 
 ## Modelo mental
 
+```mermaid
+flowchart TB
+  subgraph caixa [Uma caixa com box-sizing border-box]
+    direction TB
+    M[margin · distância das outras] --> B[border]
+    B --> P[padding · respiro interno]
+    P --> C[conteúdo]
+  end
+  C --> L["largura declarada = conteúdo + padding + borda"]
+```
+
 ```text
 ┌──────────── margin ────────────┐   fora da caixa, afasta vizinhos
 │ ┌────────── border ──────────┐ │
@@ -46,6 +57,23 @@ Todo elemento é uma **caixa** com quatro camadas: conteúdo, `padding`, `border
 
 > [!DICA]
 > `rem` escala com a fonte do usuário; use para texto e espaçamento. Reserve `px` para bordas finas.
+
+## Como fica a tela
+
+![Cores, letras e medidas](../../telas/ticketatlas-medidas.png)
+
+![A mesma lista no celular](../../telas/ticketatlas-celular.png)
+
+As telas com medidas estão em [Telas do front](../../telas/README.md). Siga o conteúdo e os estados; o estilo pode ser seu.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f28/f28-css/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f28-css
+```
 
 ## Erros comuns
 

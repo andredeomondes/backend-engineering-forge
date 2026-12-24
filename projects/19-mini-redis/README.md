@@ -9,7 +9,7 @@ unlockAfter: null
 
 # Limitador Redis
 
-**Na trilha:** Etapa 2 · unidade 2.4.
+**Na trilha:** Bloco 2 · sem IA.
 
 ## O que você vai construir
 
@@ -102,13 +102,15 @@ de custo. Recusar protege o custo, mas para o serviço. Escolha, escreva o motiv
 
 ```sh
 cd projects/19-mini-redis
-docker compose up -d
-npm install ioredis
+npm install
+npm test
+docker compose up -d --wait
+npm run test:redis
 ```
 
 ### Passo 2 · Regra sem Redis (60 min)
 
-Teste limite, prazo e contagem restante com a versão em memória e um relógio falso.
+Faça passar `tests/rule.test.ts`: limite, prazo e contagem restante, com relógio falso e sem Docker.
 
 ### Passo 3 · Contador no Redis (90 min)
 
@@ -148,5 +150,5 @@ Suba o servidor em duas portas e dispare 20 pedidos simultâneos do mesmo usuár
 
 "Por que o contador fica no Redis e não na memória do processo?"
 
-Código inicial e testes entram na pasta quando a unidade estiver a no máximo duas
-de distância. O roteiro acima já pode ser estudado e desenhado.
+O código inicial e os testes já estão na pasta, e os testes começam falhando.
+Só este roteiro já pode ser estudado e desenhado antes de a unidade chegar.

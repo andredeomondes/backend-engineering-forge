@@ -95,6 +95,15 @@ await consumer.run({ eachMessage: async ({ partition, message }) => handle(JSON.
 > [!ATENCAO]
 > Sem chave, as mensagens se espalham pelas partições e a ordem entre eventos do mesmo chamado se perde.
 
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f48/f07-kafka-topicos/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f07-kafka-topicos
+```
+
 ## Erros comuns
 
 - Usar Kafka como fila de tarefas simples.

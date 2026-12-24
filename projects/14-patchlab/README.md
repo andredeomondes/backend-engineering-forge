@@ -3,13 +3,13 @@ id: project-14-patchlab
 title: PatchLab · agente que corrige testes quebrados
 status: planned
 trail: true
-estimatedHours: 65
+estimatedHours: 150
 unlockAfter: null
 ---
 
 # PatchLab · agente que corrige testes quebrados
 
-**Na trilha:** Depois da Etapa 4 · segundo projeto, opcional. Cerca de 65 h com agentes de código ou 120 h à mão.
+**Na trilha:** opcional, depois da Plateia · segundo projeto, opcional. Cerca de 150 h com agentes de código, com todas as partes.
 
 ## Problema e usuário
 
@@ -157,7 +157,35 @@ patchlab/
 └── docs/              ameaças, falhas classificadas e ADRs
 ```
 
+## O aplicativo completo
+
+Este projeto só conta como projeto final se tiver todas as partes abaixo. É a mesma lista do
+[NotaCerta](../13-notacerta/README.md#tudo-o-que-você-estudou-está-aqui), que mostra onde entra cada fase da trilha.
+Com todas elas, conte cerca de 150 h. As horas dos marcos abaixo cobrem só o núcleo.
+
+| Parte | Aqui |
+|---|---|
+| Telas | lista de execuções, passos do agente, diff lado a lado e aprovação |
+| Empresas e papéis | mantenedor, revisor e administrador, por organização |
+| RAG com fonte | busca no código e nos documentos do repositório, citando arquivo e linha |
+| Agente e aprovação | é o centro do produto; nada é integrado sozinho |
+| Guardrails e dados | README e issue são entrada não confiável; segredos nunca entram no contêiner |
+| Avaliação | 30 bugs com teste oculto, no CI e com canário |
+| Observabilidade e custo | cada passo com tempo, tokens e custo por execução |
+| Filas e eventos | BullMQ para execuções, evento ao terminar |
+| Operação | deploy, alerta de execução presa e volta de versão |
+
+![Tela principal](../../docs/telas/patchlab-execucao.png)
+
 ## Passo a passo
+
+### Passo 0 · Núcleo com testes
+
+Comece por [`comece/`](comece/): diff e detecção de trapaça. Os testes estão prontos e falhando.
+
+```sh
+node --test projects/14-patchlab/comece/juiz.test.ts
+```
 
 ### Passo 1 · Isolamento antes do agente
 
@@ -188,17 +216,17 @@ O projeto usa agentes de código no nível L4. O agente só escreve o que você 
 sozinho e sabe reprovar.
 
 - **Você, sem IA:** o isolamento, os testes ocultos, o detector de trapaça, a lista de ameaças e a classificação das falhas.
-- **Agente, com seu plano aprovado:** API, telas do relatório, variações de bugs revisadas por você e scripts de gráfico.
+- **Claude Code, Codex ou ChatGPT, com seu plano aprovado:** API, telas do relatório, variações de bugs revisadas por você e scripts de gráfico.
 - **Todo marco termina** com uma mudança pequena feita sem IA e uma explicação de 5 minutos.
 
 ## O que você reaproveita
 
 | Aprendido em | Onde aparece aqui |
 |---|---|
-| Etapa 1 | Docker, testes e API |
-| Etapa 2 | fila, tempo limite e reprocesso |
-| Etapa 3 | avaliação no CI e juiz em Python |
-| Etapa 4 | tools, MCP, limites, injection e custo |
+| API e banco | Docker, testes e API |
+| Filas e tela | fila, tempo limite e reprocesso |
+| RAG e evals | avaliação no CI e juiz em Python |
+| Agente e operação | tools, MCP, limites, injection e custo |
 
 ## Dados, limites e riscos
 
@@ -213,5 +241,4 @@ sozinho e sabe reprovar.
 - **Pergunta provável:** como você sabe que ele não alterou o teste?
 - **Mostre:** uma execução boa, uma trapaça detectada e a tabela contra a chamada única.
 
-Roteiro completo para estudo e planejamento. Código e testes nascem no repositório
-próprio do projeto, quando ele começar. Use a [rubrica do Forge](../README.md#rubrica-por-projeto).
+O núcleo em `comece/` já tem testes. O resto do código nasce no repositório próprio do projeto. Use a [rubrica do Forge](../README.md#rubrica-por-projeto).

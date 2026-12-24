@@ -3,13 +3,13 @@ id: project-15-diariovivo
 title: DiárioVivo · o que está valendo hoje
 status: planned
 trail: true
-estimatedHours: 75
+estimatedHours: 150
 unlockAfter: null
 ---
 
 # DiárioVivo · o que está valendo hoje
 
-**Na trilha:** Depois da Etapa 4 · alternativa ao NotaCerta, para vagas jurídicas ou públicas. Cerca de 75 h com agentes ou 140 h à mão.
+**Na trilha:** opcional, depois da Plateia · alternativa ao NotaCerta, para vagas jurídicas ou públicas. Cerca de 150 h com agentes de código, com todas as partes.
 
 ## Problema e usuário
 
@@ -154,7 +154,35 @@ diariovivo/
 └── docs/                 fontes, termos de uso e privacidade
 ```
 
+## O aplicativo completo
+
+Este projeto só conta como projeto final se tiver todas as partes abaixo. É a mesma lista do
+[NotaCerta](../13-notacerta/README.md#tudo-o-que-você-estudou-está-aqui), que mostra onde entra cada fase da trilha.
+Com todas elas, conte cerca de 150 h. As horas dos marcos abaixo cobrem só o núcleo.
+
+| Parte | Aqui |
+|---|---|
+| Telas | pergunta com data, linha do tempo do ato, curadoria e alertas |
+| Empresas e papéis | fornecedor, curador e administrador, com temas por empresa |
+| RAG com fonte | é o centro do produto: busca híbrida com filtro de vigência |
+| Agente e aprovação | propõe a relação entre atos; o curador confirma |
+| Guardrails e dados | nomes de pessoas nos diários tratados com finalidade e prazo |
+| Avaliação | relações, busca e resposta medidas em separado, no CI |
+| Observabilidade e custo | trace por pergunta e custo por edição importada |
+| Filas e eventos | RabbitMQ na coleta, outbox nos alertas |
+| Operação | reimportação segura, alerta de fonte fora do ar e restore |
+
+![Tela principal](../../docs/telas/diariovivo-pergunta.png)
+
 ## Passo a passo
+
+### Passo 0 · Núcleo com testes
+
+Comece por [`comece/`](comece/): vigência em uma data e leitura de relações. Os testes estão prontos e falhando.
+
+```sh
+node --test projects/15-diariovivo/comece/vigencia.test.ts
+```
 
 ### Passo 1 · Escolher a fonte
 
@@ -186,17 +214,17 @@ O projeto usa agentes de código no nível L4. O agente só escreve o que você 
 sozinho e sabe reprovar.
 
 - **Você, sem IA:** a anotação dos 40 pares, as regras de vigência, as perguntas de avaliação e a política de privacidade.
-- **Agente, com seu plano aprovado:** coletor, telas, envio de alertas e testes extras.
+- **Claude Code, Codex ou ChatGPT, com seu plano aprovado:** coletor, telas, envio de alertas e testes extras.
 - **Todo marco termina** com uma mudança pequena feita sem IA e uma explicação de 5 minutos.
 
 ## O que você reaproveita
 
 | Aprendido em | Onde aparece aqui |
 |---|---|
-| Etapa 1 | modelagem, datas e transações |
-| Etapa 2 | filas e streaming |
-| Etapa 3 | todo o RAG, RabbitMQ e evals |
-| Etapa 4 | outbox, rastreamento e injection |
+| API e banco | modelagem, datas e transações |
+| Filas e tela | filas e streaming |
+| RAG e evals | todo o RAG, RabbitMQ e evals |
+| Agente e operação | outbox, rastreamento e injection |
 
 ## Dados, limites e riscos
 
@@ -211,5 +239,4 @@ sozinho e sabe reprovar.
 - **Pergunta provável:** por que guardar relações em SQL, e não só em um grafo ou no prompt?
 - **Mostre:** a mesma pergunta em duas datas, com duas respostas certas.
 
-Roteiro completo para estudo e planejamento. Código e testes nascem no repositório
-próprio do projeto, quando ele começar. Use a [rubrica do Forge](../README.md#rubrica-por-projeto).
+O núcleo em `comece/` já tem testes. O resto do código nasce no repositório próprio do projeto. Use a [rubrica do Forge](../README.md#rubrica-por-projeto).

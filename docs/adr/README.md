@@ -36,3 +36,5 @@ estão no [ADR 0003](0003-competency-levels-and-gcp.md).
 - [`0011-quatro-etapas-por-projetos.md`](0011-quatro-etapas-por-projetos.md)
   — quatro etapas guiadas pelo TicketAtlas, 7 miniprojetos, um projeto grande no fim e
   agentes de código liberados por habilidade. Ajusta a 0007, a 0008, a 0009 e a 0010.
+- [`0012-quatro-blocos-plateia.md`](0012-quatro-blocos-plateia.md)
+  — quatro blocos, Python mais cedo e a Plateia como projeto final em quatro versões. Ajusta a 0011.

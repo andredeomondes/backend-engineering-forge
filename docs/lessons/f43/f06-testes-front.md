@@ -64,6 +64,21 @@ test("envia o título sem espaços nas pontas", async () => {
 > [!ATENCAO]
 > Testar o valor de um `useState` interno ou o nome de uma classe CSS deixa o teste frágil: ele quebra em refatorações que não mudam nada para o usuário.
 
+## Como fica a tela
+
+![Detalhe do chamado, com o resumo da IA](../../telas/ticketatlas-detalhe.png)
+
+As telas com medidas estão em [Telas do front](../../telas/README.md). Siga o conteúdo e os estados; o estilo pode ser seu.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f43/f06-testes-front/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f06-testes-front
+```
+
 ## Erros comuns
 
 - Testar implementação em vez de comportamento.

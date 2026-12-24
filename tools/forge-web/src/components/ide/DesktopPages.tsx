@@ -47,6 +47,15 @@ type LinkRow = {
   current?: boolean;
 };
 
+function Progress({ label, percent }: { label: string; percent: number }) {
+  const value = Math.max(0, Math.min(100, Math.round(percent)));
+  return (
+    <div className="desktop-progress" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={value}>
+      <i style={{ width: `${value}%` }} />
+    </div>
+  );
+}
+
 function StudyList({
   rows,
   onOpen,
@@ -208,8 +217,7 @@ export function DesktopPages({
       <>
         <p className="desktop-page-meta">
           {active.filter((entry) => entry.done).length} de {active.length} entregas do
-          caminho principal. Abra um miniprojeto por vez e leve o que aprendeu para o
-          TicketAtlas.
+          caminho principal. Abra um miniprojeto por vez e leve o que aprendeu para a Plateia.
         </p>
         {projectGroups.map(({ id, title }) => (
           <section key={id}>
@@ -331,6 +339,7 @@ export function DesktopPages({
     content = node ? (
       <>
         {node.who && <p className="desktop-page-meta">{node.becomes}</p>}
+        <Progress label={`Progresso: ${node.title}`} percent={node.percent} />
         <StudyList
           onOpen={onOpen}
           rows={node.items.map((entry) => ({
@@ -355,6 +364,7 @@ export function DesktopPages({
           {trail.sheet.level.name} · trilha {trail.sheet.xpPercent}% ·{" "}
           {trail.sheet.phasesDone} de {trail.sheet.phasesTotal} fases
         </p>
+        <Progress label="Progresso da trilha" percent={trail.sheet.xpPercent} />
         {trail.levels
           .filter((level) => !level.parallel)
           .map((level) => (
@@ -581,7 +591,7 @@ export function DesktopPages({
           ? Code2
           : Layers;
   return (
-    <article className="desktop-page">
+    <article className="desktop-page" key={path}>
       {path !== "/" && (
         <button
           type="button"

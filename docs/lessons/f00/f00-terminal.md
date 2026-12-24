@@ -8,6 +8,14 @@ O terminal é uma conversa por texto com o sistema operacional. Você escreve um
 
 ## Modelo mental
 
+```mermaid
+flowchart LR
+  T[Teclado ou arquivo] -->|stdin| P[Processo]
+  P -->|stdout: resultado| S[Tela, arquivo ou próximo programa]
+  P -->|stderr: avisos e erros| E[Tela]
+  P -->|código de saída: 0 deu certo| Q[Quem chamou]
+```
+
 Pense em três coisas separadas:
 
 1. **Arquivos e pastas** formam uma árvore. Você sempre está *em algum lugar* dela: o **diretório atual**.
@@ -89,6 +97,15 @@ chmod +x script.sh    # torna o script executável
 
 > [!DICA]
 > No Windows, use WSL ou Git Bash para ter esses comandos. Em PowerShell os nomes mudam (`Get-ChildItem` no lugar de `ls`), mas as ideias são as mesmas.
+
+## Exercício
+
+Agora é com você. Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f00/f00-terminal/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f00-terminal
+```
 
 ## Erros comuns
 

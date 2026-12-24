@@ -19,13 +19,15 @@ flowchart LR
   F --> G
 ```
 
+## Veja em movimento
+
+```animacao
+event-loop
+```
+
 ## Na prática
 
-Abra `assessments/phase-gates/diagnostico-js/`, edite só `diagnostico.js` e rode:
-
-```sh
-node --test assessments/phase-gates/diagnostico-js/diagnostico.test.js
-```
+As tarefas estão na aba **Exercício**:
 
 | Tarefas | Unidade |
 |---|---|
@@ -42,6 +44,15 @@ node --test assessments/phase-gates/diagnostico-js/diagnostico.test.js
 
 > [!ATENCAO]
 > Teste verde sem explicação conta como falha. O objetivo é saber onde estudar, não tirar nota.
+
+## Exercício
+
+Abra a aba **Exercício** desta aula ou edite `exercises/20-pratica/f01/f01-diagnostico-js/`. Os testes começam falhando e só passam com o seu código:
+
+```sh
+cd exercises/20-pratica
+npm run teste -- f01-diagnostico-js
+```
 
 ## Erros comuns
 

@@ -1,6 +1,6 @@
 # Roadmap
 
-> **Faça a ponte de JavaScript para TypeScript em `ts-01`.** A primeira entrega do TicketAtlas está no
+> **Faça a ponte de JavaScript para TypeScript em `ts-01`.** A primeira API está no
 > `ts-09`, com testes, debugging e tutoria por missão. Veja a [auditoria do
 > método](docs/curriculum/auditoria-aprendizado-mit.md), a ordem na
 > [trilha do ForgeOS](docs/curriculum/trilha.json) e a sessão atual em
@@ -8,21 +8,20 @@
 
 ## Sequência recomendada
 
-A trilha tem quatro etapas guiadas por projetos ([ADR 0011](docs/adr/0011-quatro-etapas-por-projetos.md)).
-As unidades e horas estão em [01-etapas](docs/plano-reorg/01-etapas.md).
+A trilha tem quatro blocos guiados pela Plateia ([ADR 0012](docs/adr/0012-quatro-blocos-plateia.md)).
+As horas e o critério de pronto estão em [01-etapas](docs/plano-reorg/01-etapas.md).
 
-| Etapa | O que estuda (em ordem) | Projeto que aplica | Horas |
+| Bloco | O que estuda (em ordem) | Projeto que aplica | Horas |
 | --- | --- | --- | --- |
-| 1 · API | JavaScript que falta → TypeScript → HTTP puro → Express → NestJS com Fastify → SQL e PostgreSQL → autenticação → Docker e deploy | **Balcão Express**, **Balcão Nest** e a API do **TicketAtlas** | 91 |
-| 2 · Primeira IA | LLM e saída validada → React essencial → Redis → BullMQ → portfólio | **Limitador Redis**, **Fila de resumos** e resumo por IA no **TicketAtlas** | 70 |
-| 3 · RAG e evals | Python → FastAPI → ingestão, busca e resposta com fonte → avaliação no CI → RabbitMQ | **Avaliador Python**, **Guias com RabbitMQ** e as respostas do **TicketAtlas** | 109 |
-| 4 · Agente e produção | tools e MCP → aprovação → estornos e outbox → segurança → custo → Kafka → operação em AWS | **Histórico com Kafka** e o agente do **TicketAtlas** | 83 |
-| Depois | um projeto grande em outro campo | **NotaCerta** (recomendado) | 65 a 130 |
+| 1 · Base | JavaScript que falta → TypeScript → HTTP e Express → SQL → Python → descoberta e escopo | **Balcão Express**, **Avaliador Python** e o escopo da **Plateia** | 60 |
+| 2 · Produto | NestJS → PostgreSQL, login e papéis → Redis e BullMQ → React → reserva → deploy | **Balcão Nest**, **Limitador Redis**, **Fila de resumos** e **Plateia v1** | 68 |
+| 3 · IA | LLMs → RabbitMQ → embeddings, busca híbrida e RAG → evals → tools, MCP e agente | **Guias com RabbitMQ**, servidor MCP e **Plateia v2** | 67 |
+| 4 · Operação | pagamento e outbox → AWS e rastreamento → custo → memória, cache e Telegram → resultado | **Plateia v3 e v4** | 40 |
 
 Linux avançado, dados distribuídos, confiabilidade, system design sênior e fundamentos de computação
 estão **pausados**: visíveis e fora do percentual. Java fica no arquivo.
 
-Em paralelo: 40 problemas de algoritmos em C++, cerca de 1 h por semana, e 8 desenhos de arquitetura.
+Em paralelo: 40 problemas de algoritmos em C++, um por semana.
 
 A seção abaixo é referência para aprofundamento. O [roteiro de 540 dias](docs/curriculum/study-sessions.md)
 preserva o histórico.

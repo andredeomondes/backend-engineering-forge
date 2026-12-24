@@ -44,7 +44,7 @@ function displayWeek(data: DashboardData, item?: string, front?: string): Screen
     const next = units.filter(outstanding);
     return next.length ? `${unitCount(units)} · Foco: ${next.map((unit) => unit.id).join(" → ")}` : unitCount(units);
   };
-  const projectStage = projectProgression.find((entry) => entry.id === "ticketatlas")!;
+  const projectStage = projectProgression.find((entry) => entry.id === "plateia")!;
   const stageProject = data.projects.find((entry) => projectSlug(entry.id) === projectStage.id);
   const projectLines = stageProject ? [
     `${marker(Boolean(stageProject.completed))} ${stageProject.title} · ${projectStage.scope}`,

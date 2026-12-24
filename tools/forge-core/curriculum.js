@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 
+import { inlineImages } from "./inline-images.js";
 import {
   DSA_UNITS_PATH,
   JAVA_UNITS_PATH,
@@ -253,7 +254,7 @@ export function listProjects() {
         title: parsed.data.title || titleFromMarkdown(parsed.content, entry.name),
         unlockAfter: parsed.data.unlockAfter || null,
         status: parsed.data.status || "planned",
-        markdown: parsed.content,
+        markdown: inlineImages(parsed.content, path.join(PROJECTS_PATH, entry.name)),
       };
     });
 }

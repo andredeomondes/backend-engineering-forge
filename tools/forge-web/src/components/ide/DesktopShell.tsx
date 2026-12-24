@@ -15,6 +15,7 @@ import {
   Palette,
   Pause,
   Play,
+  Sparkles,
   Square,
   Sun,
   Target,
@@ -26,6 +27,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { api } from "../../api";
 import { openBook } from "../../lib/books";
 import { formatStudyDuration } from "../../lib/ide-status";
+import { applyMotion, readMotion } from "../../lib/motion";
 import type {
   DashboardData,
   DesktopAccent,
@@ -35,6 +37,7 @@ import type {
   TrailData,
 } from "../../types";
 import "./desktop.css";
+import "../../styles/motion.css";
 
 const version = `v${__FORGE_VERSION__}`;
 export const accents = {
@@ -189,6 +192,8 @@ export function DesktopHeader({
   exerciseFocused: boolean;
   onExerciseFocus?: () => void;
 }) {
+  const [motion, setMotion] = useState(readMotion);
+  useEffect(() => applyMotion(motion), [motion]);
   return (
     <header className="desktop-header" data-tauri-drag-region>
       <div className="desktop-leading" data-tauri-drag-region>
@@ -257,6 +262,16 @@ export function DesktopHeader({
           onClick={onInspector}
         >
           <Timer size={17} />
+        </button>
+        <button
+          type="button"
+          className="desktop-mode"
+          aria-pressed={motion}
+          title="Animações"
+          aria-label={motion ? "Desligar animações" : "Ligar animações"}
+          onClick={() => setMotion(!motion)}
+        >
+          <Sparkles size={17} />
         </button>
         <button
           type="button"
