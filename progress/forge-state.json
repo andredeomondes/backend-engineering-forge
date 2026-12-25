@@ -29,6 +29,7 @@
       {"attempts":0,"completedAt":null,"confidence":null,"helpLevel":0,"lastTestAt":null,"lastTestSuccess":0,"reflection":"","status":"available","testsFailed":0,"testsPassed":0,"unitId":"js-13"},
       {"attempts":0,"completedAt":null,"confidence":null,"helpLevel":0,"lastTestAt":null,"lastTestSuccess":0,"reflection":"","status":"available","testsFailed":0,"testsPassed":0,"unitId":"js-14"},
       {"attempts":0,"completedAt":null,"confidence":null,"helpLevel":0,"lastTestAt":null,"lastTestSuccess":0,"reflection":"","status":"available","testsFailed":0,"testsPassed":0,"unitId":"js-16"},
+      {"attempts":0,"completedAt":null,"confidence":null,"helpLevel":0,"lastTestAt":null,"lastTestSuccess":0,"reflection":"","status":"available","testsFailed":0,"testsPassed":0,"unitId":"js-18"},
       {"attempts":0,"completedAt":null,"confidence":null,"helpLevel":0,"lastTestAt":null,"lastTestSuccess":0,"reflection":"","status":"available","testsFailed":0,"testsPassed":0,"unitId":"js-19"},
       {"attempts":0,"completedAt":null,"confidence":null,"helpLevel":0,"lastTestAt":null,"lastTestSuccess":0,"reflection":"","status":"available","testsFailed":0,"testsPassed":0,"unitId":"node-01"},
       {"attempts":0,"completedAt":null,"confidence":null,"helpLevel":0,"lastTestAt":null,"lastTestSuccess":0,"reflection":"","status":"available","testsFailed":0,"testsPassed":0,"unitId":"node-02"},
