@@ -293,6 +293,7 @@
       {"exerciseId":"validateNonEmpty","lastResult":"pass","lastRunAt":"2026-12-18 04:27:20","manualAt":null,"manualDone":false,"unitId":"js-12"},
       {"exerciseId":"validateUserPayload","lastResult":"pass","lastRunAt":"2026-12-18 05:05:44","manualAt":null,"manualDone":false,"unitId":"js-12"},
       {"exerciseId":"createRectangleClass","lastResult":"pass","lastRunAt":"2026-12-20 15:49:11","manualAt":null,"manualDone":false,"unitId":"js-13"},
+      {"exerciseId":"createStackClass","lastResult":"pass","lastRunAt":"2026-12-25 17:58:45","manualAt":null,"manualDone":false,"unitId":"js-13"},
       {"exerciseId":"sql-ex-1","lastResult":null,"lastRunAt":null,"manualAt":"2026-11-19 20:24:36","manualDone":true,"unitId":"sql-01"},
       {"exerciseId":"sql-ex-2","lastResult":null,"lastRunAt":null,"manualAt":"2026-11-19 20:24:38","manualDone":true,"unitId":"sql-01"},
       {"exerciseId":"sql-ex-3","lastResult":null,"lastRunAt":null,"manualAt":"2026-11-19 20:24:39","manualDone":true,"unitId":"sql-01"},
