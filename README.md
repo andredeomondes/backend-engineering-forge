@@ -36,9 +36,9 @@ roda os testes e guarda o progresso.
 
 ```mermaid
 flowchart LR
-  B1["1 · Base<br/>60 h"] --> B2["2 · Produto<br/>70 h"]
+  B1["1 · Base<br/>60 h"] --> B2["2 · Produto<br/>71 h"]
   B2 --> B3["3 · IA<br/>69 h"]
-  B3 --> B4["4 · Operação<br/>62 h"]
+  B3 --> B4["4 · Operação<br/>64 h"]
   B1 -.-> E["escopo aprovado"]
   B2 -.-> V1["v1 no ar"]
   B3 -.-> V2["v2 com assistente"]
@@ -52,7 +52,7 @@ flowchart LR
 | 3 · IA | LLMs, RabbitMQ, busca híbrida, RAG, evals, red team, MCP e LangGraph | uma piora plantada reprova o PR |
 | 4 · Operação | pagamento de teste, AWS, carga, rastreamento, modelo reserva, cache, memória e segurança no cliente | o aviso repetido confirma uma vez, e a página de resultado existe |
 
-São cerca de **261 h**: 53 semanas com 5 h, ou 26 com 10 h. TypeScript fica com API, telas e integração; Python, com busca,
+São cerca de **264 h**: 53 semanas com 5 h, ou 26 com 10 h. TypeScript fica com API, telas e integração; Python, com busca,
 agentes e avaliação. Ao lado, correm **40 problemas de algoritmos em C++**, cerca de 1 h por semana.
 
 Fine-tuning, vários agentes, system design e fundamentos de computação ficam fora do caminho principal. Java está no arquivo.
@@ -61,22 +61,22 @@ A ordem que o app segue está em [`trilha.json`](docs/curriculum/trilha.json), e
 
 ## O projeto final: plate.ia
 
-Ingressos com mapa de lugares para grupos de teatro, cineclubes e atléticas, com IA para cada pessoa. O difícil é
+Ingressos com mapa de lugares para teatros, cineclubes, atléticas e shoppings com várias salas, com IA para cada pessoa. O difícil é
 duas pessoas quererem a mesma cadeira ao mesmo tempo, e um assistente que ajuda **sem nunca comprar sozinho**.
 
 | Escolher o lugar | Falar com o assistente |
 | --- | --- |
-| ![Desenho do mapa de lugares com a escolha e a dica do assistente](docs/telas/plateia-lugares.png) | ![Desenho da conversa em que o assistente propõe segurar dois lugares e espera o botão](docs/telas/plateia-assistente.png) |
+| ![Desenho do mapa de lugares com a escolha e a dica do assistente](docs/telas/plateia-lugares-teatro.png) | ![Desenho da conversa em que o assistente propõe segurar dois lugares e espera o botão](docs/telas/plateia-assistente.png) |
 
 | Versão | O que entrega |
 | --- | --- |
 | v1 | mapa, reserva com prazo, ingresso e portaria |
 | v2 | assistente com fonte, agente que propõe, MCP e evals |
-| v3 | pagamento de teste, carga, modelo reserva e painel |
+| v3 | espaços com várias salas, em formato de cinema, teatro e arena; pagamento de teste, carga, modelo reserva e painel |
 | v4 | memória com consentimento e Telegram |
 | v5 | copiloto de quem organiza, suporte com IA e login da empresa |
 
-**Situação:** as imagens são desenhos. O guia, as [41 telas](docs/telas/README.md), os
+**Situação:** as imagens são desenhos. O guia, as [53 telas](docs/telas/README.md), os
 [testes de aceite](projects/24-plateia/aceite/README.md), os [testes de carga](projects/24-plateia/carga/README.md) e o
 [red team](projects/24-plateia/seguranca/README.md) estão prontos. O código ainda não começou: ele nasce junto com cada bloco,
 em repositório próprio.

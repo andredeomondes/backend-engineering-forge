@@ -35,6 +35,7 @@ escalada para os eventos de `ORGANIZER`. Na v5 entram `SUPPORT`, do atendimento,
 | `v1.test.ts` | contrato, papéis, disputa, prazo, ingresso usado uma vez e isolamento |
 | `v2.test.ts` | fonte, abstenção, proposta, confirmação e histórico de cada pessoa |
 | `v3.test.ts` | webhook assinado e repetido, reembolso sem duplicar |
+| `salas.test.ts` | espaços, formatos de sala, preço por setor, inteira e meia, e nenhuma sessão em cima da outra (v3) |
 | `v4.test.ts` | consentimento, ver e apagar memória |
 | `v5.test.ts` | copiloto que propõe, suporte com passagem para pessoa e assistente do admin |
 | `seguranca.test.ts` | matriz de papéis, login, SSO, SQL, CSRF, SSRF e auditoria; `VERSAO=1` a `5` diz o que já existe |

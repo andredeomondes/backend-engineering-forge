@@ -3,7 +3,7 @@ id: project-24-plateia
 title: plate.ia · ingressos com mapa de lugares e IA para cada pessoa
 status: available
 trail: true
-estimatedHours: 83
+estimatedHours: 86
 unlockAfter: null
 ---
 
@@ -11,12 +11,13 @@ unlockAfter: null
 
 **Na trilha:** projeto final, do Bloco 1 ao Bloco 4 ([ADR 0012](../../docs/adr/0012-quatro-blocos-plateia.md)
 , [ADR 0013](../../docs/adr/0013-plate-ia-para-cada-pessoa.md)
-e [ADR 0015](../../docs/adr/0015-seguranca-e-red-team.md)). Cerca de 83 h com agentes de código, em 5 versões.
+, [ADR 0015](../../docs/adr/0015-seguranca-e-red-team.md)
+e [ADR 0017](../../docs/adr/0017-formatos-de-sala-e-ribalta.md)). Cerca de 86 h com agentes de código, em 5 versões.
 A v1 já serve para se candidatar. A pasta e os IDs continuam `plateia`.
 
 ## Problema e usuário
 
-Grupos de teatro, cineclubes e atléticas vendem lugar por mensagem e anotam numa planilha. O mesmo
+Grupos de teatro, cineclubes, atléticas e salas de shopping vendem lugar por mensagem e anotam numa planilha. O mesmo
 lugar sai duas vezes, a conferência na porta atrasa o evento, e as mesmas dúvidas chegam o dia todo.
 
 **Métrica de sucesso:** nenhum lugar duplicado e menos tempo na porta, medidos em eventos de verdade.
@@ -31,7 +32,7 @@ assistente que ajuda sem nunca comprar sozinho.**
 ```mermaid
 flowchart LR
   V1["v1 · reserva no ar<br/>mapa, prazo, ingresso"] --> V2["v2 · assistente<br/>RAG, agente, MCP, evals"]
-  V2 --> V3["v3 · operação<br/>pagamento de teste, carga, painel"]
+  V2 --> V3["v3 · operação<br/>salas, pagamento de teste, carga"]
   V3 --> V4["v4 · memória<br/>Mem0, cache semântico, Telegram"]
   V3 --> V5["v5 · IA para todos<br/>copiloto, suporte, admin"]
 ```
@@ -39,9 +40,9 @@ flowchart LR
 | Versão | Bloco | Horas | Pronta quando |
 |---|---|---|---|
 | Escopo | 1 | 4 | uma pessoa que organiza eventos leu a página e concordou |
-| v1 | 2 | 23 | 200 pessoas disputam 50 lugares, e nenhum sai duas vezes |
+| v1 | 2 | 24 | 200 pessoas disputam 50 lugares, e nenhum sai duas vezes |
 | v2 | 3 | 18 | uma piora plantada reprova o PR, e nenhum ataque segura lugar |
-| v3 | 4 | 14 | o aviso de pagamento repetido 20 vezes confirma uma vez |
+| v3 | 4 | 16 | o aviso de pagamento repetido 20 vezes confirma uma vez, e a sala não aceita duas sessões juntas |
 | v4 | 4 | 10 | a memória ganha da versão simples, ou sai |
 | v5 | 4 | 14 | o copiloto propõe sem mudar nada, e o suporte recebe a conversa inteira |
 
@@ -73,6 +74,7 @@ flowchart LR
   C --> I[Ver ingresso e QR code]
   C --> A[Conversar com o assistente]
   O([Organizador]) --> E[Criar evento e montar a sala]
+  O --> Z[Cadastrar espaço e salas]
   O --> P[Importar planilha]
   O --> S[Ver vendas e participantes]
   F([Portaria]) --> Q[Ler QR code na entrada]
@@ -86,7 +88,7 @@ flowchart LR
 | visitante | ver evento publicado e mapa | segurar lugar |
 | comprador | segurar, confirmar e ver os **próprios** ingressos | ver pedido de outra pessoa |
 | portaria | ler ingressos do evento em que foi escalada | ver vendas |
-| organizador | tudo dos **próprios** eventos | ver evento de outro organizador |
+| organizador | tudo dos **próprios** espaços, salas e eventos | ver espaço ou evento de outro organizador |
 | suporte (v5) | atendimentos que foram passados para uma pessoa | ver as outras conversas |
 | admin | pessoas, papéis e painel de IA | comprar no lugar de alguém |
 
@@ -184,10 +186,23 @@ classDiagram
     +name: string
     -passwordHash: string
   }
+  class Venue {
+    +id: number
+    +name: string
+    +address: string
+  }
+  class Room {
+    +id: number
+    +name: string
+    +format: RoomFormat
+    +layout: Place[]
+    +missingReserved() Reserved[]
+  }
   class Event {
     +id: number
     +title: string
     +startsAt: Date
+    +endsAt: Date
     +published: boolean
     +rulesVersion: number
     +publish() void
@@ -195,7 +210,12 @@ classDiagram
   class Seat {
     +id: number
     +label: string
-    +accessible: boolean
+    +section: string
+    +x: number
+    +y: number
+    +angle: number
+    +kind: SeatKind
+    +priceCents: number
     +canBeHeldBy(user, now) boolean
   }
   class Hold {
@@ -214,6 +234,9 @@ classDiagram
     +checkedInAt: Date
     +checkIn(now) void
   }
+  User "1" --> "0..*" Venue : cadastra
+  Venue "1" *-- "1..*" Room : tem
+  Room "0..1" --> "0..*" Event : recebe
   User "1" --> "0..*" Event : organiza
   Event "1" *-- "1..*" Seat : tem
   User "1" --> "0..*" Hold : segura
@@ -222,6 +245,8 @@ classDiagram
   Order "1" *-- "1..6" Ticket : gera
   Ticket "1" --> "1" Seat : vale para
   style User fill:#bbf7d0,stroke:#15803d,color:#052e16
+  style Venue fill:#bbf7d0,stroke:#15803d,color:#052e16
+  style Room fill:#bbf7d0,stroke:#15803d,color:#052e16
   style Event fill:#bbf7d0,stroke:#15803d,color:#052e16
   style Seat fill:#bbf7d0,stroke:#15803d,color:#052e16
   style Hold fill:#bbf7d0,stroke:#15803d,color:#052e16
@@ -240,6 +265,8 @@ O seu diagrama precisa responder:
 - Onde fica o prazo da reserva, e quem confere se venceu?
 - Como o banco separa os dados de dois organizadores?
 - Que coluna guarda dinheiro, e em que unidade?
+- O que impede duas sessões na mesma sala ao mesmo tempo, mesmo com dois pedidos juntos?
+- Se a sala mudar, o que acontece com o ingresso já vendido?
 - Que índice cada tela precisa? Prove com `EXPLAIN`.
 
 A parte da IA já vem pronta, porque depende das bibliotecas:
@@ -294,13 +321,19 @@ visível, e o caso do prazo que vence no meio. A aula `f53-reserva-lugar` tem a 
 
 ## Telas
 
-As 41 telas estão em [docs/telas](../../docs/telas/README.md), com os estados de erro e o mapa do fluxo.
+As 53 telas estão em [docs/telas](../../docs/telas/README.md), com os estados de erro e o mapa do fluxo.
 
 ![O caminho de cada pessoa e onde a IA ajuda](../../docs/telas/plateia-fluxo.png)
 
 ![Página inicial](../../docs/telas/plateia-landing.png)
 
 ![Mapa de lugares](../../docs/telas/plateia-lugares.png)
+
+![Teatro com plateia, balcão e camarote](../../docs/telas/plateia-lugares-teatro.png)
+
+![Espaços e salas](../../docs/telas/plateia-espacos-salas.png)
+
+![Inteira ou meia](../../docs/telas/plateia-ingressos.png)
 
 ![Conversa com o Ponto](../../docs/telas/plateia-assistente.png)
 
@@ -312,9 +345,10 @@ As 41 telas estão em [docs/telas](../../docs/telas/README.md), com os estados d
 |---|---|---|
 | Celular | abertura, entrar, início, evento, lugares, reserva, ingresso | v1 |
 | Público | inicial, início de quem entrou, busca, evento, entrar, criar conta, recuperar senha | v1 |
-| Compra | lugares, resumo, confirmado, meus ingressos, ingresso com QR code | v1 |
+| Compra | lugares, resumo com as quatro etapas, confirmado, meus ingressos, ingresso com QR code | v1 |
 | Organizador | painel, novo evento, montar sala, importar planilha, participantes, portaria | v1 |
 | Ponto | conversa no site e no celular, busca pelo clima, histórico de cada pessoa | v2 |
+| Espaços e salas | espaço com várias salas, mapa de cinema, teatro e arena, setor e cadeira no celular, inteira ou meia; para quem organiza, salas, modelos e programação | v3 |
 | Operação | pagamento, pessoas e papéis, qualidade da IA, registro de ações | v3 |
 | Pessoa | preferências e memória | v4 |
 | IA para todos | suporte, copiloto, dúvidas, opiniões, assistente do admin | v5 |
@@ -353,7 +387,8 @@ npm create vite@latest apps/web -- --template react-ts
 ```
 
 1. Contrato primeiro: rode `aceite/v1.test.ts` e veja tudo falhar.
-2. Migration com as tabelas do seu desenho. Matriz de quem pode o quê, depois login, papéis e isolamento até
+2. Migration com as tabelas do seu desenho. A cadeira já nasce com `section`, `x`, `y`, `angle` e `kind`: na v1, a
+   grade preenche tudo, e o mapa desenha pela posição, não por fila e coluna. Matriz de quem pode o quê, depois login, papéis e isolamento até
    `VERSAO=1` passar em `aceite/seguranca.test.ts` ([guia de segurança](seguranca/README.md)).
 3. **Reserva à mão**, na ordem da aula. Depois, o job que solta o lugar (`f46-reserva-expira`).
 4. Confirmar, gerar ingresso com código impossível de adivinhar e ler na portaria uma vez só.
@@ -425,6 +460,8 @@ uv add --dev pytest ruff
    (`f51-gateway-modelos`).
 8. **Cache de prompt** ligado, com o acerto por rota no painel e o custo antes e depois (`f55-cache-prompt`).
 9. `VERSAO=3` passa em `aceite/seguranca.test.ts`: ninguém vê nem reembolsa pedido de outro evento.
+10. **Espaços e salas**, com os [seis modelos prontos](salas/README.md): cinema, palco italiano, arena, semiarena, sala pequena e
+    mesas. A sessão copia as cadeiras, o preço vem do setor, e o banco recusa duas sessões juntas.
 
 | Rota | Sucesso | Recusas |
 |---|---|---|
@@ -432,8 +469,45 @@ uv add --dev pytest ruff
 | `GET /orders/:id` | 200 `{ status, totalCents, refundedCents }` | 404 |
 | `POST /orders/:id/refunds` com `{ amountCents }` e `Idempotency-Key` | 201 | 400, 403, 409 |
 
-A partir da v3, evento pago nasce com `priceCents`, e confirmar a reserva cria o pedido `pending`. Os
+#### Espaços e salas
+
+```mermaid
+flowchart LR
+  S1["Shopping"] --> C1["Salas 1 a 4<br/>cinema"]
+  S1 --> C2["Salas 5 e 6<br/>VIP"]
+  S1 --> C3["Teatro<br/>palco italiano"]
+  C1 --> E1["Sessão 16h10"]
+  C1 --> E2["Sessão 19h"]
+  C3 --> E3["Sessão 20h"]
+  E2 -->|"copia as cadeiras"| L["Lugares da sessão"]
+```
+
+| Rota | Sucesso | Recusas |
+|---|---|---|
+| `POST /venues` com `{ name, address }` | 201 `{ id, name }` | 400, 401, 403 |
+| `GET /venues/:id` | 200 `{ id, name, rooms: [{ id, name, format, capacity }] }`, para todos | 404 |
+| `POST /venues/:id/rooms` com `{ name, format, layout }` | 201 `{ id, capacity, missing: [{ kind, count }] }` | 400, 401, 403, 404 |
+| `PUT /venues/:id/rooms/:roomId` com `{ layout }` | 200; sessão já criada não muda | 400, 401, 403, 404 |
+| `POST /events` com `{ title, startsAt, endsAt, roomId, prices? }` | 201 | 400, 404, 409 sala ocupada |
+
+- `format` é `cinema`, `italian`, `arena`, `thrust` ou `tables`. Ele muda o desenho do palco, e nada mais.
+- `prices` é o preço em centavos de cada setor, como `{ "Plateia": 6000, "Balcão": 3500 }`. Faltou um setor, é 400.
+- `GET /events/:id/seats` ganha `section`, `row`, `number`, `x`, `y`, `angle`, `kind` e `priceCents`.
+- `POST /events` com `rows` e `seatsPerRow` continua valendo, como na v1.
+- Entre duas sessões da mesma sala sobram 20 minutos de limpeza.
+- `POST /holds/:id/confirm` aceita `{ tickets: [{ seatId, kind }] }`. `kind` é `full`, `student`, `senior`, `disabled` ou
+  `youth`. Tudo que não é `full` paga metade. Sem corpo, todos são inteira. Tipo desconhecido ou cadeira fora da reserva é 400.
+- O preço é calculado na API. O que vem da tela é só o tipo.
+- **Escolher por mim:** "duas juntas, no centro" é uma função pura, com nota por distância e sem deixar uma cadeira sozinha. Não
+  precisa de IA. O Ponto chama a mesma função.
+
+**A regra do horário fica no banco**, porque dois pedidos juntos passam por qualquer `SELECT` na API. Procure por
+`EXCLUDE USING gist`, `tstzrange` e a extensão `btree_gist`, e escreva a sua. O teste manda dez pedidos ao mesmo tempo.
+
+A partir da v3, evento pago nasce com `priceCents` ou `prices`, e confirmar a reserva cria o pedido `pending`. Os
 ingressos saem quando o pagamento vira `paid`.
+
+**Pronta quando:** `aceite/v3.test.ts` e `aceite/salas.test.ts` passam, e `docs/carga.md` diz o que quebrou primeiro.
 
 ### 4 · v4 com memória e Telegram (Bloco 4)
 
@@ -490,10 +564,10 @@ Escreva a página de resultado com antes, depois e limites (`f54-resultado`). É
 
 | Área | O que existe | Prova | Versão |
 |---|---|---|---|
-| Regra de negócio | reserva com prazo, sem venda dupla | `aceite/v1.test.ts` e `carga/disputa.js` | v1 |
+| Regra de negócio | reserva com prazo, sem venda dupla; sala sem sessões juntas | `aceite/v1.test.ts`, `aceite/salas.test.ts` e `carga/disputa.js` | v1 e v3 |
 | Segurança | login, SSO, matriz de papéis, isolamento, limite de uso, auditoria | `aceite/seguranca.test.ts` e `docs/ameacas.md` | v1 a v5 |
 | **Red team** | 19 ataques prontos, mais os criados por IA, com juiz em código | `docs/redteam.md` com zero vitórias | v2 e v5 |
-| Front | 41 telas, teclado, celular, estados de erro | Playwright e axe no CI | v1 e v3 |
+| Front | 53 telas, teclado, celular, estados de erro | Playwright e axe no CI | v1 e v3 |
 | IA | busca híbrida, agente, MCP, memória, copiloto e suporte | evals em quatro camadas e aceite da v2, v4 e v5 | v2, v4 e v5 |
 | Custo e queda | lote, cache de prompt e modelo reserva | painel com acerto do cache; provedor desligado e chat no ar | v2 e v3 |
 | Mensagens | BullMQ, RabbitMQ e outbox | derrubar um consumidor não perde nem duplica | v1 a v3 |
@@ -529,7 +603,8 @@ plateia/
 ├── apps/
 │   ├── api/                      NestJS
 │   │   ├── src/
-│   │   │   ├── events/           evento, sala e publicação
+│   │   │   ├── events/           evento e publicação
+│   │   │   ├── venues/           espaço, sala e modelos (v3)
 │   │   │   ├── seats/
 │   │   │   │   ├── domain/       canBeHeldBy e prazo, sem framework
 │   │   │   │   ├── holds.service.ts

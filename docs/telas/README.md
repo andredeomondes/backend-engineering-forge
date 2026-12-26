@@ -1,25 +1,40 @@
 # Telas do front
 
 Desenhos das telas que você vai construir, com os estados de cada uma. Funcionam como um arquivo de Figma: siga o
-conteúdo, a ordem e os estados. Todos os projetos usam o mesmo padrão, e cada um tem a sua cor.
-
-| Peça do padrão | Como é |
-|---|---|
-| Fundo | degradê escuro, da cor do projeto até quase preto |
-| Letras | Big Shoulders Display em títulos e números; Inter no resto, com 16 px |
-| Botão | 54 px de altura, com o ícone em caixa própria |
-| Ícone | contorno claro sobre sombra cheia, do Lucide |
-| Cartaz | proporção 2 por 3, com degradê embaixo do título |
-| IA | sempre na segunda cor, com fonte ao lado e botão de confirmar |
+conteúdo, a ordem e os estados. A plate.ia tem visual próprio, o **Ribalta**. Os outros projetos usam o padrão antigo.
 
 ## plate.ia
 
-O projeto final, em 41 telas. Teatro escuro, cartaz de verdade e luz amarela só para a IA e para o seu lugar. Os
-cartazes têm fonte em [CREDITOS.md](cartazes/CREDITOS.md).
+O projeto final, em 53 telas: sala escura, cartaz de verdade, vermelho de veludo e luz dourada. Os cartazes têm fonte em
+[CREDITOS.md](cartazes/CREDITOS.md). O motivo está no [ADR 0017](../adr/0017-formatos-de-sala-e-ribalta.md).
+
+| Nome | Cor | Onde |
+|---|---|---|
+| Coxia | `#0a0808` | fundo de tudo |
+| Painel e tablado | `#120f0e` e `#1a1614` | painel, campo, balão de quem fala |
+| Linha | `rgba(255,232,208,.10)` | separa; no campo e no botão, `.18` |
+| Veludo | `#b3152e` | ação principal e escolha; a cadeira livre usa `#7f1426` |
+| Ribalta | `#e6b866` | só a IA e o que é seu |
+| Programa e meia-luz | `#f7f0e7` e `#aa9e92` | texto e apoio |
+| Acessível | `#2f5f9e` | cadeira de rodas, acompanhante e mobilidade reduzida |
+
+| Peça | Medida |
+|---|---|
+| Letras | Inter Tight 600 em títulos; Inter no resto, 15 px, apoio de 13, nunca menor que 12 |
+| Botão e campo | 44 px de altura, canto 10; um botão vermelho por tela |
+| Painel | canto 12, linha de 1 px, sem sombra |
+| Cartaz | 2 por 3, com o nome embaixo, nunca por cima |
+| Cortina | só na entrada, no topo do início e nestas medidas |
+| Classificação | selo de 22 px ao lado do nome: L verde, 10 azul, 12 amarelo, 14 laranja, 16 vermelho, 18 preto |
+| Topo do site | logo, cidade, menu, busca e conta |
+| Compra | quatro etapas à vista: lugares, ingressos, pagamento, pronto |
+| Cadeira no mapa | 24 px ou mais no computador; no celular, primeiro o setor, depois a cadeira |
 
 ### Comece por aqui
 
 ![Mapa do fluxo](plateia-fluxo.png)
+
+![Cores, letras, ícones e medidas](plateia-medidas.png)
 
 ### Celular
 
@@ -31,9 +46,17 @@ cartazes têm fonte em [CREDITOS.md](cartazes/CREDITOS.md).
 
 ![Achar pelo clima, com IA](plateia-clima.png)
 
+![Espaço no celular](plateia-espaco-celular.png)
+
 ![Evento](plateia-evento-celular.png)
 
 ![Escolher lugar](plateia-lugares-celular.png)
+
+![Celular: primeiro o setor](plateia-setores-celular.png)
+
+![Celular: depois a cadeira](plateia-cadeiras-celular.png)
+
+![Celular: inteira ou meia](plateia-ingressos-celular.png)
 
 ![Reserva com prazo](plateia-reserva-celular.png)
 
@@ -51,6 +74,8 @@ cartazes têm fonte em [CREDITOS.md](cartazes/CREDITOS.md).
 
 ![Busca por conversa e filtros](plateia-busca.png)
 
+![Um espaço, várias salas](plateia-espaco.png)
+
 ![Página do evento](plateia-evento.png)
 
 ![Entrar, com erro](plateia-entrar.png)
@@ -59,9 +84,19 @@ cartazes têm fonte em [CREDITOS.md](cartazes/CREDITOS.md).
 
 ![Recuperar senha](plateia-recuperar.png)
 
-### Site: comprar
+### Site: escolher o lugar, por formato de sala
 
-![Mapa de lugares (clique nas cadeiras)](plateia-lugares.png)
+![Lugares: sala pequena, 60 lugares](plateia-lugares.png)
+
+![Lugares: cinema de shopping](plateia-lugares-cinema.png)
+
+![Lugares: teatro italiano](plateia-lugares-teatro.png)
+
+![Lugares: arena](plateia-lugares-arena.png)
+
+### Site: pagar e receber
+
+![Inteira ou meia](plateia-ingressos.png)
 
 ![Reserva com prazo correndo](plateia-resumo.png)
 
@@ -79,15 +114,23 @@ cartazes têm fonte em [CREDITOS.md](cartazes/CREDITOS.md).
 
 ![Preferências e memória (v4)](plateia-preferencias.png)
 
-### Organizador, com copiloto
+### Organizador: espaços, salas e sessões
+
+![Organizador: espaços e salas](plateia-espacos-salas.png)
+
+![Organizador: escolher o formato](plateia-modelos-sala.png)
+
+![Organizador: montar a sala](plateia-sala.png)
+
+![Organizador: programação por sala](plateia-programacao.png)
+
+![Novo evento, com ajuda da IA](plateia-novo-evento.png)
+
+### Organizador: venda e público, com copiloto
 
 ![Painel do evento](plateia-painel.png)
 
 ![Copiloto do organizador: propõe, você aprova](plateia-copiloto.png)
-
-![Novo evento, com ajuda da IA](plateia-novo-evento.png)
-
-![Montar a sala](plateia-sala.png)
 
 ![Importar planilha, com a IA ligando as colunas](plateia-importar.png)
 
@@ -113,7 +156,16 @@ cartazes têm fonte em [CREDITOS.md](cartazes/CREDITOS.md).
 
 ![Quando algo não está pronto](plateia-estados.png)
 
-![Cores, letras, ícones e medidas](plateia-medidas.png)
+## Padrão dos outros projetos
+
+| Peça do padrão | Como é |
+|---|---|
+| Fundo | degradê escuro, da cor do projeto até quase preto |
+| Letras | Big Shoulders Display em títulos e números; Inter no resto, com 16 px |
+| Botão | 54 px de altura, com o ícone em caixa própria |
+| Ícone | contorno claro sobre sombra cheia, do Lucide |
+| Cartaz | proporção 2 por 3, com degradê embaixo do título |
+| IA | sempre na segunda cor, com fonte ao lado e botão de confirmar |
 
 ## TicketAtlas, o sistema de treino
 
